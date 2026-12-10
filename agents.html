@@ -6,156 +6,111 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
     <title>نمایندگان | VISA GUIDE AF</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
         :root {
-            --bg-dark: #03050b;
-            --bg-light: #eef2ff;
-            --glass-dark: rgba(8, 12, 25, 0.45);
-            --glass-light: rgba(255, 255, 255, 0.55);
-            --border-dark: rgba(255, 255, 255, 0.1);
-            --border-light: rgba(0, 0, 0, 0.08);
-            --text-dark: #f1f5f9;
-            --text-light: #0a0f1c;
-            --muted-dark: #94a3b8;
-            --muted-light: #475569;
-            --primary: linear-gradient(135deg, #8b5cf6, #3b82f6);
-            --primary-glow: rgba(139, 92, 246, 0.5);
-            --font: 'Vazirmatn', 'Inter', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
+            --ios-blue: #007AFF;
+            --ios-blue-dark: #0A84FF;
+            --ios-green: #34C759;
+            --ios-green-dark: #30D158;
+            --ios-red: #FF3B30;
+            --ios-orange: #FF9500;
+            --ios-purple: #AF52DE;
+            --ios-indigo: #5856D6;
+            --ios-teal: #5AC8FA;
+
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F2F2F7;
+            --bg-tertiary: #FFFFFF;
+
+            --label-primary: #000000;
+            --label-secondary: rgba(60, 60, 67, 0.6);
+            --label-tertiary: rgba(60, 60, 67, 0.3);
+
+            --separator: rgba(60, 60, 67, 0.18);
+
+            --fill-primary: rgba(120, 120, 128, 0.2);
+            --fill-secondary: rgba(120, 120, 128, 0.16);
+            --fill-tertiary: rgba(118, 118, 128, 0.12);
+
+            --nav-bg: rgba(255, 255, 255, 0.72);
+            --card-bg: #FFFFFF;
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+
+            --accent: var(--ios-blue);
+
+            --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+            --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Vazirmatn',
+                'Segoe UI', system-ui, sans-serif;
         }
 
+        body.dark-mode {
+            --bg-primary: #000000;
+            --bg-secondary: #1C1C1E;
+            --bg-tertiary: #2C2C2E;
+
+            --label-primary: #FFFFFF;
+            --label-secondary: rgba(235, 235, 245, 0.6);
+            --label-tertiary: rgba(235, 235, 245, 0.3);
+
+            --separator: rgba(84, 84, 88, 0.65);
+
+            --fill-primary: rgba(120, 120, 128, 0.36);
+            --fill-secondary: rgba(120, 120, 128, 0.32);
+            --fill-tertiary: rgba(118, 118, 128, 0.24);
+
+            --nav-bg: rgba(0, 0, 0, 0.72);
+            --card-bg: #1C1C1E;
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
+
+            --accent: var(--ios-blue-dark);
+        }
+
+        html { scroll-behavior: smooth; }
+
         body {
-            background: var(--bg-dark);
-            color: var(--text-dark);
+            background: var(--bg-secondary);
+            color: var(--label-primary);
             font-family: var(--font);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            transition: background 0.4s, color 0.3s;
+            transition: background 0.3s, color 0.3s;
+            -webkit-font-smoothing: antialiased;
+            font-size: 17px;
+            line-height: 1.4;
         }
 
-        body.light-mode {
-            --bg-dark: var(--bg-light);
-            --glass-dark: var(--glass-light);
-            --border-dark: var(--border-light);
-            --text-dark: var(--text-light);
-            --muted-dark: var(--muted-light);
-            background: var(--bg-light);
-            color: var(--text-light);
-        }
-
-        .scene-3d {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            overflow: hidden;
-            perspective: 1200px;
-        }
-
-        .grid-3d {
-            position: absolute;
-            width: 200%;
-            height: 200%;
-            top: -50%;
-            left: -50%;
-            background-image: linear-gradient(var(--border-dark) 1px, transparent 1px),
-                linear-gradient(90deg, var(--border-dark) 1px, transparent 1px);
-            background-size: 40px 40px;
-            transform: rotateX(50deg) rotateZ(30deg) translateZ(-80px);
-            animation: gridFlow 20s infinite linear;
-            opacity: 0.3;
-        }
-
-        @keyframes gridFlow {
-            0% {
-                transform: rotateX(50deg) rotateZ(30deg) translateZ(-80px) translateY(0);
-            }
-
-            100% {
-                transform: rotateX(50deg) rotateZ(30deg) translateZ(-80px) translateY(80px);
-            }
-        }
-
-        .floating-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(90px);
-            opacity: 0.5;
-            animation: floatGlow 22s infinite alternate;
-        }
-
-        .orb1 {
-            width: 450px;
-            height: 450px;
-            background: #8b5cf6;
-            top: -15%;
-            left: -10%;
-        }
-
-        .orb2 {
-            width: 550px;
-            height: 550px;
-            background: #3b82f6;
-            bottom: -20%;
-            right: -15%;
-            animation-delay: -6s;
-        }
-
-        .orb3 {
-            width: 350px;
-            height: 350px;
-            background: #f97316;
-            top: 45%;
-            left: 30%;
-            filter: blur(110px);
-            animation-delay: -12s;
-        }
-
-        @keyframes floatGlow {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-
-            100% {
-                transform: translate(70px, 50px) scale(1.2);
-            }
-        }
-
-        .glass-3d {
-            background: var(--glass-dark);
-            backdrop-filter: blur(14px);
-            border: 1px solid var(--border-dark);
-            border-radius: 32px;
-            transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.3s;
-        }
-
-        /* ===== NAVBAR ===== */
+        /* ============================================
+           NAVBAR
+           ============================================ */
         .navbar {
             position: sticky;
-            top: 20px;
-            width: calc(100% - 40px);
-            max-width: 1300px;
-            margin: 0 auto;
-            z-index: 200;
+            top: 12px;
+            z-index: 1000;
+            padding: 0 16px;
+            margin: 12px auto 0;
+            max-width: 1240px;
+            width: 100%;
+        }
+
+        .nav-inner {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding: 8px 20px;
-            background: var(--glass-dark);
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--border-dark);
-            border-radius: 80px;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 8px 12px 8px 16px;
+            background: var(--nav-bg);
+            backdrop-filter: saturate(180%) blur(24px);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            border: 0.5px solid var(--separator);
+            border-radius: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 32px rgba(0, 0, 0, 0.08);
         }
 
         .logo-wrap {
@@ -163,354 +118,427 @@
             align-items: center;
             gap: 10px;
             text-decoration: none;
+            color: var(--label-primary);
+            flex-shrink: 0;
         }
 
         .logo-wrap img {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            border: 2px solid #8b5cf6;
-            box-shadow: 0 0 15px var(--primary-glow);
-            transition: transform 0.4s;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            object-fit: cover;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s var(--spring);
         }
 
+        .logo-wrap:hover img { transform: scale(1.05) rotate(-4deg); }
+
         .logo-name {
-            font-weight: 800;
-            font-size: 0.75rem;
-            line-height: 1.2;
-            background: linear-gradient(120deg, #fff, #c084fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: -0.3px;
+            color: var(--label-primary);
+            line-height: 1.1;
+        }
+
+        .logo-name small {
+            display: block;
+            font-weight: 500;
+            font-size: 11px;
+            color: var(--label-secondary);
+            margin-top: 2px;
+        }
+
+        .nav-wrap {
+            position: relative;
+            background: var(--fill-tertiary);
+            border-radius: 16px;
+            padding: 4px;
+        }
+
+        .nav-pill {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.03);
+            transition: left 0.45s var(--spring), width 0.45s var(--spring);
+            pointer-events: none;
+            z-index: 0;
         }
 
         .nav-links {
             display: flex;
+            gap: 2px;
             list-style: none;
-            gap: 5px;
+            position: relative;
+            z-index: 1;
         }
 
         .nav-links a {
             display: flex;
             align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
+            gap: 7px;
+            padding: 5px 12px 5px 6px;
+            border-radius: 12px;
             text-decoration: none;
-            color: var(--muted-dark);
-            font-weight: 600;
-            font-size: 0.85rem;
-            border-radius: 50px;
-            transition: 0.2s;
-            position: relative;
+            color: var(--label-secondary);
+            font-weight: 500;
+            font-size: 13px;
+            white-space: nowrap;
+            transition: color 0.25s ease;
         }
 
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: 4px;
-            left: 50%;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #8b5cf6, #3b82f6);
-            transition: width 0.25s;
-            transform: translateX(-50%);
-        }
+        .nav-links a:hover { color: var(--label-primary); }
+        .nav-links a.active { color: var(--label-primary); font-weight: 600; }
 
-        .nav-links a:hover::after,
-        .nav-links a.active::after {
-            width: 40%;
-        }
-
-        .nav-links a::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 50px;
-            background: var(--primary);
-            opacity: 0;
-            transition: opacity 0.3s;
-            z-index: -1;
-        }
-
-        .nav-links a:hover::before,
-        .nav-links a.active::before {
-            opacity: 0.15;
-        }
-
-        .nav-links a img {
-            width: 20px;
-            height: 20px;
-            transition: filter 0.3s;
-            vertical-align: middle;
-        }
-
-        .dark-mode .nav-links a img {
-            filter: brightness(0) invert(1);
-        }
-
-        .light-mode .nav-links a img {
-            filter: brightness(0);
-        }
-
-        /* ===== LANGUAGE ===== */
-        .lang-globe {
-            position: relative;
-        }
-
-        .globe-trigger {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--border-dark);
-            border-radius: 40px;
-            padding: 6px 12px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.8rem;
-        }
-
-        .lang-dropdown {
-            position: absolute;
-            top: 110%;
-            left: 0;
-            background: var(--glass-dark);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border-dark);
-            border-radius: 20px;
-            min-width: 130px;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-10px);
-            transition: all 0.25s;
-            z-index: 300;
-        }
-
-        .lang-globe.open .lang-dropdown {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .lang-option {
-            padding: 10px 16px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            cursor: pointer;
-            border-radius: 16px;
-        }
-
-        .lang-option:hover {
-            background: rgba(139, 92, 246, 0.2);
-        }
-
-        .nav-actions {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .theme-btn {
-            background: var(--primary);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
+        .nav-icon {
+            width: 28px;
+            height: 28px;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
+            background: var(--fill-tertiary);
+            border-radius: 8px;
+            flex-shrink: 0;
+            transition: background 0.3s var(--spring), transform 0.3s var(--spring);
+        }
+
+        .nav-icon img { width: 15px; height: 15px; object-fit: contain; opacity: 0.7; transition: opacity 0.2s; }
+        body.dark-mode .nav-icon img { filter: brightness(0) invert(1); }
+        .nav-links a:hover .nav-icon { background: var(--fill-secondary); transform: scale(1.12) rotate(-5deg); }
+        .nav-links a.active .nav-icon { background: var(--accent); box-shadow: 0 3px 10px rgba(0, 122, 255, 0.35); transform: scale(1.05); }
+        .nav-links a.active .nav-icon img { filter: brightness(0) invert(1) !important; opacity: 1; }
+
+        .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+        .lang-globe { position: relative; }
+
+        .globe-trigger {
+            display: flex; align-items: center; gap: 6px;
+            padding: 7px 12px;
+            background: var(--fill-tertiary);
             border: none;
-            color: white;
-        }
-
-        .menu-btn {
-            display: none;
-            width: 44px;
-            height: 44px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-dark);
-            border-radius: 30px;
-            font-size: 1.6rem;
+            border-radius: 12px;
+            font-family: var(--font);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--label-primary);
             cursor: pointer;
+            transition: background 0.2s, transform 0.2s var(--spring), box-shadow 0.2s;
         }
 
-        /* ===== CONTACT PAGE ===== */
-        .contact-container {
-            max-width: 1300px;
-            margin: 40px auto 60px;
+        .globe-trigger:hover { background: var(--fill-secondary); transform: translateY(-1px); }
+        .globe-trigger:active { transform: scale(0.96); }
+        .globe-trigger > i:first-child { transition: transform 0.4s var(--spring); }
+        .lang-globe.open .globe-trigger > i:first-child { transform: rotate(180deg); }
+        .globe-trigger > i.fa-chevron-down { font-size: 9px; color: var(--label-secondary); transition: transform 0.4s var(--spring); }
+        .lang-globe.open .globe-trigger > i.fa-chevron-down { transform: rotate(180deg); }
+        .lang-globe.open .globe-trigger { background: var(--fill-secondary); box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12); }
+
+        .lang-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            min-width: 190px;
+            background: var(--nav-bg);
+            backdrop-filter: saturate(180%) blur(24px);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16), 0 0 0 0.5px var(--separator);
+            padding: 6px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-12px) scale(0.92);
+            transform-origin: top left;
+            transition: opacity 0.25s ease, visibility 0.25s, transform 0.35s var(--spring);
+            z-index: 300;
+        }
+
+        .lang-globe.open .lang-dropdown { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+        .lang-option {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--label-primary);
+            opacity: 0;
+            transform: translateX(12px) scale(0.9);
+            transition: opacity 0.25s ease, transform 0.35s var(--spring), background 0.15s;
+        }
+
+        .lang-globe.open .lang-option { opacity: 1; transform: translateX(0) scale(1); }
+        .lang-globe.open .lang-option:nth-child(1) { transition-delay: 0.06s; }
+        .lang-globe.open .lang-option:nth-child(2) { transition-delay: 0.12s; }
+        .lang-globe.open .lang-option:nth-child(3) { transition-delay: 0.18s; }
+
+        .lang-option:hover { background: var(--fill-tertiary); }
+        .lang-option.active { background: rgba(0, 122, 255, 0.08); }
+        body.dark-mode .lang-option.active { background: rgba(10, 132, 255, 0.14); }
+
+        .lang-option .flag {
+            width: 22px; height: 16px;
+            object-fit: cover;
+            border-radius: 3px;
+            box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s var(--spring);
+            flex-shrink: 0;
+        }
+        .lang-option:hover .flag { transform: scale(1.25) rotate(-4deg); }
+
+        .lang-option .check {
+            margin-inline-start: auto;
+            font-size: 13px;
+            color: var(--accent);
+            opacity: 0;
+            transform: scale(0) rotate(-90deg);
+            transition: all 0.35s var(--spring);
+        }
+        .lang-option.active .check { opacity: 1; transform: scale(1) rotate(0); }
+
+        .icon-btn {
+            width: 36px; height: 36px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--fill-tertiary);
+            border: none;
+            border-radius: 12px;
+            color: var(--label-primary);
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s, transform 0.2s var(--spring);
+        }
+        .icon-btn:hover { background: var(--fill-secondary); transform: translateY(-1px); }
+        .icon-btn:active { transform: scale(0.92); }
+
+        .menu-btn { display: none; }
+        .hamburger { width: 20px; height: 15px; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+        .hamburger span { display: block; width: 100%; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.4s var(--spring), opacity 0.25s ease; transform-origin: center; }
+        .menu-btn.active .hamburger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+        .menu-btn.active .hamburger span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .menu-btn.active .hamburger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+        /* ============================================
+           MAIN
+           ============================================ */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
             padding: 0 20px;
+            flex: 1;
+            width: 100%;
         }
 
-        .contact-header {
+        .hero {
+            padding: 48px 0 32px;
             text-align: center;
-            margin-bottom: 40px;
         }
 
-        .contact-header h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #c084fc, #60a5fa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: inline-block;
-        }
-
-        .contact-header p {
-            color: var(--muted-dark);
-            font-size: 1.05rem;
-            margin-top: 10px;
-        }
-
-        /* ===== AGENT SECTION (each city) ===== */
-        .agent-section {
-            margin-bottom: 48px;
-            padding: 28px 24px;
-        }
-
-        .agent-section h2 {
-            font-size: 1.6rem;
-            font-weight: 700;
+        .badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 5px 12px;
+            background: rgba(0, 122, 255, 0.1);
+            color: var(--ios-blue);
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 100px;
             margin-bottom: 20px;
+        }
+        body.dark-mode .badge { background: rgba(10, 132, 255, 0.16); color: var(--ios-blue-dark); }
+
+        .hero-title {
+            font-size: clamp(28px, 5vw, 44px);
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.15;
+            margin-bottom: 12px;
+            color: var(--label-primary);
+        }
+
+        .hero-desc {
+            font-size: 17px;
+            line-height: 1.5;
+            color: var(--label-secondary);
+            max-width: 620px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        /* ============================================
+           AGENT SECTIONS
+           ============================================ */
+        .agent-section {
+            margin-bottom: 32px;
+        }
+
+        .agent-header {
             display: flex;
             align-items: center;
-            gap: 12px;
-            border-right: 5px solid #8b5cf6;
-            padding-right: 18px;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding: 0 4px;
         }
 
-        .agent-section h2 i {
-            color: #8b5cf6;
+        .agent-header-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: rgba(0, 122, 255, 0.12);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .agent-title {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            color: var(--label-primary);
         }
 
         .agent-grid {
             display: grid;
             grid-template-columns: 1fr 1.2fr;
-            gap: 28px;
+            gap: 16px;
             align-items: stretch;
         }
 
         .agent-info {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 10px;
         }
 
         .contact-card {
-            padding: 20px 18px;
             display: flex;
             align-items: center;
-            gap: 16px;
-            transition: transform 0.3s, box-shadow 0.3s;
+            gap: 14px;
+            padding: 14px 16px;
+            background: var(--card-bg);
+            border-radius: 14px;
+            box-shadow: var(--card-shadow);
+            border: 0.5px solid var(--separator);
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .contact-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(139, 92, 246, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 10px 28px rgba(0, 0, 0, 0.06);
         }
 
-        .contact-card .icon-circle {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: rgba(139, 92, 246, 0.15);
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            font-size: 17px;
         }
 
-        .contact-card .icon-circle i {
-            font-size: 1.4rem;
-            color: #8b5cf6;
+        .contact-icon.location { background: rgba(0, 122, 255, 0.14); color: var(--ios-blue); }
+        .contact-icon.phone    { background: rgba(52, 199, 89, 0.14); color: var(--ios-green); }
+        .contact-icon.email    { background: rgba(255, 149, 0, 0.14); color: var(--ios-orange); }
+        .contact-icon.clock    { background: rgba(255, 59, 48, 0.14); color: var(--ios-red); }
+        .contact-icon.globe    { background: rgba(88, 86, 214, 0.14); color: var(--ios-indigo); }
+
+        .contact-content { flex: 1; min-width: 0; }
+
+        .contact-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: var(--label-secondary);
+            margin-bottom: 2px;
         }
 
-        .contact-card .info-content h3 {
-            font-size: 0.95rem;
-            font-weight: 700;
-            margin-bottom: 4px;
+        .contact-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--label-primary);
+            line-height: 1.4;
+            word-break: break-word;
         }
 
-        .contact-card .info-content p {
-            color: var(--muted-dark);
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-
-        .contact-card .info-content a {
-            color: var(--muted-dark);
+        .contact-value a {
+            color: var(--accent);
             text-decoration: none;
-            transition: color 0.2s;
+            transition: opacity 0.2s;
         }
+        .contact-value a:hover { opacity: 0.75; }
 
-        .contact-card .info-content a:hover {
-            color: #8b5cf6;
-        }
-
+        /* Map */
         .map-container {
-            border-radius: 24px;
+            border-radius: 16px;
             overflow: hidden;
-            border: 1px solid var(--border-dark);
-            min-height: 300px;
-            background: var(--glass-dark);
-            backdrop-filter: blur(14px);
+            border: 0.5px solid var(--separator);
+            box-shadow: var(--card-shadow);
+            min-height: 320px;
+            background: var(--card-bg);
         }
 
         .map-container iframe {
             width: 100%;
             height: 100%;
-            min-height: 300px;
+            min-height: 320px;
             border: none;
             display: block;
         }
 
-        /* ===== ONLINE SERVICES PANEL ===== */
+        /* Online panel */
         .online-panel {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 30px 24px;
+            padding: 28px 20px;
             text-align: center;
-            gap: 18px;
+            gap: 16px;
         }
 
-        .online-panel .globe-icon {
-            width: 90px;
-            height: 90px;
+        .online-globe {
+            width: 76px;
+            height: 76px;
             border-radius: 50%;
-            background: rgba(139, 92, 246, 0.15);
+            background: rgba(0, 122, 255, 0.12);
             display: flex;
             align-items: center;
             justify-content: center;
-            animation: spinGlobe 12s linear infinite;
         }
 
-        .online-panel .globe-icon i {
-            font-size: 2.8rem;
-            color: #8b5cf6;
+        .online-globe i {
+            font-size: 32px;
+            color: var(--accent);
+            animation: spinGlobe 14s linear infinite;
         }
 
         @keyframes spinGlobe {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
+            from { transform: rotate(0); }
+            to { transform: rotate(360deg); }
         }
 
-        .online-panel h3 {
-            font-size: 1.3rem;
+        .online-title {
+            font-size: 17px;
             font-weight: 700;
+            color: var(--label-primary);
+            letter-spacing: -0.2px;
         }
 
-        .online-panel p {
-            color: var(--muted-dark);
-            font-size: 0.95rem;
-            line-height: 1.8;
+        .online-desc {
+            font-size: 14px;
+            color: var(--label-secondary);
+            line-height: 1.6;
             max-width: 420px;
         }
 
+        /* Country tags */
         .country-tags {
             display: flex;
             flex-wrap: wrap;
@@ -520,273 +548,309 @@
         }
 
         .country-tags span {
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--fill-tertiary);
+            border: 0.5px solid var(--separator);
+            border-radius: 100px;
+            font-size: 12px;
             font-weight: 600;
-            background: rgba(139, 92, 246, 0.12);
-            border: 1px solid rgba(139, 92, 246, 0.3);
-            color: #c084fc;
+            color: var(--label-primary);
+            transition: background 0.2s;
         }
 
-        /* ===== FOOTER ===== */
-        .footer-3d {
-            background: rgba(0, 0, 0, 0.35);
-            backdrop-filter: blur(12px);
-            border-top: 1px solid var(--border-dark);
+        .country-tags span img {
+            width: 18px;
+            height: 12px;
+            object-fit: cover;
+            border-radius: 2px;
+            box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1);
+        }
+
+        .country-tags span:hover { background: var(--fill-secondary); }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 0.5px solid var(--separator);
             margin-top: auto;
-            padding: 40px 20px 20px;
+            padding: 40px 0 32px;
         }
 
         .footer-inner {
-            max-width: 1300px;
+            max-width: 1200px;
             margin: 0 auto;
+            padding: 0 20px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
         }
 
-        .footer-col h4 {
-            font-size: 1rem;
-            margin-bottom: 16px;
+        .footer-group {
+            background: var(--card-bg);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 0.5px solid var(--separator);
         }
 
-        .footer-col p,
-        .footer-col a {
+        .footer-group-header {
+            padding: 14px 16px 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--label-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-group-header i { font-size: 13px; color: var(--accent); }
+
+        .footer-item {
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 0.85rem;
-            margin-bottom: 10px;
+            padding: 11px 16px;
+            font-size: 14px;
+            color: var(--label-primary);
             text-decoration: none;
-            color: var(--muted-dark);
+            border-top: 0.5px solid var(--separator);
+            transition: background 0.15s;
         }
+
+        .footer-item:first-of-type { border-top: none; }
+        .footer-item:hover { background: var(--fill-tertiary); }
+        .footer-item i.fa-solid, .footer-item i.fab { width: 22px; text-align: center; font-size: 14px; color: var(--label-secondary); flex-shrink: 0; }
+        .footer-item.link i.fab { color: var(--accent); }
 
         .footer-bottom {
+            max-width: 1200px;
+            margin: 24px auto 0;
+            padding: 16px 20px 0;
             text-align: center;
-            margin-top: 30px;
-            padding-top: 15px;
-            font-size: 0.75rem;
-            border-top: 1px solid var(--border-dark);
+            font-size: 12px;
+            color: var(--label-tertiary);
+            border-top: 0.5px solid var(--separator);
         }
 
-        html[dir="ltr"] .lang-dropdown {
-            left: auto;
-            right: 0;
+        .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            z-index: 998;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
         }
+        .mobile-overlay.show { opacity: 1; visibility: visible; }
 
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
         @media (max-width: 992px) {
-            .agent-grid {
-                grid-template-columns: 1fr;
-            }
+            .agent-grid { grid-template-columns: 1fr; }
         }
 
-        @media (max-width: 768px) {
-            .navbar {
-                width: calc(100% - 24px);
-                padding: 6px 16px;
-            }
-
-            .logo-name {
-                display: none;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 80px;
-                left: 5%;
-                width: 90%;
-                background: var(--glass-dark);
-                backdrop-filter: blur(30px);
-                flex-direction: column;
-                gap: 10px;
-                border-radius: 28px;
-                padding: 20px;
-                opacity: 0;
-                visibility: hidden;
-                transform: scale(0.95);
-                transition: all 0.3s;
-                z-index: 999;
-            }
+        @media (max-width: 900px) {
+            .nav-wrap { position: static; background: none; padding: 0; border-radius: 0; }
+            .nav-pill { display: none; }
+            .nav-links { display: none; }
 
             .nav-links.open {
-                opacity: 1;
-                visibility: visible;
-                transform: scale(1);
-            }
-
-            .nav-links a {
-                justify-content: center;
-                padding: 10px;
-            }
-
-            .menu-btn {
                 display: flex;
-                align-items: center;
-                justify-content: center;
+                position: fixed;
+                top: 84px;
+                left: 12px;
+                right: 12px;
+                flex-direction: column;
+                padding: 10px;
+                gap: 3px;
+                background: var(--nav-bg);
+                backdrop-filter: saturate(180%) blur(24px);
+                -webkit-backdrop-filter: saturate(180%) blur(24px);
+                border-radius: 18px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18), 0 0 0 0.5px var(--separator);
+                z-index: 999;
+                max-height: calc(100vh - 120px);
+                overflow-y: auto;
+                animation: sheetIn 0.4s var(--spring) both;
             }
 
-            .globe-trigger span {
-                display: none;
+            @keyframes sheetIn {
+                from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+                to { opacity: 1; transform: translateY(0) scale(1); }
             }
 
-            .globe-trigger {
-                padding: 6px 10px;
+            .nav-links.open li { opacity: 0; animation: itemIn 0.4s var(--spring) forwards; }
+            .nav-links.open li:nth-child(1) { animation-delay: 0.04s; }
+            .nav-links.open li:nth-child(2) { animation-delay: 0.08s; }
+            .nav-links.open li:nth-child(3) { animation-delay: 0.12s; }
+            .nav-links.open li:nth-child(4) { animation-delay: 0.16s; }
+            .nav-links.open li:nth-child(5) { animation-delay: 0.20s; }
+            .nav-links.open li:nth-child(6) { animation-delay: 0.24s; }
+            .nav-links.open li:nth-child(7) { animation-delay: 0.28s; }
+
+            @keyframes itemIn {
+                from { opacity: 0; transform: translateX(16px); }
+                to { opacity: 1; transform: translateX(0); }
             }
 
-            .contact-header h1 {
-                font-size: 1.8rem;
+            .nav-links.open a {
+                padding: 8px 12px 8px 8px;
+                font-size: 15px;
+                justify-content: flex-start;
+                gap: 12px;
+                border-radius: 12px;
             }
+            .nav-links.open a .nav-icon { width: 34px; height: 34px; }
+            .nav-links.open a.active { background: var(--fill-tertiary); }
 
-            .agent-section h2 {
-                font-size: 1.3rem;
-            }
-
-            .map-container {
-                min-height: 250px;
-            }
-
-            .map-container iframe {
-                min-height: 250px;
-            }
+            .menu-btn { display: flex; }
+            .logo-name small { display: none; }
         }
 
-        @media (max-width: 480px) {
-            .contact-header h1 {
-                font-size: 1.5rem;
-            }
+        @media (max-width: 640px) {
+            .navbar { top: 8px; padding: 0 12px; margin-top: 8px; }
+            .nav-inner { padding: 6px 8px 6px 12px; border-radius: 20px; }
+            .logo-name { font-size: 14px; }
+            .logo-wrap img { width: 34px; height: 34px; border-radius: 10px; }
+            .nav-links.open { top: 76px; left: 8px; right: 8px; }
 
-            .contact-card {
-                padding: 16px 14px;
-            }
+            .hero { padding: 32px 0 24px; }
+            .hero-desc { font-size: 15px; }
 
-            .contact-card .icon-circle {
-                width: 44px;
-                height: 44px;
-            }
+            .agent-title { font-size: 18px; }
+            .agent-header-icon { width: 34px; height: 34px; font-size: 14px; }
 
-            .contact-card .icon-circle i {
-                font-size: 1.2rem;
-            }
+            .contact-card { padding: 12px 14px; }
+            .contact-icon { width: 40px; height: 40px; font-size: 15px; }
+            .contact-value { font-size: 13px; }
 
-            .footer-inner {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
+            .map-container, .map-container iframe { min-height: 240px; }
 
-            .footer-col p,
-            .footer-col a {
-                justify-content: center;
-            }
+            .footer-inner { grid-template-columns: 1fr; }
+            .footer { padding: 24px 0; }
+        }
 
-            .map-container {
-                min-height: 220px;
-            }
-
-            .map-container iframe {
-                min-height: 220px;
-            }
-
-            .online-panel .globe-icon {
-                width: 70px;
-                height: 70px;
-            }
-
-            .online-panel .globe-icon i {
-                font-size: 2.2rem;
-            }
+        @media (max-width: 400px) {
+            .globe-trigger span { display: none; }
+            .globe-trigger { padding: 8px 10px; }
         }
 
         @supports (padding-bottom: env(safe-area-inset-bottom)) {
-            body {
-                padding-bottom: env(safe-area-inset-bottom);
-            }
-
-            .navbar {
-                margin-top: env(safe-area-inset-top);
-            }
+            body { padding-bottom: env(safe-area-inset-bottom); }
         }
     </style>
 </head>
 
-<body class="dark-mode">
-    <div class="scene-3d">
-        <div class="grid-3d"></div>
-        <div class="floating-orb orb1"></div>
-        <div class="floating-orb orb2"></div>
-        <div class="floating-orb orb3"></div>
-    </div>
-
-    <!-- ===== NAVBAR ===== -->
+<body class="light-mode">
     <nav class="navbar">
-        <a href="index.html" class="logo-wrap">
-            <img src="images/kha.jpg" alt="logo">
-            <div class="logo-name">VISA<br>GUIDE AF</div>
-        </a>
-        <button class="menu-btn" id="menuBtn">☰</button>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="index.html"><img src="images/home.png"> <span data-key="home">خانه</span></a></li>
-            <li><a href="services.html"><img src="images/customer.png"> <span data-key="services">خدمات</span></a></li>
-            <li><a href="agents.html" class="active"><img src="images/map.png"> <span data-key="agents">نماینده گی</span></a></li>
-            <li><a href="contact.html"><img src="images/call.png"> <span data-key="contact">تماس</span></a></li>
-            <li><a href="faq.html"><img src="images/f&a.png"> <span data-key="faq">سوالات</span></a></li>
-            <li><a href="news/day-news/day.html"><img src="images/event.png"> <span data-key="news">اخبار</span></a></li>
-            <li><a href="document.html"><img src="images/event.png"> <span data-key="documents">مستندات</span></a></li>
-        </ul>
-        <div class="nav-actions">
-            <div class="lang-globe" id="langGlobe">
-                <div class="globe-trigger" id="globeTrigger">
-                    <i class="fas fa-globe-americas"></i> <span id="currentLangLabel">فارسی</span> <i
-                        class="fas fa-chevron-down"></i>
-                </div>
-                <div class="lang-dropdown">
-                    <div class="lang-option" data-lang="fa"><span>🇦🇫</span> فارسی</div>
-                    <div class="lang-option" data-lang="en"><span>🇬🇧</span> English</div>
-                    <div class="lang-option" data-lang="ps"><span>🇦🇫</span> پښتو</div>
-                </div>
+        <div class="nav-inner">
+            <a href="index.html" class="logo-wrap">
+                <img src="images/kha.jpg" alt="logo">
+                <div class="logo-name">VISA GUIDE AF<small>رهنمای ویزا</small></div>
+            </a>
+
+            <div class="nav-wrap">
+                <span class="nav-pill" id="navPill"></span>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html"><span class="nav-icon"><img src="images/home.png"></span> <span class="nav-label" data-key="home">خانه</span></a></li>
+                    <li><a href="services.html"><span class="nav-icon"><img src="images/customer.png"></span> <span class="nav-label" data-key="services">خدمات</span></a></li>
+                    <li><a href="agents.html" class="active"><span class="nav-icon"><img src="images/map.png"></span> <span class="nav-label" data-key="agents">نماینده گی</span></a></li>
+                    <li><a href="contact.html"><span class="nav-icon"><img src="images/call.png"></span> <span class="nav-label" data-key="contact">تماس</span></a></li>
+                    <li><a href="faq.html"><span class="nav-icon"><img src="images/f&a.png"></span> <span class="nav-label" data-key="faq">سوالات</span></a></li>
+                    <li><a href="news/day-news/day.html"><span class="nav-icon"><img src="images/event.png"></span> <span class="nav-label" data-key="news">اخبار</span></a></li>
+                    <li><a href="document.html"><span class="nav-icon"><img src="images/event.png"></span> <span class="nav-label" data-key="documents">مستندات</span></a></li>
+                </ul>
             </div>
-            <button class="theme-btn" id="themeBtn"><i class="fas fa-moon"></i></button>
+
+            <div class="nav-actions">
+                <div class="lang-globe" id="langGlobe">
+                    <button class="globe-trigger" id="globeTrigger">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLangLabel">فارسی</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="lang-dropdown">
+                        <div class="lang-option active" data-lang="fa">
+                            <img src="https://flagcdn.com/w40/af.png" class="flag" alt="AF">
+                            <span>فارسی</span>
+                            <i class="fas fa-check check"></i>
+                        </div>
+                        <div class="lang-option" data-lang="en">
+                            <img src="https://flagcdn.com/w40/gb.png" class="flag" alt="EN">
+                            <span>English</span>
+                            <i class="fas fa-check check"></i>
+                        </div>
+                        <div class="lang-option" data-lang="ps">
+                            <img src="https://flagcdn.com/w40/af.png" class="flag" alt="PS">
+                            <span>پښتو</span>
+                            <i class="fas fa-check check"></i>
+                        </div>
+                    </div>
+                </div>
+                <button class="icon-btn" id="themeBtn" aria-label="theme"><i class="fas fa-moon"></i></button>
+                <button class="icon-btn menu-btn" id="menuBtn" aria-label="menu">
+                    <span class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
         </div>
     </nav>
 
-    <!-- ===== CONTENT ===== -->
-    <div class="contact-container">
-        <div class="contact-header">
-            <h1 data-key="agentsTitle">نماینده گی ها</h1>
-            <p data-key="contactDesc">ما در کنار شما هستیم. از طریق اطلاعات زیر با ما در ارتباط باشید.</p>
-        </div>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
 
-        <!-- ===== AGENT 1: AIBAK (SAMANGAN) ===== -->
-        <div class="agent-section glass-3d">
-            <h2><i class="fas fa-map-pin"></i> <span data-key="aibakTitle">نماینده گی ایبک</span></h2>
+    <main>
+        <section class="hero">
+            <div class="badge"><i class="fas fa-map-location-dot"></i> <span data-key="agentsTitle">نماینده گی ها</span></div>
+            <h1 class="hero-title" data-key="agentsTitle">نماینده گی ها</h1>
+            <p class="hero-desc" data-key="contactDesc">ما در کنار شما هستیم. از طریق اطلاعات زیر با ما در ارتباط باشید.</p>
+        </section>
+
+        <!-- ===== AIBAK ===== -->
+        <div class="agent-section">
+            <div class="agent-header">
+                <span class="agent-header-icon"><i class="fas fa-location-dot"></i></span>
+                <h2 class="agent-title" data-key="aibakTitle">نماینده گی ایبک</h2>
+            </div>
             <div class="agent-grid">
                 <div class="agent-info">
-                    <div class="contact-card glass-3d">
-                        <div class="icon-circle"><i class="fas fa-map-marker-alt"></i></div>
-                        <div class="info-content">
-                            <h3 data-key="addressTitle">آدرس</h3>
-                            <p data-key="footAddr">ایبک، سمنگان، افغانستان</p>
+                    <div class="contact-card">
+                        <div class="contact-icon location"><i class="fas fa-location-dot"></i></div>
+                        <div class="contact-content">
+                            <div class="contact-label" data-key="addressTitle">آدرس</div>
+                            <div class="contact-value" data-key="footAddr">ایبک، سمنگان، افغانستان</div>
                         </div>
                     </div>
-                    <div class="contact-card glass-3d">
-                        <div class="icon-circle"><i class="fas fa-phone-alt"></i></div>
-                        <div class="info-content">
-                            <h3 data-key="phoneTitle">تلفن</h3>
-                            <p><a href="tel:+93792665622">0792665622</a></p>
+                    <div class="contact-card">
+                        <div class="contact-icon phone"><i class="fas fa-phone"></i></div>
+                        <div class="contact-content">
+                            <div class="contact-label" data-key="phoneTitle">تلفن</div>
+                            <div class="contact-value"><a href="tel:+93792665622">0792665622</a></div>
                         </div>
                     </div>
-                    <div class="contact-card glass-3d">
-                        <div class="icon-circle"><i class="fas fa-envelope"></i></div>
-                        <div class="info-content">
-                            <h3 data-key="emailTitle">ایمیل</h3>
-                            <p><a href="mailto:visa.guide.af.123@gmail.com">visa.guide.af.123@gmail.com</a></p>
+                    <div class="contact-card">
+                        <div class="contact-icon email"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-content">
+                            <div class="contact-label" data-key="emailTitle">ایمیل</div>
+                            <div class="contact-value"><a href="mailto:visa.guide.af.123@gmail.com">visa.guide.af.123@gmail.com</a></div>
                         </div>
                     </div>
-                    <div class="contact-card glass-3d">
-                        <div class="icon-circle"><i class="fas fa-clock"></i></div>
-                        <div class="info-content">
-                            <h3 data-key="hoursTitle">ساعت کاری</h3>
-                            <p data-key="hoursText">شنبه تا پنجشنبه - ۸:۰۰ تا ۱۷:۰۰</p>
+                    <div class="contact-card">
+                        <div class="contact-icon clock"><i class="fas fa-clock"></i></div>
+                        <div class="contact-content">
+                            <div class="contact-label" data-key="hoursTitle">ساعت کاری</div>
+                            <div class="contact-value" data-key="hoursText">شنبه تا پنجشنبه - ۸:۰۰ تا ۱۷:۰۰</div>
                         </div>
                     </div>
                 </div>
@@ -799,98 +863,95 @@
             </div>
         </div>
 
-        <!-- ===== ONLINE SERVICES (replaced Kabul) ===== -->
-        <div class="agent-section glass-3d">
-            <h2><i class="fas fa-globe"></i> <span data-key="onlineTitle">خدمات آنلاین</span></h2>
+        <!-- ===== ONLINE ===== -->
+        <div class="agent-section">
+            <div class="agent-header">
+                <span class="agent-header-icon"><i class="fas fa-globe"></i></span>
+                <h2 class="agent-title" data-key="onlineTitle">خدمات آنلاین</h2>
+            </div>
             <div class="agent-grid">
                 <div class="agent-info">
-                    <div class="contact-card glass-3d">
-                        <div class="icon-circle"><i class="fas fa-map-marker-alt"></i></div>
-                        <div class="info-content">
-                            <h3 data-key="coverageTitle">پوشش خدمات</h3>
-                            <p data-key="coverageText">همه ولایات افغانستان و خارج از افغانستان: ترکیه، پاکستان، تاجیکستان، ایران، مالزی و همه کشورهای جهان</p>
+                    <div class="contact-card">
+                        <div class="contact-icon globe"><i class="fas fa-location-dot"></i></div>
+                        <div class="contact-content">
+                            <div class="contact-label" data-key="coverageTitle">پوشش خدمات</div>
+                            <div class="contact-value" data-key="coverageText">همه ولایات افغانستان و خارج از افغانستان: ترکیه، پاکستان، تاجیکستان، ایران، مالزی و همه کشورهای جهان</div>
                         </div>
                     </div>
-                    <div class="contact-card glass-3d">
-                        <div class="icon-circle"><i class="fas fa-phone-alt"></i></div>
-                        <div class="info-content">
-                            <h3 data-key="phoneTitle">تلفن</h3>
-                            <p><a href="tel:+93792665622">0792665622</a></p>
+                    <div class="contact-card">
+                        <div class="contact-icon phone"><i class="fas fa-phone"></i></div>
+                        <div class="contact-content">
+                            <div class="contact-label" data-key="phoneTitle">تلفن</div>
+                            <div class="contact-value"><a href="tel:+93792665622">0792665622</a></div>
                         </div>
                     </div>
-                    <div class="contact-card glass-3d">
-                        <div class="icon-circle"><i class="fas fa-envelope"></i></div>
-                        <div class="info-content">
-                            <h3 data-key="emailTitle">ایمیل</h3>
-                            <p><a href="mailto:visa.guide.af.123@gmail.com">visa.guide.af.123@gmail.com</a></p>
+                    <div class="contact-card">
+                        <div class="contact-icon email"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-content">
+                            <div class="contact-label" data-key="emailTitle">ایمیل</div>
+                            <div class="contact-value"><a href="mailto:visa.guide.af.123@gmail.com">visa.guide.af.123@gmail.com</a></div>
                         </div>
                     </div>
-                    <div class="contact-card glass-3d">
-                        <div class="icon-circle"><i class="fas fa-clock"></i></div>
-                        <div class="info-content">
-                            <h3 data-key="hoursTitle">ساعت کاری</h3>
-                            <p data-key="hoursText">شنبه تا پنجشنبه - ۸:۰۰ تا ۱۷:۰۰</p>
+                    <div class="contact-card">
+                        <div class="contact-icon clock"><i class="fas fa-clock"></i></div>
+                        <div class="contact-content">
+                            <div class="contact-label" data-key="hoursTitle">ساعت کاری</div>
+                            <div class="contact-value" data-key="hoursText">شنبه تا پنجشنبه - ۸:۰۰ تا ۱۷:۰۰</div>
                         </div>
                     </div>
                 </div>
                 <div class="map-container online-panel">
-                    <div class="globe-icon"><i class="fas fa-globe-americas"></i></div>
-                    <h3 data-key="onlineServiceHeading">خدمات آنلاین در سراسر جهان</h3>
-                    <p data-key="onlineServiceDesc">ما از هر نقطه‌ای در افغانستان و جهان در کنار شما هستیم. خدمات مشاوره ویزا و مهاجرت به صورت آنلاین ارائه می‌شود.</p>
+                    <div class="online-globe"><i class="fas fa-globe"></i></div>
+                    <h3 class="online-title" data-key="onlineServiceHeading">خدمات آنلاین در سراسر جهان</h3>
+                    <p class="online-desc" data-key="onlineServiceDesc">ما از هر نقطه‌ای در افغانستان و جهان در کنار شما هستیم. خدمات مشاوره ویزا و مهاجرت به صورت آنلاین ارائه می‌شود.</p>
                     <div class="country-tags">
-                        <span>🇦🇫 افغانستان</span>
-                        <span>🇹🇷 ترکیه</span>
-                        <span>🇵🇰 پاکستان</span>
-                        <span>🇹🇯 تاجیکستان</span>
-                        <span>🇮🇷 ایران</span>
-                        <span>🇲🇾 مالزی</span>
-                        <span>🌍 همه جهان</span>
+                        <span><img src="https://flagcdn.com/w20/af.png" alt="AF"> <b data-key="tagAf">افغانستان</b></span>
+                        <span><img src="https://flagcdn.com/w20/tr.png" alt="TR"> <b data-key="tagTr">ترکیه</b></span>
+                        <span><img src="https://flagcdn.com/w20/pk.png" alt="PK"> <b data-key="tagPk">پاکستان</b></span>
+                        <span><img src="https://flagcdn.com/w20/tj.png" alt="TJ"> <b data-key="tagTj">تاجیکستان</b></span>
+                        <span><img src="https://flagcdn.com/w20/ir.png" alt="IR"> <b data-key="tagIr">ایران</b></span>
+                        <span><img src="https://flagcdn.com/w20/my.png" alt="MY"> <b data-key="tagMy">مالزی</b></span>
+                        <span><i class="fas fa-globe" style="color:var(--accent)"></i> <b data-key="tagWorld">همه جهان</b></span>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 
-    <!-- ===== FOOTER ===== -->
-    <footer class="footer-3d">
+    <footer class="footer">
         <div class="footer-inner">
-            <div class="footer-col">
-                <h4 data-key="footTitle1">خدمات مهاجرت</h4>
-                <p><i class="fas fa-check-circle"></i> <span data-key="footDesc1">معتبرترین خدمات در افغانستان</span>
-                </p>
-                <p><i class="fas fa-globe"></i> <span data-key="footDesc2">خدمات مهاجرتی جهانی</span></p>
+            <div class="footer-group">
+                <div class="footer-group-header"><i class="fas fa-plane-departure"></i> <span data-key="footTitle1">خدمات مهاجرت</span></div>
+                <div class="footer-item"><i class="fas fa-check-circle"></i> <span data-key="footDesc1">معتبرترین خدمات در افغانستان</span></div>
+                <div class="footer-item"><i class="fas fa-globe"></i> <span data-key="footDesc2">خدمات مهاجرتی جهانی</span></div>
             </div>
-            <div class="footer-col">
-                <h4 data-key="footTitle2">تماس با ما</h4>
-                <p><i class="fas fa-map-marker-alt"></i> <span data-key="footAddr">ایبک، سمنگان، افغانستان</span></p>
-                <p><i class="fas fa-phone-alt"></i> 0792665622</p>
-                <p><i class="fas fa-envelope"></i> visa.guide.af.123@gmail.com</p>
+
+            <div class="footer-group">
+                <div class="footer-group-header"><i class="fas fa-address-book"></i> <span data-key="footTitle2">تماس با ما</span></div>
+                <div class="footer-item"><i class="fas fa-location-dot"></i> <span data-key="footAddr">ایبک، سمنگان، افغانستان</span></div>
+                <a href="tel:0792665622" class="footer-item link"><i class="fas fa-phone"></i> 0792665622</a>
+                <a href="mailto:visa.guide.af.123@gmail.com" class="footer-item link"><i class="fas fa-envelope"></i> visa.guide.af.123@gmail.com</a>
             </div>
-            <div class="footer-col">
-                <h4 data-key="footTitle3">شبکه‌های اجتماعی</h4>
-                <a href="https://whatsapp.com/channel/0029Vae7U29AzNbpZIv5T81R" target="_blank"><i
-                        class="fab fa-whatsapp"></i> WhatsApp</a>
-                <a href="https://t.me/visaguidee" target="_blank"><i class="fab fa-telegram"></i> Telegram</a>
-                <a href="https://www.facebook.com/profile.php?id=61589943461514" target="_blank"><i
-                        class="fab fa-facebook-f"></i> Facebook</a>
-                <a href="https://www.instagram.com/sarfraz_refugee_service" target="_blank"><i
-                        class="fab fa-instagram"></i> Instagram</a>
+
+            <div class="footer-group">
+                <div class="footer-group-header"><i class="fas fa-share-nodes"></i> <span data-key="footTitle3">شبکه‌های اجتماعی</span></div>
+                <a href="https://whatsapp.com/channel/0029Vae7U29AzNbpZIv5T81R" target="_blank" class="footer-item link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="https://t.me/visaguidee" target="_blank" class="footer-item link"><i class="fab fa-telegram"></i> Telegram</a>
+                <a href="https://www.facebook.com/profile.php?id=61589943461514" target="_blank" class="footer-item link"><i class="fab fa-facebook-f"></i> Facebook</a>
+                <a href="https://www.instagram.com/sarfraz_refugee_service" target="_blank" class="footer-item link"><i class="fab fa-instagram"></i> Instagram</a>
             </div>
         </div>
-        <div class="footer-bottom"><span data-key="copy">© 2026 VISA GUIDE AF — همه حقوق محفوظ است</span></div>
+
+        <div class="footer-bottom">
+            <span data-key="copy">© 2026 VISA GUIDE AF — همه حقوق محفوظ است</span>
+        </div>
     </footer>
 
     <script>
         const T = {
             fa: {
-                home: "خانه",
-                services: "خدمات",
-                ai: "هوش مصنوعی",
-                contact: "تماس",
-                faq: "سوالات",
-                news: "اخبار",
-                documents: "مستندات",
-                agents: "نماینده گی",
+                home: "خانه", services: "خدمات", ai: "هوش مصنوعی", contact: "تماس", faq: "سوالات", news: "اخبار",
+                documents: "مستندات", agents: "نماینده گی",
                 agentsTitle: "نماینده گی ها",
                 contactDesc: "ما در کنار شما هستیم. از طریق اطلاعات زیر با ما در ارتباط باشید.",
                 aibakTitle: "نماینده گی ایبک",
@@ -899,28 +960,17 @@
                 coverageText: "همه ولایات افغانستان و خارج از افغانستان: ترکیه، پاکستان، تاجیکستان، ایران، مالزی و همه کشورهای جهان",
                 onlineServiceHeading: "خدمات آنلاین در سراسر جهان",
                 onlineServiceDesc: "ما از هر نقطه‌ای در افغانستان و جهان در کنار شما هستیم. خدمات مشاوره ویزا و مهاجرت به صورت آنلاین ارائه می‌شود.",
-                addressTitle: "آدرس",
-                phoneTitle: "تلفن",
-                emailTitle: "ایمیل",
-                hoursTitle: "ساعت کاری",
-                hoursText: "شنبه تا پنجشنبه - ۸:۰۰ تا ۱۷:۰۰",
-                footTitle1: "خدمات مهاجرت",
-                footDesc1: "معتبرترین خدمات در افغانستان",
-                footDesc2: "خدمات مهاجرتی جهانی",
-                footTitle2: "تماس با ما",
-                footAddr: "ایبک، سمنگان، افغانستان",
-                footTitle3: "شبکه‌های اجتماعی",
+                addressTitle: "آدرس", phoneTitle: "تلفن", emailTitle: "ایمیل",
+                hoursTitle: "ساعت کاری", hoursText: "شنبه تا پنجشنبه - ۸:۰۰ تا ۱۷:۰۰",
+                tagAf: "افغانستان", tagTr: "ترکیه", tagPk: "پاکستان", tagTj: "تاجیکستان",
+                tagIr: "ایران", tagMy: "مالزی", tagWorld: "همه جهان",
+                footTitle1: "خدمات مهاجرت", footDesc1: "معتبرترین خدمات در افغانستان", footDesc2: "خدمات مهاجرتی جهانی",
+                footTitle2: "تماس با ما", footAddr: "ایبک، سمنگان، افغانستان", footTitle3: "شبکه‌های اجتماعی",
                 copy: "© 2026 VISA GUIDE AF — همه حقوق محفوظ است"
             },
             en: {
-                home: "Home",
-                services: "Services",
-                ai: "AI Assistant",
-                contact: "Contact",
-                faq: "FAQ",
-                news: "News",
-                documents: "Documents",
-                agents: "Agents",
+                home: "Home", services: "Services", ai: "AI Assistant", contact: "Contact", faq: "FAQ", news: "News",
+                documents: "Documents", agents: "Agents",
                 agentsTitle: "Agencies",
                 contactDesc: "We are here for you. Reach out to us through the information below.",
                 aibakTitle: "Aibak Agency",
@@ -929,28 +979,17 @@
                 coverageText: "All provinces of Afghanistan and abroad: Turkey, Pakistan, Tajikistan, Iran, Malaysia, and all countries worldwide",
                 onlineServiceHeading: "Online Services Worldwide",
                 onlineServiceDesc: "We are with you from anywhere in Afghanistan and the world. Visa and immigration consultation services are provided online.",
-                addressTitle: "Address",
-                phoneTitle: "Phone",
-                emailTitle: "Email",
-                hoursTitle: "Working Hours",
-                hoursText: "Saturday to Thursday - 8:00 AM to 5:00 PM",
-                footTitle1: "Immigration Services",
-                footDesc1: "Most reliable services in Afghanistan",
-                footDesc2: "Global immigration services",
-                footTitle2: "Contact Us",
-                footAddr: "Aibak, Samangan, Afghanistan",
-                footTitle3: "Social Networks",
+                addressTitle: "Address", phoneTitle: "Phone", emailTitle: "Email",
+                hoursTitle: "Working Hours", hoursText: "Saturday to Thursday - 8:00 AM to 5:00 PM",
+                tagAf: "Afghanistan", tagTr: "Turkey", tagPk: "Pakistan", tagTj: "Tajikistan",
+                tagIr: "Iran", tagMy: "Malaysia", tagWorld: "Worldwide",
+                footTitle1: "Immigration Services", footDesc1: "Most reliable services in Afghanistan", footDesc2: "Global immigration services",
+                footTitle2: "Contact Us", footAddr: "Aibak, Samangan, Afghanistan", footTitle3: "Social Networks",
                 copy: "© 2026 VISA GUIDE AF — All rights reserved"
             },
             ps: {
-                home: "کور",
-                services: "خدمات",
-                ai: "AI",
-                contact: "اړیکه",
-                faq: "پوښتنې",
-                news: "خبرونه",
-                documents: "اسناد",
-                agents: "استازي",
+                home: "کور", services: "خدمات", ai: "AI", contact: "اړیکه", faq: "پوښتنې", news: "خبرونه",
+                documents: "اسناد", agents: "استازي",
                 agentsTitle: "استازیتوبونه",
                 contactDesc: "موږ ستاسو سره یو. لاندې معلوماتو له لارې له موږ سره اړیکه ونیسئ.",
                 aibakTitle: "د ایبک استازیتوب",
@@ -959,22 +998,40 @@
                 coverageText: "د افغانستان ټولې ولایتونه او بهر: ترکیه، پاکستان، تاجکستان، ایران، مالیزیا او د نړۍ ټول هیوادونه",
                 onlineServiceHeading: "په ټوله نړۍ کې آنلاین خدمات",
                 onlineServiceDesc: "موږ د افغانستان او نړۍ له هر ځایه ستاسو سره یو. د ویزې او کډوالۍ مشورې خدمتونه آنلاین وړاندې کیږي.",
-                addressTitle: "آدرس",
-                phoneTitle: "تلیفون",
-                emailTitle: "بریښنالیک",
-                hoursTitle: "د کار ساعتونه",
-                hoursText: "شنبه تر پنجشنبه - ۸:۰۰ تر ۱۷:۰۰",
-                footTitle1: "د کډوالۍ خدمات",
-                footDesc1: "افغانستان کې ترټولو معتبر خدمات",
-                footDesc2: "نړیوال د کډوالۍ خدمات",
-                footTitle2: "اړیکه",
-                footAddr: "ایبک، سمنګان، افغانستان",
-                footTitle3: "ټولنیزې شبکې",
+                addressTitle: "آدرس", phoneTitle: "تلیفون", emailTitle: "بریښنالیک",
+                hoursTitle: "د کار ساعتونه", hoursText: "شنبه تر پنجشنبه - ۸:۰۰ تر ۱۷:۰۰",
+                tagAf: "افغانستان", tagTr: "ترکیه", tagPk: "پاکستان", tagTj: "تاجکستان",
+                tagIr: "ایران", tagMy: "مالیزیا", tagWorld: "ټوله نړۍ",
+                footTitle1: "د کډوالۍ خدمات", footDesc1: "افغانستان کې ترټولو معتبر خدمات", footDesc2: "نړیوال د کډوالۍ خدمات",
+                footTitle2: "اړیکه", footAddr: "ایبک، سمنګان، افغانستان", footTitle3: "ټولنیزې شبکې",
                 copy: "© 2026 VISA GUIDE AF — ټول حقونه خوندي دي"
             }
         };
 
         let currentLang = 'fa';
+
+        /* ========== Nav pill ========== */
+        function updateNavPill() {
+            const navLinks = document.getElementById('navLinks');
+            const navPill = document.getElementById('navPill');
+            const navWrap = document.querySelector('.nav-wrap');
+            if (!navLinks || !navPill || !navWrap) return;
+            const active = navLinks.querySelector('a.active');
+            if (!active) { navPill.style.opacity = '0'; return; }
+            const wrapRect = navWrap.getBoundingClientRect();
+            const activeRect = active.getBoundingClientRect();
+            if (activeRect.width === 0) { navPill.style.opacity = '0'; return; }
+            navPill.style.opacity = '1';
+            navPill.style.left = (activeRect.left - wrapRect.left) + 'px';
+            navPill.style.width = activeRect.width + 'px';
+        }
+
+        /* ========== Language ========== */
+        function updateLangCheck(lang) {
+            document.querySelectorAll('.lang-option').forEach(opt => {
+                opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
+            });
+        }
 
         function applyLanguage(lang) {
             currentLang = lang;
@@ -982,23 +1039,25 @@
                 const key = el.getAttribute('data-key');
                 if (T[lang][key]) el.innerHTML = T[lang][key];
             });
-            document.getElementById('currentLangLabel').innerText = lang === 'fa' ? 'فارسی' : lang === 'en' ? 'English' :
-                'پښتو';
+            document.getElementById('currentLangLabel').innerText =
+                ({ fa: "فارسی", en: "English", ps: "پښتو" })[lang];
+            updateLangCheck(lang);
+            setTimeout(updateNavPill, 30);
         }
 
-        // Theme
+        /* ========== Theme ========== */
         const themeBtn = document.getElementById('themeBtn');
-        const savedTheme = localStorage.getItem('srs-theme') || 'dark';
-        document.body.className = savedTheme === 'dark' ? 'dark-mode' : 'light-mode';
-        themeBtn.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+        const savedTheme = localStorage.getItem('srs-theme') || 'light';
+        document.body.className = savedTheme + '-mode';
+        themeBtn.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
         themeBtn.addEventListener('click', () => {
             const isDark = document.body.classList.contains('dark-mode');
             document.body.className = isDark ? 'light-mode' : 'dark-mode';
-            themeBtn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            themeBtn.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
             localStorage.setItem('srs-theme', isDark ? 'light' : 'dark');
         });
 
-        // Language Dropdown
+        /* ========== Language dropdown ========== */
         const globe = document.getElementById('langGlobe');
         const trigger = document.getElementById('globeTrigger');
         trigger.addEventListener('click', (e) => {
@@ -1007,20 +1066,22 @@
         });
         document.addEventListener('click', (e) => { if (!globe.contains(e.target)) globe.classList.remove('open'); });
         document.querySelectorAll('.lang-option').forEach(opt => {
-            opt.addEventListener('click', (e) => {
+            opt.addEventListener('click', () => {
                 const newLang = opt.getAttribute('data-lang');
                 if (newLang) applyLanguage(newLang);
                 globe.classList.remove('open');
             });
         });
 
-        // Mobile Menu
+        /* ========== Mobile menu ========== */
         const menuBtn = document.getElementById('menuBtn');
         const navLinks = document.getElementById('navLinks');
+        const mobileOverlay = document.getElementById('mobileOverlay');
 
         function closeMenu() {
             navLinks.classList.remove('open');
-            if (menuBtn) menuBtn.innerHTML = '☰';
+            mobileOverlay.classList.remove('show');
+            menuBtn.classList.remove('active');
         }
         menuBtn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -1028,16 +1089,20 @@
             if (isOpen) closeMenu();
             else {
                 navLinks.classList.add('open');
-                menuBtn.innerHTML = '✕';
+                mobileOverlay.classList.add('show');
+                menuBtn.classList.add('active');
             }
         });
-        document.addEventListener('click', (e) => {
-            if (!navLinks.contains(e.target) && !menuBtn.contains(e.target) && navLinks.classList.contains('open'))
-                closeMenu();
-        });
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', closeMenu);
-        });
+        mobileOverlay.addEventListener('click', closeMenu);
+        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+        /* ========== Pill init ========== */
+        window.addEventListener('load', updateNavPill);
+        window.addEventListener('resize', updateNavPill);
+        window.addEventListener('orientationchange', () => setTimeout(updateNavPill, 100));
+
+        applyLanguage('fa');
+        setTimeout(updateNavPill, 50);
     </script>
 </body>
 
