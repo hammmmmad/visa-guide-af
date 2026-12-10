@@ -6,795 +6,761 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>رهنمودهای مهاجرتی | VISA GUIDE AF</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        /* ========== VARIABLES ========== */
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
         :root {
-            --bg-dark: #03050b;
-            --bg-light: #eef2ff;
-            --glass-dark: rgba(8, 12, 25, 0.45);
-            --glass-light: rgba(255, 255, 255, 0.55);
-            --border-dark: rgba(255, 255, 255, 0.1);
-            --border-light: rgba(0, 0, 0, 0.08);
-            --text-dark: #f1f5f9;
-            --text-light: #0a0f1c;
-            --muted-dark: #94a3b8;
-            --muted-light: #475569;
-            --primary: linear-gradient(135deg, #8b5cf6, #3b82f6);
-            --primary-glow: rgba(139, 92, 246, 0.5);
-            --accent: linear-gradient(135deg, #f97316, #ef4444);
-            --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-            --icon-filter: brightness(0) invert(1);
+            --ios-blue: #007AFF;
+            --ios-blue-dark: #0A84FF;
+            --ios-green: #34C759;
+            --ios-green-dark: #30D158;
+            --ios-red: #FF3B30;
+            --ios-orange: #FF9500;
+            --ios-purple: #AF52DE;
+            --ios-indigo: #5856D6;
+            --ios-yellow: #FFCC00;
+
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F2F2F7;
+            --bg-tertiary: #FFFFFF;
+
+            --label-primary: #000000;
+            --label-secondary: rgba(60, 60, 67, 0.6);
+            --label-tertiary: rgba(60, 60, 67, 0.3);
+
+            --separator: rgba(60, 60, 67, 0.18);
+
+            --fill-primary: rgba(120, 120, 128, 0.2);
+            --fill-secondary: rgba(120, 120, 128, 0.16);
+            --fill-tertiary: rgba(118, 118, 128, 0.12);
+
+            --nav-bg: rgba(255, 255, 255, 0.72);
+            --card-bg: #FFFFFF;
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+
+            --accent: var(--ios-blue);
+
+            --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+            --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Vazirmatn',
+                'Segoe UI', system-ui, sans-serif;
         }
 
+        body.dark-mode {
+            --bg-primary: #000000;
+            --bg-secondary: #1C1C1E;
+            --bg-tertiary: #2C2C2E;
+
+            --label-primary: #FFFFFF;
+            --label-secondary: rgba(235, 235, 245, 0.6);
+            --label-tertiary: rgba(235, 235, 245, 0.3);
+
+            --separator: rgba(84, 84, 88, 0.65);
+
+            --fill-primary: rgba(120, 120, 128, 0.36);
+            --fill-secondary: rgba(120, 120, 128, 0.32);
+            --fill-tertiary: rgba(118, 118, 128, 0.24);
+
+            --nav-bg: rgba(0, 0, 0, 0.72);
+            --card-bg: #1C1C1E;
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
+
+            --accent: var(--ios-blue-dark);
+        }
+
+        html { scroll-behavior: smooth; }
+
         body {
-            background: var(--bg-dark);
-            color: var(--text-dark);
+            background: var(--bg-secondary);
+            color: var(--label-primary);
             font-family: var(--font);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            transition: background 0.4s, color 0.3s;
+            transition: background 0.3s, color 0.3s;
+            -webkit-font-smoothing: antialiased;
+            font-size: 17px;
+            line-height: 1.4;
         }
 
-        body.light-mode {
-            --bg-dark: var(--bg-light);
-            --glass-dark: var(--glass-light);
-            --border-dark: var(--border-light);
-            --text-dark: var(--text-light);
-            --muted-dark: var(--muted-light);
-            background: var(--bg-light);
-            color: var(--text-light);
-            --icon-filter: brightness(0);
-        }
-
-        /* ========== 3D BACKGROUND ========== */
-        .scene-3d {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            overflow: hidden;
-            perspective: 1200px;
-        }
-
-        .grid-3d {
-            position: absolute;
-            width: 200%;
-            height: 200%;
-            top: -50%;
-            left: -50%;
-            background-image:
-                linear-gradient(var(--border-dark) 1px, transparent 1px),
-                linear-gradient(90deg, var(--border-dark) 1px, transparent 1px);
-            background-size: 60px 60px;
-            transform: rotateX(50deg) rotateZ(30deg) translateZ(-80px);
-            animation: gridFlow 20s infinite linear;
-            opacity: 0.3;
-        }
-
-        @keyframes gridFlow {
-            0% {
-                transform: rotateX(50deg) rotateZ(30deg) translateZ(-80px) translateY(0);
-            }
-
-            100% {
-                transform: rotateX(50deg) rotateZ(30deg) translateZ(-80px) translateY(80px);
-            }
-        }
-
-        .floating-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(90px);
-            opacity: 0.5;
-            animation: floatGlow 22s infinite alternate;
-        }
-
-        .orb1 {
-            width: 450px;
-            height: 450px;
-            background: #8b5cf6;
-            top: -15%;
-            left: -10%;
-        }
-
-        .orb2 {
-            width: 550px;
-            height: 550px;
-            background: #3b82f6;
-            bottom: -20%;
-            right: -15%;
-            animation-delay: -6s;
-        }
-
-        .orb3 {
-            width: 350px;
-            height: 350px;
-            background: #f97316;
-            top: 45%;
-            left: 30%;
-            filter: blur(110px);
-            animation-delay: -12s;
-        }
-
-        @keyframes floatGlow {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-
-            100% {
-                transform: translate(70px, 50px) scale(1.2);
-            }
-        }
-
-        /* ========== GLASS CORE ========== */
-        .glass-3d {
-            background: var(--glass-dark);
-            backdrop-filter: blur(14px);
-            border: 1px solid var(--border-dark);
-            border-radius: 32px;
-            transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.3s;
-        }
-
-        .glass-3d:hover {
-            transform: translateY(-6px) rotateX(2deg) rotateY(1deg);
-            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(139, 92, 246, 0.3);
-        }
-
-        /* ========== NAVBAR ========== */
+        /* ============================================
+           NAVBAR — Floating pill
+           ============================================ */
         .navbar {
             position: sticky;
-            top: 20px;
-            width: calc(100% - 40px);
-            max-width: 1300px;
-            margin: 0 auto;
-            z-index: 200;
+            top: 12px;
+            z-index: 1000;
+            padding: 0 16px;
+            margin: 12px auto 0;
+            max-width: 1240px;
+            width: 100%;
+        }
+
+        .nav-inner {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding: 10px 24px;
-            background: var(--glass-dark);
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--border-dark);
-            border-radius: 80px;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 8px 12px 8px 16px;
+            background: var(--nav-bg);
+            backdrop-filter: saturate(180%) blur(24px);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            border: 0.5px solid var(--separator);
+            border-radius: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 32px rgba(0, 0, 0, 0.08);
         }
 
         .logo-wrap {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             text-decoration: none;
+            color: var(--label-primary);
+            flex-shrink: 0;
         }
 
         .logo-wrap img {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            border: 2px solid #8b5cf6;
-            box-shadow: 0 0 15px var(--primary-glow);
-            transition: transform 0.4s;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            object-fit: cover;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s var(--spring);
         }
 
-        .logo-wrap:hover img {
-            transform: rotateY(180deg);
-        }
+        .logo-wrap:hover img { transform: scale(1.05) rotate(-4deg); }
 
         .logo-name {
-            font-weight: 800;
-            font-size: 0.85rem;
-            line-height: 1.2;
-            color: aliceblue;
-
-
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: -0.3px;
+            color: var(--label-primary);
+            line-height: 1.1;
         }
 
-        body.light-mode .logo-name {
-            filter: invert(1);
+        .logo-name small {
+            display: block;
+            font-weight: 500;
+            font-size: 11px;
+            color: var(--label-secondary);
+            margin-top: 2px;
+        }
+
+        .nav-wrap {
+            position: relative;
+            background: var(--fill-tertiary);
+            border-radius: 16px;
+            padding: 4px;
+        }
+
+        .nav-pill {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.03);
+            transition: left 0.45s var(--spring), width 0.45s var(--spring);
+            pointer-events: none;
+            z-index: 0;
         }
 
         .nav-links {
             display: flex;
+            gap: 2px;
             list-style: none;
-            gap: 8px;
+            position: relative;
+            z-index: 1;
         }
 
         .nav-links a {
             display: flex;
             align-items: center;
-            gap: 8px;
-            padding: 8px 18px;
+            gap: 7px;
+            padding: 5px 12px 5px 6px;
+            border-radius: 12px;
             text-decoration: none;
-            color: var(--muted-dark);
-            font-weight: 600;
-            border-radius: 50px;
-            transition: 0.2s;
-            position: relative;
+            color: var(--label-secondary);
+            font-weight: 500;
+            font-size: 13px;
+            white-space: nowrap;
+            transition: color 0.25s ease;
         }
 
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: 4px;
-            left: 50%;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #8b5cf6, #3b82f6);
-            border-radius: 2px;
-            transition: width 0.25s ease;
-            transform: translateX(-50%);
-        }
+        .nav-links a:hover { color: var(--label-primary); }
+        .nav-links a.active { color: var(--label-primary); font-weight: 600; }
 
-        .nav-links a:hover::after,
-        .nav-links a.active::after {
-            width: 40%;
-        }
-
-        .nav-links a::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 50px;
-            background: var(--primary);
-            opacity: 0;
-            transition: opacity 0.3s;
-            z-index: -1;
-        }
-
-        .nav-links a:hover::before,
-        .nav-links a.active::before {
-            opacity: 0.15;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--text-dark);
-            transform: translateY(-2px);
-        }
-
-        .nav-links a img {
-            width: 18px;
-            height: 18px;
-            transition: filter 0.3s;
-            filter: var(--icon-filter);
-        }
-
-        /* ========== LANGUAGE GLOBE ========== */
-        .lang-globe {
-            position: relative;
-        }
-
-        .globe-trigger {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--border-dark);
-            border-radius: 40px;
-            padding: 6px 16px;
-            cursor: pointer;
+        .nav-icon {
+            width: 28px;
+            height: 28px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: center;
+            background: var(--fill-tertiary);
+            border-radius: 8px;
+            flex-shrink: 0;
+            transition: background 0.3s var(--spring), transform 0.3s var(--spring);
+        }
+
+        .nav-icon img { width: 15px; height: 15px; object-fit: contain; opacity: 0.7; transition: opacity 0.2s; }
+        body.dark-mode .nav-icon img { filter: brightness(0) invert(1); }
+        .nav-links a:hover .nav-icon { background: var(--fill-secondary); transform: scale(1.12) rotate(-5deg); }
+        .nav-links a.active .nav-icon { background: var(--accent); box-shadow: 0 3px 10px rgba(0, 122, 255, 0.35); transform: scale(1.05); }
+        .nav-links a.active .nav-icon img { filter: brightness(0) invert(1) !important; opacity: 1; }
+
+        .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+        .lang-globe { position: relative; }
+
+        .globe-trigger {
+            display: flex; align-items: center; gap: 6px;
+            padding: 7px 12px;
+            background: var(--fill-tertiary);
+            border: none;
+            border-radius: 12px;
+            font-family: var(--font);
+            font-size: 13px;
             font-weight: 500;
-            transition: 0.2s;
+            color: var(--label-primary);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s var(--spring), box-shadow 0.2s;
         }
 
-        .globe-trigger i {
-            font-size: 1rem;
-            color: #60a5fa;
-        }
-
-        .globe-trigger:hover {
-            background: rgba(139, 92, 246, 0.2);
-            border-color: #8b5cf6;
-        }
+        .globe-trigger:hover { background: var(--fill-secondary); transform: translateY(-1px); }
+        .globe-trigger:active { transform: scale(0.96); }
+        .globe-trigger > i:first-child { transition: transform 0.4s var(--spring); }
+        .lang-globe.open .globe-trigger > i:first-child { transform: rotate(180deg); }
+        .globe-trigger > i.fa-chevron-down { font-size: 9px; color: var(--label-secondary); transition: transform 0.4s var(--spring); }
+        .lang-globe.open .globe-trigger > i.fa-chevron-down { transform: rotate(180deg); }
+        .lang-globe.open .globe-trigger { background: var(--fill-secondary); box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12); }
 
         .lang-dropdown {
             position: absolute;
-            top: 110%;
+            top: calc(100% + 10px);
             left: 0;
-            background: var(--glass-dark);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border-dark);
-            border-radius: 20px;
-            min-width: 140px;
+            min-width: 190px;
+            background: var(--nav-bg);
+            backdrop-filter: saturate(180%) blur(24px);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16), 0 0 0 0.5px var(--separator);
+            padding: 6px;
             opacity: 0;
             visibility: hidden;
-            transform: translateY(-10px);
-            transition: all 0.25s;
+            transform: translateY(-12px) scale(0.92);
+            transform-origin: top left;
+            transition: opacity 0.25s ease, visibility 0.25s, transform 0.35s var(--spring);
             z-index: 300;
         }
 
-        .lang-globe.open .lang-dropdown {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
+        .lang-globe.open .lang-dropdown { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
 
         .lang-option {
-            padding: 10px 16px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
             cursor: pointer;
-            transition: 0.2s;
-            border-radius: 16px;
+            color: var(--label-primary);
+            opacity: 0;
+            transform: translateX(12px) scale(0.9);
+            transition: opacity 0.25s ease, transform 0.35s var(--spring), background 0.15s;
         }
 
-        .lang-option:hover {
-            background: rgba(139, 92, 246, 0.2);
-        }
+        .lang-globe.open .lang-option { opacity: 1; transform: translateX(0) scale(1); }
+        .lang-globe.open .lang-option:nth-child(1) { transition-delay: 0.06s; }
+        .lang-globe.open .lang-option:nth-child(2) { transition-delay: 0.12s; }
+        .lang-globe.open .lang-option:nth-child(3) { transition-delay: 0.18s; }
 
-        .nav-actions {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-        }
+        .lang-option:hover { background: var(--fill-tertiary); }
+        .lang-option.active { background: rgba(0, 122, 255, 0.08); }
+        body.dark-mode .lang-option.active { background: rgba(10, 132, 255, 0.14); }
 
-        .theme-btn {
-            background: var(--primary);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
+        .lang-option .flag {
+            width: 22px; height: 16px;
+            object-fit: cover;
+            border-radius: 3px;
+            box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s var(--spring);
+            flex-shrink: 0;
+        }
+        .lang-option:hover .flag { transform: scale(1.25) rotate(-4deg); }
+
+        .lang-option .check {
+            margin-inline-start: auto;
+            font-size: 13px;
+            color: var(--accent);
+            opacity: 0;
+            transform: scale(0) rotate(-90deg);
+            transition: all 0.35s var(--spring);
+        }
+        .lang-option.active .check { opacity: 1; transform: scale(1) rotate(0); }
+
+        .icon-btn {
+            width: 36px; height: 36px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--fill-tertiary);
             border: none;
-            color: white;
-            box-shadow: 0 4px 12px var(--primary-glow);
-        }
-
-        .menu-btn {
-            display: none;
-            width: 46px;
-            height: 46px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-dark);
-            border-radius: 30px;
-            font-size: 1.7rem;
+            border-radius: 12px;
+            color: var(--label-primary);
             cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s, transform 0.2s var(--spring);
+        }
+        .icon-btn:hover { background: var(--fill-secondary); transform: translateY(-1px); }
+        .icon-btn:active { transform: scale(0.92); }
+
+        .menu-btn { display: none; }
+        .hamburger { width: 20px; height: 15px; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+        .hamburger span { display: block; width: 100%; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.4s var(--spring), opacity 0.25s ease; transform-origin: center; }
+        .menu-btn.active .hamburger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+        .menu-btn.active .hamburger span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .menu-btn.active .hamburger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+        /* ============================================
+           MAIN
+           ============================================ */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
         }
 
-        /* ========== HERO ========== */
         .hero {
-            max-width: 1300px;
-            margin: 50px auto 30px;
-            padding: 0 24px;
-        }
-
-        .hero-card {
-            padding: 60px 40px;
+            padding: 48px 0 32px;
             text-align: center;
-            transform-style: preserve-3d;
         }
 
-        .badge-3d {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(139, 92, 246, 0.15);
-            border: 1px solid rgba(139, 92, 246, 0.3);
-            border-radius: 60px;
-            padding: 6px 22px;
+        .badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 5px 12px;
+            background: rgba(0, 122, 255, 0.1);
+            color: var(--ios-blue);
+            font-size: 13px;
             font-weight: 600;
-            margin-bottom: 24px;
+            border-radius: 100px;
+            margin-bottom: 20px;
         }
+        body.dark-mode .badge { background: rgba(10, 132, 255, 0.16); color: var(--ios-blue-dark); }
 
         .hero-title {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: azure;
-        }
-
-        body.light-mode .hero-title {
-            filter: invert(1);
+            font-size: clamp(28px, 5vw, 44px);
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.15;
+            margin-bottom: 12px;
+            color: var(--label-primary);
         }
 
         .hero-desc {
-            max-width: 700px;
-            margin: 0 auto 32px;
-            font-size: 1.05rem;
-            line-height: 1.7;
-            color: var(--muted-dark);
+            font-size: 17px;
+            line-height: 1.5;
+            color: var(--label-secondary);
+            max-width: 620px;
+            margin: 0 auto;
+            font-weight: 400;
         }
 
-        /* ========== GUIDANCE CONTENT ========== */
+        /* ============================================
+           GUIDANCE CARD
+           ============================================ */
         .guidance-box {
-            max-width: 1300px;
-            margin: 30px auto 60px;
-            padding: 2.5rem;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 32px 28px;
+            box-shadow: var(--card-shadow);
+            border: 0.5px solid var(--separator);
+            margin: 8px 0 32px;
             text-align: center;
-            background: var(--glass-dark);
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--border-dark);
-            border-radius: 32px;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .guidance-box:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
         }
 
         .guidance-text {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: var(--text-dark);
-            margin-bottom: 2rem;
-        }
-
-        .guidance-text i {
-            color: #a78bfa;
-            margin-left: 8px;
+            font-size: 16px;
+            line-height: 1.75;
+            color: var(--label-primary);
+            margin-bottom: 28px;
         }
 
         .guidance-text strong {
-            color: #a78bfa;
+            color: var(--accent);
+            font-weight: 700;
         }
 
+        .guidance-text i.quote {
+            color: var(--ios-orange);
+            font-size: 14px;
+            margin: 0 4px;
+            opacity: 0.7;
+        }
+
+        /* CTA buttons — iOS style */
         .contact-buttons {
             display: flex;
             justify-content: center;
-            gap: 1.5rem;
+            gap: 12px;
             flex-wrap: wrap;
-            margin: 2rem 0;
+            margin: 24px 0;
         }
 
         .btn-contact {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            font-size: 1rem;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 24px;
+            border-radius: 14px;
+            font-family: var(--font);
+            font-size: 15px;
             font-weight: 600;
             text-decoration: none;
-            transition: all 0.3s;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+            color: #fff;
         }
 
-        .btn-contact i {
-            font-size: 1.3rem;
-        }
+        .btn-contact:active { transform: scale(0.97); }
+
+        .btn-contact i { font-size: 18px; }
 
         .btn-contact.whatsapp {
-            background: #25D366;
-            color: white;
+            background: var(--ios-green);
+            box-shadow: 0 4px 14px rgba(52, 199, 89, 0.35);
         }
-
-        .btn-contact.whatsapp:hover {
-            background: #128C7E;
-            transform: translateY(-3px);
-        }
+        .btn-contact.whatsapp:hover { box-shadow: 0 6px 22px rgba(52, 199, 89, 0.5); }
 
         .btn-contact.instagram {
-            background: linear-gradient(45deg, #f09433, #d62976, #962fbf, #405de6);
-            color: white;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            box-shadow: 0 4px 14px rgba(220, 39, 67, 0.35);
         }
+        .btn-contact.instagram:hover { box-shadow: 0 6px 22px rgba(220, 39, 67, 0.5); }
 
-        .btn-contact.instagram:hover {
-            transform: translateY(-3px);
-        }
-
+        /* Note — iOS alert style */
         .note {
-            text-align: center;
-            background: rgba(245, 158, 11, 0.08);
-            border-right: 4px solid #f59e0b;
-            padding: 1rem;
-            border-radius: 1rem;
-            margin-top: 2rem;
-            color: #fbbf24;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            text-align: right;
+            background: rgba(255, 149, 0, 0.1);
+            border: 0.5px solid rgba(255, 149, 0, 0.3);
+            border-inline-start: 3px solid var(--ios-orange);
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-top: 24px;
+            color: var(--ios-orange);
+            font-size: 14px;
+            line-height: 1.55;
+            font-weight: 500;
         }
-
-        body.light-mode .note {
-            background: #fffbeb;
-            color: #92400e;
+        body.dark-mode .note {
+            background: rgba(255, 159, 10, 0.12);
+            color: var(--ios-orange);
         }
+        .note i { flex-shrink: 0; margin-top: 2px; font-size: 16px; }
 
-        /* ========== FOOTER ========== */
-        .footer-3d {
-            background: rgba(0, 0, 0, 0.35);
-            backdrop-filter: blur(12px);
-            border-top: 1px solid var(--border-dark);
+        /* ============================================
+           FOOTER (iOS grouped)
+           ============================================ */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 0.5px solid var(--separator);
             margin-top: auto;
-            padding: 50px 24px 25px;
+            padding: 40px 0 32px;
         }
 
         .footer-inner {
-            max-width: 1300px;
+            max-width: 1200px;
             margin: 0 auto;
+            padding: 0 20px;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 40px;
+            gap: 20px;
         }
 
-        .footer-col h4 {
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-            color: var(--text-dark);
+        .footer-group {
+            background: var(--card-bg);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 0.5px solid var(--separator);
         }
 
-        .footer-col p,
-        .footer-col a {
+        .footer-group-header {
+            padding: 14px 16px 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--label-secondary);
             display: flex;
             align-items: center;
-            gap: 12px;
-            color: var(--muted-dark);
+            gap: 8px;
+        }
+
+        .footer-group-header i { font-size: 13px; color: var(--accent); }
+
+        .footer-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 16px;
+            font-size: 14px;
+            color: var(--label-primary);
             text-decoration: none;
-            font-size: 0.9rem;
-            margin-bottom: 12px;
-            transition: 0.2s;
+            border-top: 0.5px solid var(--separator);
+            transition: background 0.15s;
         }
 
-        .footer-col a:hover {
-            color: var(--text-dark);
-            transform: translateX(-5px);
-        }
-
-        .footer-social {
-            display: flex;
-            gap: 15px;
-            margin-top: 1rem;
-        }
-
-        .footer-social a {
-            background: var(--glass-dark);
-            border: 1px solid var(--border-dark);
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: 0.3s;
-            color: var(--muted-dark);
-        }
-
-        .footer-social a:hover {
-            background: var(--primary);
-            color: white;
-            transform: translateY(-3px);
-        }
+        .footer-item:first-of-type { border-top: none; }
+        .footer-item:hover { background: var(--fill-tertiary); }
+        .footer-item i.fa-solid, .footer-item i.fab { width: 22px; text-align: center; font-size: 14px; color: var(--label-secondary); flex-shrink: 0; }
+        .footer-item.link i.fab { color: var(--accent); }
 
         .footer-bottom {
+            max-width: 1200px;
+            margin: 24px auto 0;
+            padding: 16px 20px 0;
             text-align: center;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border-dark);
-            color: var(--muted-dark);
-            font-size: 0.8rem;
+            font-size: 12px;
+            color: var(--label-tertiary);
+            border-top: 0.5px solid var(--separator);
         }
 
-        /* ========== PARTICLES ========== */
-        .particles {
+        /* Overlay */
+        .mobile-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            z-index: 998;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
         }
+        .mobile-overlay.show { opacity: 1; visibility: visible; }
 
-        .p {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 50%;
-            animation: rise 15s infinite linear;
-        }
-
-        @keyframes rise {
-            0% {
-                transform: translateY(110vh) rotate(0deg);
-                opacity: 0;
-            }
-
-            10% {
-                opacity: 0.5;
-            }
-
-            90% {
-                opacity: 0.5;
-            }
-
-            100% {
-                transform: translateY(-10vh) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        /* ========== RESPONSIVE ========== */
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
         @media (max-width: 900px) {
-            .navbar {
-                width: 90%;
-                border-radius: 24px;
-            }
-
-            .menu-btn {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 85px;
-                left: 5%;
-                width: 90%;
-                background: var(--glass-dark);
-                backdrop-filter: blur(30px);
-                flex-direction: column;
-                border-radius: 32px;
-                padding: 20px;
-                gap: 8px;
-                opacity: 0;
-                visibility: hidden;
-                transform: scale(0.95);
-                transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
-                z-index: 999;
-            }
+            .nav-wrap { position: static; background: none; padding: 0; border-radius: 0; }
+            .nav-pill { display: none; }
+            .nav-links { display: none; }
 
             .nav-links.open {
-                opacity: 1;
-                visibility: visible;
-                transform: scale(1);
+                display: flex;
+                position: fixed;
+                top: 84px;
+                left: 12px;
+                right: 12px;
+                flex-direction: column;
+                padding: 10px;
+                gap: 3px;
+                background: var(--nav-bg);
+                backdrop-filter: saturate(180%) blur(24px);
+                -webkit-backdrop-filter: saturate(180%) blur(24px);
+                border-radius: 18px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18), 0 0 0 0.5px var(--separator);
+                z-index: 999;
+                max-height: calc(100vh - 120px);
+                overflow-y: auto;
+                animation: sheetIn 0.4s var(--spring) both;
             }
 
-            .hero-title {
-                font-size: 1.8rem;
+            @keyframes sheetIn {
+                from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+                to { opacity: 1; transform: translateY(0) scale(1); }
             }
 
-            .guidance-box {
-                padding: 1.5rem;
+            .nav-links.open li { opacity: 0; animation: itemIn 0.4s var(--spring) forwards; }
+            .nav-links.open li:nth-child(1) { animation-delay: 0.04s; }
+            .nav-links.open li:nth-child(2) { animation-delay: 0.08s; }
+            .nav-links.open li:nth-child(3) { animation-delay: 0.12s; }
+            .nav-links.open li:nth-child(4) { animation-delay: 0.16s; }
+            .nav-links.open li:nth-child(5) { animation-delay: 0.20s; }
+            .nav-links.open li:nth-child(6) { animation-delay: 0.24s; }
+
+            @keyframes itemIn {
+                from { opacity: 0; transform: translateX(16px); }
+                to { opacity: 1; transform: translateX(0); }
             }
 
-            .guidance-text {
-                font-size: 1rem;
+            .nav-links.open a {
+                padding: 8px 12px 8px 8px;
+                font-size: 15px;
+                justify-content: flex-start;
+                gap: 12px;
+                border-radius: 12px;
             }
+            .nav-links.open a .nav-icon { width: 34px; height: 34px; }
+            .nav-links.open a.active { background: var(--fill-tertiary); }
+
+            .menu-btn { display: flex; }
+            .logo-name small { display: none; }
+
+            .guidance-box { padding: 24px 20px; }
         }
 
-        @media (max-width: 550px) {
-            .hero-title {
-                font-size: 1.5rem;
-            }
+        @media (max-width: 640px) {
+            .navbar { top: 8px; padding: 0 12px; margin-top: 8px; }
+            .nav-inner { padding: 6px 8px 6px 12px; border-radius: 20px; }
+            .logo-name { font-size: 14px; }
+            .logo-wrap img { width: 34px; height: 34px; border-radius: 10px; }
+            .nav-links.open { top: 76px; left: 8px; right: 8px; }
 
-            .globe-trigger span {
-                display: none;
-            }
+            .hero { padding: 32px 0 24px; }
+            .hero-desc { font-size: 15px; }
 
-            .logo-name {
-                display: none;
-            }
+            .guidance-box { padding: 20px 16px; border-radius: 16px; }
+            .guidance-text { font-size: 15px; line-height: 1.7; margin-bottom: 20px; }
 
-            .btn-contact {
-                width: 100%;
-                justify-content: center;
-            }
+            .btn-contact { width: 100%; padding: 13px 20px; font-size: 14px; }
+
+            .note { font-size: 13px; padding: 12px 14px; }
+
+            .footer-inner { grid-template-columns: 1fr; }
+            .footer { padding: 24px 0; }
+        }
+
+        @media (max-width: 400px) {
+            .globe-trigger span { display: none; }
+            .globe-trigger { padding: 8px 10px; }
+        }
+
+        @supports (padding-bottom: env(safe-area-inset-bottom)) {
+            body { padding-bottom: env(safe-area-inset-bottom); }
         }
     </style>
 </head>
 
-<body class="dark-mode">
-    <div class="scene-3d">
-        <div class="grid-3d"></div>
-        <div class="floating-orb orb1"></div>
-        <div class="floating-orb orb2"></div>
-        <div class="floating-orb orb3"></div>
-    </div>
-
-    <!-- ========== NAVBAR ========== -->
+<body class="light-mode">
     <nav class="navbar">
-        <a href="index.html" class="logo-wrap">
-            <img src="images/kha.jpg" alt="logo">
-            <div class="logo-name">VISA<br>GUIDE AF</div>
-        </a>
-        <button class="menu-btn" id="menuBtn">☰</button>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="index.html"><img src="images/home.png"> <span data-key="home">خانه</span></a></li>
-            <li><a href="services.html"><img src="images/customer.png"> <span data-key="services">خدمات</span></a>
-            </li>
-            <li><a href="ai.html"><img src="images/ai.png"> <span data-key="ai">هوش مصنوعی</span></a></li>
-            <li><a href="contact.html"><img src="images/call.png"> <span data-key="contact">تماس</span></a></li>
-            <li><a href="faq.html"><img src="images/f&a.png"> <span data-key="faq">سوالات</span></a></li>
-            <li><a href="news/day-news/day.html"><img src="images/event.png"> <span data-key="news">اخبار</span></a>
-            </li>
-        </ul>
-        <div class="nav-actions">
-            <div class="lang-globe" id="langGlobe">
-                <div class="globe-trigger" id="globeTrigger">
-                    <i class="fas fa-globe-americas"></i> <span id="currentLangLabel">فارسی</span> <i
-                        class="fas fa-chevron-down"></i>
-                </div>
-                <div class="lang-dropdown">
-                    <div class="lang-option" data-lang="fa"><span>🇦🇫</span> فارسی</div>
-                    <div class="lang-option" data-lang="en"><span>🇬🇧</span> English</div>
-                    <div class="lang-option" data-lang="ps"><span>🇦🇫</span> پښتو</div>
-                </div>
+        <div class="nav-inner">
+            <a href="index.html" class="logo-wrap">
+                <img src="images/kha.jpg" alt="logo">
+                <div class="logo-name">VISA GUIDE AF<small>رهنمای ویزا</small></div>
+            </a>
+
+            <div class="nav-wrap">
+                <span class="nav-pill" id="navPill"></span>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html"><span class="nav-icon"><img src="images/home.png"></span> <span class="nav-label" data-key="home">خانه</span></a></li>
+                    <li><a href="services.html"><span class="nav-icon"><img src="images/customer.png"></span> <span class="nav-label" data-key="services">خدمات</span></a></li>
+                    <li><a href="ai.html"><span class="nav-icon"><img src="images/ai.png"></span> <span class="nav-label" data-key="ai">هوش مصنوعی</span></a></li>
+                    <li><a href="contact.html"><span class="nav-icon"><img src="images/call.png"></span> <span class="nav-label" data-key="contact">تماس</span></a></li>
+                    <li><a href="faq.html"><span class="nav-icon"><img src="images/f&a.png"></span> <span class="nav-label" data-key="faq">سوالات</span></a></li>
+                    <li><a href="news/day-news/day.html"><span class="nav-icon"><img src="images/event.png"></span> <span class="nav-label" data-key="news">اخبار</span></a></li>
+                </ul>
             </div>
-            <button class="theme-btn" id="themeBtn"><i class="fas fa-moon"></i></button>
+
+            <div class="nav-actions">
+                <div class="lang-globe" id="langGlobe">
+                    <button class="globe-trigger" id="globeTrigger">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLangLabel">فارسی</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="lang-dropdown">
+                        <div class="lang-option active" data-lang="fa">
+                            <img src="https://flagcdn.com/w40/af.png" class="flag" alt="AF">
+                            <span>فارسی</span>
+                            <i class="fas fa-check check"></i>
+                        </div>
+                        <div class="lang-option" data-lang="en">
+                            <img src="https://flagcdn.com/w40/gb.png" class="flag" alt="EN">
+                            <span>English</span>
+                            <i class="fas fa-check check"></i>
+                        </div>
+                        <div class="lang-option" data-lang="ps">
+                            <img src="https://flagcdn.com/w40/af.png" class="flag" alt="PS">
+                            <span>پښتو</span>
+                            <i class="fas fa-check check"></i>
+                        </div>
+                    </div>
+                </div>
+                <button class="icon-btn" id="themeBtn" aria-label="theme"><i class="fas fa-moon"></i></button>
+                <button class="icon-btn menu-btn" id="menuBtn" aria-label="menu">
+                    <span class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
         </div>
     </nav>
 
-    <!-- ========== HERO ========== -->
-    <div class="hero">
-        <div class="glass-3d hero-card">
-            <div class="badge-3d"><i class="fas fa-compass"></i> <span data-key="pageTag">رهنمودهای مهاجرتی</span></div>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <main>
+        <section class="hero">
+            <div class="badge"><i class="fas fa-compass"></i> <span data-key="pageTag">رهنمودهای مهاجرتی</span></div>
             <h1 class="hero-title" data-key="pageTitle">رهنمودهای مهاجرتی</h1>
-            <div class="hero-desc" data-key="pageDesc">راهنمای گام به گام برای مهاجرت آسان و امن</div>
-        </div>
-    </div>
+            <p class="hero-desc" data-key="pageDesc">راهنمای گام به گام برای مهاجرت آسان و امن</p>
+        </section>
 
-    <!-- ========== GUIDANCE CONTENT ========== -->
-    <div class="guidance-box">
-        <div class="guidance-text" id="guidanceText">
-            <i class="fas fa-quote-right"></i>
-            برای دریافت جدیدترین رهنمودهای مهاجرتی، اطلاع از تغییرات ویزاهای بشردوستانه، برنامه‌های اسپانسر و مشاوره
-            تخصصی،
-            <strong>فقط از طریق شبکه‌های اجتماعی ما را دنبال کنید و تماس بگیرید.</strong>
-            <br><br>
-            تیم حرفه‌ای <strong>VISA GUIDE AF</strong> آماده پاسخگویی به سوالات شما در تمام مراحل مهاجرت است.
-            <i class="fas fa-quote-left"></i>
-        </div>
+        <div class="guidance-box">
+            <div class="guidance-text" id="guidanceText">
+                <i class="fas fa-quote-right quote"></i>
+                برای دریافت جدیدترین رهنمودهای مهاجرتی، اطلاع از تغییرات ویزاهای بشردوستانه، برنامه‌های اسپانسر و مشاوره تخصصی،
+                <strong>فقط از طریق شبکه‌های اجتماعی ما را دنبال کنید و تماس بگیرید.</strong>
+                <br><br>
+                تیم حرفه‌ای <strong>VISA GUIDE AF</strong> آماده پاسخگویی به سوالات شما در تمام مراحل مهاجرت است.
+                <i class="fas fa-quote-left quote"></i>
+            </div>
 
-        <div class="contact-buttons">
-            <a href="https://wa.me/message/ZY2KWEKZLQCXF1?src=qr" class="btn-contact whatsapp" target="_blank">
-                <i class="fab fa-whatsapp"></i>
-                <span data-key="whatsappBtn">تماس از طریق واتساپ</span>
-            </a>
-            <a href="https://www.instagram.com/sarfraz_refugee_service" class="btn-contact instagram" target="_blank">
-                <i class="fab fa-instagram"></i>
-                <span data-key="instagramBtn">دنبال کردن در اینستاگرام</span>
-            </a>
-        </div>
+            <div class="contact-buttons">
+                <a href="https://wa.me/message/ZY2KWEKZLQCXF1?src=qr" class="btn-contact whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    <span data-key="whatsappBtn">تماس از طریق واتساپ</span>
+                </a>
+                <a href="https://www.instagram.com/sarfraz_refugee_service" class="btn-contact instagram" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                    <span data-key="instagramBtn">دنبال کردن در اینستاگرام</span>
+                </a>
+            </div>
 
-        <div class="note">
-            <i class="fas fa-info-circle"></i>
-            <span data-key="noteText">توجه: تمامی خدمات مشاوره از طریق واتساپ و اینستاگرام ارائه می‌شود. لطفاً جهت
-                دریافت اطلاعات دقیق و به‌روز، با ما در ارتباط باشید.</span>
+            <div class="note">
+                <i class="fas fa-info-circle"></i>
+                <span data-key="noteText">توجه: تمامی خدمات مشاوره از طریق واتساپ و اینستاگرام ارائه می‌شود. لطفاً جهت دریافت اطلاعات دقیق و به‌روز، با ما در ارتباط باشید.</span>
+            </div>
         </div>
-    </div>
+    </main>
 
-    <!-- ========== FOOTER ========== -->
-    <footer class="footer-3d">
+    <footer class="footer">
         <div class="footer-inner">
-            <div class="footer-col">
-                <h4 data-key="footTitle1">خدمات مهاجرت</h4>
-                <p><i class="fas fa-check-circle" style="color:var(--success)"></i> <span data-key="footDesc1">معتبرترین
-                        خدمات در افغانستان</span></p>
-                <p><i class="fas fa-globe" style="color:#38bdf8"></i> <span data-key="footDesc2">خدمات مهاجرتی
-                        جهانی</span></p>
+            <div class="footer-group">
+                <div class="footer-group-header"><i class="fas fa-plane-departure"></i> <span data-key="footTitle1">خدمات مهاجرت</span></div>
+                <div class="footer-item"><i class="fas fa-check-circle"></i> <span data-key="footDesc1">معتبرترین خدمات در افغانستان</span></div>
+                <div class="footer-item"><i class="fas fa-globe"></i> <span data-key="footDesc2">خدمات مهاجرتی جهانی</span></div>
             </div>
-            <div class="footer-col">
-                <h4 data-key="footTitle2">تماس با ما</h4>
-                <p><i class="fas fa-map-marker-alt" style="color:#f59e0b"></i> <span data-key="footAddr">ایبک، سمنگان،
-                        افغانستان</span></p>
-                <p><i class="fas fa-phone-alt" style="color:#10b981"></i> 0792665622</p>
-                <p><i class="fas fa-envelope" style="color:#ef4444"></i> visa.guide.af.123@gmail.com</p>
+
+            <div class="footer-group">
+                <div class="footer-group-header"><i class="fas fa-address-book"></i> <span data-key="footTitle2">تماس با ما</span></div>
+                <div class="footer-item"><i class="fas fa-location-dot"></i> <span data-key="footAddr">ایبک، سمنگان، افغانستان</span></div>
+                <a href="tel:0792665622" class="footer-item link"><i class="fas fa-phone"></i> 0792665622</a>
+                <a href="mailto:visa.guide.af.123@gmail.com" class="footer-item link"><i class="fas fa-envelope"></i> visa.guide.af.123@gmail.com</a>
             </div>
-            <div class="footer-col">
-                <h4 data-key="footTitle3">شبکه‌های اجتماعی</h4>
-                <div class="footer-social">
-                    <a href="https://whatsapp.com/channel/0029Vae7U29AzNbpZIv5T81R" target="_blank"><i
-                            class="fab fa-whatsapp"></i></a>
-                    <a href="https://t.me/visaguidee" target="_blank"><i class="fab fa-telegram"></i></a>
-                    <a href="https://www.facebook.com/profile.php?id=61589943461514" target="_blank"><i
-                            class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/sarfraz_refugee_service" target="_blank"><i
-                            class="fab fa-instagram"></i></a>
-                </div>
+
+            <div class="footer-group">
+                <div class="footer-group-header"><i class="fas fa-share-nodes"></i> <span data-key="footTitle3">شبکه‌های اجتماعی</span></div>
+                <a href="https://whatsapp.com/channel/0029Vae7U29AzNbpZIv5T81R" target="_blank" class="footer-item link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="https://t.me/visaguidee" target="_blank" class="footer-item link"><i class="fab fa-telegram"></i> Telegram</a>
+                <a href="https://www.facebook.com/profile.php?id=61589943461514" target="_blank" class="footer-item link"><i class="fab fa-facebook-f"></i> Facebook</a>
+                <a href="https://www.instagram.com/sarfraz_refugee_service" target="_blank" class="footer-item link"><i class="fab fa-instagram"></i> Instagram</a>
             </div>
         </div>
-        <div class="footer-bottom"><span data-key="copy">© 2026 VISA GUIDE AF — همه حقوق محفوظ است</span></div>
+
+        <div class="footer-bottom">
+            <span data-key="copy">© 2026 VISA GUIDE AF — همه حقوق محفوظ است</span>
+        </div>
     </footer>
 
-    <div class="particles" id="particles"></div>
-
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({ duration: 800, once: true, offset: 100 });
-
-        // ========== MULTILINGUAL DATA ==========
         const T = {
             fa: {
                 home: "خانه", services: "خدمات", ai: "هوش مصنوعی", contact: "تماس", faq: "سوالات", news: "اخبار",
@@ -830,6 +796,29 @@
 
         let currentLang = 'fa';
 
+        /* ========== Nav pill ========== */
+        function updateNavPill() {
+            const navLinks = document.getElementById('navLinks');
+            const navPill = document.getElementById('navPill');
+            const navWrap = document.querySelector('.nav-wrap');
+            if (!navLinks || !navPill || !navWrap) return;
+            const active = navLinks.querySelector('a.active');
+            if (!active) { navPill.style.opacity = '0'; return; }
+            const wrapRect = navWrap.getBoundingClientRect();
+            const activeRect = active.getBoundingClientRect();
+            if (activeRect.width === 0) { navPill.style.opacity = '0'; return; }
+            navPill.style.opacity = '1';
+            navPill.style.left = (activeRect.left - wrapRect.left) + 'px';
+            navPill.style.width = activeRect.width + 'px';
+        }
+
+        /* ========== Language ========== */
+        function updateLangCheck(lang) {
+            document.querySelectorAll('.lang-option').forEach(opt => {
+                opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
+            });
+        }
+
         function applyLanguage(lang) {
             currentLang = lang;
             document.querySelectorAll('[data-key]').forEach(el => {
@@ -837,69 +826,73 @@
                 if (T[lang][key]) el.innerHTML = T[lang][key];
             });
             const guidanceDiv = document.getElementById('guidanceText');
-            if (guidanceDiv) guidanceDiv.innerHTML = T[lang].guidanceText;
-            const labelMap = { fa: "فارسی", en: "English", ps: "پښتو" };
-            document.getElementById('currentLangLabel').innerText = labelMap[lang];
-            document.querySelectorAll('.lang-option').forEach(opt => {
-                if (opt.getAttribute('data-lang') === lang) opt.style.background = "rgba(139,92,246,0.2)";
-                else opt.style.background = "transparent";
-            });
+            if (guidanceDiv) {
+                guidanceDiv.innerHTML = `<i class="fas fa-quote-right quote"></i> ${T[lang].guidanceText} <i class="fas fa-quote-left quote"></i>`;
+            }
+            document.getElementById('currentLangLabel').innerText =
+                ({ fa: "فارسی", en: "English", ps: "پښتو" })[lang];
+            updateLangCheck(lang);
+            setTimeout(updateNavPill, 30);
         }
 
-        // ========== PARTICLES ==========
-        const particles = document.getElementById('particles');
-        for (let i = 0; i < 40; i++) {
-            const p = document.createElement('div');
-            p.className = 'p';
-            const s = Math.random() * 8 + 3;
-            p.style.cssText = `width:${s}px;height:${s}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${Math.random() * 12}s;animation-duration:${12 + Math.random() * 10}s`;
-            particles.appendChild(p);
-        }
-
-        // ========== THEME TOGGLE ==========
+        /* ========== Theme ========== */
         const themeBtn = document.getElementById('themeBtn');
-        const savedTheme = localStorage.getItem('srs-theme') || 'dark';
-        document.body.className = savedTheme === 'dark' ? 'dark-mode' : 'light-mode';
-        themeBtn.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+        const savedTheme = localStorage.getItem('srs-theme') || 'light';
+        document.body.className = savedTheme + '-mode';
+        themeBtn.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
         themeBtn.addEventListener('click', () => {
             const isDark = document.body.classList.contains('dark-mode');
             document.body.className = isDark ? 'light-mode' : 'dark-mode';
-            themeBtn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            themeBtn.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
             localStorage.setItem('srs-theme', isDark ? 'light' : 'dark');
         });
 
-        // ========== LANGUAGE GLOBE ==========
+        /* ========== Language dropdown ========== */
         const globe = document.getElementById('langGlobe');
         const trigger = document.getElementById('globeTrigger');
-        trigger.addEventListener('click', (e) => { e.stopPropagation(); globe.classList.toggle('open'); });
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            globe.classList.toggle('open');
+        });
         document.addEventListener('click', (e) => { if (!globe.contains(e.target)) globe.classList.remove('open'); });
         document.querySelectorAll('.lang-option').forEach(opt => {
-            opt.addEventListener('click', (e) => {
+            opt.addEventListener('click', () => {
                 const newLang = opt.getAttribute('data-lang');
                 if (newLang) applyLanguage(newLang);
                 globe.classList.remove('open');
             });
         });
 
-        // ========== MOBILE MENU (Hamburger -> X) ==========
+        /* ========== Mobile menu ========== */
         const menuBtn = document.getElementById('menuBtn');
         const navLinks = document.getElementById('navLinks');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
         function closeMenu() {
             navLinks.classList.remove('open');
-            if (menuBtn) menuBtn.innerHTML = '☰';
+            mobileOverlay.classList.remove('show');
+            menuBtn.classList.remove('active');
         }
         menuBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             const isOpen = navLinks.classList.contains('open');
             if (isOpen) closeMenu();
-            else { navLinks.classList.add('open'); menuBtn.innerHTML = '✕'; }
+            else {
+                navLinks.classList.add('open');
+                mobileOverlay.classList.add('show');
+                menuBtn.classList.add('active');
+            }
         });
-        document.addEventListener('click', (e) => {
-            if (!navLinks.contains(e.target) && !menuBtn.contains(e.target) && navLinks.classList.contains('open')) closeMenu();
-        });
+        mobileOverlay.addEventListener('click', closeMenu);
         navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 
+        /* ========== Pill init ========== */
+        window.addEventListener('load', updateNavPill);
+        window.addEventListener('resize', updateNavPill);
+        window.addEventListener('orientationchange', () => setTimeout(updateNavPill, 100));
+
         applyLanguage('fa');
+        setTimeout(updateNavPill, 50);
     </script>
 </body>
 
