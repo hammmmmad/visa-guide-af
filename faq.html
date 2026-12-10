@@ -6,799 +6,838 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>سوالات متداول | VISA GUIDE AF</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     :root {
-      --bg: #070b13;
-      --panel: rgba(255, 255, 255, 0.04);
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f1f5f9;
-      --text-muted: #cbd5e1;
-      --input-bg: rgba(255, 255, 255, 0.05);
-      --primary: linear-gradient(135deg, #7c3aed, #4f46e5);
-      --primary-glow: rgba(124, 58, 237, 0.4);
-      --accent: linear-gradient(135deg, #38bdf8, #0369a1);
-      --accent-glow: rgba(56, 189, 248, 0.4);
-      --success: #10b981;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --ios-blue: #007AFF;
+      --ios-blue-dark: #0A84FF;
+      --ios-green: #34C759;
+      --ios-green-dark: #30D158;
+      --ios-red: #FF3B30;
+      --ios-orange: #FF9500;
+      --ios-purple: #AF52DE;
+      --ios-indigo: #5856D6;
+
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F2F2F7;
+      --bg-tertiary: #FFFFFF;
+
+      --label-primary: #000000;
+      --label-secondary: rgba(60, 60, 67, 0.6);
+      --label-tertiary: rgba(60, 60, 67, 0.3);
+
+      --separator: rgba(60, 60, 67, 0.18);
+
+      --fill-primary: rgba(120, 120, 128, 0.2);
+      --fill-secondary: rgba(120, 120, 128, 0.16);
+      --fill-tertiary: rgba(118, 118, 128, 0.12);
+
+      --nav-bg: rgba(255, 255, 255, 0.72);
+      --card-bg: #FFFFFF;
+      --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+
+      --accent: var(--ios-blue);
+
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Vazirmatn',
+        'Segoe UI', system-ui, sans-serif;
     }
 
-    .light-mode {
-      --bg: #f0f4fa;
-      --panel: rgba(255, 255, 255, 0.8);
-      --border: rgba(0, 0, 0, 0.12);
-      --text: #0a0f1c;
-      --text-muted: #334155;
-      --input-bg: #ffffff;
-      --primary-glow: rgba(124, 58, 237, 0.2);
+    body.dark-mode {
+      --bg-primary: #000000;
+      --bg-secondary: #1C1C1E;
+      --bg-tertiary: #2C2C2E;
+
+      --label-primary: #FFFFFF;
+      --label-secondary: rgba(235, 235, 245, 0.6);
+      --label-tertiary: rgba(235, 235, 245, 0.3);
+
+      --separator: rgba(84, 84, 88, 0.65);
+
+      --fill-primary: rgba(120, 120, 128, 0.36);
+      --fill-secondary: rgba(120, 120, 128, 0.32);
+      --fill-tertiary: rgba(118, 118, 128, 0.24);
+
+      --nav-bg: rgba(0, 0, 0, 0.72);
+      --card-bg: #1C1C1E;
+      --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
+
+      --accent: var(--ios-blue-dark);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: var(--font);
-      transition: background-color 0.3s, border-color 0.3s, color 0.3s, filter 0.3s;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
+      background: var(--bg-secondary);
+      color: var(--label-primary);
+      font-family: var(--font);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      transition: background 0.3s, color 0.3s;
+      -webkit-font-smoothing: antialiased;
+      font-size: 17px;
+      line-height: 1.4;
     }
 
-    .bg-scene {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -3;
-      background: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.3) 0%, var(--bg) 100%);
-    }
-
-    .bg-orb {
-      position: fixed;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      filter: blur(80px);
-      z-index: -2;
-      opacity: 0.5;
-      pointer-events: none;
-      animation: floatOrb 20s infinite alternate ease-in-out;
-    }
-
-    .bg-orb:nth-child(2) {
-      background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
-      top: -10%;
-      left: -10%;
-    }
-
-    .bg-orb:nth-child(3) {
-      background: radial-gradient(circle, #38bdf8 0%, transparent 70%);
-      bottom: -10%;
-      right: -10%;
-      animation-delay: -5s;
-    }
-
-    .bg-orb:nth-child(4) {
-      background: radial-gradient(circle, #ec4899 0%, transparent 70%);
-      top: 40%;
-      left: 50%;
-      width: 400px;
-      height: 400px;
-      animation-delay: -10s;
-    }
-
-    @keyframes floatOrb {
-      0% {
-        transform: translate(0, 0) scale(1);
-      }
-
-      100% {
-        transform: translate(80px, 50px) scale(1.2);
-      }
-    }
-
-    .glass {
-      background: var(--panel);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
-      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
-    }
-
-    .glass:hover {
-      transform: translateY(-8px) rotateX(3deg) rotateY(-1deg);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.2), 0 0 25px var(--primary-glow);
-    }
-
+    /* ============================================
+       NAVBAR (identical to other pages)
+       ============================================ */
     .navbar {
       position: sticky;
-      top: 15px;
-      max-width: 1200px;
-      margin: 0 auto;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 24px;
-      background: rgba(15, 23, 42, 0.4);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 50px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      top: 12px;
+      z-index: 1000;
+      padding: 0 16px;
+      margin: 12px auto 0;
+      max-width: 1240px;
+      width: 100%;
     }
 
-    .light-mode .navbar {
-      background: rgba(255, 255, 255, 0.85);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 12px 8px 16px;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border: 0.5px solid var(--separator);
+      border-radius: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 32px rgba(0, 0, 0, 0.08);
     }
 
     .logo-wrap {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
-      color: var(--text);
+      color: var(--label-primary);
+      flex-shrink: 0;
     }
 
     .logo-wrap img {
-      width: 45px;
-      height: 45px;
-      border-radius: 50%;
-      border: 2px solid #7c3aed;
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2), 0 0 15px var(--primary-glow);
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       object-fit: cover;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s var(--spring);
     }
 
-    .light-mode .logo-wrap img {
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1), 0 0 10px rgba(124, 58, 237, 0.2);
-    }
+    .logo-wrap:hover img { transform: scale(1.05) rotate(-4deg); }
 
     .logo-name {
-      font-size: 0.85rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      line-height: 1.2;
-      background: linear-gradient(120deg, #fff, #94a3b8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.3px;
+      color: var(--label-primary);
+      line-height: 1.1;
     }
 
-    .light-mode .logo-name {
-      background: linear-gradient(120deg, #0f172a, #475569);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .logo-name small {
+      display: block;
+      font-weight: 500;
+      font-size: 11px;
+      color: var(--label-secondary);
+      margin-top: 2px;
+    }
+
+    .nav-wrap {
+      position: relative;
+      background: var(--fill-tertiary);
+      border-radius: 16px;
+      padding: 4px;
+    }
+
+    .nav-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.03);
+      transition: left 0.45s var(--spring), width 0.45s var(--spring);
+      pointer-events: none;
+      z-index: 0;
     }
 
     .nav-links {
       display: flex;
+      gap: 2px;
       list-style: none;
-      gap: 15px;
+      position: relative;
+      z-index: 1;
     }
 
     .nav-links a {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
+      gap: 7px;
+      padding: 5px 12px 5px 6px;
+      border-radius: 12px;
       text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.9rem;
+      color: var(--label-secondary);
       font-weight: 500;
-      border-radius: 30px;
-      position: relative;
-      transition: all 0.3s ease;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: color 0.25s ease;
     }
 
-    .nav-links a img {
-      width: 18px;
-      height: 18px;
-      transition: transform 0.3s ease, filter 0.3s ease;
-    }
+    .nav-links a:hover { color: var(--label-primary); }
+    .nav-links a.active { color: var(--label-primary); font-weight: 600; }
 
-    .dark-mode .nav-links a img {
-      filter: brightness(0) invert(1);
-    }
-
-    .light-mode .nav-links a img {
-      filter: brightness(0);
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: 2px;
-      left: 50%;
-      width: 0;
-      height: 2px;
-      background: linear-gradient(90deg, #7c3aed, #38bdf8);
-      border-radius: 2px;
-      transition: width 0.3s ease;
-      transform: translateX(-50%);
-    }
-
-    .nav-links a:hover::after,
-    .nav-links a.active::after {
-      width: 60%;
-    }
-
-    .dark-mode .nav-links a {
-      color: #e2e8f0;
-    }
-
-    .dark-mode .nav-links a:hover,
-    .dark-mode .nav-links a.active {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .light-mode .nav-links a {
-      color: #1e293b;
-    }
-
-    .light-mode .nav-links a:hover,
-    .light-mode .nav-links a.active {
-      color: #0f172a;
-      background: rgba(0, 0, 0, 0.05);
-    }
-
-    .lang-dropdown {
-      position: relative;
-      display: inline-block;
-    }
-
-    .lang-trigger {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border);
-      border-radius: 40px;
-      padding: 6px 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 500;
-      transition: 0.2s;
-    }
-
-    .lang-trigger i {
-      font-size: 1rem;
-      color: #38bdf8;
-    }
-
-    .lang-trigger:hover {
-      background: rgba(124, 58, 237, 0.2);
-      border-color: #7c3aed;
-    }
-
-    .lang-menu {
-      position: absolute;
-      top: 110%;
-      left: 0;
-      background: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 8px 0;
-      min-width: 130px;
-      z-index: 300;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-10px);
-      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-    }
-
-    .light-mode .lang-menu {
-      background: rgba(255, 255, 255, 0.98);
-    }
-
-    .lang-dropdown.open .lang-menu {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    .lang-option {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 8px 16px;
-      cursor: pointer;
-      transition: background 0.2s;
-      color: var(--text);
-      font-size: 0.85rem;
-    }
-
-    .lang-option:hover {
-      background: rgba(124, 58, 237, 0.2);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .theme-btn {
-      background: var(--primary);
-      border: none;
-      color: white;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      cursor: pointer;
+    .nav-icon {
+      width: 28px;
+      height: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 10px var(--primary-glow);
+      background: var(--fill-tertiary);
+      border-radius: 8px;
+      flex-shrink: 0;
+      transition: background 0.3s var(--spring), transform 0.3s var(--spring);
     }
 
-    .menu-btn {
-      display: none;
-      background: none;
+    .nav-icon img { width: 15px; height: 15px; object-fit: contain; opacity: 0.7; transition: opacity 0.2s; }
+    body.dark-mode .nav-icon img { filter: brightness(0) invert(1); }
+    .nav-links a:hover .nav-icon { background: var(--fill-secondary); transform: scale(1.12) rotate(-5deg); }
+    .nav-links a.active .nav-icon { background: var(--accent); box-shadow: 0 3px 10px rgba(0, 122, 255, 0.35); transform: scale(1.05); }
+    .nav-links a.active .nav-icon img { filter: brightness(0) invert(1) !important; opacity: 1; }
+
+    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .lang-globe { position: relative; }
+
+    .globe-trigger {
+      display: flex; align-items: center; gap: 6px;
+      padding: 7px 12px;
+      background: var(--fill-tertiary);
       border: none;
-      color: var(--text);
-      font-size: 1.5rem;
+      border-radius: 12px;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--label-primary);
       cursor: pointer;
+      transition: background 0.2s, transform 0.2s var(--spring), box-shadow 0.2s;
+    }
+
+    .globe-trigger:hover { background: var(--fill-secondary); transform: translateY(-1px); }
+    .globe-trigger:active { transform: scale(0.96); }
+    .globe-trigger > i:first-child { transition: transform 0.4s var(--spring); }
+    .lang-globe.open .globe-trigger > i:first-child { transform: rotate(180deg); }
+    .globe-trigger > i.fa-chevron-down { font-size: 9px; color: var(--label-secondary); transition: transform 0.4s var(--spring); }
+    .lang-globe.open .globe-trigger > i.fa-chevron-down { transform: rotate(180deg); }
+    .lang-globe.open .globe-trigger { background: var(--fill-secondary); box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12); }
+
+    .lang-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 190px;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16), 0 0 0 0.5px var(--separator);
+      padding: 6px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-12px) scale(0.92);
+      transform-origin: top left;
+      transition: opacity 0.25s ease, visibility 0.25s, transform 0.35s var(--spring);
+      z-index: 300;
+    }
+
+    .lang-globe.open .lang-dropdown { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+    .lang-option {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--label-primary);
+      opacity: 0;
+      transform: translateX(12px) scale(0.9);
+      transition: opacity 0.25s ease, transform 0.35s var(--spring), background 0.15s;
+    }
+
+    .lang-globe.open .lang-option { opacity: 1; transform: translateX(0) scale(1); }
+    .lang-globe.open .lang-option:nth-child(1) { transition-delay: 0.06s; }
+    .lang-globe.open .lang-option:nth-child(2) { transition-delay: 0.12s; }
+    .lang-globe.open .lang-option:nth-child(3) { transition-delay: 0.18s; }
+
+    .lang-option:hover { background: var(--fill-tertiary); }
+    .lang-option.active { background: rgba(0, 122, 255, 0.08); }
+    body.dark-mode .lang-option.active { background: rgba(10, 132, 255, 0.14); }
+
+    .lang-option .flag {
+      width: 22px; height: 16px;
+      object-fit: cover;
+      border-radius: 3px;
+      box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+      transition: transform 0.3s var(--spring);
+      flex-shrink: 0;
+    }
+    .lang-option:hover .flag { transform: scale(1.25) rotate(-4deg); }
+
+    .lang-option .check {
+      margin-inline-start: auto;
+      font-size: 13px;
+      color: var(--accent);
+      opacity: 0;
+      transform: scale(0) rotate(-90deg);
+      transition: all 0.35s var(--spring);
+    }
+    .lang-option.active .check { opacity: 1; transform: scale(1) rotate(0); }
+
+    .icon-btn {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--fill-tertiary);
+      border: none;
+      border-radius: 12px;
+      color: var(--label-primary);
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s, transform 0.2s var(--spring);
+    }
+    .icon-btn:hover { background: var(--fill-secondary); transform: translateY(-1px); }
+    .icon-btn:active { transform: scale(0.92); }
+
+    .menu-btn { display: none; }
+    .hamburger { width: 20px; height: 15px; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+    .hamburger span { display: block; width: 100%; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.4s var(--spring), opacity 0.25s ease; transform-origin: center; }
+    .menu-btn.active .hamburger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .menu-btn.active .hamburger span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .menu-btn.active .hamburger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* ============================================
+       MAIN
+       ============================================ */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      flex: 1;
+      width: 100%;
     }
 
     .hero {
-      max-width: 1200px;
-      margin: 80px auto 40px auto;
-      padding: 0 16px;
+      padding: 48px 0 32px;
       text-align: center;
     }
 
-    .hero-inner {
-      padding: 60px 40px;
-      background: radial-gradient(circle at top left, rgba(124, 58, 237, 0.08), transparent), var(--panel);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 32px;
-    }
-
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      background: rgba(124, 58, 237, 0.1);
-      border: 1px solid rgba(124, 58, 237, 0.2);
-      border-radius: 30px;
-      color: #a78bfa;
-      font-size: 0.85rem;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px;
+      background: rgba(0, 122, 255, 0.1);
+      color: var(--ios-blue);
+      font-size: 13px;
       font-weight: 600;
-      margin-bottom: 24px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    body.dark-mode .badge { background: rgba(10, 132, 255, 0.16); color: var(--ios-blue-dark); }
+
+    .hero-title {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      color: var(--label-primary);
     }
 
-    .hero h1 {
-      font-size: 2.8rem;
-      font-weight: 900;
-      margin-bottom: 16px;
-      color: #ffffff;
+    .hero-desc {
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--label-secondary);
+      max-width: 620px;
+      margin: 0 auto;
+      font-weight: 400;
     }
 
-    .light-mode .hero h1 {
-      color: #0a0f1c;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-    }
-
+    /* ============================================
+       FAQ TABS — iOS Segmented Control
+       ============================================ */
     .faq-container {
       max-width: 900px;
-      margin: 40px auto 80px auto;
-      padding: 0 16px;
-      flex: 1;
+      margin: 8px auto 56px;
+    }
+
+    .faq-tabs-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
     }
 
     .faq-tabs {
+      position: relative;
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 2rem;
-      justify-content: center;
+      gap: 2px;
+      padding: 4px;
+      background: var(--fill-tertiary);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .faq-tab-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      background: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.03);
+      transition: left 0.4s var(--spring), width 0.4s var(--spring);
+      pointer-events: none;
+      z-index: 0;
     }
 
     .faq-tab {
-      padding: 10px 24px;
-      border-radius: 30px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text-muted);
+      flex: 1;
+      padding: 9px 14px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--label-secondary);
       cursor: pointer;
-      font-family: inherit;
-      font-size: 0.85rem;
-      transition: all 0.25s ease;
+      position: relative;
+      z-index: 1;
+      transition: color 0.25s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
-    .faq-tab.active,
-    .faq-tab:hover {
-      background: var(--primary);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 0 16px var(--primary-glow);
+    .faq-tab i { font-size: 12px; }
+
+    .faq-tab:hover { color: var(--label-primary); }
+
+    .faq-tab.active {
+      color: var(--label-primary);
+      font-weight: 700;
     }
 
+    /* ============================================
+       FAQ ACCORDION — iOS List
+       ============================================ */
     .faq-item {
-      border-radius: 20px;
-      margin-bottom: 12px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 0.5px solid var(--separator);
+      box-shadow: var(--card-shadow);
+      margin-bottom: 10px;
       overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      backdrop-filter: blur(12px);
+      transition: box-shadow 0.25s;
     }
 
     .faq-item:hover {
-      border-color: rgba(124, 58, 237, 0.4);
-      box-shadow: 0 5px 15px rgba(124, 58, 237, 0.15);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.08);
     }
 
     .faq-q {
-      padding: 1.2rem 1.6rem;
+      padding: 16px 18px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      user-select: none;
+      transition: background 0.2s;
     }
+
+    .faq-q:hover { background: var(--fill-tertiary); }
 
     .faq-q span {
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 600;
       line-height: 1.5;
-      color: var(--text);
+      color: var(--label-primary);
+      letter-spacing: -0.1px;
+      flex: 1;
     }
 
-    .faq-q i {
-      color: #a78bfa;
-      transition: transform 0.3s;
+    .faq-q .chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--fill-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
+      transition: background 0.25s, transform 0.4s var(--spring);
+      color: var(--label-secondary);
+      font-size: 11px;
     }
 
-    .light-mode .faq-q i {
-      color: #4f46e5;
+    .faq-item.open .faq-q .chevron {
+      background: var(--accent);
+      color: #fff;
+      transform: rotate(180deg);
     }
 
-    .faq-item.open .faq-q i {
-      transform: rotate(45deg);
-    }
-
+    /* Smooth accordion using grid trick */
     .faq-a {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s ease, padding 0.3s;
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .faq-item.open .faq-a {
-      max-height: 300px;
-      padding: 0 1.6rem 1.4rem;
+      grid-template-rows: 1fr;
+    }
+
+    .faq-a-inner {
+      overflow: hidden;
     }
 
     .faq-a p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.8;
+      padding: 0 18px 16px;
+      font-size: 14px;
+      color: var(--label-secondary);
+      line-height: 1.7;
     }
 
+    /* ============================================
+       FOOTER (iOS grouped)
+       ============================================ */
     .footer {
-      background: rgba(10, 15, 30, 0.8);
-      border-top: 1px solid var(--border);
-      padding: 60px 16px 20px 16px;
+      background: var(--bg-secondary);
+      border-top: 0.5px solid var(--separator);
       margin-top: auto;
-      width: 100%;
-    }
-
-    .light-mode .footer {
-      background: #eef2ff;
+      padding: 40px 0 32px;
     }
 
     .footer-inner {
       max-width: 1200px;
       margin: 0 auto;
+      padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 40px;
-      margin-bottom: 40px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
     }
 
-    .footer-col h4 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 20px;
-      color: var(--text);
+    .footer-group {
+      background: var(--card-bg);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 0.5px solid var(--separator);
     }
 
-    .footer-col p,
-    .footer-col a {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.8;
-      margin-bottom: 12px;
+    .footer-group-header {
+      padding: 14px 16px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--label-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-group-header i { font-size: 13px; color: var(--accent); }
+
+    .footer-item {
       display: flex;
       align-items: center;
       gap: 10px;
+      padding: 11px 16px;
+      font-size: 14px;
+      color: var(--label-primary);
       text-decoration: none;
-      transition: transform 0.3s, color 0.3s;
+      border-top: 0.5px solid var(--separator);
+      transition: background 0.15s;
     }
 
-    .footer-col p:hover,
-    .footer-col a:hover {
-      transform: translateX(-5px);
-      color: var(--text);
-    }
+    .footer-item:first-of-type { border-top: none; }
+    .footer-item:hover { background: var(--fill-tertiary); }
+    .footer-item i.fa-solid, .footer-item i.fab { width: 22px; text-align: center; font-size: 14px; color: var(--label-secondary); flex-shrink: 0; }
+    .footer-item.link i.fab { color: var(--accent); }
 
     .footer-bottom {
       max-width: 1200px;
-      margin: 0 auto;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+      margin: 24px auto 0;
+      padding: 16px 20px 0;
       text-align: center;
-      color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 12px;
+      color: var(--label-tertiary);
+      border-top: 0.5px solid var(--separator);
     }
 
-    .particles {
+    .mobile-overlay {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      pointer-events: none;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+      z-index: 998;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
+    .mobile-overlay.show { opacity: 1; visibility: visible; }
 
-    .p {
-      position: absolute;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 50%;
-      animation: rise 15s infinite linear;
-    }
-
-    @keyframes rise {
-      0% {
-        transform: translateY(110vh) rotate(0deg);
-        opacity: 0;
-      }
-
-      10% {
-        opacity: 0.5;
-      }
-
-      90% {
-        opacity: 0.5;
-      }
-
-      100% {
-        transform: translateY(-10vh) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .navbar {
-        width: 90%;
-        border-radius: 24px;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 75px;
-        left: 5%;
-        width: 90%;
-        background: rgba(15, 23, 42, 0.95);
-        backdrop-filter: blur(20px);
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        padding: 20px;
-        flex-direction: column;
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-      }
-
-      .light-mode .nav-links {
-        background: rgba(255, 255, 255, 0.98);
-      }
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 900px) {
+      .nav-wrap { position: static; background: none; padding: 0; border-radius: 0; }
+      .nav-pill { display: none; }
+      .nav-links { display: none; }
 
       .nav-links.open {
         display: flex;
-        animation: menuFadeIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        position: fixed;
+        top: 84px;
+        left: 12px;
+        right: 12px;
+        flex-direction: column;
+        padding: 10px;
+        gap: 3px;
+        background: var(--nav-bg);
+        backdrop-filter: saturate(180%) blur(24px);
+        -webkit-backdrop-filter: saturate(180%) blur(24px);
+        border-radius: 18px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18), 0 0 0 0.5px var(--separator);
+        z-index: 999;
+        max-height: calc(100vh - 120px);
+        overflow-y: auto;
+        animation: sheetIn 0.4s var(--spring) both;
       }
 
-      @keyframes menuFadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(-15px) scale(0.95);
-        }
-
-        to {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
+      @keyframes sheetIn {
+        from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
       }
 
-      .menu-btn {
-        display: block;
+      .nav-links.open li { opacity: 0; animation: itemIn 0.4s var(--spring) forwards; }
+      .nav-links.open li:nth-child(1) { animation-delay: 0.04s; }
+      .nav-links.open li:nth-child(2) { animation-delay: 0.08s; }
+      .nav-links.open li:nth-child(3) { animation-delay: 0.12s; }
+      .nav-links.open li:nth-child(4) { animation-delay: 0.16s; }
+      .nav-links.open li:nth-child(5) { animation-delay: 0.20s; }
+      .nav-links.open li:nth-child(6) { animation-delay: 0.24s; }
+      .nav-links.open li:nth-child(7) { animation-delay: 0.28s; }
+
+      @keyframes itemIn {
+        from { opacity: 0; transform: translateX(16px); }
+        to { opacity: 1; transform: translateX(0); }
       }
 
-      .hero h1 {
-        font-size: 1.8rem;
+      .nav-links.open a {
+        padding: 8px 12px 8px 8px;
+        font-size: 15px;
+        justify-content: flex-start;
+        gap: 12px;
+        border-radius: 12px;
       }
+      .nav-links.open a .nav-icon { width: 34px; height: 34px; }
+      .nav-links.open a.active { background: var(--fill-tertiary); }
 
-      .hero-inner {
-        padding: 40px 20px;
-      }
+      .menu-btn { display: flex; }
+      .logo-name small { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .navbar { top: 8px; padding: 0 12px; margin-top: 8px; }
+      .nav-inner { padding: 6px 8px 6px 12px; border-radius: 20px; }
+      .logo-name { font-size: 14px; }
+      .logo-wrap img { width: 34px; height: 34px; border-radius: 10px; }
+      .nav-links.open { top: 76px; left: 8px; right: 8px; }
+
+      .hero { padding: 32px 0 24px; }
+      .hero-desc { font-size: 15px; }
+
+      .faq-tab { font-size: 12px; padding: 8px 10px; }
+      .faq-tab i { display: none; }
+
+      .faq-q { padding: 14px 16px; }
+      .faq-q span { font-size: 14px; }
+      .faq-a p { padding: 0 16px 14px; font-size: 13px; }
+
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer { padding: 24px 0; }
+    }
+
+    @media (max-width: 400px) {
+      .globe-trigger span { display: none; }
+      .globe-trigger { padding: 8px 10px; }
+    }
+
+    @supports (padding-bottom: env(safe-area-inset-bottom)) {
+      body { padding-bottom: env(safe-area-inset-bottom); }
     }
   </style>
 </head>
 
-<body class="dark-mode">
-  <div class="bg-scene"></div>
-  <div class="bg-orb"></div>
-  <div class="bg-orb"></div>
-  <div class="bg-orb"></div>
-  <div class="particles" id="particles"></div>
-
+<body class="light-mode">
   <nav class="navbar">
-    <a href="index.html" class="logo-wrap">
-      <img src="images/kha.jpg" alt="logo">
-      <div class="logo-name">VISA<br>GUIDE AF</div>
-    </a>
-    <button class="menu-btn" id="menuBtn">☰</button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html"><img src="images/home.png"> <span data-key="home">خانه</span></a></li>
-      <li><a href="services.html"><img src="images/customer.png"> <span data-key="services">خدمات</span></a></li>
-      <li><a href="agents.html"><img src="images/map.png"> <span data-key="agents">نماینده گی</span></a></li>
-      <li><a href="contact.html"><img src="images/call.png"> <span data-key="contact">تماس</span></a></li>
-      <li><a href="faq.html" class="active"><img src="images/f&a.png"> <span data-key="faq">سوالات</span></a></li>
-      <li><a href="news/day-news/day.html"><img src="images/event.png"> <span data-key="news">اخبار</span></a></li>
-      <li><a href="document.html"><img src="images/event.png"> <span data-key="documents">مستندات</span></a></li>
-    </ul>
-    <div class="nav-actions">
-      <div class="lang-dropdown" id="langDropdown">
-        <div class="lang-trigger" id="langTrigger">
-          <i class="fas fa-globe-americas"></i>
-          <span id="currentLangLabel">فارسی</span>
-          <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i>
-        </div>
-        <div class="lang-menu">
-          <div class="lang-option" data-lang="fa"><span>🇦🇫</span> فارسی</div>
-          <div class="lang-option" data-lang="en"><span>🇬🇧</span> English</div>
-          <div class="lang-option" data-lang="ps"><span>🇦🇫</span> پښتو</div>
-        </div>
+    <div class="nav-inner">
+      <a href="index.html" class="logo-wrap">
+        <img src="images/kha.jpg" alt="logo">
+        <div class="logo-name">VISA GUIDE AF<small>رهنمای ویزا</small></div>
+      </a>
+
+      <div class="nav-wrap">
+        <span class="nav-pill" id="navPill"></span>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html"><span class="nav-icon"><img src="images/home.png"></span> <span class="nav-label" data-key="home">خانه</span></a></li>
+          <li><a href="services.html"><span class="nav-icon"><img src="images/customer.png"></span> <span class="nav-label" data-key="services">خدمات</span></a></li>
+          <li><a href="agents.html"><span class="nav-icon"><img src="images/map.png"></span> <span class="nav-label" data-key="agents">نماینده گی</span></a></li>
+          <li><a href="contact.html"><span class="nav-icon"><img src="images/call.png"></span> <span class="nav-label" data-key="contact">تماس</span></a></li>
+          <li><a href="faq.html" class="active"><span class="nav-icon"><img src="images/f&a.png"></span> <span class="nav-label" data-key="faq">سوالات</span></a></li>
+          <li><a href="news/day-news/day.html"><span class="nav-icon"><img src="images/event.png"></span> <span class="nav-label" data-key="news">اخبار</span></a></li>
+          <li><a href="document.html"><span class="nav-icon"><img src="images/event.png"></span> <span class="nav-label" data-key="documents">مستندات</span></a></li>
+        </ul>
       </div>
-      <button class="theme-btn" id="themeBtn"><i class="fas fa-moon"></i></button>
+
+      <div class="nav-actions">
+        <div class="lang-globe" id="langGlobe">
+          <button class="globe-trigger" id="globeTrigger">
+            <i class="fas fa-globe"></i>
+            <span id="currentLangLabel">فارسی</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="lang-dropdown">
+            <div class="lang-option active" data-lang="fa">
+              <img src="https://flagcdn.com/w40/af.png" class="flag" alt="AF">
+              <span>فارسی</span>
+              <i class="fas fa-check check"></i>
+            </div>
+            <div class="lang-option" data-lang="en">
+              <img src="https://flagcdn.com/w40/gb.png" class="flag" alt="EN">
+              <span>English</span>
+              <i class="fas fa-check check"></i>
+            </div>
+            <div class="lang-option" data-lang="ps">
+              <img src="https://flagcdn.com/w40/af.png" class="flag" alt="PS">
+              <span>پښتو</span>
+              <i class="fas fa-check check"></i>
+            </div>
+          </div>
+        </div>
+        <button class="icon-btn" id="themeBtn" aria-label="theme"><i class="fas fa-moon"></i></button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="menu">
+          <span class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
     </div>
   </nav>
 
-  <div class="hero">
-    <div class="hero-inner">
-      <div class="badge"><i class="fas fa-question-circle"></i> <span data-key="faqTag">سوالات متداول</span></div>
-      <h1 data-key="faqTitle">پرسش‌های پرتکرار</h1>
-      <p data-key="faqDesc">پاسخ سوالات مهاجرتی شما — SIV، اسپانسرشیپ، USRAP</p>
-    </div>
-  </div>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
 
-  <div class="faq-container">
-    <div class="faq-tabs">
-      <button class="faq-tab active" data-cat="siv"><span data-key="tabSiv">🇺🇸 SIV</span></button>
-      <button class="faq-tab" data-cat="sponsor"><span data-key="tabSponsor">💚 اسپانسرشیپ</span></button>
-      <button class="faq-tab" data-cat="usrap"><span data-key="tabUsrap">🔵 USRAP</span></button>
+  <main>
+    <section class="hero">
+      <div class="badge"><i class="fas fa-question-circle"></i> <span data-key="faqTag">سوالات متداول</span></div>
+      <h1 class="hero-title" data-key="faqTitle">پرسش‌های پرتکرار</h1>
+      <p class="hero-desc" data-key="faqDesc">پاسخ سوالات مهاجرتی شما — SIV، اسپانسرشیپ، USRAP</p>
+    </section>
+
+    <div class="faq-container">
+      <div class="faq-tabs-wrap">
+        <div class="faq-tabs" id="faqTabs">
+          <span class="faq-tab-pill" id="faqPill"></span>
+          <button class="faq-tab active" data-cat="siv">
+            <i class="fas fa-flag-usa"></i> <span data-key="tabSiv">SIV</span>
+          </button>
+          <button class="faq-tab" data-cat="sponsor">
+            <i class="fas fa-hand-holding-heart"></i> <span data-key="tabSponsor">Sponsership</span>
+          </button>
+          <button class="faq-tab" data-cat="usrap">
+            <i class="fas fa-globe"></i> <span data-key="tabUsrap">USRAP</span>
+          </button>
+        </div>
+      </div>
+      <div id="faqList"></div>
     </div>
-    <div id="faqList"></div>
-  </div>
+  </main>
 
   <footer class="footer">
     <div class="footer-inner">
-      <div class="footer-col">
-        <h4 data-key="footTitle1">خدمات مهاجرت</h4>
-        <p><i class="fas fa-check-circle" style="color:var(--success)"></i> <span data-key="footDesc1">معتبرترین خدمات
-            در افغانستان</span></p>
-        <p><i class="fas fa-globe" style="color:#38bdf8"></i> <span data-key="footDesc2">خدمات مهاجرتی جهانی</span></p>
+      <div class="footer-group">
+        <div class="footer-group-header"><i class="fas fa-plane-departure"></i> <span data-key="footTitle1">خدمات مهاجرت</span></div>
+        <div class="footer-item"><i class="fas fa-check-circle"></i> <span data-key="footDesc1">معتبرترین خدمات در افغانستان</span></div>
+        <div class="footer-item"><i class="fas fa-globe"></i> <span data-key="footDesc2">خدمات مهاجرتی جهانی</span></div>
       </div>
-      <div class="footer-col">
-        <h4 data-key="footTitle2">تماس با ما</h4>
-        <p><i class="fas fa-map-marker-alt" style="color:#f59e0b"></i> <span data-key="footAddr">ایبک، سمنگان،
-            افغانستان</span></p>
-        <p><i class="fas fa-phone-alt" style="color:#10b981"></i> 0792665622</p>
-        <p><i class="fas fa-envelope" style="color:#ef4444"></i> visa.guide.af.123@gmail.com</p>
+
+      <div class="footer-group">
+        <div class="footer-group-header"><i class="fas fa-address-book"></i> <span data-key="footTitle2">تماس با ما</span></div>
+        <div class="footer-item"><i class="fas fa-location-dot"></i> <span data-key="footAddr">ایبک، سمنگان، افغانستان</span></div>
+        <a href="tel:0792665622" class="footer-item link"><i class="fas fa-phone"></i> 0792665622</a>
+        <a href="mailto:visa.guide.af.123@gmail.com" class="footer-item link"><i class="fas fa-envelope"></i> visa.guide.af.123@gmail.com</a>
       </div>
-      <div class="footer-col">
-        <h4 data-key="footTitle3">شبکه‌های اجتماعی</h4>
-        <a href="https://whatsapp.com/channel/0029Vae7U29AzNbpZIv5T81R" target="_blank"><i class="fab fa-whatsapp"
-            style="color:#25d366"></i> WhatsApp</a>
-        <a href="https://t.me/visaguidee" target="_blank"><i class="fab fa-telegram" style="color:#29b6f6"></i>
-          Telegram</a>
-        <a href="https://www.facebook.com/profile.php?id=61589943461514" target="_blank"><i class="fab fa-facebook-f"
-            style="color:#1877f2"></i> Facebook</a>
-        <a href="https://www.instagram.com/sarfraz_refugee_service" target="_blank"><i class="fab fa-instagram"
-            style="color:#e1306c"></i> Instagram</a>
+
+      <div class="footer-group">
+        <div class="footer-group-header"><i class="fas fa-share-nodes"></i> <span data-key="footTitle3">شبکه‌های اجتماعی</span></div>
+        <a href="https://whatsapp.com/channel/0029Vae7U29AzNbpZIv5T81R" target="_blank" class="footer-item link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        <a href="https://t.me/visaguidee" target="_blank" class="footer-item link"><i class="fab fa-telegram"></i> Telegram</a>
+        <a href="https://www.facebook.com/profile.php?id=61589943461514" target="_blank" class="footer-item link"><i class="fab fa-facebook-f"></i> Facebook</a>
+        <a href="https://www.instagram.com/sarfraz_refugee_service" target="_blank" class="footer-item link"><i class="fab fa-instagram"></i> Instagram</a>
       </div>
     </div>
-    <div class="footer-bottom"><span data-key="copy">© 2026 VISA GUIDE AF — همه حقوق محفوظ است</span></div>
+
+    <div class="footer-bottom">
+      <span data-key="copy">© 2026 VISA GUIDE AF — همه حقوق محفوظ است</span>
+    </div>
   </footer>
 
   <script>
     const T = {
       fa: {
-        home: "خانه",
-        services: "خدمات",
-        ai: "هوش مصنوعی",
-        contact: "تماس",
-        faq: "سوالات",
-        news: "اخبار",
-        documents: "مستندات",
-        agents: "نماینده گی",
+        home: "خانه", services: "خدمات", ai: "هوش مصنوعی", contact: "تماس", faq: "سوالات", news: "اخبار",
+        documents: "مستندات", agents: "نماینده گی",
         faqTitle: "پرسش‌های پرتکرار",
         faqDesc: "پاسخ سوالات مهاجرتی شما — SIV، اسپانسرشیپ، USRAP",
         faqTag: "سوالات متداول",
-        tabSiv: "SIV",
-        tabSponsor: "Sponsership",
-        tabUsrap: "USRAP",
-        footTitle1: "خدمات مهاجرت",
-        footDesc1: "معتبرترین خدمات در افغانستان",
-        footDesc2: "خدمات مهاجرتی جهانی",
-        footTitle2: "تماس با ما",
-        footAddr: "ایبک، سمنگان، افغانستان",
-        footTitle3: "شبکه‌های اجتماعی",
+        tabSiv: "SIV", tabSponsor: "Sponsership", tabUsrap: "USRAP",
+        footTitle1: "خدمات مهاجرت", footDesc1: "معتبرترین خدمات در افغانستان",
+        footDesc2: "خدمات مهاجرتی جهانی", footTitle2: "تماس با ما",
+        footAddr: "ایبک، سمنگان، افغانستان", footTitle3: "شبکه‌های اجتماعی",
         copy: "© 2026 VISA GUIDE AF — همه حقوق محفوظ است"
       },
       en: {
-        home: "Home",
-        services: "Services",
-        ai: "AI Assistant",
-        contact: "Contact",
-        faq: "FAQ",
-        news: "News",
-        documents: "Documents",
-        agents: "Agents",
+        home: "Home", services: "Services", ai: "AI Assistant", contact: "Contact", faq: "FAQ", news: "News",
+        documents: "Documents", agents: "Agents",
         faqTitle: "Frequently Asked Questions",
         faqDesc: "Answers to your immigration questions — SIV, Sponsorship, USRAP",
         faqTag: "FAQ",
-        tabSiv: "SIV",
-        tabSponsor: "Sponsorship",
-        tabUsrap: "USRAP",
-        footTitle1: "Immigration Services",
-        footDesc1: "Most reliable services in Afghanistan",
-        footDesc2: "Global immigration services",
-        footTitle2: "Contact Us",
-        footAddr: "Aibak, Samangan, Afghanistan",
-        footTitle3: "Social Networks",
+        tabSiv: "SIV", tabSponsor: "Sponsorship", tabUsrap: "USRAP",
+        footTitle1: "Immigration Services", footDesc1: "Most reliable services in Afghanistan",
+        footDesc2: "Global immigration services", footTitle2: "Contact Us",
+        footAddr: "Aibak, Samangan, Afghanistan", footTitle3: "Social Networks",
         copy: "© 2026 VISA GUIDE AF — All rights reserved"
       },
       ps: {
-        home: "کور",
-        services: "خدمات",
-        ai: "AI",
-        contact: "اړیکه",
-        faq: "پوښتنې",
-        news: "خبرونه",
-        documents: "اسناد",
-        agents: "استازي",
+        home: "کور", services: "خدمات", ai: "AI", contact: "اړیکه", faq: "پوښتنې", news: "خبرونه",
+        documents: "اسناد", agents: "استازي",
         faqTitle: "پوښتنې او ځوابونه",
         faqDesc: "ستاسو د مهاجرت پوښتنو ته ځوابونه — SIV، سپانسرشيپ، USRAP",
         faqTag: "پوښتنې",
-        tabSiv: "SIV",
-        tabSponsor: "Sponsership",
-        tabUsrap: "USRAP",
-        footTitle1: "د کډوالۍ خدمات",
-        footDesc1: "افغانستان کې ترټولو معتبر خدمات",
-        footDesc2: "نړیوال د کډوالۍ خدمات",
-        footTitle2: "اړیکه",
-        footAddr: "ایبک, سمنګان، افغانستان",
-        footTitle3: "ټولنیزې شبکې",
+        tabSiv: "SIV", tabSponsor: "Sponsership", tabUsrap: "USRAP",
+        footTitle1: "د کډوالۍ خدمات", footDesc1: "افغانستان کې ترټولو معتبر خدمات",
+        footDesc2: "نړیوال د کډوالۍ خدمات", footTitle2: "اړیکه",
+        footAddr: "ایبک, سمنګان، افغانستان", footTitle3: "ټولنیزې شبکې",
         copy: "© 2026 VISA GUIDE AF — ټول حقونه خوندي"
       }
     };
@@ -878,24 +917,66 @@
     let currentLang = 'fa';
     let currentCat = 'siv';
 
+    /* ========== Nav pill ========== */
+    function updateNavPill() {
+      const navLinks = document.getElementById('navLinks');
+      const navPill = document.getElementById('navPill');
+      const navWrap = document.querySelector('.nav-wrap');
+      if (!navLinks || !navPill || !navWrap) return;
+      const active = navLinks.querySelector('a.active');
+      if (!active) { navPill.style.opacity = '0'; return; }
+      const wrapRect = navWrap.getBoundingClientRect();
+      const activeRect = active.getBoundingClientRect();
+      if (activeRect.width === 0) { navPill.style.opacity = '0'; return; }
+      navPill.style.opacity = '1';
+      navPill.style.left = (activeRect.left - wrapRect.left) + 'px';
+      navPill.style.width = activeRect.width + 'px';
+    }
+
+    /* ========== FAQ Tab Pill ========== */
+    function updateFaqPill() {
+      const tabs = document.getElementById('faqTabs');
+      const pill = document.getElementById('faqPill');
+      if (!tabs || !pill) return;
+      const active = tabs.querySelector('.faq-tab.active');
+      if (!active) { pill.style.opacity = '0'; return; }
+      const wrapRect = tabs.getBoundingClientRect();
+      const activeRect = active.getBoundingClientRect();
+      pill.style.opacity = '1';
+      pill.style.left = (activeRect.left - wrapRect.left) + 'px';
+      pill.style.width = activeRect.width + 'px';
+    }
+
+    /* ========== Render FAQs ========== */
     function renderFaqs() {
       const list = document.getElementById('faqList');
       const data = faqs[currentCat][currentLang];
       if (!data) return;
       list.innerHTML = data.map((f, i) => `
-                <div class="faq-item" id="fi${i}">
-                    <div class="faq-q" onclick="toggleItem(${i})">
-                        <span>${f.q}</span>
-                        <i class="fas fa-plus"></i>
-                    </div>
-                    <div class="faq-a"><p>${f.a}</p></div>
-                </div>
-            `).join('');
+        <div class="faq-item" id="fi${i}">
+          <div class="faq-q" onclick="toggleItem(${i})">
+            <span>${f.q}</span>
+            <span class="chevron"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              <p>${f.a}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
     }
 
     function toggleItem(i) {
       const el = document.getElementById('fi' + i);
       if (el) el.classList.toggle('open');
+    }
+
+    /* ========== Language ========== */
+    function updateLangCheck(lang) {
+      document.querySelectorAll('.lang-option').forEach(opt => {
+        opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
+      });
     }
 
     function applyLanguage(lang) {
@@ -904,15 +985,11 @@
         const key = el.getAttribute('data-key');
         if (T[lang][key]) el.innerHTML = T[lang][key];
       });
-      document.querySelectorAll('.faq-tab').forEach(tab => {
-        const cat = tab.getAttribute('data-cat');
-        if (cat === 'siv') tab.innerHTML = T[lang].tabSiv;
-        else if (cat === 'sponsor') tab.innerHTML = T[lang].tabSponsor;
-        else if (cat === 'usrap') tab.innerHTML = T[lang].tabUsrap;
-      });
-      const labelMap = { fa: "فارسی", en: "English", ps: "پښتو" };
-      document.getElementById('currentLangLabel').innerText = labelMap[lang];
+      document.getElementById('currentLangLabel').innerText =
+        ({ fa: "فارسی", en: "English", ps: "پښتو" })[lang];
+      updateLangCheck(lang);
       renderFaqs();
+      setTimeout(() => { updateNavPill(); updateFaqPill(); }, 30);
     }
 
     function changeCategory(cat) {
@@ -920,56 +997,53 @@
       renderFaqs();
     }
 
-    const pc = document.getElementById('particles');
-    for (let i = 0; i < 40; i++) {
-      const p = document.createElement('div');
-      p.className = 'p';
-      const s = Math.random() * 8 + 3;
-      p.style.cssText =
-        `width:${s}px;height:${s}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${Math.random() * 12}s;animation-duration:${12 + Math.random() * 10}s`;
-      pc.appendChild(p);
-    }
-
+    /* ========== Theme ========== */
     const themeBtn = document.getElementById('themeBtn');
-    const savedTheme = localStorage.getItem('srs-theme') || 'dark';
+    const savedTheme = localStorage.getItem('srs-theme') || 'light';
     document.body.className = savedTheme + '-mode';
-    themeBtn.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+    themeBtn.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
     themeBtn.addEventListener('click', () => {
       const isDark = document.body.classList.contains('dark-mode');
       document.body.className = isDark ? 'light-mode' : 'dark-mode';
-      themeBtn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      themeBtn.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
       localStorage.setItem('srs-theme', isDark ? 'light' : 'dark');
     });
 
-    const dropdown = document.getElementById('langDropdown');
-    const trigger = document.getElementById('langTrigger');
+    /* ========== Language dropdown ========== */
+    const globe = document.getElementById('langGlobe');
+    const trigger = document.getElementById('globeTrigger');
     trigger.addEventListener('click', (e) => {
       e.stopPropagation();
-      dropdown.classList.toggle('open');
+      globe.classList.toggle('open');
     });
-    document.addEventListener('click', (e) => { if (!dropdown.contains(e.target)) dropdown.classList.remove('open'); });
+    document.addEventListener('click', (e) => { if (!globe.contains(e.target)) globe.classList.remove('open'); });
     document.querySelectorAll('.lang-option').forEach(opt => {
-      opt.addEventListener('click', (e) => {
+      opt.addEventListener('click', () => {
         const newLang = opt.getAttribute('data-lang');
         if (newLang) applyLanguage(newLang);
-        dropdown.classList.remove('open');
+        globe.classList.remove('open');
       });
     });
 
+    /* ========== Category tabs ========== */
     document.querySelectorAll('.faq-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         document.querySelectorAll('.faq-tab').forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
         changeCategory(tab.getAttribute('data-cat'));
+        updateFaqPill();
       });
     });
 
+    /* ========== Mobile menu ========== */
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
+    const mobileOverlay = document.getElementById('mobileOverlay');
 
     function closeMenu() {
       navLinks.classList.remove('open');
-      if (menuBtn) menuBtn.innerHTML = '☰';
+      mobileOverlay.classList.remove('show');
+      menuBtn.classList.remove('active');
     }
     menuBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -977,17 +1051,21 @@
       if (isOpen) closeMenu();
       else {
         navLinks.classList.add('open');
-        menuBtn.innerHTML = '✕';
+        mobileOverlay.classList.add('show');
+        menuBtn.classList.add('active');
       }
     });
-    document.addEventListener('click', (e) => {
-      if (!navLinks.contains(e.target) && !menuBtn.contains(e.target) && navLinks.classList.contains('open'))
-        closeMenu();
-    });
+    mobileOverlay.addEventListener('click', closeMenu);
     navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+    /* ========== Init ========== */
+    window.addEventListener('load', () => { updateNavPill(); updateFaqPill(); });
+    window.addEventListener('resize', () => { updateNavPill(); updateFaqPill(); });
+    window.addEventListener('orientationchange', () => setTimeout(() => { updateNavPill(); updateFaqPill(); }, 100));
 
     applyLanguage('fa');
     window.toggleItem = toggleItem;
+    setTimeout(() => { updateNavPill(); updateFaqPill(); }, 50);
   </script>
 </body>
 
