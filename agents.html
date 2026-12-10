@@ -462,6 +462,73 @@
             display: block;
         }
 
+        /* ===== ONLINE SERVICES PANEL ===== */
+        .online-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 24px;
+            text-align: center;
+            gap: 18px;
+        }
+
+        .online-panel .globe-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spinGlobe 12s linear infinite;
+        }
+
+        .online-panel .globe-icon i {
+            font-size: 2.8rem;
+            color: #8b5cf6;
+        }
+
+        @keyframes spinGlobe {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .online-panel h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .online-panel p {
+            color: var(--muted-dark);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            max-width: 420px;
+        }
+
+        .country-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .country-tags span {
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(139, 92, 246, 0.12);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #c084fc;
+        }
+
         /* ===== FOOTER ===== */
         .footer-3d {
             background: rgba(0, 0, 0, 0.35);
@@ -619,6 +686,15 @@
             .map-container iframe {
                 min-height: 220px;
             }
+
+            .online-panel .globe-icon {
+                width: 70px;
+                height: 70px;
+            }
+
+            .online-panel .globe-icon i {
+                font-size: 2.2rem;
+            }
         }
 
         @supports (padding-bottom: env(safe-area-inset-bottom)) {
@@ -676,11 +752,11 @@
     <!-- ===== CONTENT ===== -->
     <div class="contact-container">
         <div class="contact-header">
-            <h1>نماینده گی ها</h1>
+            <h1 data-key="agentsTitle">نماینده گی ها</h1>
             <p data-key="contactDesc">ما در کنار شما هستیم. از طریق اطلاعات زیر با ما در ارتباط باشید.</p>
         </div>
 
-        <!-- ===== AGENT 1: AIBAK ===== -->
+        <!-- ===== AGENT 1: AIBAK (SAMANGAN) ===== -->
         <div class="agent-section glass-3d">
             <h2><i class="fas fa-map-pin"></i> <span data-key="aibakTitle">نماینده گی ایبک</span></h2>
             <div class="agent-grid">
@@ -723,26 +799,30 @@
             </div>
         </div>
 
-        <!-- ===== AGENT 2: KABUL ===== -->
+        <!-- ===== ONLINE SERVICES (replaced Kabul) ===== -->
         <div class="agent-section glass-3d">
-            <h2><i class="fas fa-map-pin"></i> <span data-key="kabulTitle">نماینده گی کابل</span></h2>
+            <h2><i class="fas fa-globe"></i> <span data-key="onlineTitle">خدمات آنلاین</span></h2>
             <div class="agent-grid">
                 <div class="agent-info">
                     <div class="contact-card glass-3d">
                         <div class="icon-circle"><i class="fas fa-map-marker-alt"></i></div>
                         <div class="info-content">
-                            <h3 data-key="addressTitle">آدرس</h3>
-                            <p data-key="kabulAddress">کابل، پل سرخ، روبروی شفاخانه کلثوم</p>
+                            <h3 data-key="coverageTitle">پوشش خدمات</h3>
+                            <p data-key="coverageText">همه ولایات افغانستان و خارج از افغانستان: ترکیه، پاکستان، تاجیکستان، ایران، مالزی و همه کشورهای جهان</p>
                         </div>
                     </div>
                     <div class="contact-card glass-3d">
                         <div class="icon-circle"><i class="fas fa-phone-alt"></i></div>
                         <div class="info-content">
                             <h3 data-key="phoneTitle">تلفن</h3>
-                            <p>
-                                <a href="tel:+93766669709">0766669709</a><br>
-                                <a href="tel:+93728111011">0728111011</a>
-                            </p>
+                            <p><a href="tel:+93792665622">0792665622</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-card glass-3d">
+                        <div class="icon-circle"><i class="fas fa-envelope"></i></div>
+                        <div class="info-content">
+                            <h3 data-key="emailTitle">ایمیل</h3>
+                            <p><a href="mailto:visa.guide.af.123@gmail.com">visa.guide.af.123@gmail.com</a></p>
                         </div>
                     </div>
                     <div class="contact-card glass-3d">
@@ -753,11 +833,19 @@
                         </div>
                     </div>
                 </div>
-                <div class="map-container">
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3152.5!2d69.1713!3d34.5253!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sPul-e-Sorkh%2C%20Kabul%2C%20Afghanistan!5e0!3m2!1sen!2sus!4v1700000000000"
-                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>
+                <div class="map-container online-panel">
+                    <div class="globe-icon"><i class="fas fa-globe-americas"></i></div>
+                    <h3 data-key="onlineServiceHeading">خدمات آنلاین در سراسر جهان</h3>
+                    <p data-key="onlineServiceDesc">ما از هر نقطه‌ای در افغانستان و جهان در کنار شما هستیم. خدمات مشاوره ویزا و مهاجرت به صورت آنلاین ارائه می‌شود.</p>
+                    <div class="country-tags">
+                        <span>🇦🇫 افغانستان</span>
+                        <span>🇹🇷 ترکیه</span>
+                        <span>🇵🇰 پاکستان</span>
+                        <span>🇹🇯 تاجیکستان</span>
+                        <span>🇮🇷 ایران</span>
+                        <span>🇲🇾 مالزی</span>
+                        <span>🌍 همه جهان</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -776,7 +864,6 @@
                 <h4 data-key="footTitle2">تماس با ما</h4>
                 <p><i class="fas fa-map-marker-alt"></i> <span data-key="footAddr">ایبک، سمنگان، افغانستان</span></p>
                 <p><i class="fas fa-phone-alt"></i> 0792665622</p>
-                <p><i class="fas fa-phone-alt"></i> 0766669709 / 0728111011</p>
                 <p><i class="fas fa-envelope"></i> visa.guide.af.123@gmail.com</p>
             </div>
             <div class="footer-col">
@@ -804,15 +891,19 @@
                 news: "اخبار",
                 documents: "مستندات",
                 agents: "نماینده گی",
+                agentsTitle: "نماینده گی ها",
                 contactDesc: "ما در کنار شما هستیم. از طریق اطلاعات زیر با ما در ارتباط باشید.",
                 aibakTitle: "نماینده گی ایبک",
-                kabulTitle: "نماینده گی کابل",
+                onlineTitle: "خدمات آنلاین",
+                coverageTitle: "پوشش خدمات",
+                coverageText: "همه ولایات افغانستان و خارج از افغانستان: ترکیه، پاکستان، تاجیکستان، ایران، مالزی و همه کشورهای جهان",
+                onlineServiceHeading: "خدمات آنلاین در سراسر جهان",
+                onlineServiceDesc: "ما از هر نقطه‌ای در افغانستان و جهان در کنار شما هستیم. خدمات مشاوره ویزا و مهاجرت به صورت آنلاین ارائه می‌شود.",
                 addressTitle: "آدرس",
                 phoneTitle: "تلفن",
                 emailTitle: "ایمیل",
                 hoursTitle: "ساعت کاری",
                 hoursText: "شنبه تا پنجشنبه - ۸:۰۰ تا ۱۷:۰۰",
-                kabulAddress: "کابل، پل سرخ، روبروی شفاخانه کلثوم",
                 footTitle1: "خدمات مهاجرت",
                 footDesc1: "معتبرترین خدمات در افغانستان",
                 footDesc2: "خدمات مهاجرتی جهانی",
@@ -830,15 +921,19 @@
                 news: "News",
                 documents: "Documents",
                 agents: "Agents",
+                agentsTitle: "Agencies",
                 contactDesc: "We are here for you. Reach out to us through the information below.",
                 aibakTitle: "Aibak Agency",
-                kabulTitle: "Kabul Agency",
+                onlineTitle: "Online Services",
+                coverageTitle: "Service Coverage",
+                coverageText: "All provinces of Afghanistan and abroad: Turkey, Pakistan, Tajikistan, Iran, Malaysia, and all countries worldwide",
+                onlineServiceHeading: "Online Services Worldwide",
+                onlineServiceDesc: "We are with you from anywhere in Afghanistan and the world. Visa and immigration consultation services are provided online.",
                 addressTitle: "Address",
                 phoneTitle: "Phone",
                 emailTitle: "Email",
                 hoursTitle: "Working Hours",
                 hoursText: "Saturday to Thursday - 8:00 AM to 5:00 PM",
-                kabulAddress: "Kabul, Pul-e-Sorkh, opposite Kalthom Hospital",
                 footTitle1: "Immigration Services",
                 footDesc1: "Most reliable services in Afghanistan",
                 footDesc2: "Global immigration services",
@@ -856,15 +951,19 @@
                 news: "خبرونه",
                 documents: "اسناد",
                 agents: "استازي",
+                agentsTitle: "استازیتوبونه",
                 contactDesc: "موږ ستاسو سره یو. لاندې معلوماتو له لارې له موږ سره اړیکه ونیسئ.",
                 aibakTitle: "د ایبک استازیتوب",
-                kabulTitle: "د کابل استازیتوب",
+                onlineTitle: "آنلاین خدمات",
+                coverageTitle: "د خدماتو پوښښ",
+                coverageText: "د افغانستان ټولې ولایتونه او بهر: ترکیه، پاکستان، تاجکستان، ایران، مالیزیا او د نړۍ ټول هیوادونه",
+                onlineServiceHeading: "په ټوله نړۍ کې آنلاین خدمات",
+                onlineServiceDesc: "موږ د افغانستان او نړۍ له هر ځایه ستاسو سره یو. د ویزې او کډوالۍ مشورې خدمتونه آنلاین وړاندې کیږي.",
                 addressTitle: "آدرس",
                 phoneTitle: "تلیفون",
                 emailTitle: "بریښنالیک",
                 hoursTitle: "د کار ساعتونه",
                 hoursText: "شنبه تر پنجشنبه - ۸:۰۰ تر ۱۷:۰۰",
-                kabulAddress: "کابل، پل سرخ، د کلثوم روغتون مخې ته",
                 footTitle1: "د کډوالۍ خدمات",
                 footDesc1: "افغانستان کې ترټولو معتبر خدمات",
                 footDesc2: "نړیوال د کډوالۍ خدمات",
@@ -936,4 +1035,10 @@
             if (!navLinks.contains(e.target) && !menuBtn.contains(e.target) && navLinks.classList.contains('open'))
                 closeMenu();
         });
-        navLinks.querySelectorAll('a').forEach(link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+    </script>
+</body>
+
+</html>
