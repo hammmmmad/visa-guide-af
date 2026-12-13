@@ -381,11 +381,11 @@
         }
 
         /* ============================================
-           COUNTRY CARDS — iOS
+           COUNTRY CARDS — با پرچم منظم
            ============================================ */
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 16px;
             margin: 8px 0 56px;
         }
@@ -401,6 +401,13 @@
             transition: transform 0.25s var(--spring), box-shadow 0.25s;
             text-align: center;
             align-items: center;
+            opacity: 0;
+            transform: translateY(16px);
+            animation: cardIn 0.5s var(--spring) forwards;
+        }
+
+        @keyframes cardIn {
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .service-card:hover {
@@ -418,46 +425,54 @@
             flex: 1;
         }
 
-        .service-icon {
-            width: 76px;
-            height: 76px;
-            border-radius: 20px;
+        /* ====== کاشی پرچم منظم — همه دقیقاً ۷۲×۷۲ ====== */
+        .flag-tile {
+            width: 72px;
+            height: 72px;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 14px;
             background: var(--fill-tertiary);
+            box-shadow:
+                0 3px 10px rgba(0, 0, 0, 0.08),
+                0 0 0 0.5px var(--separator);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 14px;
-            overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
             transition: transform 0.35s var(--spring);
             position: relative;
+            flex-shrink: 0;
         }
 
-        .service-card:hover .service-icon { transform: scale(1.06) rotate(-3deg); }
+        .service-card:hover .flag-tile { transform: scale(1.06) rotate(-3deg); }
 
-        .service-icon img {
+        /* پرچم واقعی — همه با یک نسبت دقیق */
+        .flag-tile img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
         }
 
-        .service-flag {
-            position: absolute;
-            bottom: 4px;
-            right: 4px;
-            width: 22px;
-            height: 16px;
-            border-radius: 3px;
-            object-fit: cover;
-            box-shadow: 0 0 0 1.5px var(--card-bg), 0 2px 4px rgba(0, 0, 0, 0.15);
-        }
-
+        /* نام کشوری که در تصویر اصلی بود، حالا به‌صورت کوچک زیر پرچم */
         .service-card h3 {
             font-size: 17px;
             font-weight: 700;
             color: var(--label-primary);
             margin-bottom: 8px;
             letter-spacing: -0.2px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .service-card h3 .country-flag-mini {
+            width: 18px;
+            height: 12px;
+            border-radius: 2px;
+            object-fit: cover;
+            box-shadow: 0 0 0 0.5px var(--separator);
+            display: inline-block;
         }
 
         .service-card p {
@@ -486,9 +501,7 @@
             margin-top: auto;
         }
 
-        .btn-info:hover {
-            box-shadow: 0 5px 18px rgba(0, 122, 255, 0.45);
-        }
+        .btn-info:hover { box-shadow: 0 5px 18px rgba(0, 122, 255, 0.45); }
         .btn-info:active { transform: scale(0.97); }
         .btn-info i { font-size: 12px; }
 
@@ -575,10 +588,6 @@
         /* ============================================
            RESPONSIVE
            ============================================ */
-        @media (max-width: 1024px) {
-            .services-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-        }
-
         @media (max-width: 900px) {
             .nav-wrap { position: static; background: none; padding: 0; border-radius: 0; }
             .nav-pill { display: none; }
@@ -650,7 +659,7 @@
 
             .services-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 40px; }
             .service-card { padding: 20px 16px 16px; border-radius: 16px; }
-            .service-icon { width: 68px; height: 68px; border-radius: 18px; margin-bottom: 12px; }
+            .flag-tile { width: 64px; height: 64px; border-radius: 16px; margin-bottom: 12px; }
             .service-card h3 { font-size: 16px; }
             .service-card p { font-size: 13px; }
             .btn-info { font-size: 12.5px; padding: 9px 16px; }
@@ -803,23 +812,23 @@
             }
         };
 
+        /* هر کشور حالا flagCode دارد — پرچم واقعی از flagcdn بارگذاری می‌شود */
         const servicesData = [
-            { key: "هالند", icon: "visa-pic/nettherlands.png", link: "h.html", flag: "nl", descFa: "ویزای بشردوستانه هلند و اقامت ویژه بانوان | ثبت‌نام از طریق UNHCR", descEn: "Netherlands humanitarian visa and women's residence | Registration via UNHCR", descPs: "د هالنډ بشري ویزه او د ښځو ځانګړی اقامت | د UNHCR له لارې ثبت نام" },
-            { key: "استرالیا", icon: "visa-pic/australia.png", link: "a.html", flag: "au", descFa: "برنامه حمایت از پناهندگان استرالیا | بدون نیاز به اسپانسر", descEn: "Australia refugee support program | No sponsor needed", descPs: "د استرالیا د کډوالو ملاتړ پروګرام | سپانسر ته اړتیا نشته" },
-            { key: "کانادا", icon: "visa-pic/canada.png", link: "c.html", flag: "ca", descFa: "برنامه ویژه پناهندگی کانادا | شرایط جدید ۲۰۲۶", descEn: "Canada special refugee program | New 2026 conditions", descPs: "د کاناډا ځانګړی کډوال پروګرام | د ۲۰۲۶ نوي شرایط" },
-            { key: "آلمان", icon: "visa-pic/germany.png", link: "g.html", flag: "de", descFa: "برنامه پذیرش بشردوستانه آلمان | فرصت ویژه", descEn: "German humanitarian admission program | Special opportunity", descPs: "د آلمان بشري منلو پروګرام | ځانګړی فرصت" },
-            { key: "اسپانیا", icon: "visa-pic/spania.png", link: "s.html", flag: "es", descFa: "حمایت بشردوستانه اسپانیا | ویزای بشردوستانه", descEn: "Spanish humanitarian support | Humanitarian visa", descPs: "د اسپانیا بشري ملاتړ | بشري ویزه" },
-            { key: "ایتالیا", icon: "visa-pic/italia.png", link: "i.html", flag: "it", descFa: "برنامه حفاظت ایتالیا | حمایت از پناهندگان", descEn: "Italian protection program | Refugee support", descPs: "د ایټالیا د ساتنې پروګرام | د کډوالو ملاتړ" },
-            { key: "فنلاند", icon: "visa-pic/finland.png", link: "f.html", flag: "fi", descFa: "برنامه پناهندگی فنلاند | شرایط جدید", descEn: "Finnish refugee program | New conditions", descPs: "د فنلینډ د کډوالو پروګرام | نوي شرایط" },
-            { key: "سوئیس", icon: "visa-pic/swiss.png", link: "w.html", flag: "ch", descFa: "برنامه حمایت سوئیس | ویزای بشردوستانه", descEn: "Swiss support program | Humanitarian visa", descPs: "د سویس د ملاتړ پروګرام | بشري ویزه" },
-            { key: "برزیل", icon: "visa-pic/brazil.png", link: "b.html", flag: "br", descFa: "ویزای بشردوستانه برزیل | فرصت جدید", descEn: "Brazilian humanitarian visa | New opportunity", descPs: "د برازیل بشري ویزه | نوی فرصت" },
-            { key: "نیوزلند", icon: "visa-pic/newzealand.png", link: "n.html", flag: "nz", descFa: "برنامه حمایت نیوزلند | ویزای بشردوستانه", descEn: "New Zealand support program | Humanitarian visa", descPs: "د نیوزیلینډ د ملاتړ پروګرام | بشري ویزه" },
-            { key: "بریتانیا", icon: "visa-pic/uk.png", link: "uk.html", flag: "gb", descFa: "ویزای بشردوستانه بریتانیا | برنامه حمایت از زنان افغان", descEn: "UK Humanitarian Visa | Support program for Afghan women", descPs: "د بریتانیا بشري ویزه | د افغان ښځو لپاره د ملاتړ پروګرام" }
+            { key: "هالند", flagCode: "nl", link: "h.html", descFa: "ویزای بشردوستانه هلند و اقامت ویژه بانوان | ثبت‌نام از طریق UNHCR", descEn: "Netherlands humanitarian visa and women's residence | Registration via UNHCR", descPs: "د هالنډ بشري ویزه او د ښځو ځانګړی اقامت | د UNHCR له لارې ثبت نام" },
+            { key: "استرالیا", flagCode: "au", link: "a.html", descFa: "برنامه حمایت از پناهندگان استرالیا | بدون نیاز به اسپانسر", descEn: "Australia refugee support program | No sponsor needed", descPs: "د استرالیا د کډوالو ملاتړ پروګرام | سپانسر ته اړتیا نشته" },
+            { key: "کانادا", flagCode: "ca", link: "c.html", descFa: "برنامه ویژه پناهندگی کانادا | شرایط جدید ۲۰۲۶", descEn: "Canada special refugee program | New 2026 conditions", descPs: "د کاناډا ځانګړی کډوال پروګرام | د ۲۰۲۶ نوي شرایط" },
+            { key: "آلمان", flagCode: "de", link: "g.html", descFa: "برنامه پذیرش بشردوستانه آلمان | فرصت ویژه", descEn: "German humanitarian admission program | Special opportunity", descPs: "د آلمان بشري منلو پروګرام | ځانګړی فرصت" },
+            { key: "اسپانیا", flagCode: "es", link: "s.html", descFa: "حمایت بشردوستانه اسپانیا | ویزای بشردوستانه", descEn: "Spanish humanitarian support | Humanitarian visa", descPs: "د اسپانیا بشري ملاتړ | بشري ویزه" },
+            { key: "ایتالیا", flagCode: "it", link: "i.html", descFa: "برنامه حفاظت ایتالیا | حمایت از پناهندگان", descEn: "Italian protection program | Refugee support", descPs: "د ایټالیا د ساتنې پروګرام | د کډوالو ملاتړ" },
+            { key: "فنلاند", flagCode: "fi", link: "f.html", descFa: "برنامه پناهندگی فنلاند | شرایط جدید", descEn: "Finnish refugee program | New conditions", descPs: "د فنلینډ د کډوالو پروګرام | نوي شرایط" },
+            { key: "سوئیس", flagCode: "ch", link: "w.html", descFa: "برنامه حمایت سوئیس | ویزای بشردوستانه", descEn: "Swiss support program | Humanitarian visa", descPs: "د سویس د ملاتړ پروګرام | بشري ویزه" },
+            { key: "برزیل", flagCode: "br", link: "b.html", descFa: "ویزای بشردوستانه برزیل | فرصت جدید", descEn: "Brazilian humanitarian visa | New opportunity", descPs: "د برازیل بشري ویزه | نوی فرصت" },
+            { key: "نیوزلند", flagCode: "nz", link: "n.html", descFa: "برنامه حمایت نیوزلند | ویزای بشردوستانه", descEn: "New Zealand support program | Humanitarian visa", descPs: "د نیوزیلینډ د ملاتړ پروګرام | بشري ویزه" },
+            { key: "بریتانیا", flagCode: "gb", link: "uk.html", descFa: "ویزای بشردوستانه بریتانیا | برنامه حمایت از زنان افغان", descEn: "UK Humanitarian Visa | Support program for Afghan women", descPs: "د بریتانیا بشري ویزه | د افغان ښځو لپاره د ملاتړ پروګرام" }
         ];
 
         let currentLang = 'fa';
 
-        /* ========== Nav pill ========== */
         function updateNavPill() {
             const navLinks = document.getElementById('navLinks');
             const navPill = document.getElementById('navPill');
@@ -835,7 +844,6 @@
             navPill.style.width = activeRect.width + 'px';
         }
 
-        /* ========== Render country cards ========== */
         function renderServices() {
             const grid = document.getElementById('servicesGrid');
             if (!grid) return;
@@ -845,38 +853,30 @@
                 else if (currentLang === 'en') desc = service.descEn;
                 else desc = service.descPs;
 
+                const flagUrl = `https://flagcdn.com/w160/${service.flagCode}.png`;
+                const miniFlagUrl = `https://flagcdn.com/w40/${service.flagCode}.png`;
+                const delay = (index * 0.04).toFixed(2);
+
                 return `
-                    <div class="service-card" style="animation: cardIn 0.4s var(--spring) ${index * 0.03}s both">
+                    <div class="service-card" style="animation-delay: ${delay}s">
                         <a href="${service.link}" class="service-link">
-                            <div class="service-icon">
-                                <img src="${service.icon}" alt="${service.key}" onerror="this.src='https://placehold.co/80x80?text=&#127988;'">
-                                <img src="https://flagcdn.com/w40/${service.flag}.png" class="service-flag" alt="${service.key}">
+                            <div class="flag-tile">
+                                <img src="${flagUrl}" alt="${service.key} flag" loading="lazy">
                             </div>
-                            <h3>${service.key}</h3>
+                            <h3>
+                                <img src="${miniFlagUrl}" alt="" class="country-flag-mini">
+                                ${service.key}
+                            </h3>
                             <p>${desc}</p>
                         </a>
                         <a href="${service.link}" class="btn-info">
-                            <i class="fas fa-info-circle"></i> ${T[currentLang].btnInfo}
+                            <i class="fas fa-circle-info"></i> ${T[currentLang].btnInfo}
                         </a>
                     </div>
                 `;
             }).join('');
-
-            // Inject keyframes for staggered entrance
-            if (!document.getElementById('cardAnim')) {
-                const style = document.createElement('style');
-                style.id = 'cardAnim';
-                style.textContent = `
-                    @keyframes cardIn {
-                        from { opacity: 0; transform: translateY(16px) scale(0.96); }
-                        to { opacity: 1; transform: translateY(0) scale(1); }
-                    }
-                `;
-                document.head.appendChild(style);
-            }
         }
 
-        /* ========== Language ========== */
         function updateLangCheck(lang) {
             document.querySelectorAll('.lang-option').forEach(opt => {
                 opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
@@ -896,7 +896,6 @@
             setTimeout(updateNavPill, 30);
         }
 
-        /* ========== Theme ========== */
         const themeBtn = document.getElementById('themeBtn');
         const savedTheme = localStorage.getItem('srs-theme') || 'light';
         document.body.className = savedTheme + '-mode';
@@ -908,7 +907,6 @@
             localStorage.setItem('srs-theme', isDark ? 'light' : 'dark');
         });
 
-        /* ========== Language dropdown ========== */
         const globe = document.getElementById('langGlobe');
         const trigger = document.getElementById('globeTrigger');
         trigger.addEventListener('click', (e) => {
@@ -924,7 +922,6 @@
             });
         });
 
-        /* ========== Mobile menu ========== */
         const menuBtn = document.getElementById('menuBtn');
         const navLinks = document.getElementById('navLinks');
         const mobileOverlay = document.getElementById('mobileOverlay');
@@ -947,7 +944,6 @@
         mobileOverlay.addEventListener('click', closeMenu);
         navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 
-        /* ========== Init ========== */
         window.addEventListener('load', updateNavPill);
         window.addEventListener('resize', updateNavPill);
         window.addEventListener('orientationchange', () => setTimeout(updateNavPill, 100));
@@ -957,4 +953,4 @@
     </script>
 </body>
 
-                    </html>
+</html>
