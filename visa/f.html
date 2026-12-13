@@ -6,580 +6,799 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>ویزای بشردوستانه فنلاند ۲۰۲۶ | VISA GUIDE AF</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        :root {
+            --ios-blue: #007AFF;
+            --ios-blue-dark: #0A84FF;
+            --ios-green: #34C759;
+            --ios-red: #FF3B30;
+            --ios-orange: #FF9500;
+            --ios-pink: #FF2D55;
+            --ios-purple: #AF52DE;
+            --ios-indigo: #5856D6;
+
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F2F2F7;
+            --bg-tertiary: #FFFFFF;
+
+            --label-primary: #000000;
+            --label-secondary: rgba(60, 60, 67, 0.6);
+            --label-tertiary: rgba(60, 60, 67, 0.3);
+
+            --separator: rgba(60, 60, 67, 0.18);
+            --fill-tertiary: rgba(118, 118, 128, 0.12);
+            --fill-secondary: rgba(120, 120, 128, 0.16);
+
+            --nav-bg: rgba(255, 255, 255, 0.72);
+            --card-bg: #FFFFFF;
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+
+            --accent: var(--ios-blue);
+            --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+            --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Vazirmatn',
+                'Segoe UI', system-ui, sans-serif;
         }
 
-        /* ========== VARIABLES ========== */
-        :root {
-            --bg-dark: #03050b;
-            --bg-light: #eef2ff;
-            --glass-dark: rgba(8, 12, 25, 0.45);
-            --glass-light: rgba(255, 255, 255, 0.55);
-            --border-dark: rgba(255, 255, 255, 0.1);
-            --border-light: rgba(0, 0, 0, 0.08);
-            --text-dark: #f1f5f9;
-            --text-light: #0a0f1c;
-            --muted-dark: #94a3b8;
-            --muted-light: #475569;
-            --primary: linear-gradient(135deg, #8b5cf6, #3b82f6);
-            --primary-glow: rgba(139, 92, 246, 0.5);
-            --accent: linear-gradient(135deg, #f97316, #ef4444);
-            --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-            --icon-filter: brightness(0) invert(1);
+        body.dark-mode {
+            --bg-primary: #000000;
+            --bg-secondary: #1C1C1E;
+            --bg-tertiary: #2C2C2E;
+
+            --label-primary: #FFFFFF;
+            --label-secondary: rgba(235, 235, 245, 0.6);
+            --label-tertiary: rgba(235, 235, 245, 0.3);
+
+            --separator: rgba(84, 84, 88, 0.65);
+            --fill-tertiary: rgba(118, 118, 128, 0.24);
+            --fill-secondary: rgba(120, 120, 128, 0.32);
+
+            --nav-bg: rgba(0, 0, 0, 0.72);
+            --card-bg: #1C1C1E;
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
+
+            --accent: var(--ios-blue-dark);
         }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            background: var(--bg-dark);
-            color: var(--text-dark);
+            background: var(--bg-secondary);
+            color: var(--label-primary);
             font-family: var(--font);
             min-height: 100vh;
-            transition: background 0.4s, color 0.3s;
-        }
-
-        body.light-mode {
-            --bg-dark: var(--bg-light);
-            --glass-dark: var(--glass-light);
-            --border-dark: var(--border-light);
-            --text-dark: var(--text-light);
-            --muted-dark: var(--muted-light);
-            background: var(--bg-light);
-            color: var(--text-light);
-            --icon-filter: brightness(0);
-        }
-
-        /* ========== 3D BACKGROUND ========== */
-        .scene-3d {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            overflow: hidden;
-            perspective: 1200px;
-        }
-
-        .grid-3d {
-            position: absolute;
-            width: 200%;
-            height: 200%;
-            top: -50%;
-            left: -50%;
-            background-image:
-                linear-gradient(var(--border-dark) 1px, transparent 1px),
-                linear-gradient(90deg, var(--border-dark) 1px, transparent 1px);
-            background-size: 60px 60px;
-            transform: rotateX(50deg) rotateZ(30deg) translateZ(-80px);
-            animation: gridFlow 20s infinite linear;
-            opacity: 0.3;
-        }
-
-        @keyframes gridFlow {
-            0% {
-                transform: rotateX(50deg) rotateZ(30deg) translateZ(-80px) translateY(0);
-            }
-
-            100% {
-                transform: rotateX(50deg) rotateZ(30deg) translateZ(-80px) translateY(80px);
-            }
-        }
-
-        .floating-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(90px);
-            opacity: 0.5;
-            animation: floatGlow 22s infinite alternate;
-        }
-
-        .orb1 {
-            width: 450px;
-            height: 450px;
-            background: #8b5cf6;
-            top: -15%;
-            left: -10%;
-        }
-
-        .orb2 {
-            width: 550px;
-            height: 550px;
-            background: #3b82f6;
-            bottom: -20%;
-            right: -15%;
-            animation-delay: -6s;
-        }
-
-        .orb3 {
-            width: 350px;
-            height: 350px;
-            background: #f97316;
-            top: 45%;
-            left: 30%;
-            filter: blur(110px);
-            animation-delay: -12s;
-        }
-
-        @keyframes floatGlow {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-
-            100% {
-                transform: translate(70px, 50px) scale(1.2);
-            }
-        }
-
-        /* ========== GLASS CORE ========== */
-        .glass-3d {
-            background: var(--glass-dark);
-            backdrop-filter: blur(14px);
-            border: 1px solid var(--border-dark);
-            border-radius: 32px;
-            transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.3s;
-        }
-
-        .glass-3d:hover {
-            transform: translateY(-6px) rotateX(2deg) rotateY(1deg);
-            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(139, 92, 246, 0.3);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem 1rem;
-        }
-
-        /* ========== HEADER ========== */
-        .page-header {
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: column;
+            transition: background 0.3s, color 0.3s;
+            -webkit-font-smoothing: antialiased;
+            font-size: 17px;
+            line-height: 1.4;
+        }
+
+        /* ============ TOP BAR ============ */
+        .topbar {
+            position: sticky;
+            top: 12px;
+            z-index: 1000;
+            padding: 0 16px;
+            margin: 12px auto 0;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .topbar-inner {
+            display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1rem;
-            margin-bottom: 2.5rem;
-            padding: 1rem 2rem;
+            gap: 10px;
+            padding: 8px 12px 8px 16px;
+            background: var(--nav-bg);
+            backdrop-filter: saturate(180%) blur(24px);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            border: 0.5px solid var(--separator);
+            border-radius: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 32px rgba(0, 0, 0, 0.08);
         }
 
-        .logo-area {
+        .logo-wrap {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--label-primary);
+            flex-shrink: 0;
         }
 
-        .logo-img {
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
+        .logo-wrap img {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
             object-fit: cover;
-            border: 2px solid #8b5cf6;
-            box-shadow: 0 0 15px var(--primary-glow);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
         .logo-text {
-            font-weight: 600;
-            font-size: 0.9rem;
-            padding: 6px 16px;
-            border-radius: 40px;
-            background: rgba(139, 92, 246, 0.15);
-            color: #a78bfa;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--label-primary);
+            padding: 5px 12px;
+            background: rgba(0, 122, 255, 0.1);
+            border-radius: 100px;
         }
+        body.dark-mode .logo-text { background: rgba(10, 132, 255, 0.16); }
+        .logo-text i { color: var(--accent); font-size: 12px; }
+
+        .topbar-actions { display: flex; align-items: center; gap: 6px; }
 
         .btn-back {
-            background: var(--primary);
-            color: white;
-            text-decoration: none;
-            padding: 0.7rem 1.5rem;
-            border-radius: 40px;
-            font-weight: 500;
-            font-size: 0.9rem;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            transition: all 0.25s;
-            box-shadow: 0 4px 10px var(--primary-glow);
-        }
-
-        .btn-back:hover {
-            transform: translateY(-2px);
-        }
-
-        /* ========== LANGUAGE & THEME ========== */
-        .lang-globe {
-            position: relative;
-        }
-
-        .lang-trigger {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--border-dark);
-            border-radius: 40px;
+            gap: 6px;
             padding: 8px 14px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--text-dark);
-            font-size: 0.85rem;
+            background: var(--fill-tertiary);
+            color: var(--label-primary);
+            text-decoration: none;
+            border-radius: 11px;
+            font-weight: 600;
+            font-size: 12.5px;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .btn-back:hover { background: var(--fill-secondary); }
+        .btn-back:active { transform: scale(0.96); }
+        .btn-back i { font-size: 11px; }
+
+        .lang-globe { position: relative; }
+
+        .globe-trigger {
+            display: flex; align-items: center; gap: 6px;
+            padding: 7px 12px;
+            background: var(--fill-tertiary);
+            border: none;
+            border-radius: 11px;
+            font-family: var(--font);
+            font-size: 13px;
             font-weight: 500;
-            transition: 0.2s;
+            color: var(--label-primary);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s var(--spring), box-shadow 0.2s;
         }
 
-        .lang-trigger i {
-            font-size: 1rem;
-            color: #60a5fa;
-        }
+        .globe-trigger:hover { background: var(--fill-secondary); transform: translateY(-1px); }
+        .globe-trigger:active { transform: scale(0.96); }
+        .globe-trigger > i:first-child { transition: transform 0.4s var(--spring); }
+        .lang-globe.open .globe-trigger > i:first-child { transform: rotate(180deg); }
+        .globe-trigger > i.fa-chevron-down { font-size: 9px; color: var(--label-secondary); transition: transform 0.4s var(--spring); }
+        .lang-globe.open .globe-trigger > i.fa-chevron-down { transform: rotate(180deg); }
+        .lang-globe.open .globe-trigger { background: var(--fill-secondary); box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12); }
 
-        .lang-trigger:hover {
-            background: rgba(139, 92, 246, 0.2);
-            border-color: #8b5cf6;
-        }
-
-        .lang-menu {
+        .lang-dropdown {
             position: absolute;
-            top: 110%;
+            top: calc(100% + 10px);
             left: 0;
-            background: var(--glass-dark);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border-dark);
-            border-radius: 20px;
-            padding: 8px 0;
-            min-width: 130px;
-            z-index: 300;
+            min-width: 180px;
+            background: var(--nav-bg);
+            backdrop-filter: saturate(180%) blur(24px);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16), 0 0 0 0.5px var(--separator);
+            padding: 6px;
             opacity: 0;
             visibility: hidden;
-            transform: translateY(-10px);
-            transition: all 0.25s ease;
+            transform: translateY(-12px) scale(0.92);
+            transform-origin: top left;
+            transition: opacity 0.25s ease, visibility 0.25s, transform 0.35s var(--spring);
+            z-index: 300;
         }
 
-        .lang-globe.open .lang-menu {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
+        .lang-globe.open .lang-dropdown { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
 
         .lang-option {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 8px 16px;
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
             cursor: pointer;
-            transition: background 0.2s;
-            color: var(--text-dark);
-            font-size: 0.85rem;
+            color: var(--label-primary);
+            opacity: 0;
+            transform: translateX(12px) scale(0.9);
+            transition: opacity 0.25s ease, transform 0.35s var(--spring), background 0.15s;
         }
 
-        .lang-option:hover {
-            background: rgba(139, 92, 246, 0.2);
-        }
+        .lang-globe.open .lang-option { opacity: 1; transform: translateX(0) scale(1); }
+        .lang-globe.open .lang-option:nth-child(1) { transition-delay: 0.06s; }
+        .lang-globe.open .lang-option:nth-child(2) { transition-delay: 0.12s; }
+        .lang-globe.open .lang-option:nth-child(3) { transition-delay: 0.18s; }
 
-        .theme-btn {
-            background: var(--primary);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
+        .lang-option:hover { background: var(--fill-tertiary); }
+        .lang-option.active { background: rgba(0, 122, 255, 0.08); }
+        body.dark-mode .lang-option.active { background: rgba(10, 132, 255, 0.14); }
+
+        .lang-option .flag {
+            width: 22px; height: 16px;
+            object-fit: cover;
+            border-radius: 3px;
+            box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s var(--spring);
+            flex-shrink: 0;
+        }
+        .lang-option:hover .flag { transform: scale(1.25) rotate(-4deg); }
+
+        .lang-option .check {
+            margin-inline-start: auto;
+            font-size: 13px;
+            color: var(--accent);
+            opacity: 0;
+            transform: scale(0) rotate(-90deg);
+            transition: all 0.35s var(--spring);
+        }
+        .lang-option.active .check { opacity: 1; transform: scale(1) rotate(0); }
+
+        .icon-btn {
+            width: 36px; height: 36px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--fill-tertiary);
             border: none;
-            color: white;
-            box-shadow: 0 4px 12px var(--primary-glow);
-            transition: all 0.3s;
+            border-radius: 11px;
+            color: var(--label-primary);
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s, transform 0.2s var(--spring);
+        }
+        .icon-btn:hover { background: var(--fill-secondary); transform: translateY(-1px); }
+        .icon-btn:active { transform: scale(0.92); }
+
+        /* ============ MAIN ============ */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 16px;
+            flex: 1;
+            width: 100%;
         }
 
-        .theme-btn:hover {
-            transform: scale(1.05) rotate(15deg);
-        }
-
-        .nav-actions {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        /* ========== COUNTRY BANNER ========== */
+        /* ============ COUNTRY BANNER ============ */
         .country-banner {
             display: flex;
             align-items: center;
-            gap: 2rem;
+            gap: 20px;
+            padding: 24px;
+            margin: 24px 0 16px;
+            background: var(--card-bg);
+            border-radius: 22px;
+            box-shadow: var(--card-shadow);
+            border: 0.5px solid var(--separator);
             flex-wrap: wrap;
-            margin-bottom: 2rem;
-            padding: 2rem;
         }
 
         .country-flag {
-            width: 100px;
-            height: 100px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
+            width: 84px;
+            height: 84px;
+            border-radius: 22px;
+            overflow: hidden;
+            background: var(--fill-tertiary);
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.3), 0 0 0 8px rgba(139, 92, 246, 0.1);
-            transition: all 0.3s ease;
-            animation: borderPulse 2s infinite;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            flex-shrink: 0;
         }
+        .country-flag img { width: 100%; height: 100%; object-fit: cover; }
 
-        @keyframes borderPulse {
-            0% {
-                box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.3), 0 0 0 8px rgba(139, 92, 246, 0.1);
-            }
-
-            50% {
-                box-shadow: 0 0 0 8px rgba(139, 92, 246, 0.5), 0 0 0 12px #8b5cf6;
-            }
-
-            100% {
-                box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.3), 0 0 0 8px rgba(139, 92, 246, 0.1);
-            }
-        }
-
-        .country-flag img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+        .country-title { flex: 1; min-width: 200px; }
 
         .country-title h1 {
-            font-size: 1.8rem;
-            margin-bottom: 0.5rem;
+            font-size: clamp(20px, 3vw, 26px);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--label-primary);
+            margin-bottom: 6px;
+            line-height: 1.25;
         }
+        .country-title h1 i { font-size: 18px; color: var(--accent); margin-inline-end: 4px; }
+        .country-title p { font-size: 14px; color: var(--label-secondary); line-height: 1.5; font-weight: 500; }
 
-        .country-title p {
-            opacity: 0.8;
-        }
-
-        /* ========== DETAILS SECTION ========== */
+        /* ============ DETAILS ============ */
         .details-section {
-            padding: 2rem;
-            margin-bottom: 2rem;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 26px 24px;
+            margin-bottom: 16px;
+            box-shadow: var(--card-shadow);
+            border: 0.5px solid var(--separator);
         }
 
-        .details-section h2 {
-            font-size: 1.4rem;
-            margin-bottom: 1rem;
-            margin-top: 1.5rem;
-            border-right: 4px solid #8b5cf6;
-            padding-right: 1rem;
-        }
-
-        .details-section h2:first-of-type {
-            margin-top: 0;
-        }
-
-        .details-section p {
-            line-height: 1.8;
-            margin-bottom: 1rem;
-            color: var(--muted-dark);
-        }
-
-        .info-list {
-            list-style: none;
-            margin: 1.5rem 0;
-        }
-
-        .info-list li {
-            padding: 0.75rem 0;
-            border-bottom: 1px solid var(--border-dark);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .info-list li i {
-            color: #a78bfa;
-            width: 24px;
-        }
-
-        .eligible-list {
-            list-style: none;
-            margin: 1rem 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 0.75rem;
-        }
-
-        .eligible-list li {
-            padding: 0.75rem 1rem;
-            background: rgba(239, 68, 68, 0.1);
-            border-right: 3px solid #ef4444;
-            border-radius: 12px;
+        .section-h2 {
             display: flex;
             align-items: center;
             gap: 10px;
-            transition: all 0.3s;
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--label-primary);
+            margin-bottom: 14px;
+            margin-top: 26px;
+            letter-spacing: -0.3px;
+        }
+        .section-h2:first-child { margin-top: 0; }
+
+        .section-h2 .h2-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: rgba(0, 122, 255, 0.12);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
         }
 
-        .eligible-list li:hover {
-            transform: translateX(-5px);
+        /* ============ INTRO BULLETS ============ */
+        .intro-lead {
+            font-size: 15px;
+            line-height: 1.75;
+            color: var(--label-secondary);
+            margin-bottom: 14px;
+            padding: 14px 16px;
+            background: var(--fill-tertiary);
+            border-radius: 12px;
+            border-inline-start: 3px solid var(--accent);
         }
 
-        .eligible-list li i {
-            color: #ef4444;
-            width: 28px;
+        .intro-bullets {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 0;
         }
 
-        .warning-note {
-            background: rgba(245, 158, 11, 0.08);
-            border-right: 4px solid #f59e0b;
-            padding: 1rem;
-            border-radius: 1rem;
-            margin: 1rem 0;
+        .intro-bullets li {
+            position: relative;
+            padding-inline-start: 26px;
+            font-size: 14.5px;
+            line-height: 1.7;
+            color: var(--label-secondary);
+        }
+
+        .intro-bullets li::before {
+            content: '';
+            position: absolute;
+            inset-inline-start: 6px;
+            top: 11px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
+        }
+
+        /* ============ CATEGORIES GRID ============ */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 12px;
+            margin: 14px 0;
+            align-items: start;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            border: 0.5px solid var(--separator);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.25s var(--spring), box-shadow 0.25s;
+            opacity: 0;
+            transform: translateY(12px);
+            animation: catIn 0.5s var(--spring) forwards;
+        }
+
+        @keyframes catIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .category-card:nth-child(1) { animation-delay: 0.05s; }
+        .category-card:nth-child(2) { animation-delay: 0.10s; }
+        .category-card:nth-child(3) { animation-delay: 0.15s; }
+        .category-card:nth-child(4) { animation-delay: 0.20s; }
+        .category-card:nth-child(5) { animation-delay: 0.25s; }
+
+        .category-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            background: var(--cat-bg);
+            border-bottom: 0.5px solid var(--separator);
+        }
+
+        .category-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--cat-color);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px var(--cat-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .category-title {
+            flex: 1;
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--label-primary);
+            letter-spacing: -0.2px;
+            line-height: 1.3;
+        }
+
+        .category-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 26px;
+            height: 22px;
+            padding: 0 8px;
+            background: var(--cat-color);
+            color: #fff;
+            border-radius: 100px;
+            font-size: 11.5px;
+            font-weight: 800;
+            box-shadow: 0 2px 6px var(--cat-glow);
+        }
+
+        .category-items {
+            list-style: none;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .category-items li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--label-primary);
+            background: var(--fill-tertiary);
+            border-radius: 10px;
+            border: 0.5px solid transparent;
+            transition: background 0.2s, transform 0.2s var(--spring), border-color 0.2s;
+            line-height: 1.4;
+        }
+
+        .category-items li:hover {
+            background: var(--cat-bg);
+            transform: translateX(-3px);
+            border-color: var(--cat-glow);
+        }
+
+        .item-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--cat-color);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px var(--cat-glow);
+            transition: transform 0.3s var(--spring);
+        }
+
+        .category-items li:hover .item-check {
+            transform: scale(1.15) rotate(-10deg);
+        }
+
+        /* ============ RED WARNING ============ */
+        .red-warning {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: rgba(255, 59, 48, 0.08);
+            border: 0.5px solid rgba(255, 59, 48, 0.3);
+            border-inline-start: 4px solid var(--ios-red);
+            padding: 14px 16px;
+            border-radius: 14px;
+            margin: 20px 0;
+            color: var(--ios-red);
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.65;
+            animation: redPulse 2.5s infinite;
+        }
+
+        body.dark-mode .red-warning {
+            background: rgba(255, 69, 58, 0.12);
+            color: #FF6961;
+        }
+
+        @keyframes redPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); }
+            50% { box-shadow: 0 0 0 4px rgba(255, 59, 48, 0.08); }
+        }
+
+        .red-warning .rw-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: var(--ios-red);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px rgba(255, 59, 48, 0.35);
+        }
+
+        .red-warning .rw-text { flex: 1; padding-top: 2px; }
+
+        .red-warning .rw-text strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 14.5px;
+            color: var(--ios-red);
+        }
+
+        body.dark-mode .red-warning .rw-text strong { color: #FF6961; }
+
+        /* ============ DETAILS P ============ */
+        .details-section p {
+            font-size: 15px;
+            line-height: 1.75;
+            color: var(--label-secondary);
+            margin-bottom: 12px;
+        }
+        .details-section p strong { color: var(--label-primary); font-weight: 700; }
+
+        /* ============ DOCS LIST ============ */
+        .info-list {
+            list-style: none;
+            background: var(--fill-tertiary);
+            border-radius: 14px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .info-list li {
             display: flex;
             align-items: center;
             gap: 12px;
-            color: #fbbf24;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--label-primary);
+            border-bottom: 0.5px solid var(--separator);
+            line-height: 1.4;
         }
+        .info-list li:last-child { border-bottom: none; }
+        .info-list li i { width: 22px; text-align: center; color: var(--accent); font-size: 13px; flex-shrink: 0; }
 
-        body.light-mode .warning-note {
-            background: #fffbeb;
-            color: #92400e;
+        /* ============ WARNING NOTE (orange) ============ */
+        .warning-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: rgba(255, 149, 0, 0.1);
+            border: 0.5px solid rgba(255, 149, 0, 0.3);
+            border-inline-start: 3px solid var(--ios-orange);
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin: 18px 0;
+            color: var(--ios-orange);
+            font-size: 14px;
+            line-height: 1.55;
+            font-weight: 500;
         }
+        body.dark-mode .warning-note { background: rgba(255, 159, 10, 0.14); }
+        .warning-note i { flex-shrink: 0; margin-top: 2px; font-size: 16px; }
 
+        /* ============ WHATSAPP BUTTON ============ */
         .btn-whatsapp {
-            display: inline-block;
-            background: #25D366;
-            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 24px;
+            background: var(--ios-green);
+            color: #fff;
             text-decoration: none;
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            font-weight: 600;
-            margin-top: 1rem;
-            transition: all 0.25s;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 15px;
+            margin-top: 16px;
+            transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(52, 199, 89, 0.35);
         }
+        .btn-whatsapp:hover { box-shadow: 0 6px 22px rgba(52, 199, 89, 0.5); }
+        .btn-whatsapp:active { transform: scale(0.97); }
+        .btn-whatsapp i { font-size: 18px; }
 
-        .btn-whatsapp i {
-            margin-left: 10px;
-        }
-
-        .btn-whatsapp:hover {
-            background: #128C7E;
-            transform: translateY(-2px);
-        }
-
+        /* ============ FOOTER ============ */
         .footer-note {
             text-align: center;
-            margin-top: 2rem;
-            padding-top: 1.8rem;
-            border-top: 1px solid var(--border-dark);
-            color: var(--muted-dark);
-            font-size: 0.8rem;
+            margin: 24px 0 40px;
+            padding: 20px 16px;
+            font-size: 13px;
+            color: var(--label-tertiary);
+            font-weight: 500;
+            border-top: 0.5px solid var(--separator);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .footer-note i { color: #e11d48; }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 640px) {
+            .topbar { top: 8px; padding: 0 12px; margin-top: 8px; }
+            .topbar-inner { padding: 6px 8px 6px 12px; border-radius: 18px; gap: 6px; }
+            .logo-wrap img { width: 32px; height: 32px; border-radius: 9px; }
+            .logo-text { font-size: 11.5px; padding: 4px 10px; }
+            .logo-text i { font-size: 11px; }
+            .btn-back { padding: 7px 10px; font-size: 11.5px; }
+            .btn-back span { display: none; }
+            .btn-back i { font-size: 13px; }
+
+            .country-banner { padding: 20px 18px; flex-direction: column; text-align: center; }
+            .country-flag { width: 72px; height: 72px; border-radius: 18px; }
+            .country-title h1 { font-size: 19px; }
+
+            .details-section { padding: 20px 18px; border-radius: 16px; }
+            .section-h2 { font-size: 16px; }
+            .details-section p { font-size: 14px; }
+
+            .intro-lead { font-size: 14px; padding: 12px 14px; }
+            .intro-bullets li { font-size: 13.5px; }
+
+            .categories-grid { grid-template-columns: 1fr; gap: 10px; }
+            .category-items li { font-size: 13px; padding: 9px 11px; }
+            .category-icon { width: 30px; height: 30px; font-size: 13px; }
+            .category-title { font-size: 13.5px; }
+
+            .red-warning { font-size: 13.5px; padding: 12px 14px; }
+            .red-warning .rw-icon { width: 28px; height: 28px; font-size: 12px; }
+
+            .info-list li { font-size: 13px; padding: 11px 14px; }
+
+            .globe-trigger span { display: none; }
+            .globe-trigger { padding: 8px 10px; }
         }
 
-        @media (max-width: 768px) {
-            .page-header {
-                flex-direction: column;
-                text-align: center;
-            }
+        @media (max-width: 400px) {
+            .logo-text { display: none; }
+        }
 
-            .logo-area {
-                justify-content: center;
-            }
-
-            .nav-actions {
-                justify-content: center;
-            }
-
-            .country-banner {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .country-title h1 {
-                font-size: 1.3rem;
-            }
-
-            .eligible-list {
-                grid-template-columns: 1fr;
-            }
-
-            .details-section {
-                padding: 1.5rem;
-            }
+        @supports (padding-bottom: env(safe-area-inset-bottom)) {
+            body { padding-bottom: env(safe-area-inset-bottom); }
         }
     </style>
 </head>
 
-<body>
-    <div class="scene-3d">
-        <div class="grid-3d"></div>
-        <div class="floating-orb orb1"></div>
-        <div class="floating-orb orb2"></div>
-        <div class="floating-orb orb3"></div>
-    </div>
-
-    <div class="container">
-        <!-- هدر با منوی زبان و دکمه شب/روز -->
-        <div class="page-header glass-3d">
-            <div class="logo-area">
-                <img class="logo-img" src="../images/kha.jpg" alt="لوگو">
-                <span class="logo-text"><i class="fas fa-hand-holding-heart"></i> <span data-key="visaTitle">ویزای
-                        بشردوستانه</span></span>
-            </div>
-            <div class="nav-actions">
+<body class="light-mode">
+    <div class="topbar">
+        <div class="topbar-inner">
+            <a href="../index.html" class="logo-wrap">
+                <img src="../images/kha.jpg" alt="logo">
+                <span class="logo-text"><i class="fas fa-hand-holding-heart"></i> <span data-key="visaTitle">ویزای بشردوستانه</span></span>
+            </a>
+            <div class="topbar-actions">
+                <a href="visa.html" class="btn-back">
+                    <i class="fas fa-arrow-right"></i> <span data-key="backBtn">برگشت</span>
+                </a>
                 <div class="lang-globe" id="langGlobe">
-                    <div class="lang-trigger" id="langTrigger">
-                        <i class="fas fa-globe-americas"></i>
+                    <button class="globe-trigger" id="langTrigger">
+                        <i class="fas fa-globe"></i>
                         <span id="currentLangLabel">فارسی</span>
-                        <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i>
-                    </div>
-                    <div class="lang-menu">
-                        <div class="lang-option" data-lang="fa"><span>🇦🇫</span> فارسی</div>
-                        <div class="lang-option" data-lang="en"><span>🇬🇧</span> English</div>
-                        <div class="lang-option" data-lang="ps"><span>🇦🇫</span> پښتو</div>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="lang-dropdown">
+                        <div class="lang-option active" data-lang="fa">
+                            <img src="https://flagcdn.com/w40/af.png" class="flag" alt="AF">
+                            <span>فارسی</span>
+                            <i class="fas fa-check check"></i>
+                        </div>
+                        <div class="lang-option" data-lang="en">
+                            <img src="https://flagcdn.com/w40/gb.png" class="flag" alt="EN">
+                            <span>English</span>
+                            <i class="fas fa-check check"></i>
+                        </div>
+                        <div class="lang-option" data-lang="ps">
+                            <img src="https://flagcdn.com/w40/af.png" class="flag" alt="PS">
+                            <span>پښتو</span>
+                            <i class="fas fa-check check"></i>
+                        </div>
                     </div>
                 </div>
-                <button class="theme-btn" id="themeBtn"><i class="fas fa-moon"></i></button>
+                <button class="icon-btn" id="themeBtn" aria-label="theme"><i class="fas fa-moon"></i></button>
             </div>
-            <a href="visa.html" class="btn-back">
-                <i class="fas fa-arrow-right"></i> <span data-key="backBtn">برگشت به لیست کشورها</span>
-            </a>
         </div>
+    </div>
 
-        <!-- بنر کشور شیشه‌ای -->
-        <div class="country-banner glass-3d">
+    <main>
+        <div class="country-banner">
             <div class="country-flag">
-                <img src="visa-pic/finland.png" alt="پرچم فنلاند"
-                    onerror="this.src='https://placehold.co/100x100?text=FI'">
+                <img src="visa-pic/finland.png" alt="Finland" onerror="this.src='https://flagcdn.com/w160/fi.png'">
             </div>
             <div class="country-title">
-                <h1><i class="fas fa-map-marker-alt"></i> <span data-key="pageTitle">ویزای بشردوستانه فنلاند ۲۰۲۶</span>
-                </h1>
-                <p><span data-key="subtitle">برنامه‌های حمایتی و حفاظت بین‌المللی برای افغان‌ها</span></p>
+                <h1><i class="fas fa-location-dot"></i> <span data-key="pageTitle">ویزای بشردوستانه فنلاند ۲۰۲۶</span></h1>
+                <p data-key="subtitle">برنامه‌های حمایتی و حفاظت بین‌المللی برای افغان‌ها</p>
             </div>
         </div>
 
-        <!-- محتوای اصلی شیشه‌ای -->
-        <div class="details-section glass-3d">
-            <h2><i class="fas fa-star-of-life"></i> <span data-key="introTitle">معرفی برنامه</span></h2>
-            <p data-key="introText1">کشور فنلاند در چارچوب تعهدات حقوق بشری و برنامه‌های حمایتی خود، امکان بررسی
-                درخواست‌های ویزای بشردوستانه و حفاظت بین‌المللی را برای افرادی که در معرض خطر جدی قرار دارند، فراهم
-                می‌سازد.</p>
-            <p data-key="introText2">این نوع ویزا مخصوص اشخاصی است که به دلیل تهدیدات امنیتی، فعالیت‌های مدنی، همکاری با
-                نهادهای بین‌المللی، یا شرایط خاص انسانی در کشور محل اقامت خود با خطر واقعی روبه‌رو هستند.</p>
-            <p data-key="introText3">هر پرونده به‌گونه انفرادی بررسی می‌شود و ارائه اسناد معتبر، مدارک هویتی و شواهد
-                تهدید نقش اساسی دارد.</p>
-            <p data-key="introText4">تصمیم نهایی پس از ارزیابی حقوقی و امنیتی توسط اداره مهاجرت فنلاند اتخاذ می‌گردد.
-            </p>
+        <div class="details-section">
+            <!-- معرفی -->
+            <h2 class="section-h2">
+                <span class="h2-icon"><i class="fas fa-star-of-life"></i></span>
+                <span data-key="introTitle">معرفی برنامه</span>
+            </h2>
+            <p class="intro-lead" data-key="introText1">کشور فنلاند در چارچوب تعهدات حقوق بشری و برنامه‌های حمایتی خود، امکان بررسی درخواست‌های ویزای بشردوستانه و حفاظت بین‌المللی را برای افرادی که در معرض خطر جدی قرار دارند، فراهم می‌سازد.</p>
+            <ul class="intro-bullets">
+                <li data-key="introText2">این نوع ویزا مخصوص اشخاصی است که به دلیل تهدیدات امنیتی، فعالیت‌های مدنی، همکاری با نهادهای بین‌المللی، یا شرایط خاص انسانی در کشور محل اقامت خود با خطر واقعی روبه‌رو هستند.</li>
+                <li data-key="introText3">هر پرونده به‌گونه انفرادی بررسی می‌شود و ارائه اسناد معتبر، مدارک هویتی و شواهد تهدید نقش اساسی دارد.</li>
+                <li data-key="introText4">تصمیم نهایی پس از ارزیابی حقوقی و امنیتی توسط اداره مهاجرت فنلاند اتخاذ می‌گردد.</li>
+            </ul>
 
-            <h2><i class="fas fa-users"></i> <span data-key="eligibleTitle">افراد واجد شرایط</span></h2>
-            <ul class="eligible-list" id="eligibleList"></ul>
+            <!-- واجدین با دسته‌بندی -->
+            <h2 class="section-h2">
+                <span class="h2-icon" style="background: rgba(52, 199, 89, 0.14); color: var(--ios-green);"><i class="fas fa-user-check"></i></span>
+                <span data-key="eligibleTitle">واجدین</span>
+                <span style="margin-inline-start:auto;font-size:13px;font-weight:600;color:var(--label-secondary)" data-key="eligibleHint">دسته‌بندی خود را پیدا کنید</span>
+            </h2>
+            <div class="categories-grid" id="categoriesGrid"></div>
 
-            <h2><i class="fas fa-clock"></i> <span data-key="processingTitle">زمان پروسس</span></h2>
-            <p data-key="processingText">بین <strong>دو ماه</strong> کیس شما در جریان پروسیس قرار می‌گیرد و کیس شما نظر
-                به اولویت کاری وزارتخانه‌ها است در چند مدت پروسیس می‌شود. هر کس متفاوت پردازش می‌شود.</p>
+            <!-- هشدار قرمز هزینه -->
+            <div class="red-warning">
+                <div class="rw-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                <div class="rw-text">
+                    <strong data-key="redWarnTitle">توجه مهم</strong>
+                    <span data-key="redWarning">برای ثبت‌نام در این برنامه هزینه خدمات را مد نظر بگیرید و اسناد مورد نیاز را آماده کنید.</span>
+                </div>
+            </div>
 
-            <h2><i class="fas fa-file-alt"></i> <span data-key="documentsTitle">اسناد مورد نیاز</span></h2>
+            <!-- زمان پروسس -->
+            <h2 class="section-h2">
+                <span class="h2-icon"><i class="fas fa-clock"></i></span>
+                <span data-key="processingTitle">زمان پروسس</span>
+            </h2>
+            <p data-key="processingText">بین <strong>دو ماه</strong> کیس شما در جریان پروسیس قرار می‌گیرد و کیس شما نظر به اولویت کاری وزارتخانه‌ها است در چند مدت پروسیس می‌شود. هر کس متفاوت پردازش می‌شود.</p>
+
+            <!-- اسناد -->
+            <h2 class="section-h2">
+                <span class="h2-icon"><i class="fas fa-file-alt"></i></span>
+                <span data-key="documentsTitle">اسناد مورد نیاز</span>
+            </h2>
             <ul class="info-list" id="documentsList"></ul>
 
             <div class="warning-note">
-                <i class="fas fa-exclamation-triangle" style="font-size: 1.2rem;"></i>
+                <i class="fas fa-exclamation-triangle"></i>
                 <span data-key="warning">اطلاعات دقیق و به‌روز را از طریق واتساپ از ما دریافت کنید.</span>
             </div>
 
@@ -589,60 +808,141 @@
         </div>
 
         <div class="footer-note">
-            <i class="fas fa-heart" style="color: #e11d48;"></i> <span data-key="footerText">همراه شما تا امنیت و آرامش
-                | VISA GUIDE AF</span>
+            <i class="fas fa-heart"></i>
+            <span data-key="footerText">همراه شما تا امنیت و آرامش | VISA GUIDE AF</span>
         </div>
-    </div>
+    </main>
 
     <script>
-        // ========== MULTILINGUAL DATA ==========
         const T = {
             fa: {
-                visaTitle: "ویزای بشردوستانه", backBtn: "برگشت به لیست کشورها",
-                pageTitle: "ویزای بشردوستانه فنلاند ۲۰۲۶", subtitle: "برنامه‌های حمایتی و حفاظت بین‌المللی برای افغان‌ها",
+                visaTitle: "ویزای بشردوستانه",
+                backBtn: "برگشت",
+                pageTitle: "ویزای بشردوستانه فنلاند ۲۰۲۶",
+                subtitle: "برنامه‌های حمایتی و حفاظت بین‌المللی برای افغان‌ها",
                 introTitle: "معرفی برنامه",
                 introText1: "کشور فنلاند در چارچوب تعهدات حقوق بشری و برنامه‌های حمایتی خود، امکان بررسی درخواست‌های ویزای بشردوستانه و حفاظت بین‌المللی را برای افرادی که در معرض خطر جدی قرار دارند، فراهم می‌سازد.",
                 introText2: "این نوع ویزا مخصوص اشخاصی است که به دلیل تهدیدات امنیتی، فعالیت‌های مدنی، همکاری با نهادهای بین‌المللی، یا شرایط خاص انسانی در کشور محل اقامت خود با خطر واقعی روبه‌رو هستند.",
                 introText3: "هر پرونده به‌گونه انفرادی بررسی می‌شود و ارائه اسناد معتبر، مدارک هویتی و شواهد تهدید نقش اساسی دارد.",
                 introText4: "تصمیم نهایی پس از ارزیابی حقوقی و امنیتی توسط اداره مهاجرت فنلاند اتخاذ می‌گردد.",
-                eligibleTitle: "افراد واجد شرایط", processingTitle: "زمان پروسس",
+                eligibleTitle: "واجدین",
+                eligibleHint: "دسته‌بندی خود را پیدا کنید",
+                redWarnTitle: "توجه مهم",
+                redWarning: "برای ثبت‌نام در این برنامه هزینه خدمات را مد نظر بگیرید و اسناد مورد نیاز را آماده کنید.",
+                processingTitle: "زمان پروسس",
                 processingText: "بین <strong>دو ماه</strong> کیس شما در جریان پروسیس قرار می‌گیرد و کیس شما نظر به اولویت کاری وزارتخانه‌ها است در چند مدت پروسیس می‌شود. هر کس متفاوت پردازش می‌شود.",
-                documentsTitle: "اسناد مورد نیاز", warning: "اطلاعات دقیق و به‌روز را از طریق واتساپ از ما دریافت کنید.",
-                whatsappBtn: "ثبت درخواست از طریق واتساپ", footerText: "همراه شما تا امنیت و آرامش | VISA GUIDE AF"
+                documentsTitle: "اسناد مورد نیاز",
+                warning: "اطلاعات دقیق و به‌روز را از طریق واتساپ از ما دریافت کنید.",
+                whatsappBtn: "ثبت درخواست از طریق واتساپ",
+                footerText: "همراه شما تا امنیت و آرامش | VISA GUIDE AF"
             },
             en: {
-                visaTitle: "Humanitarian Visa", backBtn: "Back to Countries List",
-                pageTitle: "Finland Humanitarian Visa 2026", subtitle: "Support programs and international protection for Afghans",
+                visaTitle: "Humanitarian Visa",
+                backBtn: "Back",
+                pageTitle: "Finland Humanitarian Visa 2026",
+                subtitle: "Support programs and international protection for Afghans",
                 introTitle: "Program Introduction",
                 introText1: "Within the framework of its human rights commitments and support programs, Finland provides the possibility of reviewing humanitarian visa and international protection applications for individuals who are at serious risk.",
                 introText2: "This type of visa is specifically for persons who face real danger in their country of residence due to security threats, civil activities, cooperation with international organizations, or specific humanitarian conditions.",
                 introText3: "Each case is reviewed individually, and providing valid documents, identity papers, and evidence of threats plays a key role.",
                 introText4: "The final decision is made after legal and security assessment by the Finnish Immigration Service.",
-                eligibleTitle: "Eligible Individuals", processingTitle: "Processing Time",
+                eligibleTitle: "Eligible Applicants",
+                eligibleHint: "Find your category",
+                redWarnTitle: "Important Notice",
+                redWarning: "For registration in this program, please consider the service fees and prepare the required documents.",
+                processingTitle: "Processing Time",
                 processingText: "Your case will be processed within <strong>two months</strong>, and the processing time depends on the priorities of the ministries. Each case is processed differently.",
-                documentsTitle: "Required Documents", warning: "Get accurate and up-to-date information from us via WhatsApp.",
-                whatsappBtn: "Submit Request via WhatsApp", footerText: "With you until safety and peace | VISA GUIDE AF"
+                documentsTitle: "Required Documents",
+                warning: "Get accurate and up-to-date information from us via WhatsApp.",
+                whatsappBtn: "Submit Request via WhatsApp",
+                footerText: "With you until safety and peace | VISA GUIDE AF"
             },
             ps: {
-                visaTitle: "بشري ویزه", backBtn: "بیرته د هیوادونو لیست ته",
-                pageTitle: "د فنلینډ بشري ویزه ۲۰۲۶", subtitle: "د افغانانو لپاره ملاتړ پروګرامونه او نړیوال ساتنه",
+                visaTitle: "بشري ویزه",
+                backBtn: "بیرته",
+                pageTitle: "د فنلینډ بشري ویزه ۲۰۲۶",
+                subtitle: "د افغانانو لپاره ملاتړ پروګرامونه او نړیوال ساتنه",
                 introTitle: "د پروګرام پیژندنه",
                 introText1: "فنلینډ د خپلو بشري حقونو مکلفیتونو او ملاتړ پروګرامونو په چوکاټ کې، د هغو کسانو لپاره د بشري ویزې او نړیوالې ساتنې غوښتنلیکونو د بیاکتنې امکان برابروي چې له جدي خطر سره مخ دي.",
                 introText2: "دا ډول ویزه په ځانګړي ډول د هغو کسانو لپاره ده چې د امنیتي ګواښونو، مدني فعالیتونو، د نړیوالو سازمانونو سره د همکارۍ، یا ځانګړو بشري شرایطو له امله په خپل استوګن هیواد کې له حقیقي خطر سره مخ دي.",
                 introText3: "هر قضیه په انفرادي توګه بیاکتل کیږي، او د معتبرو اسنادو، هویت اسنادو، او ګواښونو شواهدو وړاندې کول کلیدي رول لري.",
                 introText4: "وروستۍ پریکړه د فنلینډ د کډوالۍ خدماتو لخوا له قانوني او امنیتي ارزونې وروسته کیږي.",
-                eligibleTitle: "واجد شرایط کسان", processingTitle: "د پروسس وخت",
+                eligibleTitle: "واجدین",
+                eligibleHint: "خپله کټګوري ومومئ",
+                redWarnTitle: "مهم یادونه",
+                redWarning: "د دې پروګرام لپاره د ثبت نام په موخه د خدماتو فیس په پام کې ونیسئ او اړین اسناد چمتو کړئ.",
+                processingTitle: "د پروسس وخت",
                 processingText: "ستاسو قضیه به د <strong>دوو میاشتو</strong> په ترڅ کې پروسس شي، او د پروسس وخت د وزارتونو د لومړیتوبونو پورې اړه لري. هر قضیه په بیلابیل ډول پروسس کیږي.",
-                documentsTitle: "اړین اسناد", warning: "سم او تازه معلومات زموږ څخه د واټس اپ له لارې ترلاسه کړئ.",
-                whatsappBtn: "د واټس اپ له لارې غوښتنلیک وسپارئ", footerText: "تر امنیت او آرامۍ پورې ستاسو ملګری | VISA GUIDE AF"
+                documentsTitle: "اړین اسناد",
+                warning: "سم او تازه معلومات زموږ څخه د واټس اپ له لارې ترلاسه کړئ.",
+                whatsappBtn: "د واټس اپ له لارې غوښتنلیک وسپارئ",
+                footerText: "تر امنیت او آرامۍ پورې ستاسو ملګری | VISA GUIDE AF"
             }
         };
 
-        const eligibleItems = {
-            fa: ["فعالان مدنی", "زنان از تحصیل مانده", "زنان فعال حقوق بشر", "زنان اقلیت‌های مذهبی", "خبرنگاران", "افراد آسیب دیده از جنگ", "ورزشکاران", "نظامیان پیشین", "اقلیت‌های مذهبی (هزاره‌ها، سادات‌ها، سیک‌ها، عرب‌ها)", "مربیان ورزشی"],
-            en: ["Civil activists", "Women deprived of education", "Women human rights activists", "Women from religious minorities", "Journalists", "War-affected individuals", "Athletes", "Former military personnel", "Religious minorities (Hazaras, Sadats, Sikhs, Arabs)", "Sports coaches"],
-            ps: ["فعالان مدني", "هغه ښځې چې له زده کړو پاتې شوي", "د بشري حقونو فعالې ښځې", "د مذهبي اقلیتونو ښځې", "خبریالان", "د جګړې ځپلي کسان", "سپورتکاران", "پخواني پوځيان", "مذهبي اقلیتونه (هزاره ګان، سادات، سیک‌ها، عربان)", "سپورتي روزونکي"]
-        };
+        /* ========== دسته‌بندی واجدین ========== */
+        const categoriesData = [
+            {
+                icon: 'fa-bullhorn',
+                color: '#007AFF',
+                bg: 'rgba(0, 122, 255, 0.08)',
+                glow: 'rgba(0, 122, 255, 0.35)',
+                title: { fa: 'فعالان و کنشگران', en: 'Activists & Advocates', ps: 'فعالان او مدافعان' },
+                items: {
+                    fa: ['فعالان مدنی', 'زنان فعال حقوق بشر', 'خبرنگاران'],
+                    en: ['Civil activists', 'Women human rights activists', 'Journalists'],
+                    ps: ['مدني فعالان', 'د بشري حقونو فعالې ښځې', 'خبریالان']
+                }
+            },
+            {
+                icon: 'fa-person-dress',
+                color: '#FF2D55',
+                bg: 'rgba(255, 45, 85, 0.08)',
+                glow: 'rgba(255, 45, 85, 0.35)',
+                title: { fa: 'زنان در معرض خطر', en: 'Women at Risk', ps: 'په خطر کې ښځې' },
+                items: {
+                    fa: ['زنان از تحصیل مانده', 'زنان اقلیت‌های مذهبی'],
+                    en: ['Women deprived of education', 'Women from religious minorities'],
+                    ps: ['له زده کړو پاتې ښځې', 'د مذهبي اقلیتونو ښځې']
+                }
+            },
+            {
+                icon: 'fa-place-of-worship',
+                color: '#AF52DE',
+                bg: 'rgba(175, 82, 222, 0.08)',
+                glow: 'rgba(175, 82, 222, 0.35)',
+                title: { fa: 'اقلیت‌های مذهبی', en: 'Religious Minorities', ps: 'مذهبي اقلیتونه' },
+                items: {
+                    fa: ['هزاره‌ها', 'سادات‌ها', 'سیک‌ها', 'عرب‌ها'],
+                    en: ['Hazaras', 'Sadats', 'Sikhs', 'Arabs'],
+                    ps: ['هزاره ګان', 'سادات', 'سیک‌ها', 'عربان']
+                }
+            },
+            {
+                icon: 'fa-medal',
+                color: '#FF9500',
+                bg: 'rgba(255, 149, 0, 0.08)',
+                glow: 'rgba(255, 149, 0, 0.35)',
+                title: { fa: 'ورزشی', en: 'Sports', ps: 'سپورټ' },
+                items: {
+                    fa: ['ورزشکاران', 'مربیان ورزشی'],
+                    en: ['Athletes', 'Sports coaches'],
+                    ps: ['سپورتکاران', 'سپورتي روزونکي']
+                }
+            },
+            {
+                icon: 'fa-shield-halved',
+                color: '#34C759',
+                bg: 'rgba(52, 199, 89, 0.08)',
+                glow: 'rgba(52, 199, 89, 0.35)',
+                title: { fa: 'نظامیان و آسیب‌دیدگان جنگ', en: 'Military & War-Affected', ps: 'پوځیان او د جګړې ځپلي' },
+                items: {
+                    fa: ['نظامیان پیشین', 'افراد آسیب‌دیده از جنگ'],
+                    en: ['Former military personnel', 'War-affected individuals'],
+                    ps: ['پخواني پوځیان', 'د جګړې ځپلي کسان']
+                }
+            }
+        ];
 
         const documentsItems = {
             fa: ["تذکره", "عکس امضای شما با بگروند سفید", "اسناد شغلی", "پاسپورت (در صورت وجود)", "شماره تماس", "ایمیل آدرس", "آدرس کنونی شما", "نام پدر", "نام مادر", "تذکره‌های فرزندان (همراه خانم/شوهر)"],
@@ -652,15 +952,44 @@
 
         let currentLang = 'fa';
 
-        function updateLists() {
-            const eligibleContainer = document.getElementById('eligibleList');
-            if (eligibleContainer) {
-                eligibleContainer.innerHTML = eligibleItems[currentLang].map(item => `<li><i class="fas fa-check-circle"></i> ${item}</li>`).join('');
-            }
-            const documentsContainer = document.getElementById('documentsList');
-            if (documentsContainer) {
-                documentsContainer.innerHTML = documentsItems[currentLang].map(item => `<li><i class="fas fa-file-alt"></i> ${item}</li>`).join('');
-            }
+        function toFaNum(n) {
+            return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+        }
+
+        function renderCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            if (!grid) return;
+            const useFaNum = (currentLang === 'fa' || currentLang === 'ps');
+            grid.innerHTML = categoriesData.map(cat => {
+                const count = cat.items[currentLang].length;
+                const displayCount = useFaNum ? toFaNum(count) : String(count);
+                return `
+                    <div class="category-card" style="--cat-color: ${cat.color}; --cat-bg: ${cat.bg}; --cat-glow: ${cat.glow};">
+                        <div class="category-header">
+                            <div class="category-icon"><i class="fas ${cat.icon}"></i></div>
+                            <div class="category-title">${cat.title[currentLang]}</div>
+                            <div class="category-count">${displayCount}</div>
+                        </div>
+                        <ul class="category-items">
+                            ${cat.items[currentLang].map(item => `<li><span class="item-check"><i class="fas fa-check"></i></span> <span>${item}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderDocuments() {
+            const container = document.getElementById('documentsList');
+            if (!container) return;
+            container.innerHTML = documentsItems[currentLang].map(item =>
+                `<li><i class="fas fa-file-alt"></i> ${item}</li>`
+            ).join('');
+        }
+
+        function updateLangCheck(lang) {
+            document.querySelectorAll('.lang-option').forEach(opt => {
+                opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
+            });
         }
 
         function applyLanguage(lang) {
@@ -675,42 +1004,33 @@
                     }
                 }
             });
-            const labelMap = { fa: "فارسی", en: "English", ps: "پښتو" };
-            document.getElementById('currentLangLabel').innerText = labelMap[lang];
-            updateLists();
+            document.getElementById('currentLangLabel').innerText =
+                ({ fa: "فارسی", en: "English", ps: "پښتو" })[lang];
+            updateLangCheck(lang);
+            renderCategories();
+            renderDocuments();
         }
 
-        // ========== THEME TOGGLE ==========
         const themeBtn = document.getElementById('themeBtn');
-        const savedTheme = localStorage.getItem('srs-theme') || 'dark';
-        if (savedTheme === 'light') {
-            document.body.classList.add('light-mode');
-            themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
-        } else {
-            document.body.classList.remove('light-mode');
-            themeBtn.innerHTML = '<i class="fas fa-moon"></i>';
-        }
-
+        const savedTheme = localStorage.getItem('srs-theme') || 'light';
+        document.body.className = savedTheme + '-mode';
+        themeBtn.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
         themeBtn.addEventListener('click', () => {
-            const isLight = document.body.classList.contains('light-mode');
-            if (isLight) {
-                document.body.classList.remove('light-mode');
-                themeBtn.innerHTML = '<i class="fas fa-moon"></i>';
-                localStorage.setItem('srs-theme', 'dark');
-            } else {
-                document.body.classList.add('light-mode');
-                themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
-                localStorage.setItem('srs-theme', 'light');
-            }
+            const isDark = document.body.classList.contains('dark-mode');
+            document.body.className = isDark ? 'light-mode' : 'dark-mode';
+            themeBtn.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+            localStorage.setItem('srs-theme', isDark ? 'light' : 'dark');
         });
 
-        // ========== LANGUAGE GLOBE ==========
         const globe = document.getElementById('langGlobe');
         const trigger = document.getElementById('langTrigger');
-        trigger.addEventListener('click', (e) => { e.stopPropagation(); globe.classList.toggle('open'); });
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            globe.classList.toggle('open');
+        });
         document.addEventListener('click', (e) => { if (!globe.contains(e.target)) globe.classList.remove('open'); });
         document.querySelectorAll('.lang-option').forEach(opt => {
-            opt.addEventListener('click', (e) => {
+            opt.addEventListener('click', () => {
                 const newLang = opt.getAttribute('data-lang');
                 if (newLang) applyLanguage(newLang);
                 globe.classList.remove('open');
