@@ -21,6 +21,7 @@
             --ios-pink: #FF2D55;
             --ios-purple: #AF52DE;
             --ios-indigo: #5856D6;
+            --ios-teal: #5AC8FA;
 
             --bg-primary: #FFFFFF;
             --bg-secondary: #F2F2F7;
@@ -78,6 +79,7 @@
             -webkit-font-smoothing: antialiased;
             font-size: 17px;
             line-height: 1.4;
+            overflow-x: hidden;
         }
 
         /* ============ TOP BAR ============ */
@@ -256,6 +258,250 @@
         .icon-btn:hover { background: var(--fill-secondary); transform: translateY(-1px); }
         .icon-btn:active { transform: scale(0.92); }
 
+        /* ============================================
+           ✈ SKY SCENE — airplane animation
+           ============================================ */
+        .sky-scene {
+            position: relative;
+            width: 100%;
+            height: 150px;
+            margin-top: 24px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .sky-trail {
+            position: absolute;
+            top: 74px;
+            height: 2px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(0, 122, 255, 0.15) 20%,
+                rgba(0, 122, 255, 0.6) 60%,
+                rgba(0, 122, 255, 0.95) 100%);
+            border-radius: 2px;
+            width: 0;
+            right: 0;
+            animation: trailGrow 14s linear infinite;
+            filter: blur(0.5px);
+        }
+
+        .sky-trail-2 {
+            top: 72px;
+            height: 4px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(90, 200, 250, 0.05) 30%,
+                rgba(90, 200, 250, 0.25) 100%);
+            filter: blur(3px);
+            animation: trailGrow 14s linear infinite;
+        }
+
+        body.dark-mode .sky-trail {
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(10, 132, 255, 0.25) 20%,
+                rgba(10, 132, 255, 0.7) 60%,
+                rgba(120, 220, 255, 1) 100%);
+            filter: blur(0.5px) drop-shadow(0 0 6px rgba(120, 220, 255, 0.6));
+        }
+
+        body.dark-mode .sky-trail-2 {
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(120, 220, 255, 0.1) 30%,
+                rgba(120, 220, 255, 0.4) 100%);
+        }
+
+        @keyframes trailGrow {
+            0% { width: 0; opacity: 1; }
+            85% { width: 100%; opacity: 1; }
+            100% { width: 100%; opacity: 0; }
+        }
+
+        .airplane-wrap {
+            position: absolute;
+            top: 58px;
+            right: -80px;
+            animation: fly 14s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            z-index: 3;
+        }
+
+        .airplane {
+            font-size: 36px;
+            color: var(--accent);
+            transform: rotate(240deg);
+            filter:
+                drop-shadow(0 0 8px rgba(0, 122, 255, 0.5))
+                drop-shadow(0 4px 12px rgba(0, 122, 255, 0.3));
+            display: inline-block;
+            position: relative;
+        }
+
+        body.dark-mode .airplane {
+            color: #5AC8FA;
+            filter:
+                drop-shadow(0 0 12px rgba(90, 200, 250, 0.8))
+                drop-shadow(0 4px 16px rgba(90, 200, 250, 0.5));
+        }
+
+        .airplane::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 60px;
+            height: 60px;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                rgba(90, 200, 250, 0.35) 0%,
+                rgba(90, 200, 250, 0.1) 40%,
+                transparent 70%);
+            animation: enginePulse 1.8s ease-in-out infinite;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes enginePulse {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); }
+        }
+
+        .airplane-spark {
+            position: absolute;
+            top: 50%;
+            right: -8px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+            animation: sparkFade 1.2s ease-out infinite;
+        }
+
+        .airplane-spark.s2 { animation-delay: 0.3s; right: -14px; }
+        .airplane-spark.s3 { animation-delay: 0.6s; right: -20px; }
+
+        body.dark-mode .airplane-spark {
+            background: #5AC8FA;
+            box-shadow: 0 0 12px #5AC8FA;
+        }
+
+        @keyframes sparkFade {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: translateY(6px) scale(0.3); }
+        }
+
+        @keyframes fly {
+            0% {
+                right: -80px;
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            20% {
+                transform: translateY(-8px);
+            }
+            40% {
+                transform: translateY(3px);
+            }
+            60% {
+                transform: translateY(-6px);
+            }
+            80% {
+                transform: translateY(2px);
+            }
+            95% {
+                opacity: 1;
+            }
+            100% {
+                right: 100%;
+                opacity: 0;
+                transform: translateY(0);
+            }
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.65);
+            border-radius: 100px;
+            filter: blur(1px);
+            animation: cloudDrift linear infinite;
+        }
+
+        body.dark-mode .cloud {
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .cloud-1 {
+            width: 60px; height: 20px;
+            top: 30px; left: -80px;
+            animation-duration: 26s;
+            animation-delay: -5s;
+        }
+        .cloud-1::before { width: 30px; height: 30px; top: -15px; left: 10px; }
+        .cloud-1::after  { width: 24px; height: 24px; top: -10px; left: 30px; }
+
+        .cloud-2 {
+            width: 80px; height: 24px;
+            top: 108px; left: -100px;
+            animation-duration: 32s;
+            animation-delay: -12s;
+            opacity: 0.7;
+        }
+        .cloud-2::before { width: 40px; height: 40px; top: -20px; left: 15px; }
+        .cloud-2::after  { width: 30px; height: 30px; top: -14px; left: 40px; }
+
+        .cloud-3 {
+            width: 50px; height: 18px;
+            top: 10px; left: -60px;
+            animation-duration: 22s;
+            animation-delay: -18s;
+            opacity: 0.5;
+        }
+        .cloud-3::before { width: 26px; height: 26px; top: -13px; left: 8px; }
+        .cloud-3::after  { width: 20px; height: 20px; top: -8px; left: 26px; }
+
+        @keyframes cloudDrift {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px; height: 4px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0;
+            animation: sparkle 3s infinite ease-in-out;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        body.dark-mode .sparkle {
+            background: #5AC8FA;
+            box-shadow: 0 0 10px #5AC8FA;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1.4); }
+        }
+
+        .sparkle:nth-child(1) { top: 20px; right: 15%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: 110px; right: 30%; animation-delay: 0.7s; }
+        .sparkle:nth-child(3) { top: 40px; right: 55%; animation-delay: 1.4s; }
+        .sparkle:nth-child(4) { top: 90px; right: 75%; animation-delay: 2.1s; }
+        .sparkle:nth-child(5) { top: 30px; right: 85%; animation-delay: 0.4s; }
+
         /* ============ MAIN ============ */
         main {
             max-width: 1000px;
@@ -265,18 +511,46 @@
             width: 100%;
         }
 
-        /* ============ COUNTRY BANNER ============ */
+        /* ============ COUNTRY BANNER — animated ============ */
         .country-banner {
             display: flex;
             align-items: center;
             gap: 20px;
             padding: 24px;
-            margin: 24px 0 16px;
+            margin: 16px 0 16px;
             background: var(--card-bg);
             border-radius: 22px;
             box-shadow: var(--card-shadow);
             border: 0.5px solid var(--separator);
             flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+            animation: bannerIn 0.7s var(--spring) both;
+        }
+
+        @keyframes bannerIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .country-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg,
+                transparent 30%,
+                rgba(0, 122, 255, 0.05) 50%,
+                transparent 70%);
+            animation: shimmer 4s infinite linear;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-50%) rotate(0); }
+            100% { transform: translateX(50%) rotate(0); }
         }
 
         .country-flag {
@@ -288,12 +562,22 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            box-shadow:
+                0 6px 20px rgba(0, 0, 0, 0.1),
+                0 0 0 3px rgba(0, 122, 255, 0.15);
             flex-shrink: 0;
+            position: relative;
+            animation: flagBob 3s ease-in-out infinite;
         }
+
+        @keyframes flagBob {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-4px) rotate(2deg); }
+        }
+
         .country-flag img { width: 100%; height: 100%; object-fit: cover; }
 
-        .country-title { flex: 1; min-width: 200px; }
+        .country-title { flex: 1; min-width: 200px; position: relative; z-index: 1; }
 
         .country-title h1 {
             font-size: clamp(20px, 3vw, 26px);
@@ -314,6 +598,12 @@
             margin-bottom: 16px;
             box-shadow: var(--card-shadow);
             border: 0.5px solid var(--separator);
+            animation: sectionIn 0.6s var(--spring) 0.15s both;
+        }
+
+        @keyframes sectionIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .section-h2 {
@@ -326,6 +616,7 @@
             margin-bottom: 14px;
             margin-top: 26px;
             letter-spacing: -0.3px;
+            position: relative;
         }
         .section-h2:first-child { margin-top: 0; }
 
@@ -340,6 +631,23 @@
             justify-content: center;
             font-size: 13px;
             flex-shrink: 0;
+        }
+
+        /* animated underline */
+        .section-h2::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            border-radius: 2px;
+            animation: underlineGrow 0.8s var(--spring) 0.4s forwards;
+        }
+
+        @keyframes underlineGrow {
+            to { width: 80px; }
         }
 
         /* ============ INTRO BULLETS ============ */
@@ -410,8 +718,6 @@
         .category-card:nth-child(1) { animation-delay: 0.05s; }
         .category-card:nth-child(2) { animation-delay: 0.10s; }
         .category-card:nth-child(3) { animation-delay: 0.15s; }
-        .category-card:nth-child(4) { animation-delay: 0.20s; }
-        .category-card:nth-child(5) { animation-delay: 0.25s; }
 
         .category-card:hover {
             transform: translateY(-3px);
@@ -475,7 +781,7 @@
 
         .category-items li {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 10px;
             padding: 10px 12px;
             font-size: 13.5px;
@@ -485,7 +791,7 @@
             border-radius: 10px;
             border: 0.5px solid transparent;
             transition: background 0.2s, transform 0.2s var(--spring), border-color 0.2s;
-            line-height: 1.4;
+            line-height: 1.5;
         }
 
         .category-items li:hover {
@@ -505,6 +811,7 @@
             justify-content: center;
             font-size: 10px;
             flex-shrink: 0;
+            margin-top: 1px;
             box-shadow: 0 2px 6px var(--cat-glow);
             transition: transform 0.3s var(--spring);
         }
@@ -513,7 +820,7 @@
             transform: scale(1.15) rotate(-10deg);
         }
 
-        /* ============ RED WARNING ============ */
+        /* ============ RED WARNING — pulse ============ */
         .red-warning {
             display: flex;
             align-items: flex-start;
@@ -594,11 +901,13 @@
             color: var(--label-primary);
             border-bottom: 0.5px solid var(--separator);
             line-height: 1.4;
+            transition: background 0.2s;
         }
         .info-list li:last-child { border-bottom: none; }
+        .info-list li:hover { background: var(--fill-secondary); }
         .info-list li i { width: 22px; text-align: center; color: var(--accent); font-size: 13px; flex-shrink: 0; }
 
-        /* ============ WARNING NOTE (orange) ============ */
+        /* ============ WARNING NOTE (orange) — pulse ============ */
         .warning-note {
             display: flex;
             align-items: flex-start;
@@ -613,11 +922,18 @@
             font-size: 14px;
             line-height: 1.55;
             font-weight: 500;
+            animation: warningPulse 3s ease-in-out infinite;
         }
+
+        @keyframes warningPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 149, 0, 0.2); }
+            50% { box-shadow: 0 0 0 6px rgba(255, 149, 0, 0); }
+        }
+
         body.dark-mode .warning-note { background: rgba(255, 159, 10, 0.14); }
         .warning-note i { flex-shrink: 0; margin-top: 2px; font-size: 16px; }
 
-        /* ============ WHATSAPP BUTTON ============ */
+        /* ============ WHATSAPP BUTTON — shimmer ============ */
         .btn-whatsapp {
             display: flex;
             align-items: center;
@@ -634,12 +950,30 @@
             margin-top: 16px;
             transition: transform 0.15s, box-shadow 0.2s;
             box-shadow: 0 4px 14px rgba(52, 199, 89, 0.35);
+            position: relative;
+            overflow: hidden;
         }
-        .btn-whatsapp:hover { box-shadow: 0 6px 22px rgba(52, 199, 89, 0.5); }
-        .btn-whatsapp:active { transform: scale(0.97); }
-        .btn-whatsapp i { font-size: 18px; }
 
-        /* ============ FOOTER ============ */
+        .btn-whatsapp::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: btnShimmer 3s infinite;
+        }
+
+        @keyframes btnShimmer {
+            0% { left: -100%; }
+            60%, 100% { left: 100%; }
+        }
+
+        .btn-whatsapp:hover { box-shadow: 0 6px 22px rgba(52, 199, 89, 0.55); }
+        .btn-whatsapp:active { transform: scale(0.97); }
+        .btn-whatsapp i { font-size: 18px; position: relative; z-index: 1; }
+        .btn-whatsapp span { position: relative; z-index: 1; }
+
+        /* ============ FOOTER — heartBeat ============ */
         .footer-note {
             text-align: center;
             margin: 24px 0 40px;
@@ -654,7 +988,16 @@
             gap: 8px;
             flex-wrap: wrap;
         }
-        .footer-note i { color: #e11d48; }
+        .footer-note i {
+            color: #e11d48;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.2); }
+            60% { transform: scale(0.95); }
+        }
 
         /* ============ RESPONSIVE ============ */
         @media (max-width: 640px) {
@@ -666,6 +1009,12 @@
             .btn-back { padding: 7px 10px; font-size: 11.5px; }
             .btn-back span { display: none; }
             .btn-back i { font-size: 13px; }
+
+            .sky-scene { height: 110px; margin-top: 16px; }
+            .airplane { font-size: 26px; }
+            .airplane-wrap { top: 42px; }
+            .sky-trail { top: 54px; }
+            .sky-trail-2 { top: 52px; }
 
             .country-banner { padding: 20px 18px; flex-direction: column; text-align: center; }
             .country-flag { width: 72px; height: 72px; border-radius: 18px; }
@@ -739,6 +1088,27 @@
                 </div>
                 <button class="icon-btn" id="themeBtn" aria-label="theme"><i class="fas fa-moon"></i></button>
             </div>
+        </div>
+    </div>
+
+    <!-- ✈ SKY SCENE — airplane animation -->
+    <div class="sky-scene">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sky-trail sky-trail-2"></div>
+        <div class="sky-trail"></div>
+        <div class="airplane-wrap">
+            <i class="fas fa-plane airplane">
+                <span class="airplane-spark"></span>
+                <span class="airplane-spark s2"></span>
+                <span class="airplane-spark s3"></span>
+            </i>
         </div>
     </div>
 
@@ -883,63 +1253,78 @@
         /* ========== دسته‌بندی واجدین ========== */
         const categoriesData = [
             {
+                icon: 'fa-person-dress',
+                color: '#FF2D55',
+                bg: 'rgba(255, 45, 85, 0.08)',
+                glow: 'rgba(255, 45, 85, 0.35)',
+                title: { fa: 'بانوان در معرض خطر', en: 'Women at Risk', ps: 'په خطر کې ښځې' },
+                items: {
+                    fa: [
+                        'بانوان آرایشگر',
+                        'بانوان و یا دختران از تحصیل مانده',
+                        'بانوان بی پرست',
+                        'بانوان در خطر با ازدواج های اجباری'
+                    ],
+                    en: [
+                        'Women hairdressers',
+                        'Women or girls deprived of education',
+                        'Women without guardians',
+                        'Women at risk of forced marriage'
+                    ],
+                    ps: [
+                        'ښځینه سینګار کوونکې',
+                        'هغه ښځې یا نجونې چې له زده کړو پاتې شوي',
+                        'بې سرپرسته ښځې',
+                        'هغه ښځې چې د اجباري واده خطر سره مخ دي'
+                    ]
+                }
+            },
+            {
                 icon: 'fa-bullhorn',
                 color: '#007AFF',
                 bg: 'rgba(0, 122, 255, 0.08)',
                 glow: 'rgba(0, 122, 255, 0.35)',
                 title: { fa: 'فعالان و کنشگران', en: 'Activists & Advocates', ps: 'فعالان او مدافعان' },
                 items: {
-                    fa: ['فعالان مدنی', 'زنان فعال حقوق بشر', 'خبرنگاران'],
-                    en: ['Civil activists', 'Women human rights activists', 'Journalists'],
-                    ps: ['مدني فعالان', 'د بشري حقونو فعالې ښځې', 'خبریالان']
+                    fa: [
+                        'بانوان خبرنگاران فعالان رسانه',
+                        'زنان فعالین مدنی',
+                        'زنان فعالین زن',
+                        'زنان کارمندان دفاتر خارجی و دولتی'
+                    ],
+                    en: [
+                        'Women journalists and media activists',
+                        'Women civil activists',
+                        "Women's rights activists",
+                        'Women employees of foreign and government offices'
+                    ],
+                    ps: [
+                        'ښځینه خبریالانې او رسنیزې فعالانې',
+                        'ښځینه مدني فعالانې',
+                        'د ښځو د حقونو فعالانې',
+                        'د بهرنیو او دولتي دفترونو ښځینه کارکوونکې'
+                    ]
                 }
             },
             {
-                icon: 'fa-person-dress',
-                color: '#FF2D55',
-                bg: 'rgba(255, 45, 85, 0.08)',
-                glow: 'rgba(255, 45, 85, 0.35)',
-                title: { fa: 'زنان در معرض خطر', en: 'Women at Risk', ps: 'په خطر کې ښځې' },
-                items: {
-                    fa: ['زنان از تحصیل مانده', 'زنان اقلیت‌های مذهبی'],
-                    en: ['Women deprived of education', 'Women from religious minorities'],
-                    ps: ['له زده کړو پاتې ښځې', 'د مذهبي اقلیتونو ښځې']
-                }
-            },
-            {
-                icon: 'fa-place-of-worship',
+                icon: 'fa-shield-heart',
                 color: '#AF52DE',
                 bg: 'rgba(175, 82, 222, 0.08)',
                 glow: 'rgba(175, 82, 222, 0.35)',
-                title: { fa: 'اقلیت‌های مذهبی', en: 'Religious Minorities', ps: 'مذهبي اقلیتونه' },
+                title: { fa: 'گروه‌های ویژه', en: 'Special Groups', ps: 'ځانګړي ګروپونه' },
                 items: {
-                    fa: ['هزاره‌ها', 'سادات‌ها', 'سیک‌ها', 'عرب‌ها'],
-                    en: ['Hazaras', 'Sadats', 'Sikhs', 'Arabs'],
-                    ps: ['هزاره ګان', 'سادات', 'سیک‌ها', 'عربان']
-                }
-            },
-            {
-                icon: 'fa-medal',
-                color: '#FF9500',
-                bg: 'rgba(255, 149, 0, 0.08)',
-                glow: 'rgba(255, 149, 0, 0.35)',
-                title: { fa: 'ورزشی', en: 'Sports', ps: 'سپورټ' },
-                items: {
-                    fa: ['ورزشکاران', 'مربیان ورزشی'],
-                    en: ['Athletes', 'Sports coaches'],
-                    ps: ['سپورتکاران', 'سپورتي روزونکي']
-                }
-            },
-            {
-                icon: 'fa-shield-halved',
-                color: '#34C759',
-                bg: 'rgba(52, 199, 89, 0.08)',
-                glow: 'rgba(52, 199, 89, 0.35)',
-                title: { fa: 'نظامیان و آسیب‌دیدگان جنگ', en: 'Military & War-Affected', ps: 'پوځیان او د جګړې ځپلي' },
-                items: {
-                    fa: ['نظامیان پیشین', 'افراد آسیب‌دیده از جنگ'],
-                    en: ['Former military personnel', 'War-affected individuals'],
-                    ps: ['پخواني پوځیان', 'د جګړې ځپلي کسان']
+                    fa: [
+                        'اقلیت‌های مذهبی: هزاره‌ها، سادات‌ها و سایر گروه‌های اقلیت مذهبی',
+                        'زنان بی‌سرنوشت در کشورهای ثالث: پاکستان، ایران، ترکیه، تاجیکستان، مالزی، اندونزی و سایر کشورهای جهان'
+                    ],
+                    en: [
+                        'Religious minorities: Hazaras, Sadats, and other religious minority groups',
+                        'Women without destiny in third countries: Pakistan, Iran, Turkey, Tajikistan, Malaysia, Indonesia, and other countries worldwide'
+                    ],
+                    ps: [
+                        'مذهبي اقلیتونه: هزاره ګان، سادات او نور مذهبي اقلیت ګروپونه',
+                        'بې برخلیکه ښځې په دریمو هیوادونو کې: پاکستان، ایران، ترکیه، تاجکستان، مالیزیا، اندونیزیا او د نړۍ نور هیوادونه'
+                    ]
                 }
             }
         ];
