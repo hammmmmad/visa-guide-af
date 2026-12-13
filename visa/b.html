@@ -6,338 +6,572 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>ویزای بشردوستانه برزیل ۲۰۲۶ | VISA GUIDE AF</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        :root {
+            --ios-blue: #007AFF;
+            --ios-blue-dark: #0A84FF;
+            --ios-green: #34C759;
+            --ios-red: #FF3B30;
+            --ios-orange: #FF9500;
+            --ios-pink: #FF2D55;
+            --ios-purple: #AF52DE;
+            --ios-indigo: #5856D6;
+            --ios-teal: #5AC8FA;
+
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F2F2F7;
+            --bg-tertiary: #FFFFFF;
+
+            --label-primary: #000000;
+            --label-secondary: rgba(60, 60, 67, 0.6);
+            --label-tertiary: rgba(60, 60, 67, 0.3);
+
+            --separator: rgba(60, 60, 67, 0.18);
+            --fill-tertiary: rgba(118, 118, 128, 0.12);
+            --fill-secondary: rgba(120, 120, 128, 0.16);
+
+            --nav-bg: rgba(255, 255, 255, 0.72);
+            --card-bg: #FFFFFF;
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+
+            --accent: var(--ios-blue);
+            --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+            --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Vazirmatn',
+                'Segoe UI', system-ui, sans-serif;
         }
 
-        /* ========== VARIABLES ========== */
-        :root {
-            --bg-dark: #03050b;
-            --bg-light: #eef2ff;
-            --glass-dark: rgba(8, 12, 25, 0.45);
-            --glass-light: rgba(255, 255, 255, 0.55);
-            --border-dark: rgba(255, 255, 255, 0.1);
-            --border-light: rgba(0, 0, 0, 0.08);
-            --text-dark: #f1f5f9;
-            --text-light: #0a0f1c;
-            --muted-dark: #94a3b8;
-            --muted-light: #475569;
-            --primary: linear-gradient(135deg, #8b5cf6, #3b82f6);
-            --primary-glow: rgba(139, 92, 246, 0.5);
-            --accent: linear-gradient(135deg, #f97316, #ef4444);
-            --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-            --icon-filter: brightness(0) invert(1);
+        body.dark-mode {
+            --bg-primary: #000000;
+            --bg-secondary: #1C1C1E;
+            --bg-tertiary: #2C2C2E;
+
+            --label-primary: #FFFFFF;
+            --label-secondary: rgba(235, 235, 245, 0.6);
+            --label-tertiary: rgba(235, 235, 245, 0.3);
+
+            --separator: rgba(84, 84, 88, 0.65);
+            --fill-tertiary: rgba(118, 118, 128, 0.24);
+            --fill-secondary: rgba(120, 120, 128, 0.32);
+
+            --nav-bg: rgba(0, 0, 0, 0.72);
+            --card-bg: #1C1C1E;
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
+
+            --accent: var(--ios-blue-dark);
         }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            background: var(--bg-dark);
-            color: var(--text-dark);
+            background: var(--bg-secondary);
+            color: var(--label-primary);
             font-family: var(--font);
             min-height: 100vh;
-            transition: background 0.4s, color 0.3s;
-        }
-
-        body.light-mode {
-            --bg-dark: var(--bg-light);
-            --glass-dark: var(--glass-light);
-            --border-dark: var(--border-light);
-            --text-dark: var(--text-light);
-            --muted-dark: var(--muted-light);
-            background: var(--bg-light);
-            color: var(--text-light);
-            --icon-filter: brightness(0);
-        }
-
-        /* ========== 3D BACKGROUND ========== */
-        .scene-3d {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            overflow: hidden;
-            perspective: 1200px;
-        }
-
-        .grid-3d {
-            position: absolute;
-            width: 200%;
-            height: 200%;
-            top: -50%;
-            left: -50%;
-            background-image:
-                linear-gradient(var(--border-dark) 1px, transparent 1px),
-                linear-gradient(90deg, var(--border-dark) 1px, transparent 1px);
-            background-size: 60px 60px;
-            transform: rotateX(50deg) rotateZ(30deg) translateZ(-80px);
-            animation: gridFlow 20s infinite linear;
-            opacity: 0.3;
-        }
-
-        @keyframes gridFlow {
-            0% {
-                transform: rotateX(50deg) rotateZ(30deg) translateZ(-80px) translateY(0);
-            }
-
-            100% {
-                transform: rotateX(50deg) rotateZ(30deg) translateZ(-80px) translateY(80px);
-            }
-        }
-
-        .floating-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(90px);
-            opacity: 0.5;
-            animation: floatGlow 22s infinite alternate;
-        }
-
-        .orb1 {
-            width: 450px;
-            height: 450px;
-            background: #8b5cf6;
-            top: -15%;
-            left: -10%;
-        }
-
-        .orb2 {
-            width: 550px;
-            height: 550px;
-            background: #3b82f6;
-            bottom: -20%;
-            right: -15%;
-            animation-delay: -6s;
-        }
-
-        .orb3 {
-            width: 350px;
-            height: 350px;
-            background: #f97316;
-            top: 45%;
-            left: 30%;
-            filter: blur(110px);
-            animation-delay: -12s;
-        }
-
-        @keyframes floatGlow {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-
-            100% {
-                transform: translate(70px, 50px) scale(1.2);
-            }
-        }
-
-        /* ========== GLASS CORE ========== */
-        .glass-3d {
-            background: var(--glass-dark);
-            backdrop-filter: blur(14px);
-            border: 1px solid var(--border-dark);
-            border-radius: 32px;
-            transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.3s;
-        }
-
-        .glass-3d:hover {
-            transform: translateY(-6px) rotateX(2deg) rotateY(1deg);
-            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(139, 92, 246, 0.3);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem 1rem;
-        }
-
-        /* ========== HEADER ========== */
-        .page-header {
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: column;
+            transition: background 0.3s, color 0.3s;
+            -webkit-font-smoothing: antialiased;
+            font-size: 17px;
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        /* ============ TOPBAR ============ */
+        .topbar {
+            position: sticky;
+            top: 12px;
+            z-index: 1000;
+            padding: 0 16px;
+            margin: 12px auto 0;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .topbar-inner {
+            display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1rem;
-            margin-bottom: 2.5rem;
-            padding: 1rem 2rem;
+            gap: 10px;
+            padding: 8px 12px 8px 16px;
+            background: var(--nav-bg);
+            backdrop-filter: saturate(180%) blur(24px);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            border: 0.5px solid var(--separator);
+            border-radius: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 32px rgba(0, 0, 0, 0.08);
         }
 
-        .logo-area {
+        .logo-wrap {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--label-primary);
+            flex-shrink: 0;
         }
 
-        .logo-img {
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
+        .logo-wrap img {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
             object-fit: cover;
-            border: 2px solid #8b5cf6;
-            box-shadow: 0 0 15px var(--primary-glow);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
         .logo-text {
-            font-weight: 600;
-            font-size: 0.9rem;
-            padding: 6px 16px;
-            border-radius: 40px;
-            background: rgba(139, 92, 246, 0.15);
-            color: #a78bfa;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--label-primary);
+            padding: 5px 12px;
+            background: rgba(0, 122, 255, 0.1);
+            border-radius: 100px;
         }
+        body.dark-mode .logo-text { background: rgba(10, 132, 255, 0.16); }
+        .logo-text i { color: var(--accent); font-size: 12px; }
+
+        .topbar-actions { display: flex; align-items: center; gap: 6px; }
 
         .btn-back {
-            background: var(--primary);
-            color: white;
-            text-decoration: none;
-            padding: 0.7rem 1.5rem;
-            border-radius: 40px;
-            font-weight: 500;
-            font-size: 0.9rem;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            transition: all 0.25s;
-            box-shadow: 0 4px 10px var(--primary-glow);
+            gap: 6px;
+            padding: 8px 14px;
+            background: var(--fill-tertiary);
+            color: var(--label-primary);
+            text-decoration: none;
+            border-radius: 11px;
+            font-weight: 600;
+            font-size: 12.5px;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .btn-back:hover { background: var(--fill-secondary); }
+        .btn-back:active { transform: scale(0.96); }
+        .btn-back i { font-size: 11px; }
+
+        .lang-globe { position: relative; }
+
+        .globe-trigger {
+            display: flex; align-items: center; gap: 6px;
+            padding: 7px 12px;
+            background: var(--fill-tertiary);
+            border: none;
+            border-radius: 11px;
+            font-family: var(--font);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--label-primary);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s var(--spring), box-shadow 0.2s;
         }
 
-        .btn-back:hover {
-            transform: translateY(-2px);
+        .globe-trigger:hover { background: var(--fill-secondary); transform: translateY(-1px); }
+        .globe-trigger:active { transform: scale(0.96); }
+        .globe-trigger > i:first-child { transition: transform 0.4s var(--spring); }
+        .lang-globe.open .globe-trigger > i:first-child { transform: rotate(180deg); }
+        .globe-trigger > i.fa-chevron-down { font-size: 9px; color: var(--label-secondary); transition: transform 0.4s var(--spring); }
+        .lang-globe.open .globe-trigger > i.fa-chevron-down { transform: rotate(180deg); }
+        .lang-globe.open .globe-trigger { background: var(--fill-secondary); box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12); }
+
+        .lang-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            min-width: 180px;
+            background: var(--nav-bg);
+            backdrop-filter: saturate(180%) blur(24px);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16), 0 0 0 0.5px var(--separator);
+            padding: 6px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-12px) scale(0.92);
+            transform-origin: top left;
+            transition: opacity 0.25s ease, visibility 0.25s, transform 0.35s var(--spring);
+            z-index: 300;
         }
 
-        /* ========== LANGUAGE & THEME ========== */
-        .lang-globe {
+        .lang-globe.open .lang-dropdown { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+        .lang-option {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--label-primary);
+            opacity: 0;
+            transform: translateX(12px) scale(0.9);
+            transition: opacity 0.25s ease, transform 0.35s var(--spring), background 0.15s;
+        }
+
+        .lang-globe.open .lang-option { opacity: 1; transform: translateX(0) scale(1); }
+        .lang-globe.open .lang-option:nth-child(1) { transition-delay: 0.06s; }
+        .lang-globe.open .lang-option:nth-child(2) { transition-delay: 0.12s; }
+        .lang-globe.open .lang-option:nth-child(3) { transition-delay: 0.18s; }
+
+        .lang-option:hover { background: var(--fill-tertiary); }
+        .lang-option.active { background: rgba(0, 122, 255, 0.08); }
+        body.dark-mode .lang-option.active { background: rgba(10, 132, 255, 0.14); }
+
+        .lang-option .flag {
+            width: 22px; height: 16px;
+            object-fit: cover;
+            border-radius: 3px;
+            box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s var(--spring);
+            flex-shrink: 0;
+        }
+        .lang-option:hover .flag { transform: scale(1.25) rotate(-4deg); }
+
+        .lang-option .check {
+            margin-inline-start: auto;
+            font-size: 13px;
+            color: var(--accent);
+            opacity: 0;
+            transform: scale(0) rotate(-90deg);
+            transition: all 0.35s var(--spring);
+        }
+        .lang-option.active .check { opacity: 1; transform: scale(1) rotate(0); }
+
+        .icon-btn {
+            width: 36px; height: 36px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--fill-tertiary);
+            border: none;
+            border-radius: 11px;
+            color: var(--label-primary);
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s, transform 0.2s var(--spring);
+        }
+        .icon-btn:hover { background: var(--fill-secondary); transform: translateY(-1px); }
+        .icon-btn:active { transform: scale(0.92); }
+
+        /* ============================================
+           SKY SCENE — airplane with correct direction
+           ============================================ */
+        .sky-scene {
+            position: relative;
+            width: 100%;
+            height: 150px;
+            margin-top: 24px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .sky-trail {
+            position: absolute;
+            top: 74px;
+            height: 2px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(0, 122, 255, 0.15) 20%,
+                rgba(0, 122, 255, 0.6) 60%,
+                rgba(0, 122, 255, 0.95) 100%);
+            border-radius: 2px;
+            width: 0;
+            right: 0;
+            animation: trailGrow 14s linear infinite;
+            filter: blur(0.5px);
+        }
+
+        .sky-trail-2 {
+            top: 72px;
+            height: 4px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(90, 200, 250, 0.05) 30%,
+                rgba(90, 200, 250, 0.25) 100%);
+            filter: blur(3px);
+            animation: trailGrow 14s linear infinite;
+        }
+
+        body.dark-mode .sky-trail {
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(10, 132, 255, 0.25) 20%,
+                rgba(10, 132, 255, 0.7) 60%,
+                rgba(120, 220, 255, 1) 100%);
+            filter: blur(0.5px) drop-shadow(0 0 6px rgba(120, 220, 255, 0.6));
+        }
+
+        body.dark-mode .sky-trail-2 {
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(120, 220, 255, 0.1) 30%,
+                rgba(120, 220, 255, 0.4) 100%);
+        }
+
+        @keyframes trailGrow {
+            0% { width: 0; opacity: 1; }
+            85% { width: 100%; opacity: 1; }
+            100% { width: 100%; opacity: 0; }
+        }
+
+        .airplane-wrap {
+            position: absolute;
+            top: 58px;
+            right: -80px;
+            animation: fly 14s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            z-index: 3;
+        }
+
+        .airplane {
+            font-size: 36px;
+            color: var(--accent);
+            transform: rotate(240deg);
+            filter:
+                drop-shadow(0 0 8px rgba(0, 122, 255, 0.5))
+                drop-shadow(0 4px 12px rgba(0, 122, 255, 0.3));
+            display: inline-block;
             position: relative;
         }
 
-        .lang-trigger {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--border-dark);
-            border-radius: 40px;
-            padding: 8px 14px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--text-dark);
-            font-size: 0.85rem;
-            font-weight: 500;
-            transition: 0.2s;
+        body.dark-mode .airplane {
+            color: #5AC8FA;
+            filter:
+                drop-shadow(0 0 12px rgba(90, 200, 250, 0.8))
+                drop-shadow(0 4px 16px rgba(90, 200, 250, 0.5));
         }
 
-        .lang-trigger i {
-            font-size: 1rem;
-            color: #60a5fa;
-        }
-
-        .lang-trigger:hover {
-            background: rgba(139, 92, 246, 0.2);
-            border-color: #8b5cf6;
-        }
-
-        .lang-menu {
+        .airplane::before {
+            content: '';
             position: absolute;
-            top: 110%;
-            left: 0;
-            background: var(--glass-dark);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border-dark);
-            border-radius: 20px;
-            padding: 8px 0;
-            min-width: 130px;
-            z-index: 300;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-10px);
-            transition: all 0.25s ease;
-        }
-
-        .lang-globe.open .lang-menu {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .lang-option {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 8px 16px;
-            cursor: pointer;
-            transition: background 0.2s;
-            color: var(--text-dark);
-            font-size: 0.85rem;
-        }
-
-        .lang-option:hover {
-            background: rgba(139, 92, 246, 0.2);
-        }
-
-        .theme-btn {
-            background: var(--primary);
-            width: 40px;
-            height: 40px;
+            top: 50%;
+            left: 50%;
+            width: 60px;
+            height: 60px;
+            transform: translate(-50%, -50%);
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            border: none;
-            color: white;
-            box-shadow: 0 4px 12px var(--primary-glow);
-            transition: all 0.3s;
+            background: radial-gradient(circle,
+                rgba(90, 200, 250, 0.35) 0%,
+                rgba(90, 200, 250, 0.1) 40%,
+                transparent 70%);
+            animation: enginePulse 1.8s ease-in-out infinite;
+            z-index: -1;
+            pointer-events: none;
         }
 
-        .theme-btn:hover {
-            transform: scale(1.05) rotate(15deg);
+        @keyframes enginePulse {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); }
         }
 
-        .nav-actions {
-            display: flex;
-            gap: 10px;
-            align-items: center;
+        .airplane-spark {
+            position: absolute;
+            top: 50%;
+            right: -8px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+            animation: sparkFade 1.2s ease-out infinite;
         }
 
-        /* ========== COUNTRY BANNER ========== */
+        .airplane-spark.s2 { animation-delay: 0.3s; right: -14px; }
+        .airplane-spark.s3 { animation-delay: 0.6s; right: -20px; }
+
+        body.dark-mode .airplane-spark {
+            background: #5AC8FA;
+            box-shadow: 0 0 12px #5AC8FA;
+        }
+
+        @keyframes sparkFade {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: translateY(6px) scale(0.3); }
+        }
+
+        @keyframes fly {
+            0% {
+                right: -80px;
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            20% {
+                transform: translateY(-8px);
+            }
+            40% {
+                transform: translateY(3px);
+            }
+            60% {
+                transform: translateY(-6px);
+            }
+            80% {
+                transform: translateY(2px);
+            }
+            95% {
+                opacity: 1;
+            }
+            100% {
+                right: 100%;
+                opacity: 0;
+                transform: translateY(0);
+            }
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.65);
+            border-radius: 100px;
+            filter: blur(1px);
+            animation: cloudDrift linear infinite;
+        }
+
+        body.dark-mode .cloud {
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .cloud-1 {
+            width: 60px; height: 20px;
+            top: 30px; left: -80px;
+            animation-duration: 26s;
+            animation-delay: -5s;
+        }
+        .cloud-1::before { width: 30px; height: 30px; top: -15px; left: 10px; }
+        .cloud-1::after  { width: 24px; height: 24px; top: -10px; left: 30px; }
+
+        .cloud-2 {
+            width: 80px; height: 24px;
+            top: 108px; left: -100px;
+            animation-duration: 32s;
+            animation-delay: -12s;
+            opacity: 0.7;
+        }
+        .cloud-2::before { width: 40px; height: 40px; top: -20px; left: 15px; }
+        .cloud-2::after  { width: 30px; height: 30px; top: -14px; left: 40px; }
+
+        .cloud-3 {
+            width: 50px; height: 18px;
+            top: 10px; left: -60px;
+            animation-duration: 22s;
+            animation-delay: -18s;
+            opacity: 0.5;
+        }
+        .cloud-3::before { width: 26px; height: 26px; top: -13px; left: 8px; }
+        .cloud-3::after  { width: 20px; height: 20px; top: -8px; left: 26px; }
+
+        @keyframes cloudDrift {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px; height: 4px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0;
+            animation: sparkle 3s infinite ease-in-out;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        body.dark-mode .sparkle {
+            background: #5AC8FA;
+            box-shadow: 0 0 10px #5AC8FA;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1.4); }
+        }
+
+        .sparkle:nth-child(1) { top: 20px; right: 15%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: 110px; right: 30%; animation-delay: 0.7s; }
+        .sparkle:nth-child(3) { top: 40px; right: 55%; animation-delay: 1.4s; }
+        .sparkle:nth-child(4) { top: 90px; right: 75%; animation-delay: 2.1s; }
+        .sparkle:nth-child(5) { top: 30px; right: 85%; animation-delay: 0.4s; }
+
+        /* ============ MAIN ============ */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 16px;
+            flex: 1;
+            width: 100%;
+        }
+
         .country-banner {
             display: flex;
             align-items: center;
-            gap: 2rem;
+            gap: 20px;
+            padding: 24px;
+            margin: 16px 0 16px;
+            background: var(--card-bg);
+            border-radius: 22px;
+            box-shadow: var(--card-shadow);
+            border: 0.5px solid var(--separator);
             flex-wrap: wrap;
-            margin-bottom: 2rem;
-            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            animation: bannerIn 0.7s var(--spring) both;
+        }
+
+        @keyframes bannerIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .country-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg,
+                transparent 30%,
+                rgba(0, 122, 255, 0.05) 50%,
+                transparent 70%);
+            animation: shimmer 4s infinite linear;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-50%) rotate(0); }
+            100% { transform: translateX(50%) rotate(0); }
         }
 
         .country-flag {
-            width: 100px;
-            height: 100px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
+            width: 84px;
+            height: 84px;
+            border-radius: 22px;
+            overflow: hidden;
+            background: var(--fill-tertiary);
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.3), 0 0 0 8px rgba(139, 92, 246, 0.1);
-            transition: all 0.3s ease;
-            animation: borderPulse 2s infinite;
+            box-shadow:
+                0 6px 20px rgba(0, 0, 0, 0.1),
+                0 0 0 3px rgba(0, 122, 255, 0.15);
+            flex-shrink: 0;
+            position: relative;
+            animation: flagBob 3s ease-in-out infinite;
         }
 
-        @keyframes borderPulse {
-            0% {
-                box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.3), 0 0 0 8px rgba(139, 92, 246, 0.1);
-            }
-
-            50% {
-                box-shadow: 0 0 0 8px rgba(139, 92, 246, 0.5), 0 0 0 12px #8b5cf6;
-            }
-
-            100% {
-                box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.3), 0 0 0 8px rgba(139, 92, 246, 0.1);
-            }
+        @keyframes flagBob {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-4px) rotate(2deg); }
         }
 
         .country-flag img {
@@ -346,241 +580,463 @@
             object-fit: cover;
         }
 
+        .country-title { flex: 1; min-width: 200px; position: relative; z-index: 1; }
+
         .country-title h1 {
-            font-size: 1.8rem;
-            margin-bottom: 0.5rem;
+            font-size: clamp(20px, 3vw, 26px);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--label-primary);
+            margin-bottom: 6px;
+            line-height: 1.25;
+        }
+
+        .country-title h1 i {
+            font-size: 18px;
+            color: var(--accent);
+            margin-inline-end: 4px;
         }
 
         .country-title p {
-            opacity: 0.8;
+            font-size: 14px;
+            color: var(--label-secondary);
+            line-height: 1.5;
+            font-weight: 500;
         }
 
-        /* ========== DETAILS SECTION ========== */
         .details-section {
-            padding: 2rem;
-            margin-bottom: 2rem;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 26px 24px;
+            margin-bottom: 16px;
+            box-shadow: var(--card-shadow);
+            border: 0.5px solid var(--separator);
+            animation: sectionIn 0.6s var(--spring) 0.15s both;
         }
 
-        .details-section h2 {
-            font-size: 1.4rem;
-            margin-bottom: 1rem;
-            margin-top: 1.5rem;
-            border-right: 4px solid #8b5cf6;
-            padding-right: 1rem;
+        @keyframes sectionIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .details-section h2:first-of-type {
-            margin-top: 0;
-        }
-
-        .details-section p {
-            line-height: 1.8;
-            margin-bottom: 1rem;
-            color: var(--muted-dark);
-        }
-
-        .info-list {
-            list-style: none;
-            margin: 1.5rem 0;
-        }
-
-        .info-list li {
-            padding: 0.75rem 0;
-            border-bottom: 1px solid var(--border-dark);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .info-list li i {
-            color: #a78bfa;
-            width: 24px;
-        }
-
-        .eligible-list {
-            list-style: none;
-            margin: 1rem 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 0.75rem;
-        }
-
-        .eligible-list li {
-            padding: 0.75rem 1rem;
-            background: rgba(239, 68, 68, 0.1);
-            border-right: 3px solid #ef4444;
-            border-radius: 12px;
+        .section-h2 {
             display: flex;
             align-items: center;
             gap: 10px;
-            transition: all 0.3s;
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--label-primary);
+            margin-bottom: 14px;
+            margin-top: 26px;
+            letter-spacing: -0.3px;
+            position: relative;
         }
 
-        .eligible-list li:hover {
-            transform: translateX(-5px);
+        .section-h2:first-child { margin-top: 0; }
+
+        .section-h2 .h2-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: rgba(0, 122, 255, 0.12);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
         }
 
-        .eligible-list li i {
-            color: #ef4444;
-            width: 28px;
+        .section-h2::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            border-radius: 2px;
+            animation: underlineGrow 0.8s var(--spring) 0.4s forwards;
+        }
+
+        @keyframes underlineGrow {
+            to { width: 80px; }
+        }
+
+        .details-section p {
+            font-size: 15px;
+            line-height: 1.75;
+            color: var(--label-secondary);
+            margin-bottom: 12px;
+        }
+
+        .details-section p strong {
+            color: var(--label-primary);
+            font-weight: 700;
         }
 
         .warning-note {
-            background: rgba(245, 158, 11, 0.08);
-            border-right: 4px solid #f59e0b;
-            padding: 1rem;
-            border-radius: 1rem;
-            margin: 1rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: rgba(255, 149, 0, 0.1);
+            border: 0.5px solid rgba(255, 149, 0, 0.3);
+            border-inline-start: 3px solid var(--ios-orange);
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin: 18px 0;
+            color: var(--ios-orange);
+            font-size: 14px;
+            line-height: 1.55;
+            font-weight: 500;
+            animation: warningPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes warningPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 149, 0, 0.2); }
+            50% { box-shadow: 0 0 0 6px rgba(255, 149, 0, 0); }
+        }
+
+        body.dark-mode .warning-note { background: rgba(255, 159, 10, 0.14); }
+        .warning-note i { flex-shrink: 0; margin-top: 2px; font-size: 16px; }
+
+        /* Eligible list — stacked */
+        .eligible-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 14px 0;
+        }
+
+        .eligible-list li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 16px 13px 14px;
+            background: var(--fill-tertiary);
+            border-radius: 14px;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--label-primary);
+            line-height: 1.45;
+            transition: transform 0.25s var(--spring), background 0.2s, box-shadow 0.2s;
+            border: 0.5px solid transparent;
+            opacity: 0;
+            transform: translateX(20px);
+            animation: eligibleSlideIn 0.5s var(--spring) forwards;
+        }
+
+        @keyframes eligibleSlideIn {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .eligible-list li:nth-child(1)  { animation-delay: 0.05s; }
+        .eligible-list li:nth-child(2)  { animation-delay: 0.10s; }
+        .eligible-list li:nth-child(3)  { animation-delay: 0.15s; }
+        .eligible-list li:nth-child(4)  { animation-delay: 0.20s; }
+        .eligible-list li:nth-child(5)  { animation-delay: 0.25s; }
+        .eligible-list li:nth-child(6)  { animation-delay: 0.30s; }
+        .eligible-list li:nth-child(7)  { animation-delay: 0.35s; }
+        .eligible-list li:nth-child(8)  { animation-delay: 0.40s; }
+        .eligible-list li:nth-child(9)  { animation-delay: 0.45s; }
+        .eligible-list li:nth-child(10) { animation-delay: 0.50s; }
+        .eligible-list li:nth-child(11) { animation-delay: 0.55s; }
+
+        .eligible-list li:hover {
+            background: var(--fill-secondary);
+            transform: translateX(-4px);
+            box-shadow: 0 4px 14px rgba(52, 199, 89, 0.15);
+            border-color: rgba(52, 199, 89, 0.2);
+        }
+
+        .eligible-list li .check-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--ios-green), #20a85a);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+            box-shadow:
+                0 3px 10px rgba(52, 199, 89, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            position: relative;
+            transition: transform 0.3s var(--spring);
+        }
+
+        .eligible-list li:hover .check-icon {
+            transform: scale(1.1) rotate(-8deg);
+        }
+
+        .eligible-list li .check-icon::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(52, 199, 89, 0.25);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .eligible-list li:hover .check-icon::after {
+            opacity: 1;
+        }
+
+        /* Docs list */
+        .info-list {
+            list-style: none;
+            background: var(--fill-tertiary);
+            border-radius: 14px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .info-list li {
             display: flex;
             align-items: center;
             gap: 12px;
-            color: #fbbf24;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--label-primary);
+            border-bottom: 0.5px solid var(--separator);
+            line-height: 1.4;
+            transition: background 0.2s;
         }
 
-        body.light-mode .warning-note {
-            background: #fffbeb;
-            color: #92400e;
+        .info-list li:last-child { border-bottom: none; }
+        .info-list li:hover { background: var(--fill-secondary); }
+
+        .info-list li i {
+            width: 22px;
+            text-align: center;
+            color: var(--accent);
+            font-size: 13px;
+            flex-shrink: 0;
         }
 
+        /* WhatsApp button */
         .btn-whatsapp {
-            display: inline-block;
-            background: #25D366;
-            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 24px;
+            background: var(--ios-green);
+            color: #fff;
             text-decoration: none;
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            font-weight: 600;
-            margin-top: 1rem;
-            transition: all 0.25s;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 15px;
+            margin-top: 20px;
+            transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(52, 199, 89, 0.35);
+            position: relative;
+            overflow: hidden;
         }
 
-        .btn-whatsapp i {
-            margin-left: 10px;
+        .btn-whatsapp::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: btnShimmer 3s infinite;
         }
 
-        .btn-whatsapp:hover {
-            background: #128C7E;
-            transform: translateY(-2px);
+        @keyframes btnShimmer {
+            0% { left: -100%; }
+            60%, 100% { left: 100%; }
         }
 
+        .btn-whatsapp:hover { box-shadow: 0 6px 22px rgba(52, 199, 89, 0.55); }
+        .btn-whatsapp:active { transform: scale(0.97); }
+        .btn-whatsapp i { font-size: 18px; position: relative; z-index: 1; }
+        .btn-whatsapp span { position: relative; z-index: 1; }
+
+        /* Footer */
         .footer-note {
             text-align: center;
-            margin-top: 2rem;
-            padding-top: 1.8rem;
-            border-top: 1px solid var(--border-dark);
-            color: var(--muted-dark);
-            font-size: 0.8rem;
+            margin: 24px 0 40px;
+            padding: 20px 16px;
+            font-size: 13px;
+            color: var(--label-tertiary);
+            font-weight: 500;
+            border-top: 0.5px solid var(--separator);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
-        @media (max-width: 768px) {
-            .page-header {
-                flex-direction: column;
-                text-align: center;
-            }
+        .footer-note i {
+            color: #e11d48;
+            animation: heartBeat 1.5s infinite;
+        }
 
-            .logo-area {
-                justify-content: center;
-            }
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.2); }
+            60% { transform: scale(0.95); }
+        }
 
-            .nav-actions {
-                justify-content: center;
-            }
+        /* Responsive */
+        @media (max-width: 640px) {
+            .topbar { top: 8px; padding: 0 12px; margin-top: 8px; }
+            .topbar-inner { padding: 6px 8px 6px 12px; border-radius: 18px; gap: 6px; }
+            .logo-wrap img { width: 32px; height: 32px; border-radius: 9px; }
+            .logo-text { font-size: 11.5px; padding: 4px 10px; }
+            .logo-text i { font-size: 11px; }
+            .btn-back { padding: 7px 10px; font-size: 11.5px; }
+            .btn-back span { display: none; }
+            .btn-back i { font-size: 13px; }
 
-            .country-banner {
-                flex-direction: column;
-                text-align: center;
-            }
+            .sky-scene { height: 110px; margin-top: 16px; }
+            .airplane { font-size: 26px; }
+            .airplane-wrap { top: 42px; }
+            .sky-trail { top: 54px; }
+            .sky-trail-2 { top: 52px; }
 
-            .country-title h1 {
-                font-size: 1.3rem;
-            }
+            .country-banner { padding: 20px 18px; flex-direction: column; text-align: center; }
+            .country-flag { width: 72px; height: 72px; border-radius: 18px; }
+            .country-title h1 { font-size: 19px; }
 
-            .eligible-list {
-                grid-template-columns: 1fr;
-            }
+            .details-section { padding: 20px 18px; border-radius: 16px; }
+            .section-h2 { font-size: 16px; }
+            .details-section p { font-size: 14px; }
 
-            .details-section {
-                padding: 1.5rem;
-            }
+            .eligible-list li { font-size: 13.5px; padding: 11px 14px 11px 12px; gap: 12px; }
+            .eligible-list li .check-icon { width: 30px; height: 30px; font-size: 12px; }
+
+            .info-list li { font-size: 13px; padding: 11px 14px; }
+
+            .globe-trigger span { display: none; }
+            .globe-trigger { padding: 8px 10px; }
+        }
+
+        @media (max-width: 400px) {
+            .logo-text { display: none; }
+        }
+
+        @supports (padding-bottom: env(safe-area-inset-bottom)) {
+            body { padding-bottom: env(safe-area-inset-bottom); }
         }
     </style>
 </head>
 
-<body>
-    <div class="scene-3d">
-        <div class="grid-3d"></div>
-        <div class="floating-orb orb1"></div>
-        <div class="floating-orb orb2"></div>
-        <div class="floating-orb orb3"></div>
-    </div>
-
-    <div class="container">
-        <!-- هدر با منوی زبان و دکمه شب/روز -->
-        <div class="page-header glass-3d">
-            <div class="logo-area">
-                <img class="logo-img" src="../images/kha.jpg" alt="لوگو">
-                <span class="logo-text"><i class="fas fa-hand-holding-heart"></i> <span data-key="visaTitle">ویزای
-                        بشردوستانه</span></span>
-            </div>
-            <div class="nav-actions">
+<body class="light-mode">
+    <div class="topbar">
+        <div class="topbar-inner">
+            <a href="../index.html" class="logo-wrap">
+                <img src="../images/kha.jpg" alt="logo">
+                <span class="logo-text"><i class="fas fa-hand-holding-heart"></i> <span data-key="visaTitle">ویزای بشردوستانه</span></span>
+            </a>
+            <div class="topbar-actions">
+                <a href="visa.html" class="btn-back">
+                    <i class="fas fa-arrow-right"></i> <span data-key="backBtn">برگشت</span>
+                </a>
                 <div class="lang-globe" id="langGlobe">
-                    <div class="lang-trigger" id="langTrigger">
-                        <i class="fas fa-globe-americas"></i>
+                    <button class="globe-trigger" id="langTrigger">
+                        <i class="fas fa-globe"></i>
                         <span id="currentLangLabel">فارسی</span>
-                        <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i>
-                    </div>
-                    <div class="lang-menu">
-                        <div class="lang-option" data-lang="fa"><span>🇦🇫</span> فارسی</div>
-                        <div class="lang-option" data-lang="en"><span>🇬🇧</span> English</div>
-                        <div class="lang-option" data-lang="ps"><span>🇦🇫</span> پښتو</div>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="lang-dropdown">
+                        <div class="lang-option active" data-lang="fa">
+                            <img src="https://flagcdn.com/w40/af.png" class="flag" alt="AF">
+                            <span>فارسی</span>
+                            <i class="fas fa-check check"></i>
+                        </div>
+                        <div class="lang-option" data-lang="en">
+                            <img src="https://flagcdn.com/w40/gb.png" class="flag" alt="EN">
+                            <span>English</span>
+                            <i class="fas fa-check check"></i>
+                        </div>
+                        <div class="lang-option" data-lang="ps">
+                            <img src="https://flagcdn.com/w40/af.png" class="flag" alt="PS">
+                            <span>پښتو</span>
+                            <i class="fas fa-check check"></i>
+                        </div>
                     </div>
                 </div>
-                <button class="theme-btn" id="themeBtn"><i class="fas fa-moon"></i></button>
+                <button class="icon-btn" id="themeBtn" aria-label="theme"><i class="fas fa-moon"></i></button>
             </div>
-            <a href="visa.html" class="btn-back">
-                <i class="fas fa-arrow-right"></i> <span data-key="backBtn">برگشت به لیست کشورها</span>
-            </a>
         </div>
+    </div>
 
-        <!-- بنر کشور شیشه‌ای -->
-        <div class="country-banner glass-3d">
+    <!-- ✈ SKY SCENE -->
+    <div class="sky-scene">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sky-trail sky-trail-2"></div>
+        <div class="sky-trail"></div>
+        <div class="airplane-wrap">
+            <i class="fas fa-plane airplane">
+                <span class="airplane-spark"></span>
+                <span class="airplane-spark s2"></span>
+                <span class="airplane-spark s3"></span>
+            </i>
+        </div>
+    </div>
+
+    <main>
+        <div class="country-banner">
             <div class="country-flag">
-                <img src="visa-pic/brazil.png" alt="پرچم برزیل"
-                    onerror="this.src='https://placehold.co/100x100?text=BR'">
+                <img src="https://flagcdn.com/w160/br.png" alt="Brazil" onerror="this.src='visa-pic/brazil.png'">
             </div>
             <div class="country-title">
-                <h1><i class="fas fa-map-marker-alt"></i> <span data-key="pageTitle">ویزای بشردوستانه برزیل ۲۰۲۶</span>
-                </h1>
-                <p><span data-key="subtitle">حمایت بین‌المللی برای افغان‌های آسیب‌پذیر</span></p>
+                <h1><i class="fas fa-location-dot"></i> <span data-key="pageTitle">ویزای بشردوستانه برزیل ۲۰۲۶</span></h1>
+                <p data-key="subtitle">حمایت بین‌المللی برای افغان‌های آسیب‌پذیر</p>
             </div>
         </div>
 
-        <!-- محتوای اصلی شیشه‌ای -->
-        <div class="details-section glass-3d">
-            <h2><i class="fas fa-star-of-life"></i> <span data-key="introTitle">معرفی برنامه</span></h2>
-            <p data-key="introText1">ویزای بشردوستانه برزیل برای سال ۲۰۲۶، این کشور افرادی که به دلیل تهدید جانی، جنگ،
-                آزار و اذیت، یا نقض حقوق بشر در افغانستان در خطر هستند، می‌توانند برای ویزای بشردوستانه برزیل اقدام
-                کنند.</p>
-            <p data-key="introText2">کسانی که قادر به بازگشت به کشور خود (افغانستان) نیستند و به حمایت بین‌المللی نیاز
-                دارند.</p>
-            <p data-key="introText3">افرادی که در کشور ثالث (مانند ایران، پاکستان، یا کشورهای همجوار) به سر می‌برند و
-                نمی‌توانند به افغانستان بازگردند.</p>
+        <div class="details-section">
+            <h2 class="section-h2">
+                <span class="h2-icon"><i class="fas fa-star-of-life"></i></span>
+                <span data-key="introTitle">معرفی برنامه</span>
+            </h2>
+            <p data-key="introText1">ویزای بشردوستانه برزیل برای سال ۲۰۲۶، این کشور افرادی که به دلیل تهدید جانی، جنگ، آزار و اذیت، یا نقض حقوق بشر در افغانستان در خطر هستند، می‌توانند برای ویزای بشردوستانه برزیل اقدام کنند.</p>
+            <p data-key="introText2">کسانی که قادر به بازگشت به کشور خود (افغانستان) نیستند و به حمایت بین‌المللی نیاز دارند.</p>
+            <p data-key="introText3">افرادی که در کشور ثالث (مانند ایران، پاکستان، یا کشورهای همجوار) به سر می‌برند و نمی‌توانند به افغانستان بازگردند.</p>
 
-            <h2><i class="fas fa-file-alt"></i> <span data-key="requiredDocsTitle">مدارک مورد نیاز</span></h2>
+            <h2 class="section-h2">
+                <span class="h2-icon"><i class="fas fa-file-contract"></i></span>
+                <span data-key="requiredDocsTitle">مدارک مورد نیاز</span>
+            </h2>
             <ul class="info-list" id="requiredDocsList"></ul>
 
-            <h2><i class="fas fa-users"></i> <span data-key="eligibleTitle">افراد واجد شرایط</span></h2>
+            <h2 class="section-h2">
+                <span class="h2-icon" style="background: rgba(52, 199, 89, 0.14); color: var(--ios-green);"><i class="fas fa-user-check"></i></span>
+                <span data-key="eligibleTitle">افراد واجد شرایط</span>
+            </h2>
             <ul class="eligible-list" id="eligibleList"></ul>
 
-            <h2><i class="fas fa-clock"></i> <span data-key="processingTitle">زمان پروسس</span></h2>
-            <p data-key="processingText">بین <strong>سه ماه</strong> کیس شما در جریان پروسیس قرار می‌گیرد و کیس شما نظر
-                به اولویت کاری وزارتخانه‌ها است در چند مدت پروسیس می‌شود. هر کس متفاوت پردازش می‌شود.</p>
+            <h2 class="section-h2">
+                <span class="h2-icon"><i class="fas fa-clock"></i></span>
+                <span data-key="processingTitle">زمان پروسس</span>
+            </h2>
+            <p data-key="processingText">بین <strong>سه ماه</strong> کیس شما در جریان پروسیس قرار می‌گیرد و کیس شما نظر به اولویت کاری وزارتخانه‌ها است در چند مدت پروسیس می‌شود. هر کس متفاوت پردازش می‌شود.</p>
 
-            <h2><i class="fas fa-file-alt"></i> <span data-key="documentsTitle">اسناد ضروری</span></h2>
+            <h2 class="section-h2">
+                <span class="h2-icon"><i class="fas fa-file-alt"></i></span>
+                <span data-key="documentsTitle">اسناد ضروری</span>
+            </h2>
             <ul class="info-list" id="documentsList"></ul>
 
             <div class="warning-note">
-                <i class="fas fa-exclamation-triangle" style="font-size: 1.2rem;"></i>
+                <i class="fas fa-exclamation-triangle"></i>
                 <span data-key="warning">اطلاعات دقیق و به‌روز را از طریق واتساپ از ما دریافت کنید.</span>
             </div>
 
@@ -590,16 +1046,15 @@
         </div>
 
         <div class="footer-note">
-            <i class="fas fa-heart" style="color: #e11d48;"></i> <span data-key="footerText">همراه شما تا امنیت و آرامش
-                | VISA GUIDE AF</span>
+            <i class="fas fa-heart"></i>
+            <span data-key="footerText">همراه شما تا امنیت و آرامش | VISA GUIDE AF</span>
         </div>
-    </div>
+    </main>
 
     <script>
-        // ========== MULTILINGUAL DATA ==========
         const T = {
             fa: {
-                visaTitle: "ویزای بشردوستانه", backBtn: "برگشت به لیست کشورها",
+                visaTitle: "ویزای بشردوستانه", backBtn: "برگشت",
                 pageTitle: "ویزای بشردوستانه برزیل ۲۰۲۶", subtitle: "حمایت بین‌المللی برای افغان‌های آسیب‌پذیر",
                 introTitle: "معرفی برنامه",
                 introText1: "ویزای بشردوستانه برزیل برای سال ۲۰۲۶، این کشور افرادی که به دلیل تهدید جانی، جنگ، آزار و اذیت، یا نقض حقوق بشر در افغانستان در خطر هستند، می‌توانند برای ویزای بشردوستانه برزیل اقدام کنند.",
@@ -612,7 +1067,7 @@
                 whatsappBtn: "ثبت درخواست از طریق واتساپ", footerText: "همراه شما تا امنیت و آرامش | VISA GUIDE AF"
             },
             en: {
-                visaTitle: "Humanitarian Visa", backBtn: "Back to Countries List",
+                visaTitle: "Humanitarian Visa", backBtn: "Back",
                 pageTitle: "Brazil Humanitarian Visa 2026", subtitle: "International support for vulnerable Afghans",
                 introTitle: "Program Introduction",
                 introText1: "Brazil's humanitarian visa for 2026 allows people who are at risk due to life threats, war, persecution, or human rights violations in Afghanistan to apply for a Brazilian humanitarian visa.",
@@ -625,7 +1080,7 @@
                 whatsappBtn: "Submit Request via WhatsApp", footerText: "With you until safety and peace | VISA GUIDE AF"
             },
             ps: {
-                visaTitle: "بشري ویزه", backBtn: "بیرته د هیوادونو لیست ته",
+                visaTitle: "بشري ویزه", backBtn: "بیرته",
                 pageTitle: "د برازیل بشري ویزه ۲۰۲۶", subtitle: "د افغانستان د زیان منونکو افغانانو لپاره نړیوال ملاتړ",
                 introTitle: "د پروګرام پیژندنه",
                 introText1: "د برازیل بشري ویزه د ۲۰۲۶ کال لپاره هغو خلکو ته اجازه ورکوي چې په افغانستان کې د ژوند له ګواښ، جګړې، ځورونې یا د بشري حقونو د سرغړونو له امله له خطر سره مخ دي، د برازیل د بشري ویزې لپاره غوښتنلیک وکړي.",
@@ -672,21 +1127,30 @@
         let currentLang = 'fa';
 
         function updateLists() {
-            // مدارک مورد نیاز
             const requiredContainer = document.getElementById('requiredDocsList');
             if (requiredContainer) {
-                requiredContainer.innerHTML = requiredDocs[currentLang].map(doc => `<li><i class="${doc.icon}"></i> ${doc.text}</li>`).join('');
+                requiredContainer.innerHTML = requiredDocs[currentLang].map(doc =>
+                    `<li><i class="${doc.icon}"></i> ${doc.text}</li>`
+                ).join('');
             }
-            // افراد واجد شرایط
             const eligibleContainer = document.getElementById('eligibleList');
             if (eligibleContainer) {
-                eligibleContainer.innerHTML = eligibleItems[currentLang].map(item => `<li><i class="fas fa-check-circle"></i> ${item}</li>`).join('');
+                eligibleContainer.innerHTML = eligibleItems[currentLang].map(item =>
+                    `<li><span class="check-icon"><i class="fas fa-check"></i></span> <span>${item}</span></li>`
+                ).join('');
             }
-            // اسناد ضروری
             const documentsContainer = document.getElementById('documentsList');
             if (documentsContainer) {
-                documentsContainer.innerHTML = documentsItems[currentLang].map(item => `<li><i class="fas fa-file-alt"></i> ${item}</li>`).join('');
+                documentsContainer.innerHTML = documentsItems[currentLang].map(item =>
+                    `<li><i class="fas fa-file-alt"></i> ${item}</li>`
+                ).join('');
             }
+        }
+
+        function updateLangCheck(lang) {
+            document.querySelectorAll('.lang-option').forEach(opt => {
+                opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
+            });
         }
 
         function applyLanguage(lang) {
@@ -694,49 +1158,40 @@
             document.querySelectorAll('[data-key]').forEach(el => {
                 const key = el.getAttribute('data-key');
                 if (T[lang][key]) {
-                    if (key.includes('Text1') || key.includes('Text2') || key.includes('Text3') || key === 'processingText') {
+                    if (key === 'processingText' ||
+                        key === 'introText1' || key === 'introText2' || key === 'introText3') {
                         el.innerHTML = T[lang][key];
                     } else {
                         el.innerText = T[lang][key];
                     }
                 }
             });
-            const labelMap = { fa: "فارسی", en: "English", ps: "پښتو" };
-            document.getElementById('currentLangLabel').innerText = labelMap[lang];
+            document.getElementById('currentLangLabel').innerText =
+                ({ fa: "فارسی", en: "English", ps: "پښتو" })[lang];
+            updateLangCheck(lang);
             updateLists();
         }
 
-        // ========== THEME TOGGLE ==========
         const themeBtn = document.getElementById('themeBtn');
-        const savedTheme = localStorage.getItem('srs-theme') || 'dark';
-        if (savedTheme === 'light') {
-            document.body.classList.add('light-mode');
-            themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
-        } else {
-            document.body.classList.remove('light-mode');
-            themeBtn.innerHTML = '<i class="fas fa-moon"></i>';
-        }
-
+        const savedTheme = localStorage.getItem('srs-theme') || 'light';
+        document.body.className = savedTheme + '-mode';
+        themeBtn.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
         themeBtn.addEventListener('click', () => {
-            const isLight = document.body.classList.contains('light-mode');
-            if (isLight) {
-                document.body.classList.remove('light-mode');
-                themeBtn.innerHTML = '<i class="fas fa-moon"></i>';
-                localStorage.setItem('srs-theme', 'dark');
-            } else {
-                document.body.classList.add('light-mode');
-                themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
-                localStorage.setItem('srs-theme', 'light');
-            }
+            const isDark = document.body.classList.contains('dark-mode');
+            document.body.className = isDark ? 'light-mode' : 'dark-mode';
+            themeBtn.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+            localStorage.setItem('srs-theme', isDark ? 'light' : 'dark');
         });
 
-        // ========== LANGUAGE GLOBE ==========
         const globe = document.getElementById('langGlobe');
         const trigger = document.getElementById('langTrigger');
-        trigger.addEventListener('click', (e) => { e.stopPropagation(); globe.classList.toggle('open'); });
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            globe.classList.toggle('open');
+        });
         document.addEventListener('click', (e) => { if (!globe.contains(e.target)) globe.classList.remove('open'); });
         document.querySelectorAll('.lang-option').forEach(opt => {
-            opt.addEventListener('click', (e) => {
+            opt.addEventListener('click', () => {
                 const newLang = opt.getAttribute('data-lang');
                 if (newLang) applyLanguage(newLang);
                 globe.classList.remove('open');
