@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>ویزای بشردوستانه | فرصت ویژه برای افغان‌ها</title>
+    <title>ویزای بشردوستانه | VISA GUIDE AF</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,11 +16,12 @@
             --ios-blue: #007AFF;
             --ios-blue-dark: #0A84FF;
             --ios-green: #34C759;
-            --ios-green-dark: #30D158;
             --ios-red: #FF3B30;
             --ios-orange: #FF9500;
+            --ios-pink: #FF2D55;
             --ios-purple: #AF52DE;
             --ios-indigo: #5856D6;
+            --ios-teal: #5AC8FA;
 
             --bg-primary: #FFFFFF;
             --bg-secondary: #F2F2F7;
@@ -31,10 +32,8 @@
             --label-tertiary: rgba(60, 60, 67, 0.3);
 
             --separator: rgba(60, 60, 67, 0.18);
-
-            --fill-primary: rgba(120, 120, 128, 0.2);
-            --fill-secondary: rgba(120, 120, 128, 0.16);
             --fill-tertiary: rgba(118, 118, 128, 0.12);
+            --fill-secondary: rgba(120, 120, 128, 0.16);
 
             --nav-bg: rgba(255, 255, 255, 0.72);
             --card-bg: #FFFFFF;
@@ -57,10 +56,8 @@
             --label-tertiary: rgba(235, 235, 245, 0.3);
 
             --separator: rgba(84, 84, 88, 0.65);
-
-            --fill-primary: rgba(120, 120, 128, 0.36);
-            --fill-secondary: rgba(120, 120, 128, 0.32);
             --fill-tertiary: rgba(118, 118, 128, 0.24);
+            --fill-secondary: rgba(120, 120, 128, 0.32);
 
             --nav-bg: rgba(0, 0, 0, 0.72);
             --card-bg: #1C1C1E;
@@ -82,32 +79,31 @@
             -webkit-font-smoothing: antialiased;
             font-size: 17px;
             line-height: 1.4;
+            overflow-x: hidden;
         }
 
-        /* ============================================
-           NAVBAR
-           ============================================ */
-        .navbar {
+        /* ============ TOPBAR ============ */
+        .topbar {
             position: sticky;
             top: 12px;
             z-index: 1000;
             padding: 0 16px;
             margin: 12px auto 0;
-            max-width: 1240px;
+            max-width: 1000px;
             width: 100%;
         }
 
-        .nav-inner {
+        .topbar-inner {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            gap: 10px;
             padding: 8px 12px 8px 16px;
             background: var(--nav-bg);
             backdrop-filter: saturate(180%) blur(24px);
             -webkit-backdrop-filter: saturate(180%) blur(24px);
             border: 0.5px solid var(--separator);
-            border-radius: 24px;
+            border-radius: 20px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 32px rgba(0, 0, 0, 0.08);
         }
 
@@ -121,95 +117,28 @@
         }
 
         .logo-wrap img {
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
             object-fit: cover;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s var(--spring);
         }
 
-        .logo-wrap:hover img { transform: scale(1.05) rotate(-4deg); }
-
-        .logo-name {
+        .logo-text {
+            display: flex;
+            align-items: center;
+            gap: 6px;
             font-weight: 700;
-            font-size: 15px;
-            letter-spacing: -0.3px;
-            color: var(--label-primary);
-            line-height: 1.1;
-        }
-
-        .logo-name small {
-            display: block;
-            font-weight: 500;
-            font-size: 11px;
-            color: var(--label-secondary);
-            margin-top: 2px;
-        }
-
-        .nav-wrap {
-            position: relative;
-            background: var(--fill-tertiary);
-            border-radius: 16px;
-            padding: 4px;
-        }
-
-        .nav-pill {
-            position: absolute;
-            top: 4px;
-            bottom: 4px;
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.03);
-            transition: left 0.45s var(--spring), width 0.45s var(--spring);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2px;
-            list-style: none;
-            position: relative;
-            z-index: 1;
-        }
-
-        .nav-links a {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            padding: 5px 12px 5px 6px;
-            border-radius: 12px;
-            text-decoration: none;
-            color: var(--label-secondary);
-            font-weight: 500;
             font-size: 13px;
-            white-space: nowrap;
-            transition: color 0.25s ease;
+            color: var(--label-primary);
+            padding: 5px 12px;
+            background: rgba(0, 122, 255, 0.1);
+            border-radius: 100px;
         }
+        body.dark-mode .logo-text { background: rgba(10, 132, 255, 0.16); }
+        .logo-text i { color: var(--accent); font-size: 12px; }
 
-        .nav-links a:hover { color: var(--label-primary); }
-        .nav-links a.active { color: var(--label-primary); font-weight: 600; }
-
-        .nav-icon {
-            width: 28px;
-            height: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--fill-tertiary);
-            border-radius: 8px;
-            flex-shrink: 0;
-            transition: background 0.3s var(--spring), transform 0.3s var(--spring);
-        }
-
-        .nav-icon img { width: 15px; height: 15px; object-fit: contain; opacity: 0.7; transition: opacity 0.2s; }
-        body.dark-mode .nav-icon img { filter: brightness(0) invert(1); }
-        .nav-links a:hover .nav-icon { background: var(--fill-secondary); transform: scale(1.12) rotate(-5deg); }
-        .nav-links a.active .nav-icon { background: var(--accent); box-shadow: 0 3px 10px rgba(0, 122, 255, 0.35); transform: scale(1.05); }
-        .nav-links a.active .nav-icon img { filter: brightness(0) invert(1) !important; opacity: 1; }
-
-        .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .topbar-actions { display: flex; align-items: center; gap: 6px; }
 
         .lang-globe { position: relative; }
 
@@ -218,7 +147,7 @@
             padding: 7px 12px;
             background: var(--fill-tertiary);
             border: none;
-            border-radius: 12px;
+            border-radius: 11px;
             font-family: var(--font);
             font-size: 13px;
             font-weight: 500;
@@ -239,7 +168,7 @@
             position: absolute;
             top: calc(100% + 10px);
             left: 0;
-            min-width: 190px;
+            min-width: 180px;
             background: var(--nav-bg);
             backdrop-filter: saturate(180%) blur(24px);
             -webkit-backdrop-filter: saturate(180%) blur(24px);
@@ -303,7 +232,7 @@
             display: flex; align-items: center; justify-content: center;
             background: var(--fill-tertiary);
             border: none;
-            border-radius: 12px;
+            border-radius: 11px;
             color: var(--label-primary);
             cursor: pointer;
             font-size: 14px;
@@ -312,26 +241,146 @@
         .icon-btn:hover { background: var(--fill-secondary); transform: translateY(-1px); }
         .icon-btn:active { transform: scale(0.92); }
 
-        .menu-btn { display: none; }
-        .hamburger { width: 20px; height: 15px; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
-        .hamburger span { display: block; width: 100%; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.4s var(--spring), opacity 0.25s ease; transform-origin: center; }
-        .menu-btn.active .hamburger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-        .menu-btn.active .hamburger span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-        .menu-btn.active .hamburger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-
         /* ============================================
-           MAIN
+           ✈ SKY SCENE — هواپیمای واقعی
            ============================================ */
+        .sky-scene {
+            position: relative;
+            width: 100%;
+            height: 160px;
+            margin-top: 24px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 100px;
+            filter: blur(1.5px);
+            animation: cloudDrift linear infinite;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08), 0 0 40px rgba(255, 255, 255, 0.9);
+        }
+        body.dark-mode .cloud {
+            background: rgba(180, 210, 245, 0.4);
+            box-shadow: 0 4px 18px rgba(180, 210, 245, 0.2), 0 0 50px rgba(180, 210, 245, 0.3);
+        }
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+            box-shadow: inherit;
+        }
+        
+        .cloud-1 { width: 60px; height: 20px; top: 30px; left: -100px; animation-duration: 22s; animation-delay: -5s; }
+        .cloud-1::before { width: 32px; height: 32px; top: -16px; left: 12px; }
+        .cloud-1::after  { width: 24px; height: 24px; top: -12px; left: 34px; }
+
+        .cloud-2 { width: 80px; height: 24px; top: 110px; left: -120px; animation-duration: 28s; animation-delay: -12s; }
+        .cloud-2::before { width: 40px; height: 40px; top: -20px; left: 18px; }
+        .cloud-2::after  { width: 30px; height: 30px; top: -14px; left: 44px; }
+
+        .cloud-3 { width: 50px; height: 16px; top: 20px; left: -80px; animation-duration: 18s; animation-delay: -18s; }
+        .cloud-3::before { width: 26px; height: 26px; top: -13px; left: 8px; }
+        .cloud-3::after  { width: 20px; height: 20px; top: -8px; left: 28px; }
+
+        @keyframes cloudDrift {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 250px)); }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px; height: 4px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0;
+            animation: sparkle 3s infinite ease-in-out;
+            box-shadow: 0 0 10px currentColor;
+        }
+        body.dark-mode .sparkle { background: #5AC8FA; box-shadow: 0 0 12px #5AC8FA; }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1.4); }
+        }
+        .sparkle:nth-child(1) { top: 20px; right: 15%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: 110px; right: 30%; animation-delay: 0.7s; }
+        .sparkle:nth-child(3) { top: 40px; right: 55%; animation-delay: 1.4s; }
+        .sparkle:nth-child(4) { top: 90px; right: 75%; animation-delay: 2.1s; }
+        .sparkle:nth-child(5) { top: 30px; right: 85%; animation-delay: 0.4s; }
+
+        .airplane-wrap {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 55px;
+            height: 55px;
+            animation: movePlane 16s infinite linear;
+            z-index: 10;
+        }
+
+        @keyframes movePlane {
+            0%   { left: 100%; }
+            45%  { left: -80px; }
+            50%  { left: -80px; }
+            55%  { left: -80px; }
+            100% { left: 100%; }
+        }
+
+        .airplane {
+            width: 100%;
+            height: 100%;
+            animation: flipPlane 16s infinite linear;
+            filter: drop-shadow(0 0 15px rgba(0, 122, 255, 0.7));
+            position: relative;
+        }
+        body.dark-mode .airplane {
+            filter: drop-shadow(0 0 20px rgba(90, 200, 250, 0.9));
+        }
+
+        @keyframes flipPlane {
+            0%, 49%   { transform: rotate(180deg); }
+            51%, 100% { transform: rotate(0deg); }
+        }
+
+        .airplane-svg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .engine-spark {
+            position: absolute;
+            top: 50%;
+            left: -5px;
+            width: 8px;
+            height: 8px;
+            background: #00F2FE;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            filter: blur(2px);
+            box-shadow: 0 0 10px #00F2FE, 0 0 20px #00F2FE;
+            animation: engineFire 0.6s infinite;
+            z-index: -1;
+        }
+        
+        @keyframes engineFire {
+            0% { transform: translateY(-50%) scale(0.8); opacity: 0.8; left: -5px; }
+            100% { transform: translateY(-50%) scale(1.6); opacity: 0; left: -25px; }
+        }
+
+        /* ============ MAIN ============ */
         main {
-            max-width: 1200px;
+            max-width: 1000px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 16px;
             flex: 1;
             width: 100%;
         }
 
         .hero {
-            padding: 48px 0 32px;
+            padding: 32px 0 24px;
             text-align: center;
         }
 
@@ -380,9 +429,7 @@
             color: var(--label-primary);
         }
 
-        /* ============================================
-           COUNTRY CARDS — با پرچم منظم
-           ============================================ */
+        /* ============ COUNTRY CARDS — iOS ============ */
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -425,17 +472,15 @@
             flex: 1;
         }
 
-        /* ====== کاشی پرچم منظم — همه دقیقاً ۷۲×۷۲ ====== */
+        /* کاشی پرچم منظم */
         .flag-tile {
-            width: 72px;
-            height: 72px;
+            width: 76px;
+            height: 76px;
             border-radius: 18px;
             overflow: hidden;
             margin-bottom: 14px;
             background: var(--fill-tertiary);
-            box-shadow:
-                0 3px 10px rgba(0, 0, 0, 0.08),
-                0 0 0 0.5px var(--separator);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08), 0 0 0 0.5px var(--separator);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -446,7 +491,6 @@
 
         .service-card:hover .flag-tile { transform: scale(1.06) rotate(-3deg); }
 
-        /* پرچم واقعی — همه با یک نسبت دقیق */
         .flag-tile img {
             width: 100%;
             height: 100%;
@@ -454,7 +498,6 @@
             display: block;
         }
 
-        /* نام کشوری که در تصویر اصلی بود، حالا به‌صورت کوچک زیر پرچم */
         .service-card h3 {
             font-size: 17px;
             font-weight: 700;
@@ -505,9 +548,7 @@
         .btn-info:active { transform: scale(0.97); }
         .btn-info i { font-size: 12px; }
 
-        /* ============================================
-           FOOTER
-           ============================================ */
+        /* ============ FOOTER ============ */
         .footer {
             background: var(--bg-secondary);
             border-top: 0.5px solid var(--separator);
@@ -572,89 +613,29 @@
             border-top: 0.5px solid var(--separator);
         }
 
-        .mobile-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.4);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s, visibility 0.3s;
-            z-index: 998;
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-        }
-        .mobile-overlay.show { opacity: 1; visibility: visible; }
-
-        /* ============================================
-           RESPONSIVE
-           ============================================ */
-        @media (max-width: 900px) {
-            .nav-wrap { position: static; background: none; padding: 0; border-radius: 0; }
-            .nav-pill { display: none; }
-            .nav-links { display: none; }
-
-            .nav-links.open {
-                display: flex;
-                position: fixed;
-                top: 84px;
-                left: 12px;
-                right: 12px;
-                flex-direction: column;
-                padding: 10px;
-                gap: 3px;
-                background: var(--nav-bg);
-                backdrop-filter: saturate(180%) blur(24px);
-                -webkit-backdrop-filter: saturate(180%) blur(24px);
-                border-radius: 18px;
-                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18), 0 0 0 0.5px var(--separator);
-                z-index: 999;
-                max-height: calc(100vh - 120px);
-                overflow-y: auto;
-                animation: sheetIn 0.4s var(--spring) both;
-            }
-
-            @keyframes sheetIn {
-                from { opacity: 0; transform: translateY(-16px) scale(0.96); }
-                to { opacity: 1; transform: translateY(0) scale(1); }
-            }
-
-            .nav-links.open li { opacity: 0; animation: itemIn 0.4s var(--spring) forwards; }
-            .nav-links.open li:nth-child(1) { animation-delay: 0.04s; }
-            .nav-links.open li:nth-child(2) { animation-delay: 0.08s; }
-            .nav-links.open li:nth-child(3) { animation-delay: 0.12s; }
-            .nav-links.open li:nth-child(4) { animation-delay: 0.16s; }
-            .nav-links.open li:nth-child(5) { animation-delay: 0.20s; }
-            .nav-links.open li:nth-child(6) { animation-delay: 0.24s; }
-
-            @keyframes itemIn {
-                from { opacity: 0; transform: translateX(16px); }
-                to { opacity: 1; transform: translateX(0); }
-            }
-
-            .nav-links.open a {
-                padding: 8px 12px 8px 8px;
-                font-size: 15px;
-                justify-content: flex-start;
-                gap: 12px;
-                border-radius: 12px;
-            }
-            .nav-links.open a .nav-icon { width: 34px; height: 34px; }
-            .nav-links.open a.active { background: var(--fill-tertiary); }
-
-            .menu-btn { display: flex; }
-            .logo-name small { display: none; }
-        }
-
+        /* ============ RESPONSIVE ============ */
         @media (max-width: 640px) {
-            .navbar { top: 8px; padding: 0 12px; margin-top: 8px; }
-            .nav-inner { padding: 6px 8px 6px 12px; border-radius: 20px; }
-            .logo-name { font-size: 14px; }
-            .logo-wrap img { width: 34px; height: 34px; border-radius: 10px; }
-            .nav-links.open { top: 76px; left: 8px; right: 8px; }
+            .topbar { top: 8px; padding: 0 12px; margin-top: 8px; }
+            .topbar-inner { padding: 6px 8px 6px 12px; border-radius: 18px; gap: 6px; }
+            .logo-wrap img { width: 32px; height: 32px; border-radius: 9px; }
+            .logo-text { font-size: 11.5px; padding: 4px 10px; }
+            .logo-text i { font-size: 11px; }
+            
+            .sky-scene { height: 120px; margin-top: 16px; }
+            .airplane-wrap { width: 40px; height: 40px; }
+            
+            .cloud-1 { width: 45px; height: 15px; }
+            .cloud-1::before { width: 24px; height: 24px; top: -12px; left: 8px; }
+            .cloud-1::after  { width: 18px; height: 18px; top: -8px; left: 24px; }
+            .cloud-2 { width: 60px; height: 18px; }
+            .cloud-2::before { width: 30px; height: 30px; top: -15px; left: 12px; }
+            .cloud-2::after  { width: 22px; height: 22px; top: -10px; left: 32px; }
+            .cloud-3 { width: 40px; height: 14px; }
+            .cloud-3::before { width: 20px; height: 20px; top: -10px; left: 6px; }
+            .cloud-3::after  { width: 16px; height: 16px; top: -7px; left: 20px; }
 
-            .hero { padding: 32px 0 24px; }
+            .hero { padding: 24px 0 16px; }
             .hero-desc { font-size: 15px; }
-
             .section-title { font-size: 19px; }
 
             .services-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 40px; }
@@ -666,11 +647,13 @@
 
             .footer-inner { grid-template-columns: 1fr; }
             .footer { padding: 24px 0; }
+
+            .globe-trigger span { display: none; }
+            .globe-trigger { padding: 8px 10px; }
         }
 
         @media (max-width: 400px) {
-            .globe-trigger span { display: none; }
-            .globe-trigger { padding: 8px 10px; }
+            .logo-text { display: none; }
         }
 
         @supports (padding-bottom: env(safe-area-inset-bottom)) {
@@ -680,28 +663,15 @@
 </head>
 
 <body class="light-mode">
-    <nav class="navbar">
-        <div class="nav-inner">
-            <a href="index.html" class="logo-wrap">
+    <div class="topbar">
+        <div class="topbar-inner">
+            <a href="../index.html" class="logo-wrap">
                 <img src="../images/kha.jpg" alt="logo">
-                <div class="logo-name">VISA GUIDE AF<small>رهنمای ویزا</small></div>
+                <span class="logo-text"><i class="fas fa-hand-holding-heart"></i> <span data-key="visaTitle">ویزای بشردوستانه</span></span>
             </a>
-
-            <div class="nav-wrap">
-                <span class="nav-pill" id="navPill"></span>
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="../index.html"><span class="nav-icon"><img src="../images/home.png"></span> <span class="nav-label" data-key="home">خانه</span></a></li>
-                    <li><a href="../services.html"><span class="nav-icon"><img src="../images/customer.png"></span> <span class="nav-label" data-key="services">خدمات</span></a></li>
-                    <li><a href="../ai.html"><span class="nav-icon"><img src="../images/ai.png"></span> <span class="nav-label" data-key="ai">هوش مصنوعی</span></a></li>
-                    <li><a href="../contact.html"><span class="nav-icon"><img src="../images/call.png"></span> <span class="nav-label" data-key="contact">تماس</span></a></li>
-                    <li><a href="../faq.html"><span class="nav-icon"><img src="../images/f&a.png"></span> <span class="nav-label" data-key="faq">سوالات</span></a></li>
-                    <li><a href="../news/day-news/day.html"><span class="nav-icon"><img src="../images/event.png"></span> <span class="nav-label" data-key="news">اخبار</span></a></li>
-                </ul>
-            </div>
-
-            <div class="nav-actions">
+            <div class="topbar-actions">
                 <div class="lang-globe" id="langGlobe">
-                    <button class="globe-trigger" id="globeTrigger">
+                    <button class="globe-trigger" id="langTrigger">
                         <i class="fas fa-globe"></i>
                         <span id="currentLangLabel">فارسی</span>
                         <i class="fas fa-chevron-down"></i>
@@ -725,18 +695,39 @@
                     </div>
                 </div>
                 <button class="icon-btn" id="themeBtn" aria-label="theme"><i class="fas fa-moon"></i></button>
-                <button class="icon-btn menu-btn" id="menuBtn" aria-label="menu">
-                    <span class="hamburger">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </span>
-                </button>
             </div>
         </div>
-    </nav>
+    </div>
 
-    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <!-- ✈ SKY SCENE -->
+    <div class="sky-scene">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        
+        <!-- کانتینر هواپیما -->
+        <div class="airplane-wrap">
+            <div class="airplane">
+                <div class="engine-spark"></div>
+                <div class="engine-spark s2" style="animation-delay: 0.3s; left: -15px;"></div>
+                <!-- آیکن SVG واقعی هواپیما -->
+                <svg class="airplane-svg" viewBox="0 0 512 512">
+                   <defs>
+                       <linearGradient id="planeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                           <stop offset="0%" stop-color="#5AC8FA" />
+                           <stop offset="100%" stop-color="#007AFF" />
+                       </linearGradient>
+                   </defs>
+                   <path d="M480 192H365.71L260.61 8.06A16.014 16.014 0 0 0 246.71 0h-65.5c-10.63 0-18.3 10.17-15.38 20.39L214.86 192H112l-43.2-57.6c-3.02-4.03-7.77-6.4-12.8-6.4H16.01C5.6 128-2.04 137.78.49 147.88L32 256 .49 364.12C-2.04 374.22 5.6 384 16.01 384H56c5.04 0 9.78-2.37 12.8-6.4L112 320h102.86l-49.03 171.6c-2.92 10.22 4.75 20.4 15.38 20.4h65.5c5.74 0 11.04-3.08 13.89-8.06L365.71 320H480c35.35 0 96-28.65 96-64s-60.65-64-96-64z" fill="url(#planeGrad)"/>
+                </svg>
+            </div>
+        </div>
+    </div>
 
     <main>
         <section class="hero">
@@ -784,8 +775,9 @@
     <script>
         const T = {
             fa: {
-                home: "خانه", services: "خدمات", ai: "هوش مصنوعی", contact: "تماس", faq: "سوالات", news: "اخبار",
-                pageTag: "ویزای بشردوستانه", heroTitle: "ویزای بشردوستانه برای افغان‌ها",
+                visaTitle: "ویزای بشردوستانه",
+                pageTag: "ویزای بشردوستانه", 
+                heroTitle: "ویزای بشردوستانه برای افغان‌ها",
                 heroDesc: "فرصتی برای زندگی بهتر - حمایت از افغان‌های آسیب‌پذیر در سراسر جهان",
                 countriesTitle: "کشورهای دارای برنامه ویزای بشردوستانه",
                 footTitle1: "خدمات مهاجرت", footDesc1: "معتبرترین خدمات در افغانستان", footDesc2: "خدمات مهاجرتی جهانی",
@@ -793,8 +785,9 @@
                 copy: "© 2026 VISA GUIDE AF — همه حقوق محفوظ است", btnInfo: "اطلاعات و ثبت نام"
             },
             en: {
-                home: "Home", services: "Services", ai: "AI Assistant", contact: "Contact", faq: "FAQ", news: "News",
-                pageTag: "Humanitarian Visa", heroTitle: "Humanitarian Visa for Afghans",
+                visaTitle: "Humanitarian Visa",
+                pageTag: "Humanitarian Visa", 
+                heroTitle: "Humanitarian Visa for Afghans",
                 heroDesc: "An opportunity for a better life - supporting vulnerable Afghans around the world",
                 countriesTitle: "Countries with Humanitarian Visa Programs",
                 footTitle1: "Immigration Services", footDesc1: "Most reliable services in Afghanistan", footDesc2: "Global immigration services",
@@ -802,8 +795,9 @@
                 copy: "© 2026 VISA GUIDE AF — All rights reserved", btnInfo: "Info & Registration"
             },
             ps: {
-                home: "کور", services: "خدمات", ai: "AI", contact: "اړیکه", faq: "پوښتنې", news: "خبرونه",
-                pageTag: "بشري ویزه", heroTitle: "د افغانانو لپاره بشري ویزه",
+                visaTitle: "بشري ویزه",
+                pageTag: "بشري ویزه", 
+                heroTitle: "د افغانانو لپاره بشري ویزه",
                 heroDesc: "د غوره ژوند فرصت - د نړۍ په ګوټ کې د افغانانو ملاتړ",
                 countriesTitle: "هغه هیوادونه چې د بشري ویزې پروګرام لري",
                 footTitle1: "د کډوالۍ خدمات", footDesc1: "افغانستان کې ترټولو معتبر خدمات", footDesc2: "نړیوال د کډوالۍ خدمات",
@@ -812,7 +806,6 @@
             }
         };
 
-        /* هر کشور حالا flagCode دارد — پرچم واقعی از flagcdn بارگذاری می‌شود */
         const servicesData = [
             { key: "هالند", flagCode: "nl", link: "h.html", descFa: "ویزای بشردوستانه هلند و اقامت ویژه بانوان | ثبت‌نام از طریق UNHCR", descEn: "Netherlands humanitarian visa and women's residence | Registration via UNHCR", descPs: "د هالنډ بشري ویزه او د ښځو ځانګړی اقامت | د UNHCR له لارې ثبت نام" },
             { key: "استرالیا", flagCode: "au", link: "a.html", descFa: "برنامه حمایت از پناهندگان استرالیا | بدون نیاز به اسپانسر", descEn: "Australia refugee support program | No sponsor needed", descPs: "د استرالیا د کډوالو ملاتړ پروګرام | سپانسر ته اړتیا نشته" },
@@ -824,25 +817,11 @@
             { key: "سوئیس", flagCode: "ch", link: "w.html", descFa: "برنامه حمایت سوئیس | ویزای بشردوستانه", descEn: "Swiss support program | Humanitarian visa", descPs: "د سویس د ملاتړ پروګرام | بشري ویزه" },
             { key: "برزیل", flagCode: "br", link: "b.html", descFa: "ویزای بشردوستانه برزیل | فرصت جدید", descEn: "Brazilian humanitarian visa | New opportunity", descPs: "د برازیل بشري ویزه | نوی فرصت" },
             { key: "نیوزلند", flagCode: "nz", link: "n.html", descFa: "برنامه حمایت نیوزلند | ویزای بشردوستانه", descEn: "New Zealand support program | Humanitarian visa", descPs: "د نیوزیلینډ د ملاتړ پروګرام | بشري ویزه" },
-            { key: "بریتانیا", flagCode: "gb", link: "uk.html", descFa: "ویزای بشردوستانه بریتانیا | برنامه حمایت از زنان افغان", descEn: "UK Humanitarian Visa | Support program for Afghan women", descPs: "د بریتانیا بشري ویزه | د افغان ښځو لپاره د ملاتړ پروګرام" }
+            { key: "بریتانیا", flagCode: "gb", link: "uk.html", descFa: "ویزای بشردوستانه بریتانیا | برنامه حمایت از زنان افغان", descEn: "UK Humanitarian Visa | Support program for Afghan women", descPs: "د بریتانیا بشري ویزه | د افغان ښځو لپاره د ملاتړ پروګرام" },
+            { key: "فرانسه", flagCode: "fr", link: "fr.html", descFa: "ویزای بشردوستانه فرانسه | فرصت جدید برای مهاجرت قانونی", descEn: "France humanitarian visa | New legal immigration opportunity", descPs: "د فرانسې بشري ویزه | د قانوني کډوالۍ نوی فرصت" }
         ];
 
         let currentLang = 'fa';
-
-        function updateNavPill() {
-            const navLinks = document.getElementById('navLinks');
-            const navPill = document.getElementById('navPill');
-            const navWrap = document.querySelector('.nav-wrap');
-            if (!navLinks || !navPill || !navWrap) return;
-            const active = navLinks.querySelector('a.active');
-            if (!active) { navPill.style.opacity = '0'; return; }
-            const wrapRect = navWrap.getBoundingClientRect();
-            const activeRect = active.getBoundingClientRect();
-            if (activeRect.width === 0) { navPill.style.opacity = '0'; return; }
-            navPill.style.opacity = '1';
-            navPill.style.left = (activeRect.left - wrapRect.left) + 'px';
-            navPill.style.width = activeRect.width + 'px';
-        }
 
         function renderServices() {
             const grid = document.getElementById('servicesGrid');
@@ -870,7 +849,7 @@
                             <p>${desc}</p>
                         </a>
                         <a href="${service.link}" class="btn-info">
-                            <i class="fas fa-circle-info"></i> ${T[currentLang].btnInfo}
+                            <i class="fas fa-info-circle"></i> ${T[currentLang].btnInfo}
                         </a>
                     </div>
                 `;
@@ -893,7 +872,6 @@
                 ({ fa: "فارسی", en: "English", ps: "پښتو" })[lang];
             updateLangCheck(lang);
             renderServices();
-            setTimeout(updateNavPill, 30);
         }
 
         const themeBtn = document.getElementById('themeBtn');
@@ -908,7 +886,7 @@
         });
 
         const globe = document.getElementById('langGlobe');
-        const trigger = document.getElementById('globeTrigger');
+        const trigger = document.getElementById('langTrigger');
         trigger.addEventListener('click', (e) => {
             e.stopPropagation();
             globe.classList.toggle('open');
@@ -922,35 +900,7 @@
             });
         });
 
-        const menuBtn = document.getElementById('menuBtn');
-        const navLinks = document.getElementById('navLinks');
-        const mobileOverlay = document.getElementById('mobileOverlay');
-
-        function closeMenu() {
-            navLinks.classList.remove('open');
-            mobileOverlay.classList.remove('show');
-            menuBtn.classList.remove('active');
-        }
-        menuBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const isOpen = navLinks.classList.contains('open');
-            if (isOpen) closeMenu();
-            else {
-                navLinks.classList.add('open');
-                mobileOverlay.classList.add('show');
-                menuBtn.classList.add('active');
-            }
-        });
-        mobileOverlay.addEventListener('click', closeMenu);
-        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-
-        window.addEventListener('load', updateNavPill);
-        window.addEventListener('resize', updateNavPill);
-        window.addEventListener('orientationchange', () => setTimeout(updateNavPill, 100));
-
         applyLanguage('fa');
-        setTimeout(updateNavPill, 50);
     </script>
 </body>
-
 </html>
