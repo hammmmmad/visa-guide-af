@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ویزای بشردوستانه فرانسه ۲۰۲۶ | VISA GUIDE AF</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        :root {
+            --ios-blue: #007AFF;
+            --ios-blue-dark: #0A84FF;
+            --ios-green: #34C759;
+            --ios-red: #FF3B30;
+            --ios-orange: #FF9500;
+            --ios-pink: #FF2D55;
+            --ios-purple: #AF52DE;
+            --ios-indigo: #5856D6;
+            --ios-teal: #5AC8FA;
+
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F2F2F7;
+            --bg-tertiary: #FFFFFF;
+
+            --label-primary: #000000;
+            --label-secondary: rgba(60, 60, 67, 0.6);
+            --label-tertiary: rgba(60, 60, 67, 0.3);
+
+            --separator: rgba(60, 60, 67, 0.18);
+            --fill-tertiary: rgba(118, 118, 128, 0.12);
+            --fill-secondary: rgba(120, 120, 128, 0.16);
+
+            --nav-bg: rgba(255, 255, 255, 0.72);
+            --card-bg: #FFFFFF;
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+
+            --accent: var(--ios-blue);
+            --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+            --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Vazirmatn',
+                'Segoe UI', system-ui, sans-serif;
+        }
+
+        body.dark-mode {
+            --bg-primary: #000000;
+            --bg-secondary: #1C1C1E;
+            --bg-tertiary: #2C2C2E;
+
+            --label-primary: #FFFFFF;
+            --label-secondary: rgba(235, 235, 245, 0.6);
+            --label-tertiary: rgba(235, 235, 245, 0.3);
+
+            --separator: rgba(84, 84, 88, 0.65);
+            --fill-tertiary: rgba(118, 118, 128, 0.24);
+            --fill-secondary: rgba(120, 120, 128, 0.32);
+
+            --nav-bg: rgba(0, 0, 0, 0.72);
+            --card-bg: #1C1C1E;
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
+
+            --accent: var(--ios-blue-dark);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg-secondary);
+            color: var(--label-primary);
+            font-family: var(--font);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s, color 0.3s;
+            -webkit-font-smoothing: antialiased;
+            font-size: 17px;
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        /* ============ TOPBAR ============ */
+        .topbar {
+            position: sticky;
+            top: 12px;
+            z-index: 1000;
+            padding: 0 16px;
+            margin: 12px auto 0;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 12px 8px 16px;
+            background: var(--nav-bg);
+            backdrop-filter: saturate(180%) blur(24px);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            border: 0.5px solid var(--separator);
+            border-radius: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--label-primary);
+            flex-shrink: 0;
+        }
+
+        .logo-wrap img {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-text {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--label-primary);
+            padding: 5px 12px;
+            background: rgba(0, 122, 255, 0.1);
+            border-radius: 100px;
+        }
+        body.dark-mode .logo-text { background: rgba(10, 132, 255, 0.16); }
+        .logo-text i { color: var(--accent); font-size: 12px; }
+
+        .topbar-actions { display: flex; align-items: center; gap: 6px; }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: var(--fill-tertiary);
+            color: var(--label-primary);
+            text-decoration: none;
+            border-radius: 11px;
+            font-weight: 600;
+            font-size: 12.5px;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .btn-back:hover { background: var(--fill-secondary); }
+        .btn-back:active { transform: scale(0.96); }
+        .btn-back i { font-size: 11px; }
+
+        .lang-globe { position: relative; }
+
+        .globe-trigger {
+            display: flex; align-items: center; gap: 6px;
+            padding: 7px 12px;
+            background: var(--fill-tertiary);
+            border: none;
+            border-radius: 11px;
+            font-family: var(--font);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--label-primary);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s var(--spring), box-shadow 0.2s;
+        }
+
+        .globe-trigger:hover { background: var(--fill-secondary); transform: translateY(-1px); }
+        .globe-trigger:active { transform: scale(0.96); }
+        .globe-trigger > i:first-child { transition: transform 0.4s var(--spring); }
+        .lang-globe.open .globe-trigger > i:first-child { transform: rotate(180deg); }
+        .globe-trigger > i.fa-chevron-down { font-size: 9px; color: var(--label-secondary); transition: transform 0.4s var(--spring); }
+        .lang-globe.open .globe-trigger > i.fa-chevron-down { transform: rotate(180deg); }
+        .lang-globe.open .globe-trigger { background: var(--fill-secondary); box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12); }
+
+        .lang-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            min-width: 180px;
+            background: var(--nav-bg);
+            backdrop-filter: saturate(180%) blur(24px);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16), 0 0 0 0.5px var(--separator);
+            padding: 6px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-12px) scale(0.92);
+            transform-origin: top left;
+            transition: opacity 0.25s ease, visibility 0.25s, transform 0.35s var(--spring);
+            z-index: 300;
+        }
+
+        .lang-globe.open .lang-dropdown { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+        .lang-option {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--label-primary);
+            opacity: 0;
+            transform: translateX(12px) scale(0.9);
+            transition: opacity 0.25s ease, transform 0.35s var(--spring), background 0.15s;
+        }
+
+        .lang-globe.open .lang-option { opacity: 1; transform: translateX(0) scale(1); }
+        .lang-globe.open .lang-option:nth-child(1) { transition-delay: 0.06s; }
+        .lang-globe.open .lang-option:nth-child(2) { transition-delay: 0.12s; }
+        .lang-globe.open .lang-option:nth-child(3) { transition-delay: 0.18s; }
+
+        .lang-option:hover { background: var(--fill-tertiary); }
+        .lang-option.active { background: rgba(0, 122, 255, 0.08); }
+        body.dark-mode .lang-option.active { background: rgba(10, 132, 255, 0.14); }
+
+        .lang-option .flag {
+            width: 22px; height: 16px;
+            object-fit: cover;
+            border-radius: 3px;
+            box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s var(--spring);
+            flex-shrink: 0;
+        }
+        .lang-option:hover .flag { transform: scale(1.25) rotate(-4deg); }
+
+        .lang-option .check {
+            margin-inline-start: auto;
+            font-size: 13px;
+            color: var(--accent);
+            opacity: 0;
+            transform: scale(0) rotate(-90deg);
+            transition: all 0.35s var(--spring);
+        }
+        .lang-option.active .check { opacity: 1; transform: scale(1) rotate(0); }
+
+        .icon-btn {
+            width: 36px; height: 36px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--fill-tertiary);
+            border: none;
+            border-radius: 11px;
+            color: var(--label-primary);
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s, transform 0.2s var(--spring);
+        }
+        .icon-btn:hover { background: var(--fill-secondary); transform: translateY(-1px); }
+        .icon-btn:active { transform: scale(0.92); }
+
+        /* ============================================
+           ✈ SKY SCENE — هواپیمای واقعی
+           ============================================ */
+        .sky-scene {
+            position: relative;
+            width: 100%;
+            height: 160px;
+            margin-top: 24px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 100px;
+            filter: blur(1.5px);
+            animation: cloudDrift linear infinite;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08), 0 0 40px rgba(255, 255, 255, 0.9);
+        }
+        body.dark-mode .cloud {
+            background: rgba(180, 210, 245, 0.4);
+            box-shadow: 0 4px 18px rgba(180, 210, 245, 0.2), 0 0 50px rgba(180, 210, 245, 0.3);
+        }
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+            box-shadow: inherit;
+        }
+        
+        .cloud-1 { width: 60px; height: 20px; top: 30px; left: -100px; animation-duration: 22s; animation-delay: -5s; }
+        .cloud-1::before { width: 32px; height: 32px; top: -16px; left: 12px; }
+        .cloud-1::after  { width: 24px; height: 24px; top: -12px; left: 34px; }
+
+        .cloud-2 { width: 80px; height: 24px; top: 110px; left: -120px; animation-duration: 28s; animation-delay: -12s; }
+        .cloud-2::before { width: 40px; height: 40px; top: -20px; left: 18px; }
+        .cloud-2::after  { width: 30px; height: 30px; top: -14px; left: 44px; }
+
+        .cloud-3 { width: 50px; height: 16px; top: 20px; left: -80px; animation-duration: 18s; animation-delay: -18s; }
+        .cloud-3::before { width: 26px; height: 26px; top: -13px; left: 8px; }
+        .cloud-3::after  { width: 20px; height: 20px; top: -8px; left: 28px; }
+
+        @keyframes cloudDrift {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 250px)); }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px; height: 4px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0;
+            animation: sparkle 3s infinite ease-in-out;
+            box-shadow: 0 0 10px currentColor;
+        }
+        body.dark-mode .sparkle { background: #5AC8FA; box-shadow: 0 0 12px #5AC8FA; }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1.4); }
+        }
+        .sparkle:nth-child(1) { top: 20px; right: 15%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: 110px; right: 30%; animation-delay: 0.7s; }
+        .sparkle:nth-child(3) { top: 40px; right: 55%; animation-delay: 1.4s; }
+        .sparkle:nth-child(4) { top: 90px; right: 75%; animation-delay: 2.1s; }
+        .sparkle:nth-child(5) { top: 30px; right: 85%; animation-delay: 0.4s; }
+
+        .airplane-wrap {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 55px;
+            height: 55px;
+            animation: movePlane 16s infinite linear;
+            z-index: 10;
+        }
+
+        @keyframes movePlane {
+            0%   { left: 100%; }
+            45%  { left: -80px; }
+            50%  { left: -80px; }
+            55%  { left: -80px; }
+            100% { left: 100%; }
+        }
+
+        .airplane {
+            width: 100%;
+            height: 100%;
+            animation: flipPlane 16s infinite linear;
+            filter: drop-shadow(0 0 15px rgba(0, 122, 255, 0.7));
+            position: relative;
+        }
+        body.dark-mode .airplane {
+            filter: drop-shadow(0 0 20px rgba(90, 200, 250, 0.9));
+        }
+
+        @keyframes flipPlane {
+            0%, 49%   { transform: rotate(180deg); }
+            51%, 100% { transform: rotate(0deg); }
+        }
+
+        .airplane-svg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .engine-spark {
+            position: absolute;
+            top: 50%;
+            left: -5px;
+            width: 8px;
+            height: 8px;
+            background: #00F2FE;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            filter: blur(2px);
+            box-shadow: 0 0 10px #00F2FE, 0 0 20px #00F2FE;
+            animation: engineFire 0.6s infinite;
+            z-index: -1;
+        }
+        
+        @keyframes engineFire {
+            0% { transform: translateY(-50%) scale(0.8); opacity: 0.8; left: -5px; }
+            100% { transform: translateY(-50%) scale(1.6); opacity: 0; left: -25px; }
+        }
+
+        /* ============ MAIN ============ */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 16px;
+            flex: 1;
+            width: 100%;
+        }
+
+        .country-banner {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 24px;
+            margin: 16px 0 16px;
+            background: var(--card-bg);
+            border-radius: 22px;
+            box-shadow: var(--card-shadow);
+            border: 0.5px solid var(--separator);
+            flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+            animation: bannerIn 0.7s var(--spring) both;
+        }
+
+        @keyframes bannerIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .country-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(0, 122, 255, 0.05) 50%, transparent 70%);
+            animation: shimmer 4s infinite linear;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-50%) rotate(0); }
+            100% { transform: translateX(50%) rotate(0); }
+        }
+
+        .country-flag {
+            width: 84px;
+            height: 84px;
+            border-radius: 22px;
+            overflow: hidden;
+            background: var(--fill-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1), 0 0 0 3px rgba(0, 122, 255, 0.15);
+            flex-shrink: 0;
+            position: relative;
+            animation: flagBob 3s ease-in-out infinite;
+        }
+
+        @keyframes flagBob {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-4px) rotate(2deg); }
+        }
+
+        .country-flag img { width: 100%; height: 100%; object-fit: cover; }
+
+        .country-title { flex: 1; min-width: 200px; position: relative; z-index: 1; }
+
+        .country-title h1 {
+            font-size: clamp(20px, 3vw, 26px);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--label-primary);
+            margin-bottom: 6px;
+            line-height: 1.25;
+        }
+
+        .country-title h1 i { font-size: 18px; color: var(--accent); margin-inline-end: 4px; }
+
+        .country-title p { font-size: 14px; color: var(--label-secondary); line-height: 1.5; font-weight: 500; }
+
+        .details-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 26px 24px;
+            margin-bottom: 16px;
+            box-shadow: var(--card-shadow);
+            border: 0.5px solid var(--separator);
+            animation: sectionIn 0.6s var(--spring) 0.15s both;
+        }
+
+        @keyframes sectionIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--label-primary);
+            margin-bottom: 14px;
+            margin-top: 26px;
+            letter-spacing: -0.3px;
+            position: relative;
+        }
+
+        .section-h2:first-child { margin-top: 0; }
+
+        .section-h2 .h2-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: rgba(0, 122, 255, 0.12);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .section-h2::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            border-radius: 2px;
+            animation: underlineGrow 0.8s var(--spring) 0.4s forwards;
+        }
+
+        @keyframes underlineGrow { to { width: 80px; } }
+
+        .details-section p {
+            font-size: 15px;
+            line-height: 1.75;
+            color: var(--label-secondary);
+            margin-bottom: 12px;
+        }
+
+        .details-section p strong { color: var(--label-primary); font-weight: 700; }
+
+        /* ============ INTRO BULLETS ============ */
+        .intro-lead {
+            font-size: 15px;
+            line-height: 1.75;
+            color: var(--label-secondary);
+            margin-bottom: 14px;
+            padding: 14px 16px;
+            background: var(--fill-tertiary);
+            border-radius: 12px;
+            border-inline-start: 3px solid var(--accent);
+        }
+
+        .intro-bullets {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 0;
+        }
+
+        .intro-bullets li {
+            position: relative;
+            padding-inline-start: 26px;
+            font-size: 14.5px;
+            line-height: 1.7;
+            color: var(--label-secondary);
+        }
+
+        .intro-bullets li::before {
+            content: '';
+            position: absolute;
+            inset-inline-start: 6px;
+            top: 11px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
+        }
+
+        /* ============ HOW TO APPLY — iOS Box ============ */
+        .apply-box {
+            background: linear-gradient(135deg, rgba(0, 122, 255, 0.08), rgba(88, 86, 214, 0.06));
+            border: 0.5px solid rgba(0, 122, 255, 0.25);
+            border-inline-start: 3px solid var(--ios-blue);
+            padding: 16px 18px;
+            border-radius: 14px;
+            margin: 14px 0;
+            font-size: 14.5px;
+            line-height: 1.75;
+            color: var(--label-primary);
+        }
+
+        body.dark-mode .apply-box {
+            background: linear-gradient(135deg, rgba(10, 132, 255, 0.14), rgba(88, 86, 214, 0.12));
+            border-color: rgba(10, 132, 255, 0.35);
+        }
+
+        .apply-box strong {
+            color: var(--ios-blue);
+            font-weight: 800;
+        }
+
+        body.dark-mode .apply-box strong {
+            color: var(--ios-blue-dark);
+        }
+
+        .apply-box .french-term {
+            display: inline-block;
+            background: rgba(0, 122, 255, 0.14);
+            color: var(--ios-blue);
+            padding: 2px 10px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 6px;
+            font-family: 'SF Mono', 'Menlo', monospace;
+        }
+
+        body.dark-mode .apply-box .french-term {
+            background: rgba(10, 132, 255, 0.22);
+            color: var(--ios-blue-dark);
+        }
+
+        .apply-box .vg-highlight {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(52, 199, 89, 0.15);
+            color: var(--ios-green);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        body.dark-mode .apply-box .vg-highlight {
+            background: rgba(52, 199, 89, 0.2);
+        }
+
+        /* ============ WARNING NOTE ============ */
+        .warning-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: rgba(255, 149, 0, 0.1);
+            border: 0.5px solid rgba(255, 149, 0, 0.3);
+            border-inline-start: 3px solid var(--ios-orange);
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin: 18px 0;
+            color: var(--ios-orange);
+            font-size: 14px;
+            line-height: 1.55;
+            font-weight: 500;
+            animation: warningPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes warningPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 149, 0, 0.2); }
+            50% { box-shadow: 0 0 0 6px rgba(255, 149, 0, 0); }
+        }
+
+        body.dark-mode .warning-note { background: rgba(255, 159, 10, 0.14); }
+        .warning-note i { flex-shrink: 0; margin-top: 2px; font-size: 16px; }
+
+        /* ============ CATEGORIES GRID ============ */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 12px;
+            margin: 14px 0;
+            align-items: start;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            border: 0.5px solid var(--separator);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.25s var(--spring), box-shadow 0.25s;
+            opacity: 0;
+            transform: translateY(12px);
+            animation: catIn 0.5s var(--spring) forwards;
+        }
+
+        @keyframes catIn { to { opacity: 1; transform: translateY(0); } }
+
+        .category-card:nth-child(1) { animation-delay: 0.05s; }
+        .category-card:nth-child(2) { animation-delay: 0.10s; }
+        .category-card:nth-child(3) { animation-delay: 0.15s; }
+
+        .category-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            background: var(--cat-bg);
+            border-bottom: 0.5px solid var(--separator);
+        }
+
+        .category-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--cat-color);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px var(--cat-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .category-title {
+            flex: 1;
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--label-primary);
+            letter-spacing: -0.2px;
+            line-height: 1.3;
+        }
+
+        .category-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 26px;
+            height: 22px;
+            padding: 0 8px;
+            background: var(--cat-color);
+            color: #fff;
+            border-radius: 100px;
+            font-size: 11.5px;
+            font-weight: 800;
+            box-shadow: 0 2px 6px var(--cat-glow);
+        }
+
+        .category-items {
+            list-style: none;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .category-items li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--label-primary);
+            background: var(--fill-tertiary);
+            border-radius: 10px;
+            border: 0.5px solid transparent;
+            transition: background 0.2s, transform 0.2s var(--spring), border-color 0.2s;
+            line-height: 1.5;
+        }
+
+        .category-items li:hover {
+            background: var(--cat-bg);
+            transform: translateX(-3px);
+            border-color: var(--cat-glow);
+        }
+
+        .item-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--cat-color);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            flex-shrink: 0;
+            margin-top: 1px;
+            box-shadow: 0 2px 6px var(--cat-glow);
+            transition: transform 0.3s var(--spring);
+        }
+
+        .category-items li:hover .item-check {
+            transform: scale(1.15) rotate(-10deg);
+        }
+
+        /* ============ COST BOX — iOS ============ */
+        .cost-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .cost-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            background: var(--fill-tertiary);
+            border-radius: 14px;
+            padding: 14px 18px;
+            border: 0.5px solid var(--separator);
+            transition: transform 0.2s var(--spring), box-shadow 0.2s;
+        }
+
+        .cost-row:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(52, 199, 89, 0.15);
+        }
+
+        .cost-row .cost-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--label-primary);
+        }
+
+        .cost-row .cost-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .cost-row.single .cost-icon {
+            background: linear-gradient(135deg, var(--ios-green), #20a85a);
+            color: #fff;
+        }
+
+        .cost-row.family .cost-icon {
+            background: linear-gradient(135deg, var(--ios-blue), #0055CC);
+            color: #fff;
+        }
+
+        .cost-row .cost-price {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--label-primary);
+            letter-spacing: -0.2px;
+            font-family: 'SF Mono', 'Menlo', monospace;
+        }
+
+        .cost-row .cost-currency {
+            font-size: 12px;
+            color: var(--label-secondary);
+            font-weight: 600;
+            margin-inline-start: 4px;
+        }
+
+        .cost-warning {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: rgba(255, 149, 0, 0.1);
+            border: 0.5px solid rgba(255, 149, 0, 0.3);
+            border-inline-start: 3px solid var(--ios-orange);
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-top: 14px;
+            color: var(--ios-orange);
+            font-size: 14px;
+            line-height: 1.55;
+            font-weight: 500;
+        }
+
+        body.dark-mode .cost-warning { background: rgba(255, 159, 10, 0.14); }
+        .cost-warning i { flex-shrink: 0; margin-top: 2px; font-size: 16px; }
+
+        /* ============ WHATSAPP BTN ============ */
+        .btn-whatsapp {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 24px;
+            background: var(--ios-green);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 15px;
+            margin-top: 20px;
+            transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(52, 199, 89, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-whatsapp::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: btnShimmer 3s infinite;
+        }
+
+        @keyframes btnShimmer {
+            0% { left: -100%; }
+            60%, 100% { left: 100%; }
+        }
+
+        .btn-whatsapp:hover { box-shadow: 0 6px 22px rgba(52, 199, 89, 0.55); }
+        .btn-whatsapp:active { transform: scale(0.97); }
+        .btn-whatsapp i { font-size: 18px; position: relative; z-index: 1; }
+        .btn-whatsapp span { position: relative; z-index: 1; }
+
+        /* ============ FOOTER ============ */
+        .footer-note {
+            text-align: center;
+            margin: 24px 0 40px;
+            padding: 20px 16px;
+            font-size: 13px;
+            color: var(--label-tertiary);
+            font-weight: 500;
+            border-top: 0.5px solid var(--separator);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .footer-note i {
+            color: #e11d48;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.2); }
+            60% { transform: scale(0.95); }
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 640px) {
+            .topbar { top: 8px; padding: 0 12px; margin-top: 8px; }
+            .topbar-inner { padding: 6px 8px 6px 12px; border-radius: 18px; gap: 6px; }
+            .logo-wrap img { width: 32px; height: 32px; border-radius: 9px; }
+            .logo-text { font-size: 11.5px; padding: 4px 10px; }
+            .logo-text i { font-size: 11px; }
+            .btn-back { padding: 7px 10px; font-size: 11.5px; }
+            .btn-back span { display: none; }
+            .btn-back i { font-size: 13px; }
+
+            .sky-scene { height: 120px; margin-top: 16px; }
+            .airplane-wrap { width: 40px; height: 40px; }
+            
+            .cloud-1 { width: 45px; height: 15px; }
+            .cloud-1::before { width: 24px; height: 24px; top: -12px; left: 8px; }
+            .cloud-1::after  { width: 18px; height: 18px; top: -8px; left: 24px; }
+            .cloud-2 { width: 60px; height: 18px; }
+            .cloud-2::before { width: 30px; height: 30px; top: -15px; left: 12px; }
+            .cloud-2::after  { width: 22px; height: 22px; top: -10px; left: 32px; }
+            .cloud-3 { width: 40px; height: 14px; }
+            .cloud-3::before { width: 20px; height: 20px; top: -10px; left: 6px; }
+            .cloud-3::after  { width: 16px; height: 16px; top: -7px; left: 20px; }
+
+            .country-banner { padding: 20px 18px; flex-direction: column; text-align: center; }
+            .country-flag { width: 72px; height: 72px; border-radius: 18px; }
+            .country-title h1 { font-size: 19px; }
+
+            .details-section { padding: 20px 18px; border-radius: 16px; }
+            .section-h2 { font-size: 16px; }
+            .details-section p { font-size: 14px; }
+
+            .intro-lead { font-size: 14px; padding: 12px 14px; }
+            .intro-bullets li { font-size: 13.5px; }
+
+            .categories-grid { grid-template-columns: 1fr; gap: 10px; }
+            .category-items li { font-size: 13px; padding: 9px 11px; }
+            .category-icon { width: 30px; height: 30px; font-size: 13px; }
+            .category-title { font-size: 13.5px; }
+
+            .apply-box { font-size: 13.5px; padding: 14px 15px; }
+
+            .cost-row { padding: 12px 14px; }
+            .cost-row .cost-label { font-size: 13.5px; }
+            .cost-row .cost-price { font-size: 14px; }
+            .cost-row .cost-icon { width: 32px; height: 32px; font-size: 14px; }
+
+            .globe-trigger span { display: none; }
+            .globe-trigger { padding: 8px 10px; }
+        }
+
+        @media (max-width: 400px) {
+            .logo-text { display: none; }
+        }
+
+        @supports (padding-bottom: env(safe-area-inset-bottom)) {
+            body { padding-bottom: env(safe-area-inset-bottom); }
+        }
+    </style>
+</head>
+
+<body class="light-mode">
+    <div class="topbar">
+        <div class="topbar-inner">
+            <a href="../index.html" class="logo-wrap">
+                <img src="../images/kha.jpg" alt="logo">
+                <span class="logo-text"><i class="fas fa-hand-holding-heart"></i> <span data-key="visaTitle">ویزای بشردوستانه</span></span>
+            </a>
+            <div class="topbar-actions">
+                <a href="visa.html" class="btn-back">
+                    <i class="fas fa-arrow-right"></i> <span data-key="backBtn">برگشت</span>
+                </a>
+                <div class="lang-globe" id="langGlobe">
+                    <button class="globe-trigger" id="langTrigger">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLangLabel">فارسی</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="lang-dropdown">
+                        <div class="lang-option active" data-lang="fa">
+                            <img src="https://flagcdn.com/w40/af.png" class="flag" alt="AF">
+                            <span>فارسی</span>
+                            <i class="fas fa-check check"></i>
+                        </div>
+                        <div class="lang-option" data-lang="en">
+                            <img src="https://flagcdn.com/w40/gb.png" class="flag" alt="EN">
+                            <span>English</span>
+                            <i class="fas fa-check check"></i>
+                        </div>
+                        <div class="lang-option" data-lang="ps">
+                            <img src="https://flagcdn.com/w40/af.png" class="flag" alt="PS">
+                            <span>پښتو</span>
+                            <i class="fas fa-check check"></i>
+                        </div>
+                    </div>
+                </div>
+                <button class="icon-btn" id="themeBtn" aria-label="theme"><i class="fas fa-moon"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✈ SKY SCENE -->
+    <div class="sky-scene">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        
+        <div class="airplane-wrap">
+            <div class="airplane">
+                <div class="engine-spark"></div>
+                <div class="engine-spark s2" style="animation-delay: 0.3s; left: -15px;"></div>
+                <svg class="airplane-svg" viewBox="0 0 512 512">
+                   <defs>
+                       <linearGradient id="planeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                           <stop offset="0%" stop-color="#5AC8FA" />
+                           <stop offset="100%" stop-color="#007AFF" />
+                       </linearGradient>
+                   </defs>
+                   <path d="M480 192H365.71L260.61 8.06A16.014 16.014 0 0 0 246.71 0h-65.5c-10.63 0-18.3 10.17-15.38 20.39L214.86 192H112l-43.2-57.6c-3.02-4.03-7.77-6.4-12.8-6.4H16.01C5.6 128-2.04 137.78.49 147.88L32 256 .49 364.12C-2.04 374.22 5.6 384 16.01 384H56c5.04 0 9.78-2.37 12.8-6.4L112 320h102.86l-49.03 171.6c-2.92 10.22 4.75 20.4 15.38 20.4h65.5c5.74 0 11.04-3.08 13.89-8.06L365.71 320H480c35.35 0 96-28.65 96-64s-60.65-64-96-64z" fill="url(#planeGrad)"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <div class="country-banner">
+            <div class="country-flag">
+                <img src="https://flagcdn.com/w160/fr.png" alt="France" onerror="this.src='visa-pic/france.png'">
+            </div>
+            <div class="country-title">
+                <h1><i class="fas fa-location-dot"></i> <span data-key="pageTitle">ویزای بشردوستانه فرانسه ۲۰۲۶</span></h1>
+                <p data-key="subtitle">حمایت از زنان آسیب‌پذیر و افراد در معرض خطر جدی حقوق بشری</p>
+            </div>
+        </div>
+
+        <div class="details-section">
+            <!-- معرفی -->
+            <h2 class="section-h2">
+                <span class="h2-icon"><i class="fas fa-star-of-life"></i></span>
+                <span data-key="introTitle">معرفی برنامه</span>
+            </h2>
+            <p class="intro-lead" data-key="introText1">فرانسه از طریق برخی برنامه‌ها و سازوکارهای حمایتی، امکان حمایت از زنان آسیب‌پذیر و افرادی را که با خطرات جدی حقوق بشری روبه‌رو هستند، فراهم می‌کند.</p>
+            <ul class="intro-bullets">
+                <li data-key="introText2">این حمایت‌ها ممکن است شامل زنانی باشد که به دلیل شرایط امنیتی، تهدید، خشونت یا محدودیت‌های شدید حقوق اساسی در معرض خطر قرار دارند.</li>
+            </ul>
+
+            <!-- شرایط و نحوه درخواست -->
+            <h2 class="section-h2">
+                <span class="h2-icon" style="background: rgba(0, 122, 255, 0.14); color: var(--ios-blue);"><i class="fas fa-passport"></i></span>
+                <span data-key="applyTitle">شرایط و نحوه درخواست</span>
+            </h2>
+            <div class="apply-box">
+                <span data-key="applyText">اتباع افغانستان که خارج از فرانسه هستند، می‌توانند از افغانستان، ایران و سایر کشورها به سفارت یا کنسولگری فرانسه درخواست ویزا با هدف تقاضای پناهندگی ارائه کنند.</span>
+                <br>
+                <span class="french-term"><i class="fas fa-language"></i> Visa au titre de l'asile</span>
+                <br>
+                <span class="vg-highlight"><i class="fas fa-check-circle"></i> <span data-key="applyVG">شرکت Visa Guide این کار را برای پناهجویان انجام می‌دهد</span></span>
+            </div>
+
+            <!-- واجدین با دسته‌بندی -->
+            <h2 class="section-h2">
+                <span class="h2-icon" style="background: rgba(52, 199, 89, 0.14); color: var(--ios-green);"><i class="fas fa-user-check"></i></span>
+                <span data-key="eligibleTitle">افراد واجد شرایط این برنامه</span>
+            </h2>
+            <div class="categories-grid" id="categoriesGrid"></div>
+
+            <!-- هزینه خدمات -->
+            <h2 class="section-h2">
+                <span class="h2-icon" style="background: rgba(52, 199, 89, 0.14); color: var(--ios-green);"><i class="fas fa-money-bill-wave"></i></span>
+                <span data-key="costTitle">هزینه ثبت‌نام خدمات</span>
+            </h2>
+            <div class="cost-box">
+                <div class="cost-row single">
+                    <div class="cost-label">
+                        <span class="cost-icon"><i class="fas fa-user"></i></span>
+                        <span data-key="costSingleLabel">انفرادی</span>
+                    </div>
+                    <div class="cost-price">
+                        <span data-key="costSinglePrice">۲۰۰۰</span>
+                        <span class="cost-currency" data-key="costCurrency">افغانی</span>
+                    </div>
+                </div>
+                <div class="cost-row family">
+                    <div class="cost-label">
+                        <span class="cost-icon"><i class="fas fa-users"></i></span>
+                        <span data-key="costFamilyLabel">فامیلی</span>
+                    </div>
+                    <div class="cost-price">
+                        <span data-key="costFamilyPrice">۲۵۰۰</span>
+                        <span class="cost-currency" data-key="costCurrency">افغانی</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cost-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span data-key="costWarning">برای ثبت‌نام، لطفاً هزینه خدمات را در نظر گرفته و سپس اقدام به ثبت‌نام نمایید.</span>
+            </div>
+
+            <a href="https://wa.me/message/ZY2KWEKZLQCXF1?src=qr" class="btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> <span data-key="whatsappBtn">ثبت درخواست از طریق واتساپ</span>
+            </a>
+        </div>
+
+        <div class="footer-note">
+            <i class="fas fa-heart"></i>
+            <span data-key="footerText">همراه شما تا امنیت و آرامش | VISA GUIDE AF</span>
+        </div>
+    </main>
+
+    <script>
+        const T = {
+            fa: {
+                visaTitle: "ویزای بشردوستانه", backBtn: "برگشت",
+                pageTitle: "ویزای بشردوستانه فرانسه ۲۰۲۶",
+                subtitle: "حمایت از زنان آسیب‌پذیر و افراد در معرض خطر جدی حقوق بشری",
+                introTitle: "معرفی برنامه",
+                introText1: "فرانسه از طریق برخی برنامه‌ها و سازوکارهای حمایتی، امکان حمایت از زنان آسیب‌پذیر و افرادی را که با خطرات جدی حقوق بشری روبه‌رو هستند، فراهم می‌کند.",
+                introText2: "این حمایت‌ها ممکن است شامل زنانی باشد که به دلیل شرایط امنیتی، تهدید، خشونت یا محدودیت‌های شدید حقوق اساسی در معرض خطر قرار دارند.",
+                applyTitle: "شرایط و نحوه درخواست",
+                applyText: "اتباع افغانستان که خارج از فرانسه هستند، می‌توانند از افغانستان، ایران و سایر کشورها به سفارت یا کنسولگری فرانسه درخواست ویزا با هدف تقاضای پناهندگی ارائه کنند.",
+                applyVG: "شرکت Visa Guide این کار را برای پناهجویان انجام می‌دهد",
+                eligibleTitle: "افراد واجد شرایط این برنامه",
+                costTitle: "هزینه ثبت‌نام خدمات",
+                costSingleLabel: "انفرادی",
+                costFamilyLabel: "فامیلی",
+                costSinglePrice: "۲۰۰۰",
+                costFamilyPrice: "۲۵۰۰",
+                costCurrency: "افغانی",
+                costWarning: "برای ثبت‌نام، لطفاً هزینه خدمات را در نظر گرفته و سپس اقدام به ثبت‌نام نمایید.",
+                whatsappBtn: "ثبت درخواست از طریق واتساپ",
+                footerText: "همراه شما تا امنیت و آرامش | VISA GUIDE AF"
+            },
+            en: {
+                visaTitle: "Humanitarian Visa", backBtn: "Back",
+                pageTitle: "France Humanitarian Visa 2026",
+                subtitle: "Support for vulnerable women and individuals facing serious human rights risks",
+                introTitle: "Program Introduction",
+                introText1: "France, through certain programs and support mechanisms, provides support for vulnerable women and individuals facing serious human rights risks.",
+                introText2: "This support may include women who are at risk due to security conditions, threats, violence, or severe restrictions on fundamental rights.",
+                applyTitle: "Conditions & How to Apply",
+                applyText: "Afghan citizens outside France can apply from Afghanistan, Iran, and other countries to the French embassy or consulate for a visa with the purpose of seeking asylum.",
+                applyVG: "Visa Guide company does this for refugees",
+                eligibleTitle: "Eligible Individuals for this Program",
+                costTitle: "Registration Service Fee",
+                costSingleLabel: "Individual",
+                costFamilyLabel: "Family",
+                costSinglePrice: "2,000",
+                costFamilyPrice: "2,500",
+                costCurrency: "AFN",
+                costWarning: "For registration, please consider the service fee and then proceed with registration.",
+                whatsappBtn: "Submit Request via WhatsApp",
+                footerText: "With you until safety and peace | VISA GUIDE AF"
+            },
+            ps: {
+                visaTitle: "بشري ویزه", backBtn: "بیرته",
+                pageTitle: "د فرانسې بشري ویزه ۲۰۲۶",
+                subtitle: "د زیانمنونکو ښځو او د بشري حقونو د جدي خطرونو سره مخ کسانو ملاتړ",
+                introTitle: "د پروګرام پیژندنه",
+                introText1: "فرانسه د ځینو پروګرامونو او ملاتړ میکانیزمونو له لارې، د زیانمنونکو ښځو او هغو کسانو ملاتړ کوي چې له جدي بشري حقونو خطرونو سره مخ دي.",
+                introText2: "دا ملاتړ کیدای شي هغه ښځې شاملې کړي چې د امنیتي شرایطو، ګواښونو، تاوتریخوالي یا د اساسي حقونو د سختو محدودیتونو له امله له خطر سره مخ دي.",
+                applyTitle: "شرایط او د غوښتنلیک طریقه",
+                applyText: "هغه افغان اتباع چې له فرانسې بهر دي، کولی شي له افغانستان، ایران او نورو هیوادونو څخه د فرانسې سفارت یا قونسلګري ته د پناه غوښتنې لپاره د ویزې غوښتنلیک وکړي.",
+                applyVG: "Visa Guide شرکت دا کار د پناه غوښتونکو لپاره ترسره کوي",
+                eligibleTitle: "د دې پروګرام واجد شرایط کسان",
+                costTitle: "د ثبت نام خدماتو فیس",
+                costSingleLabel: "انفرادي",
+                costFamilyLabel: "کورنی",
+                costSinglePrice: "۲۰۰۰",
+                costFamilyPrice: "۲۵۰۰",
+                costCurrency: "افغانۍ",
+                costWarning: "د ثبت نام لپاره، مهرباني وکړئ د خدماتو فیس په پام کې ونیسئ او بیا د ثبت نام لپاره اقدام وکړئ.",
+                whatsappBtn: "د واټس اپ له لارې غوښتنلیک وسپارئ",
+                footerText: "تر امنیت او آرامۍ پورې ستاسو ملګری | VISA GUIDE AF"
+            }
+        };
+
+        /* ========== دسته‌بندی واجدین (۹ آیتم) ========== */
+        const categoriesData = [
+            {
+                icon: 'fa-person-dress',
+                color: '#FF2D55',
+                bg: 'rgba(255, 45, 85, 0.08)',
+                glow: 'rgba(255, 45, 85, 0.35)',
+                title: { fa: 'زنان در معرض خطر', en: 'Women at Risk', ps: 'په خطر کې ښځې' },
+                items: {
+                    fa: [
+                        'زنان بی‌سرپرست',
+                        'زنان از تحصیل مانده',
+                        'زنان اقلیت‌های مذهبی',
+                        'زنان از تحصیل مانده و غیر افراد در خطر'
+                    ],
+                    en: [
+                        'Unaccompanied women',
+                        'Women deprived of education',
+                        'Women from religious minorities',
+                        'Women deprived of education and other at-risk individuals'
+                    ],
+                    ps: [
+                        'بې سرپرسته ښځې',
+                        'له زده کړو پاتې شوې ښځې',
+                        'د مذهبي اقلیتونو ښځې',
+                        'له زده کړو پاتې شوې ښځې او نور په خطر کې کسان'
+                    ]
+                }
+            },
+            {
+                icon: 'fa-scissors',
+                color: '#007AFF',
+                bg: 'rgba(0, 122, 255, 0.08)',
+                glow: 'rgba(0, 122, 255, 0.35)',
+                title: { fa: 'زنان شاغل', en: 'Working Women', ps: 'کارکوونکې ښځې' },
+                items: {
+                    fa: [
+                        'زنان آرایشگر',
+                        'زنان خبرنگار'
+                    ],
+                    en: [
+                        'Women hairdressers',
+                        'Women journalists'
+                    ],
+                    ps: [
+                        'ښځینه سینګار کوونکې',
+                        'ښځینه خبریالانې'
+                    ]
+                }
+            },
+            {
+                icon: 'fa-scale-balanced',
+                color: '#AF52DE',
+                bg: 'rgba(175, 82, 222, 0.08)',
+                glow: 'rgba(175, 82, 222, 0.35)',
+                title: { fa: 'فعالان و متخصصان', en: 'Activists & Professionals', ps: 'فعالان او مسلکیان' },
+                items: {
+                    fa: [
+                        'زنان سارنوال',
+                        'زنان مدافع حقوق طفل',
+                        'زنان فعالین مدنی'
+                    ],
+                    en: [
+                        'Women prosecutors',
+                        'Women child rights defenders',
+                        'Women civil activists'
+                    ],
+                    ps: [
+                        'ښځینه څارنوالانې',
+                        'د ماشومانو د حقونو مدافعې ښځې',
+                        'ښځینه مدني فعالانې'
+                    ]
+                }
+            }
+        ];
+
+        let currentLang = 'fa';
+
+        function toFaNum(n) {
+            return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+        }
+
+        function renderCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            if (!grid) return;
+            const useFaNum = (currentLang === 'fa' || currentLang === 'ps');
+            grid.innerHTML = categoriesData.map(cat => {
+                const count = cat.items[currentLang].length;
+                const displayCount = useFaNum ? toFaNum(count) : String(count);
+                return `
+                    <div class="category-card" style="--cat-color: ${cat.color}; --cat-bg: ${cat.bg}; --cat-glow: ${cat.glow};">
+                        <div class="category-header">
+                            <div class="category-icon"><i class="fas ${cat.icon}"></i></div>
+                            <div class="category-title">${cat.title[currentLang]}</div>
+                            <div class="category-count">${displayCount}</div>
+                        </div>
+                        <ul class="category-items">
+                            ${cat.items[currentLang].map(item => `<li><span class="item-check"><i class="fas fa-check"></i></span> <span>${item}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateLangCheck(lang) {
+            document.querySelectorAll('.lang-option').forEach(opt => {
+                opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
+            });
+        }
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (T[lang][key]) {
+                    el.innerText = T[lang][key];
+                }
+            });
+            document.getElementById('currentLangLabel').innerText =
+                ({ fa: "فارسی", en: "English", ps: "پښتو" })[lang];
+            updateLangCheck(lang);
+            renderCategories();
+        }
+
+        const themeBtn = document.getElementById('themeBtn');
+        const savedTheme = localStorage.getItem('srs-theme') || 'light';
+        document.body.className = savedTheme + '-mode';
+        themeBtn.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        themeBtn.addEventListener('click', () => {
+            const isDark = document.body.classList.contains('dark-mode');
+            document.body.className = isDark ? 'light-mode' : 'dark-mode';
+            themeBtn.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+            localStorage.setItem('srs-theme', isDark ? 'light' : 'dark');
+        });
+
+        const globe = document.getElementById('langGlobe');
+        const trigger = document.getElementById('langTrigger');
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            globe.classList.toggle('open');
+        });
+        document.addEventListener('click', (e) => { if (!globe.contains(e.target)) globe.classList.remove('open'); });
+        document.querySelectorAll('.lang-option').forEach(opt => {
+            opt.addEventListener('click', () => {
+                const newLang = opt.getAttribute('data-lang');
+                if (newLang) applyLanguage(newLang);
+                globe.classList.remove('open');
+            });
+        });
+
+        applyLanguage('fa');
+    </script>
+</body>
+
+</html>
