@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <meta name="vgaf-supabase-url" content="https://kupggbtpgpggeqziajkh.supabase.co">
+    <meta name="vgaf-supabase-key" content="sb_publishable_DF6KISDi7ttCVVaD9tIrSA_qkBJXbH3">
     <title>VISA GUIDE AF | رهنمای ویزا</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1656,14 +1658,17 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
         };
 
         /* ============================================================
-           NEWS & UPDATES — dynamic feed from the backend API
+           NEWS & UPDATES — dynamic feed from Supabase RPC
            ------------------------------------------------------------
-           Published articles are loaded from GET /api/news with
+           Published articles are loaded from the public_news RPC with
            language, pagination and category filtering. Drafts are
-           never returned by the public API, and no article data is
-           hardcoded into this page.
+           never returned by the public function, and no article data
+           is hardcoded into this page.
            ============================================================ */
-        const NEWS_API_BASE = '/api';
+        const supabaseUrlMeta = document.querySelector('meta[name="vgaf-supabase-url"]');
+        const supabaseKeyMeta = document.querySelector('meta[name="vgaf-supabase-key"]');
+        const SUPABASE_URL = (supabaseUrlMeta && supabaseUrlMeta.content ? supabaseUrlMeta.content : '').replace(/\/+$/, '');
+        const SUPABASE_ANON_KEY = supabaseKeyMeta && supabaseKeyMeta.content ? supabaseKeyMeta.content : '';
         let currentLang = 'fa';
         const labelMap = { fa: "دری", en: "English", ps: "پښتو" };
         const newsDateLocales = { fa: "fa-AF", ps: "ps-AF", en: "en-GB" };
@@ -1812,8 +1817,8 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
         function renderNewsCategories() {
             const container = $('newsCategories');
             if (!container) return;
-            const categories = newsState.categories.filter((category) => category.slug && category.count > 0);
-            const shouldShow = categories.length > 1 || Boolean(newsState.activeCategory);
+            const categories = newsState.categories.filter((category) => category.slug);
+            const shouldShow = categories.length > 0 || Boolean(newsState.activeCategory);
             container.hidden = !shouldShow;
             if (!shouldShow) {
                 container.innerHTML = '';
@@ -1951,16 +1956,22 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             newsState.controller = controller;
             if (!isBackground) renderNews();
 
-            const params = new URLSearchParams({
-                lang: currentLang,
-                page: String(requestedPage),
-                limit: String(newsState.limit)
-            });
-            if (newsState.activeCategory) params.set('category', newsState.activeCategory);
-
             try {
-                const response = await fetch(`${NEWS_API_BASE}/news?${params.toString()}`, {
-                    headers: { Accept: 'application/json' },
+                if (!SUPABASE_URL || !SUPABASE_ANON_KEY) throw new Error('News backend is not configured');
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/public_news`, {
+                    method: 'POST',
+                    headers: {
+                        apikey: SUPABASE_ANON_KEY,
+                        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                        'Content-Type': 'application/json',
+                        Accept: 'application/json'
+                    },
+                    body: JSON.stringify({
+                        p_lang: currentLang,
+                        p_category: newsState.activeCategory || null,
+                        p_page: requestedPage,
+                        p_limit: newsState.limit
+                    }),
                     signal: controller.signal,
                     cache: 'no-store'
                 });

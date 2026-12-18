@@ -130,6 +130,7 @@
         'Something went wrong. Please try again.': { fa: 'مشکلی پیش آمد. لطفاً دوباره تلاش کنید.', ps: 'یوه ستونزه رامنځته شوه. مهرباني وکړئ بیا هڅه وکړئ.' },
         'An unexpected server error occurred.': { fa: 'خطای غیرمنتظره سرور رخ داد.', ps: 'د سرور غیر متوقع تېروتنه رامنځته شوه.' },
         'The action could not be completed.': { fa: 'این عملیات تکمیل نشد.', ps: 'دا کړنه بشپړه نه شوه.' },
+        'The backend service is not configured. Check the page configuration and try again.': { fa: 'سرویس بک‌اند پیکربندی نشده است. تنظیمات صفحه را بررسی کرده و دوباره تلاش کنید.', ps: 'د بک‌انډ خدمت نه دی تنظیم شوی. د پاڼې تنظیمات وګورئ او بیا هڅه وکړئ.' },
         'Request body is too large.': { fa: 'حجم درخواست بیش از حد مجاز است.', ps: 'د غوښتنې حجم ډېر لوی دی.' },
         'Method not allowed.': { fa: 'این روش مجاز نیست.', ps: 'دا طریقه نه منل کیږي.' },
         'Not found.': { fa: 'یافت نشد.', ps: 'و نه موندل شو.' },

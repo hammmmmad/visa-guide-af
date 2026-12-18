@@ -1,90 +1,122 @@
 # Visa Guide AF — Website + News Management System
 
-A complete news publishing system for **Visa Guide AF**:
+A multilingual news publishing platform for **Visa Guide AF**:
 
-- **Public website** (`/`) — the existing static site, with a dynamic, multilingual news section that reads published articles from the backend API.
-- **Admin panel** (`/admin/`) — a secure content studio for writing, previewing and publishing news in **Dari (فارسی)**, **Pashto (پښتو)** and **English**, plus categories and a media library.
-- **Backend API** (`/api/...`) — a zero-dependency Node.js server with SQLite storage.
+- **Public website** (`/`) — the existing static site with a dynamic, trilingual news section loaded from Supabase.
+- **Admin panel** (`/admin/`) — a content studio for writing, previewing and publishing news in **Dari (دری)**, **Pashto (پښتو)** and **English**, plus categories and a media library.
+- **Backend** — **Supabase**: Postgres database + RPC functions, Supabase Auth for staff sign-in, Supabase Storage for cover images, Row Level Security (RLS) policies and a strict request/response boundary.
 
-The public homepage and the admin panel are completely separate: visitors only ever receive published articles, while every admin API requires an authenticated session.
-
----
-
-## 1. Important: hosting requirements
-
-The existing repository on GitHub Pages is **static files only**. GitHub Pages cannot run the Node.js server or store database/uploads. To make the news system and `/admin/` panel work live you need:
-
-1. **A Node.js host** — VPS, Render, Railway, Fly.io, a container, etc. — running **Node.js 22.5 or newer** (Node 24 LTS recommended).
-2. **Persistent disk storage** mounted for two folders that must survive restarts and deployments:
-   - `data/` — the SQLite database (`data/visa-guide.db`)
-   - `uploads/` — uploaded cover images
-   If the host has an ephemeral filesystem, attach a persistent volume/disk (or move these paths to a mounted volume with `DATABASE_PATH`).
-3. **HTTPS** — put the server behind a reverse proxy / platform load balancer that terminates TLS (Caddy, Nginx, Cloudflare, Render, etc.).
-4. **Environment variables / secrets** set on the host's dashboard or secrets manager — never in `index.html`, frontend code, `localStorage`, or GitHub.
-
-Recommended production settings on the Node host:
-
-| Variable | Value |
-| --- | --- |
-| `NODE_ENV` | `production` |
-| `HOST` | `0.0.0.0` (inside a container/VPS behind a proxy) or `127.0.0.1` (proxy on the same machine) |
-| `PORT` | Port provided by the platform/host (e.g. `3000`) |
-| `PUBLIC_BASE_URL` | `https://visaguide.abrdns.com` (or your HTTPS domain) |
-| `TRUST_PROXY` | `1` when behind a trusted reverse proxy/platform (needed for correct client IPs for rate limiting) |
-| `COOKIE_SECURE` | `true` (recommended in production) |
-| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | First-run bootstrap admin. Use a unique long password (10+ chars with letters and numbers). Remove them after the admin exists, or leave `ADMIN_PASSWORD` empty and create admins from the server shell. |
-| `DATABASE_PATH` | `data/visa-guide.db` on the persistent disk |
-| `EXTERNAL_API_TOKEN` | Optional; keep only in server env if needed later |
-
-> **Note:** If the domain's DNS still points at GitHub Pages, switch it (or a subdomain used for the app) to the Node host. The files in this repository still work as a static site for layout reference, but the dynamic news feed and admin panel require the running server.
+The frontend is pure static HTML/CSS/JS and can be hosted on **GitHub Pages** or any static host. No Node.js server is required in production.
 
 ---
 
-## 2. Quick start (local)
+## 1. Architecture
 
-Requirements: **Node.js 22.5+** (uses the built-in `node:sqlite` module). No `npm install` is needed — there are no external dependencies.
-
-```bash
-# 1. Optional: create your local environment file
-cp .env.example .env
-# Edit .env and set local ADMIN_USERNAME / ADMIN_PASSWORD if desired.
-
-# 2. Start the server (a database is created and seeded on first run)
-npm start
+```
+Browser (static site + /admin/)
+        │  publishable key (public) + Supabase Auth JWT
+        ▼
+Supabase project
+  ├─ Auth            staff login (username → <username>@vgaf.local)
+  ├─ Postgres        categories, news, news_translations, media
+  ├─ RPC functions   public_news, public_news_detail, public_categories,
+  │                  admin_dashboard, admin_save_news, admin_save_category, …
+  ├─ RLS policies    anon sees only published articles; only staff RPCs write
+  └─ Storage         public bucket `news-covers` for cover images
 ```
 
-Open:
+The Supabase URL and **publishable** key are public configuration stored in meta tags:
 
-- Website: <http://127.0.0.1:3000/>
-- Admin panel: <http://127.0.0.1:3000/admin/>
+- `index.html` → `vgaf-supabase-url`, `vgaf-supabase-key`
+- `admin/index.html` → `vgaf-supabase-url`, `vgaf-supabase-key`
 
-### Creating an admin account
+The **secret** key (`sb_secret_...`) and Management API token (`sbp_...`) are **never** included in frontend files or Git. They are only needed for project setup/migration and live in the local `.env` (git-ignored).
 
-On first start, if `ADMIN_USERNAME` and `ADMIN_PASSWORD` are set, that administrator is created automatically (only when no account with that username exists). You can also create accounts from the server shell at any time:
-
-```bash
-node scripts/create-admin.js <username> <password> [admin|editor]
-# or
-npm run create-admin -- <username> <password> admin
-```
-
-Rules: username 3–32 characters (`letters`, `numbers`, `.`, `_`, `-`), password 10–128 characters including at least one letter and one number.
-
-Roles:
-
-- **admin** — full access: news, categories, images, and deletion operations.
-- **editor** — can create, edit, preview, publish and unpublish news and upload/replace images; cannot delete news, delete images, or create/edit/delete categories.
+> The existing `server.js` / `server/` files are a legacy local Node.js + SQLite preview server. The current website and admin panel do **not** call `/api/*`; all data comes from Supabase.
 
 ---
 
-## 3. First-run seed content
+## 2. Supabase project setup
 
-The first time the database is created it is seeded once (tracked internally so restarts do not duplicate data):
+Current project configuration:
 
-- Four categories with Dari, Pashto and English names.
-- One published sample article — **“Important Immigration Updates for Afghan Nationals”**, category *Immigration News*, publication date **December 18, 2026**, with full trilingual content and a generated cover image (`/uploads/sample-news-cover.png`, copied from `seed/sample-news-cover.png`).
+- **Project ref:** `kupggbtpgpggeqziajkh`
+- **Project URL:** `https://kupggbtpgpggeqziajkh.supabase.co`
+- **Region:** `ap-southeast-2`
 
-You can edit or delete the sample article from the admin panel like any other article.
+### Database schema, RPC functions, RLS and Storage
+
+The full backend definition is in:
+
+```text
+supabase/migrations/20261218000000_init.sql
+```
+
+It creates:
+
+- Tables `public.categories`, `public.news`, `public.news_translations`, `public.media`
+- Validation and serialization helpers
+- Public RPC functions: `public_news`, `public_news_detail`, `public_categories`
+- Protected admin RPC functions: `admin_me`, `admin_dashboard`, `admin_list_news`, `admin_get_news`, `admin_save_news`, `admin_set_news_status`, `admin_delete_news`, `admin_preview_news`, `admin_list_categories`, `admin_save_category`, `admin_delete_category`, `admin_list_images`, `admin_register_image`, `admin_delete_image`, `admin_complete_image_replace`
+- Row Level Security policies (anonymous users can only read published news/translations and public categories; all writes go through role-checked security-definer RPCs)
+- Public Storage bucket `news-covers` (5 MB limit, PNG/JPEG/WebP/GIF) with upload/replace/delete policies for authenticated staff
+
+Apply the migration in the Supabase **SQL Editor**, or through the Management API:
+
+```bash
+curl -X POST "https://api.supabase.com/v1/projects/<project-ref>/database/query" \
+  -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  --data "$(node -e 'console.log(JSON.stringify({query: require("fs").readFileSync("supabase/migrations/20261218000000_init.sql","utf8")}))')"
+```
+
+### Staff accounts (Supabase Auth)
+
+Staff sign in with a username and password. The admin panel converts a username without `@` to `<username>@vgaf.local` before calling Supabase Auth. The account's `app_metadata` must contain its role and username:
+
+```json
+{ "role": "admin", "username": "admin" }
+```
+
+- `role: "admin"` — full access (news, categories, images, deletions)
+- `role: "editor"` — create/edit/preview/publish/unpublish news and upload/replace images; cannot delete news/images or manage categories
+
+Current initial account:
+
+- Username: `admin` (email `admin@vgaf.local`)
+- Password: `Admin12345` (change it from Supabase Auth when possible)
+
+To create another staff account, use the Auth Admin API with the secret key (server-side only):
+
+```bash
+curl -X POST "https://<project-ref>.supabase.co/auth/v1/admin/users" \
+  -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+  -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "editor1@vgaf.local",
+    "password": "UseAStrongPassword123",
+    "email_confirm": true,
+    "app_metadata": { "role": "editor", "username": "editor1" }
+  }'
+```
+
+---
+
+## 3. Seed content and categories
+
+The project is seeded with the four navigation categories (in display order):
+
+| # | Slug | English | دری | پښتو |
+| --- | --- | --- | --- | --- |
+| 1 | `visa` | Visa | ویزا | ویزا |
+| 2 | `humanitarian` | Humanitarian | بشردوستانه | بشردوستانه |
+| 3 | `work` | Work (Job) | کار (شغل) | کار (دنده) |
+| 4 | `scholarship` | Scholarship | بورسیه تحصیلی | تحصیلي بورس |
+
+- One published sample article — **“Important Immigration Updates for Afghan Nationals”**, category **Visa**, publication date **December 18, 2026**, with full trilingual content and cover image stored in Supabase Storage (`news-covers/sample-news-cover.png`).
+- In both the public category bar and the admin panel, all four categories are shown even when they have 0 published articles, so new topics can be prepared in advance.
+- The public category filter order follows category creation order (`Visa`, `Humanitarian`, `Work (Job)`, `Scholarship`).
 
 ---
 
@@ -93,140 +125,120 @@ You can edit or delete the sample article from the admin panel like any other ar
 Open `/admin/`:
 
 1. **Sign in** with an administrator or editor account.
-   - **Interface language:** the admin panel can be viewed in **English**, **دری (Dari)** or **پښتو (Pashto)** using the language selector on the sign-in screen or in the top bar. Dari and Pashto switch the layout to right-to-left. The choice is remembered in a non-sensitive `vgaf_admin_lang` preference cookie scoped to `/admin`; article content, category names and media filenames are never translated.
+   - **Interface language:** the panel can be viewed in **English**, **دری (Dari)** or **پښتو (Pashto)** using the selector on the sign-in screen or in the top bar. Dari/Pashto switch the layout to right-to-left. The choice is remembered in a non-sensitive `vgaf_admin_lang` preference cookie scoped to `/admin`; article content, category names and media filenames are never translated.
 2. **Dashboard** — totals for published articles, drafts, categories and images; the five most recent published articles; quick actions and the publishing workflow.
 3. **News Management** — searchable, filterable (status, category) table of all articles with pagination. Row actions: preview, edit, publish/unpublish (editors + admins), delete (admins only).
 4. **Article editor**
    - **Languages:** Dari, Pashto and English tabs. Each has *title*, *short description*, *full content*, optional *source name* and *source URL*.
    - **Settings:** primary language, category, publication date, optional custom slug.
-   - **Cover image:** upload from your device (JPG, PNG, WebP or GIF, up to `MAX_UPLOAD_MB`, default 5 MB), preview, replace, remove.
+   - **Cover image:** upload from your device (JPG, PNG, WebP or GIF, up to 5 MB), preview, replace, remove. Uploads go directly to Supabase Storage; image bytes are checked by magic numbers before upload.
    - **Publishing checklist:** live indicator of what is still missing before publishing.
    - **Save draft** stores partial translations privately; only signed-in staff can see drafts.
    - **Preview** shows the article card exactly as it will look to visitors, in all three languages, without publishing.
    - **Publish** requires a complete title, short description and full content in **all three languages**, a category, a cover image, and a valid publication date. Newly published articles appear on the homepage immediately.
    - **Unpublish** moves a live article back to drafts and hides it from the website at once.
-5. **Categories** (admins) — create, edit and delete categories with optional Dari/Pashto/English names and slugs. A category still assigned to any article cannot be deleted until those articles are reassigned.
+5. **Categories** (admins) — create, edit and delete categories with Dari/Pashto/English names and slugs. A category still assigned to any article cannot be deleted until those articles are reassigned.
 6. **Media Library** — upload images, see dimensions/size/format, see which articles use each image, copy public URLs, replace an image (updates every article using it), and delete unused images (admins only — images in use cannot be deleted).
 
 ---
 
 ## 5. Public homepage behaviour
 
-- The news section is loaded dynamically from `GET /api/news`; nothing is hardcoded in `index.html`.
-- Only **published** articles are returned, newest first (by publication date).
-- Cards show cover image, category, date, title and short description on a **#C30000 red card with white text and icons**, rounded corners and subtle shadows.
-- Clicking a card/image expands the full content inline below the cover image with a smooth animation and a close/collapse button. No external redirect.
+- The news section is loaded dynamically from the Supabase RPC `public_news`; nothing is hardcoded in `index.html`.
+- Only **published** articles are returned, newest first (by publication date). Drafts are never returned by the public function or RLS.
+- Cards show cover image (from Supabase Storage), category, date, title and short description on the existing red news cards.
+- Clicking a card/image expands the full content inline; no external redirect.
 - Language switching (Dari / Pashto / English) reloads the feed in that language and updates text direction (RTL for Dari/Pashto, LTR for English).
-- Category filter pills, loading skeletons, error/retry and empty states, and **Load More** pagination are supported.
-- Drafts never appear in any public response.
+- Category filter pills always show all four navigation categories (`Visa`, `Humanitarian`, `Work (Job)`, `Scholarship`) plus **All**, even when a category currently has no articles.
+- Loading skeletons, error/retry, empty states and **Load More** pagination are supported.
 
 ---
 
-## 6. API overview
+## 6. Backend API (Supabase RPC)
 
-Public endpoints (no authentication):
+Public RPC functions (callable with the publishable key):
 
-| Method & path | Purpose |
+| RPC | Purpose |
 | --- | --- |
-| `GET /api/health` | Health check |
-| `GET /api/news?lang=fa\|ps\|en&page=1&limit=6&category=<slug>` | Published articles, newest first, with pagination and category list |
-| `GET /api/news/:slug` | One published article (Dari preferred) |
-| `GET /api/categories?lang=...` | Categories with published article counts |
+| `public_news(p_lang, p_category, p_page, p_limit)` | Published articles, newest first, with pagination and all categories |
+| `public_news_detail(p_slug, p_lang)` | One published article |
+| `public_categories(p_lang)` | Categories with published article counts |
 
-Admin endpoints (all except `session` and `login` require the session cookie; mutations also require the CSRF token header):
+Protected RPC functions (require a staff Supabase Auth JWT; role checks inside each function):
 
-| Method & path | Role | Purpose |
+| RPC | Role | Purpose |
 | --- | --- | --- |
-| `GET /api/admin/session` | — | Session check or pre-auth CSRF token |
-| `POST /api/admin/login` | — | Sign in (rate-limited) |
-| `GET /api/admin/me` | any | Current user + CSRF token |
-| `POST /api/admin/logout` | any | End session |
-| `GET /api/admin/dashboard` | any | Counts + recent published |
-| `GET /api/admin/news` | any | Admin list (status/category/search/pagination) |
-| `POST /api/admin/news` | editor+ | Create article (draft or published) |
-| `GET /api/admin/news/:id` | any | Full article including all translations |
-| `PUT /api/admin/news/:id` | editor+ | Update article |
-| `DELETE /api/admin/news/:id` | admin | Delete article |
-| `POST /api/admin/news/:id/publish` | editor+ | Publish a draft |
-| `POST /api/admin/news/:id/unpublish` | editor+ | Move back to drafts |
-| `POST /api/admin/news/preview?lang=...` | editor+ | Render preview payload without saving |
-| `GET /api/admin/categories` | any | List categories with counts |
-| `POST /api/admin/categories` | admin | Create category |
-| `PUT /api/admin/categories/:id` | admin | Update category |
-| `DELETE /api/admin/categories/:id` | admin | Delete unused category |
-| `GET /api/admin/images` | any | List uploaded images + limits + usage |
-| `POST /api/admin/images` | editor+ | Upload image (multipart field `image`) |
-| `POST /api/admin/images/:filename/replace` | editor+ | Replace image and update its usages |
-| `DELETE /api/admin/images/:filename` | admin | Delete unused image |
+| `admin_me()` | editor+ | Current staff profile |
+| `admin_dashboard()` | editor+ | Counts + recent published |
+| `admin_list_news(p_status, p_category, p_search, p_page, p_limit)` | editor+ | Admin list |
+| `admin_get_news(p_id)` | editor+ | Full article with all translations |
+| `admin_save_news(p_id, p_payload)` | editor+ | Create/update article with full validation |
+| `admin_set_news_status(p_id, p_status, p_payload)` | editor+ | Publish / unpublish |
+| `admin_delete_news(p_id)` | admin | Delete article |
+| `admin_preview_news(p_payload, p_lang)` | editor+ | Preview payload without saving |
+| `admin_list_categories()` | editor+ | List categories with counts |
+| `admin_save_category(p_id, p_payload)` | admin | Create/update category |
+| `admin_delete_category(p_id)` | admin | Delete unused category |
+| `admin_list_images()` | editor+ | Media list + limits + usage |
+| `admin_register_image(...)` | editor+ | Record uploaded image metadata |
+| `admin_complete_image_replace(...)` | editor+ | Replace image and update article references |
+| `admin_delete_image(p_filename)` | admin | Delete unused image |
+
+Storage: uploads use `POST /storage/v1/object/news-covers/<filename>` with the authenticated staff JWT; public image URLs are served from `/storage/v1/object/public/news-covers/<filename>`.
 
 ---
 
-## 7. Database
+## 7. Database (Supabase Postgres)
 
-SQLite database at `data/visa-guide.db` (path configurable via `DATABASE_PATH`). Tables:
+Tables in schema `public`:
 
-- `administrators` — id, username (unique), password_hash (scrypt), role, created_at, updated_at
-- `admin_sessions` — id, administrator_id, token_hash, csrf_token, created_at, expires_at, last_seen_at, ip, user_agent
-- `categories` — id, slug (unique), name, name_fa, name_ps, name_en, created_at
-- `news` — id, slug (unique), category_id (FK → categories), cover_image, status (`draft`/`published`), primary_language, published_at, created_at, updated_at
-- `news_translations` — id, news_id (FK → news, cascade delete), language (`fa`/`ps`/`en`), title, short_description, full_content, source_name, source_url; unique `(news_id, language)`
-- `app_meta` — internal key/value flags (e.g. one-time seed marker)
+- `categories` — id, slug (unique), name, name_fa, name_ps, name_en, created_at, updated_at
+- `news` — id, slug (unique), category_id (FK → categories), cover_image, status (`draft`/`published`), primary_language (`fa`/`ps`/`en`), published_at, created_at, updated_at
+- `news_translations` — id, news_id (FK → news, cascade delete), language, title, short_description, full_content, source_name, source_url; unique `(news_id, language)`
+- `media` — id, filename (unique), path, url (unique), mime, size_bytes, width, height, created_at, created_by
 
-Indexes cover article listing/sorting, category lookups, translation lookups and session expiry.
+Auth users live in Supabase `auth.users`; staff role and username are stored in `app_metadata`.
 
 ---
 
 ## 8. Security overview
 
-- **Passwords:** scrypt hashes with per-user random salt; constant-time comparison; dummy hash for unknown usernames to reduce timing leaks.
-- **Sessions:** random 256-bit tokens; only SHA-256 hashes are stored in the database; sent to the browser as `HttpOnly`, `SameSite=Strict` cookie (`Secure` in production / HTTPS).
-- **CSRF:** every authenticated mutation requires `X-CSRF-Token` matching the session's CSRF token; login uses a pre-auth CSRF cookie + header pair. Same-origin validation is also enforced on mutations.
-- **Login rate limiting:** repeated failed logins (5 failures within 15 minutes per IP + username) are temporarily blocked.
-- **Authorization:** role checks on every admin route (editor vs admin).
-- **Input validation & sanitization:** server-side validation on all fields and limits; content is rendered as escaped text (no HTML injection); only `http(s)` source URLs are accepted.
-- **Uploads:** validated by magic bytes (PNG, JPEG, GIF, WebP — not by filename or client MIME), size-limited, served from generated filenames in `/uploads/` with inline disposition.
-- **Headers & CSP:** security headers on responses; the admin panel uses a strict Content-Security-Policy (`script-src 'self'`, `style-src 'self'`, no inline scripts/styles), `X-Frame-Options: DENY`, `nosniff`, and no third-party resources.
-- **Secrets:** credentials and configuration live only in server environment variables / `.env` (git-ignored). The frontend never stores tokens in `localStorage`/`sessionStorage`; the admin CSRF token is kept in memory only. `.env.example` contains placeholders only. The only cookie written by admin frontend code is the non-sensitive `vgaf_admin_lang` interface-language preference (`SameSite=Strict`, `Path=/admin`), which carries no credentials or tokens.
-- **Static protection:** server config, database, uploads folder listing, and `.env` are not served as static files.
+- **Passwords & sessions:** managed by Supabase Auth (JWT access tokens + refresh tokens). The admin panel keeps the session in `sessionStorage` for the current tab only; the access token is also held in memory. No credentials or tokens are placed in `localStorage`.
+- **Authorization:** two layers — RPC functions validate the JWT `app_metadata.role` (`admin` vs `editor`) on every call, and Postgres RLS policies deny direct table writes from API roles. Anonymous visitors can only read published rows via policies/public RPCs; the `media` table is not readable by anonymous users.
+- **CSRF:** authentication uses `Authorization: Bearer` headers, not cookies, so cross-site cookie CSRF does not apply. The only cookie written by frontend code is the non-sensitive `vgaf_admin_lang` language preference (`SameSite=Strict`, `Path=/admin`).
+- **Validation:** all article/category validation (required translations, lengths, hex/hyphen slugs, URL schemes, publication date, category/media existence, slug conflicts) runs in Postgres RPC functions; errors are returned as structured field errors.
+- **Uploads:** images are checked by magic bytes in the browser before upload; the Storage bucket enforces a 5 MB limit and PNG/JPEG/WebP/GIF MIME allow-list; Storage policies require an authenticated editor/admin session.
+- **Secrets:** the Supabase secret key and Management API token are only stored in the local git-ignored `.env` for setup/migrations. Frontend files contain only the public publishable key. Never commit `.env` or put `sb_secret_...` / `sbp_...` in `index.html`, `admin/*`, `localStorage` or Git.
+- **Content rendering:** article/category text is rendered with HTML escaping in both the homepage and admin panel; source URLs are restricted to `http(s)`.
 
 ---
 
 ## 9. Project structure
 
-```
-index.html                  Public homepage (dynamic news feed)
+```text
+index.html                  Public homepage (news feed via Supabase RPC)
 admin/
-  index.html                Admin SPA shell
+  index.html                Admin SPA shell + public Supabase config meta tags
   admin.css                 Admin panel styles
-  admin.js                  Admin panel application (routing, API, views)
-  i18n.js                   Admin interface translations (English · دری · پښتو) and language switcher
-server.js                   Server entrypoint
-server/
-  app.js                    HTTP routing (API, admin, uploads, static site)
-  api.js                    Public + admin API handlers
-  auth.js                   Password hashing, sessions, CSRF, RBAC, rate limit
-  db.js                     SQLite schema, indexes, seeding
-  validation.js             Field validation, sanitization, image detection
-  http.js                   HTTP helpers, cookies, multipart, static serving
-  config.js                 Environment config loader
-  seed-data.js              Initial categories + sample trilingual article
-scripts/
-  create-admin.js           CLI to create administrator accounts
-  generate-sample-cover.js  Generates seed/sample-news-cover.png
+  admin.js                  Admin panel application (routing, views, UI)
+  backend.js                Supabase Auth/RPC/Storage adapter (no secret key)
+  i18n.js                   Admin translations (English · دری · پښتو) + switcher
+supabase/
+  migrations/
+    20261218000000_init.sql Tables, helpers, RPCs, RLS, Storage bucket/policies
 seed/
-  sample-news-cover.png     Professional sample article cover (1200x750)
-data/.gitkeep               SQLite database folder (runtime files ignored)
-uploads/.gitkeep            Uploaded images folder (runtime files ignored)
+  sample-news-cover.png     Sample article cover (1200x750)
+server.js / server/         Legacy optional local Node.js + SQLite preview server
+scripts/, data/, uploads/   Legacy server helpers/runtime folders
 ```
 
 ---
 
 ## 10. Deployment checklist
 
-1. Push this repository to your Git host and connect it to a Node.js-capable host (or copy it to your VPS).
-2. Set environment variables (`NODE_ENV`, `HOST`, `PORT`, `PUBLIC_BASE_URL`, `TRUST_PROXY`, `COOKIE_SECURE`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `DATABASE_PATH` as needed).
-3. Mount persistent storage for `data/` and `uploads/`.
-4. Start with `npm start` and confirm `/api/health` responds.
-5. Open `/admin/`, sign in with the bootstrap admin, change/set a strong password by creating your own admin accounts, and remove the bootstrap `ADMIN_PASSWORD` from the host env.
-6. Put HTTPS in front of the app, and point your domain's DNS at the Node host.
-7. Publish a test article and verify it appears on `/`.
+1. Ensure the Supabase project is active and the migration in `supabase/migrations/20261218000000_init.sql` has been applied.
+2. Confirm `index.html` and `admin/index.html` contain the correct public `vgaf-supabase-url` and `vgaf-supabase-key` meta tags.
+3. Deploy the repository to GitHub Pages or any static host (HTTPS recommended).
+4. Verify `/admin/` sign-in, create a draft, upload a cover image, preview, publish, and check the homepage in Dari/Pashto/English.
+5. Keep the secret key out of the repository; rotate the Management API token (`sbp_...`) after migration work is complete.
+6. For local preview you can still run `node server.js` (or any static file server), but all data requests go directly to Supabase.

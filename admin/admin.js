@@ -183,6 +183,7 @@
     function safeImageUrl(value) {
         const text = String(value || '');
         if (/^\/uploads\/[A-Za-z0-9][A-Za-z0-9._-]{0,150}$/.test(text)) return text;
+        if (/^https:\/\/kupggbtpgpggeqziajkh\.supabase\.co\/storage\/v1\/object\/public\/news-covers\/[A-Za-z0-9][A-Za-z0-9._-]{0,150}$/.test(text)) return text;
         return '/images/news.png';
     }
 
@@ -286,42 +287,19 @@
        ====================================================================== */
 
     async function api(path, options = {}) {
-        const method = (options.method || 'GET').toUpperCase();
         const auth = options.auth !== false;
-        const headers = { Accept: 'application/json' };
-        const fetchOptions = { method, headers, credentials: 'same-origin', cache: 'no-store' };
-
-        if (options.json !== undefined) {
-            headers['Content-Type'] = 'application/json';
-            fetchOptions.body = JSON.stringify(options.json);
+        if (!window.VGAFBackend || typeof window.VGAFBackend.request !== 'function') {
+            throw new ApiError(500, 'Could not start a secure session. Refresh the page and try again.');
         }
-        if (options.formData) fetchOptions.body = options.formData;
-
-        if (method !== 'GET' && method !== 'HEAD') {
-            const token = auth ? state.csrfToken : state.preAuthCsrf;
-            if (token) headers['X-CSRF-Token'] = token;
-        }
-
-        let response;
         try {
-            response = await fetch(path, fetchOptions);
+            return await window.VGAFBackend.request(path, options);
         } catch (error) {
-            throw new ApiError(0, 'Network error. Check your connection and try again.');
-        }
-
-        const text = await response.text().catch(() => '');
-        let payload = null;
-        if (text) {
-            try { payload = JSON.parse(text); } catch (error) { payload = null; }
-        }
-
-        if (!response.ok) {
-            const message = (payload && payload.error) || `Request failed (${response.status}).`;
-            const err = new ApiError(response.status, message, payload && payload.details ? payload.details : null);
-            if (response.status === 401 && auth && state.user) handleSessionExpired();
+            const status = error && Number.isInteger(error.status) ? error.status : 500;
+            const message = (error && error.message) || 'Something went wrong. Please try again.';
+            const err = new ApiError(status, message, error && error.details ? error.details : null);
+            if (status === 401 && auth && state.user) handleSessionExpired();
             throw err;
         }
-        return payload || {};
     }
 
     async function loadCategories(force) {
@@ -1531,7 +1509,6 @@
         const isPublished = ed.status === 'published';
         const categories = state.categories || [];
         const limits = state.uploadLimits;
-        const directory = '/uploads/';
 
         content.innerHTML = `
             <form id="newsEditorForm" class="editor-form" novalidate autocomplete="off">
@@ -2564,7 +2541,7 @@
 
     function mediaCardHtml(image) {
         const filename = image.filename || '';
-        const url = safeImageUrl(image.url || `/uploads/${filename}`);
+        const url = safeImageUrl(image.url || '');
         const usedBy = Array.isArray(image.usedBy) ? image.usedBy : [];
         const used = usedBy.length > 0;
         const meta = [
@@ -2594,7 +2571,7 @@
                             ${moreCount > 0 ? `<li class="media-used-more">+${esc(moreCount)} more article${moreCount === 1 ? '' : 's'}</li>` : ''}
                         </ul>` : ''}
                     <div class="media-actions">
-                        <button type="button" class="btn btn-outline btn-sm" data-image-action="copy" data-filename="${esc(filename)}" title="Copy the public URL of this image">${icon('link', 14)} Copy URL</button>
+                        <button type="button" class="btn btn-outline btn-sm" data-image-action="copy" data-filename="${esc(filename)}" data-url="${esc(url)}" title="Copy the public URL of this image">${icon('link', 14)} Copy URL</button>
                         <button type="button" class="btn btn-outline btn-sm" data-image-action="replace" data-filename="${esc(filename)}" title="Replace this image everywhere it is used">${icon('refresh', 14)} Replace</button>
                         ${isAdmin() ? `<button type="button" class="icon-btn icon-btn-danger" data-image-action="delete" data-filename="${esc(filename)}" title="Delete image" aria-label="Delete ${esc(filename)}">${icon('trash', 15)}</button>` : ''}
                     </div>
@@ -2831,7 +2808,7 @@
             const filename = imageActionEl.dataset.filename || '';
             const action = imageActionEl.dataset.imageAction;
             if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,150}$/.test(filename)) return;
-            if (action === 'copy') copyImageUrl(`/uploads/${filename}`);
+            if (action === 'copy') copyImageUrl(imageActionEl.dataset.url || '');
             else if (action === 'replace') handleLibraryReplace(filename, imageActionEl);
             else if (action === 'delete') {
                 handleLibraryDelete(filename).catch((error) => toast((error && error.message) || 'The image could not be deleted.', 'error'));
