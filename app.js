@@ -1016,9 +1016,6 @@
     function moreSheetHtml() {
         var links = [
             { href: '/about.html', icon: 'shield', key: 'moreAbout' },
-            { href: '/software-development.html', icon: 'code', key: 'moreSoftware' },
-            { href: '/cart.html', icon: 'shopping-cart', key: 'moreCart' },
-            { href: '/index.html#news', icon: 'file-text', key: 'news' },
             { href: '/contact.html', icon: 'phone', key: 'moreContact' },
             { href: '/faq.html', icon: 'info', key: 'moreFaq' },
             { href: '/guide.html', icon: 'book-open', key: 'moreGuide' }

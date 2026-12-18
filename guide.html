@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/app.css?v=20261230">
+    <link rel="stylesheet" href="/app.css?v=20261231">
 </head>
 <body class="light-mode vgaf-app" data-vgaf-app="1">
     <div id="appTopControls"></div>
@@ -42,7 +42,7 @@
             <span id="guideNoteText"></span>
         </div>
     </main>
-    <script src="/app.js?v=20261230" defer></script>
+    <script src="/app.js?v=20261231" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var V = window.VGAF;
@@ -59,12 +59,12 @@
                     waPrefill: 'راهنمای مهاجرت',
                     note: 'توجه: تمامی خدمات مشاوره از طریق واتساپ و اینستاگرام ارائه می‌شود. لطفاً برای دریافت معلومات دقیق و به‌روز، با ما در ارتباط باشید.',
                     cards: [
-                        { icon: 'users', title: 'مشاوره مهاجرتی', desc: 'برای دریافت مشوره تخصصی و رهنمود متناسب با وضعیت خود، از طریق واتساپ با تیم ما در تماس شوید.', action: 'گفتگو در واتساپ', href: 'wa' },
-                        { icon: 'plane', title: 'ویزاهای بشردوستانه', desc: 'برنامه‌ها و کشورهای ویزای بشردوستانه را همراه با شرایط، اسناد و فیس ثبت‌نام بررسی کنید.', action: 'مشاهده برنامه‌ها', href: '/humanitarian-visa.html' },
-                        { icon: 'layers', title: 'بخش‌های خدمات', desc: 'به ویزای بشردوستانه، بورسیه‌های تحصیلی، فرصت‌های شغلی و خدمات نرم‌افزاری دسترسی پیدا کنید.', action: 'مشاهده خدمات', href: '/categories.html' },
-                        { icon: 'file-check', title: 'اسناد و مدارک', desc: 'پیش از ارسال درخواست، اسناد مورد نیاز هر برنامه را آماده و از کامل بودن آن‌ها مطمئن شوید.', action: 'مشاهده اسناد', href: '/document.html' },
-                        { icon: 'wallet', title: 'پیگیری درخواست', desc: 'پس از ثبت درخواست، شماره مرجع را نگه دارید و وضعیت درخواست و پرداخت را پیگیری نمایید.', action: 'پیگیری درخواست', href: '/cart.html' },
-                        { icon: 'info', title: 'سوالات متداول', desc: 'پاسخ پرسش‌های رایج درباره خدمات، ثبت‌نام، فیس‌ها و روند درخواست را مطالعه کنید.', action: 'مشاهده سوالات', href: '/faq.html' }
+                        { icon: 'users', title: 'مشاوره مهاجرتی', desc: 'برای دریافت مشوره تخصصی و رهنمود متناسب با وضعیت خود، از طریق واتساپ با تیم ما در تماس شوید.', action: 'گفتگو در واتساپ', href: 'wa', items: ['ارزیابی اولیه وضعیت شما', 'رهنمود گام‌به‌گام و واضح', 'پاسخ به سوالات و رفع ابهام'] },
+                        { icon: 'plane', title: 'ویزاهای بشردوستانه', desc: 'برنامه‌ها و کشورهای ویزای بشردوستانه را همراه با شرایط، اسناد و فیس ثبت‌نام بررسی کنید.', action: 'مشاهده برنامه‌ها', href: '/humanitarian-visa.html', items: ['مشاهده کشورها و برنامه‌ها', 'شرایط، اسناد و مدارک مورد نیاز', 'فیس ثبت‌نام و مراحل درخواست'] },
+                        { icon: 'layers', title: 'بخش‌های خدمات', desc: 'به ویزای بشردوستانه، بورسیه‌های تحصیلی، فرصت‌های شغلی و خدمات نرم‌افزاری دسترسی پیدا کنید.', action: 'مشاهده خدمات', href: '/categories.html', items: ['ویزای بشردوستانه', 'بورسیه‌های تحصیلی', 'فرصت‌های شغلی', 'توسعه نرم‌افزار'] },
+                        { icon: 'file-check', title: 'اسناد و مدارک', desc: 'پیش از ارسال درخواست، اسناد مورد نیاز هر برنامه را آماده و از کامل بودن آن‌ها مطمئن شوید.', action: 'مشاهده اسناد', href: '/document.html', items: ['اسناد هویتی و شخصی', 'مدارک تحصیلی و کاری', 'آماده‌سازی و ترجمه اسناد'] },
+                        { icon: 'wallet', title: 'پیگیری درخواست', desc: 'پس از ثبت درخواست، شماره مرجع را نگه دارید و وضعیت درخواست و پرداخت را پیگیری نمایید.', action: 'پیگیری درخواست', href: '/cart.html', items: ['ثبت و نگهداری شماره مرجع', 'بررسی وضعیت درخواست', 'وضعیت پرداخت و هماهنگی'] },
+                        { icon: 'info', title: 'سوالات متداول', desc: 'پاسخ پرسش‌های رایج درباره خدمات، ثبت‌نام، فیس‌ها و روند درخواست را مطالعه کنید.', action: 'مشاهده سوالات', href: '/faq.html', items: ['خدمات و ثبت‌نام', 'فیس‌ها و پرداخت', 'مراحل و زمان‌بندی درخواست'] }
                     ]
                 },
                 ps: {
@@ -79,12 +79,12 @@
                     waPrefill: 'د کډوالۍ لارښود',
                     note: 'یادونه: ټول مشورتي خدمتونه د واټساپ او انسټاګرام له لارې وړاندې کیږي. مهرباني وکړئ د دقیقو او تازه معلوماتو لپاره موږ سره اړیکه ونیسئ.',
                     cards: [
-                        { icon: 'users', title: 'د کډوالۍ مشوره', desc: 'د خپل حالت سره سمه تخصصي مشوره او لارښوونه ترلاسه کولو لپاره د واټساپ له لارې زموږ له ټیم سره اړیکه ونیسئ.', action: 'په واټساپ کې خبرې', href: 'wa' },
-                        { icon: 'plane', title: 'بشردوستانه ویزې', desc: 'د بشردوستانه ویزې پروګرامونه او هېوادونه د شرایطو، اسنادو او د ثبت فیس سره وګورئ.', action: 'پروګرامونه وګورئ', href: '/humanitarian-visa.html' },
-                        { icon: 'layers', title: 'د خدماتو برخې', desc: 'بشردوستانه ویزې، تحصیلي بورسۍ، کاري فرصتونو او سافټویر خدماتو ته لاسرسی ومومئ.', action: 'خدمات وګورئ', href: '/categories.html' },
-                        { icon: 'file-check', title: 'اسناد او مدرکونه', desc: 'له غوښتنې دمخه د هر پروګرام اړین اسناد چمتو کړئ او له بشپړتیا یې ډاډ ترلاسه کړئ.', action: 'اسناد وګورئ', href: '/document.html' },
-                        { icon: 'wallet', title: 'د غوښتنې تعقیب', desc: 'له ثبت وروسته مرجع شمېره له ځان سره وساتئ او د غوښتنې او تادیې حالت تعقیب کړئ.', action: 'غوښتنه تعقیب کړئ', href: '/cart.html' },
-                        { icon: 'info', title: 'ډېرې پوښتل شوې پوښتنې', desc: 'د خدماتو، ثبت‌نام، فیسونو او د غوښتنې بهیر په اړه عامې پوښتنې او ځوابونه ولولئ.', action: 'پوښتنې وګورئ', href: '/faq.html' }
+                        { icon: 'users', title: 'د کډوالۍ مشوره', desc: 'د خپل حالت سره سمه تخصصي مشوره او لارښوونه ترلاسه کولو لپاره د واټساپ له لارې زموږ له ټیم سره اړیکه ونیسئ.', action: 'په واټساپ کې خبرې', href: 'wa', items: ['ستاسو د حالت لومړنۍ ارزونه', 'ګام په ګام او روښانه لارښوونه', 'پوښتنو ته ځواب او ابهام لرې کول'] },
+                        { icon: 'plane', title: 'بشردوستانه ویزې', desc: 'د بشردوستانه ویزې پروګرامونه او هېوادونه د شرایطو، اسنادو او د ثبت فیس سره وګورئ.', action: 'پروګرامونه وګورئ', href: '/humanitarian-visa.html', items: ['هېوادونه او پروګرامونه وګورئ', 'اړین شرایط، اسناد او مدرکونه', 'د ثبت فیس او د غوښتنې مراحل'] },
+                        { icon: 'layers', title: 'د خدماتو برخې', desc: 'بشردوستانه ویزې، تحصیلي بورسۍ، کاري فرصتونو او سافټویر خدماتو ته لاسرسی ومومئ.', action: 'خدمات وګورئ', href: '/categories.html', items: ['بشردوستانه ویزه', 'تحصیلي بورسۍ', 'کاري فرصتونه', 'سافټویر جوړول'] },
+                        { icon: 'file-check', title: 'اسناد او مدرکونه', desc: 'له غوښتنې دمخه د هر پروګرام اړین اسناد چمتو کړئ او له بشپړتیا یې ډاډ ترلاسه کړئ.', action: 'اسناد وګورئ', href: '/document.html', items: ['د هویت او شخصي اسناد', 'تحصیلي او کاري مدرکونه', 'د اسنادو چمتو کول او ژباړه'] },
+                        { icon: 'wallet', title: 'د غوښتنې تعقیب', desc: 'له ثبت وروسته مرجع شمېره له ځان سره وساتئ او د غوښتنې او تادیې حالت تعقیب کړئ.', action: 'غوښتنه تعقیب کړئ', href: '/cart.html', items: ['مرجع شمېره ثبت او وساتل', 'د غوښتنې حالت کتل', 'د تادیې حالت او همغږي'] },
+                        { icon: 'info', title: 'ډېرې پوښتل شوې پوښتنې', desc: 'د خدماتو، ثبت‌نام، فیسونو او د غوښتنې بهیر په اړه عامې پوښتنې او ځوابونه ولولئ.', action: 'پوښتنې وګورئ', href: '/faq.html', items: ['خدمات او ثبت‌نام', 'فیسونه او تادیه', 'د غوښتنې مراحل او وخت'] }
                     ]
                 },
                 en: {
@@ -99,12 +99,12 @@
                     waPrefill: 'Immigration guidance',
                     note: 'Note: All consulting services are provided via WhatsApp and Instagram. Please contact us for accurate and up-to-date information.',
                     cards: [
-                        { icon: 'users', title: 'Immigration Consultation', desc: 'Contact our team on WhatsApp to receive expert guidance tailored to your situation.', action: 'Chat on WhatsApp', href: 'wa' },
-                        { icon: 'plane', title: 'Humanitarian Visas', desc: 'Explore humanitarian visa programs and countries with requirements, documents and registration fees.', action: 'View programs', href: '/humanitarian-visa.html' },
-                        { icon: 'layers', title: 'Service Sections', desc: 'Access humanitarian visas, scholarships, job opportunities and software development services.', action: 'Browse services', href: '/categories.html' },
-                        { icon: 'file-check', title: 'Documents & Requirements', desc: 'Prepare the required documents for each program and make sure everything is complete before applying.', action: 'View documents', href: '/document.html' },
-                        { icon: 'wallet', title: 'Track Your Application', desc: 'Keep your reference number after applying and track your application and payment status.', action: 'Track application', href: '/cart.html' },
-                        { icon: 'info', title: 'Frequently Asked Questions', desc: 'Read answers to common questions about services, registration, fees and the application process.', action: 'View FAQ', href: '/faq.html' }
+                        { icon: 'users', title: 'Immigration Consultation', desc: 'Contact our team on WhatsApp to receive expert guidance tailored to your situation.', action: 'Chat on WhatsApp', href: 'wa', items: ['Initial assessment of your situation', 'Clear step-by-step guidance', 'Answers to your questions and clarifications'] },
+                        { icon: 'plane', title: 'Humanitarian Visas', desc: 'Explore humanitarian visa programs and countries with requirements, documents and registration fees.', action: 'View programs', href: '/humanitarian-visa.html', items: ['Explore countries and programs', 'Requirements, documents and paperwork', 'Registration fee and application steps'] },
+                        { icon: 'layers', title: 'Service Sections', desc: 'Access humanitarian visas, scholarships, job opportunities and software development services.', action: 'Browse services', href: '/categories.html', items: ['Humanitarian Visa', 'Scholarships', 'Job Opportunities', 'Software Development'] },
+                        { icon: 'file-check', title: 'Documents & Requirements', desc: 'Prepare the required documents for each program and make sure everything is complete before applying.', action: 'View documents', href: '/document.html', items: ['Identity and personal documents', 'Academic and work documents', 'Document preparation and translation'] },
+                        { icon: 'wallet', title: 'Track Your Application', desc: 'Keep your reference number after applying and track your application and payment status.', action: 'Track application', href: '/cart.html', items: ['Save your reference number', 'Check your application status', 'Payment status and coordination'] },
+                        { icon: 'info', title: 'Frequently Asked Questions', desc: 'Read answers to common questions about services, registration, fees and the application process.', action: 'View FAQ', href: '/faq.html', items: ['Services and registration', 'Fees and payments', 'Application steps and timeline'] }
                     ]
                 }
             };
@@ -137,6 +137,7 @@
                             '<div class="vgaf-card-top"><span class="vgaf-card-icon">' + V.icon(c.icon, 24) + '</span><span class="vgaf-chip">' + V.icon(c.href === 'wa' ? 'phone' : 'arrow-right', 13) + '</span></div>' +
                             '<h2 class="vgaf-card-title">' + V.esc(c.title) + '</h2>' +
                             '<p class="vgaf-card-desc">' + V.esc(c.desc) + '</p>' +
+                            (c.items && c.items.length ? '<ul class="vgaf-guide-steps">' + c.items.map(function (item) { return '<li><span class="vgaf-guide-step-icon">' + V.icon('check-circle', 14) + '</span><span>' + V.esc(item) + '</span></li>'; }).join('') + '</ul>' : '') +
                             '<span class="vgaf-details-hint">' + V.esc(c.action) + V.icon('arrow-right', 14) + '</span>' +
                         '</a>';
                     }).join('');

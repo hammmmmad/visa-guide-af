@@ -1894,3 +1894,35 @@ a.vgaf-contact-info-card { transition: transform 0.16s ease, box-shadow 0.16s ea
   .vgaf-about-hero { grid-template-columns: 1fr; padding: 18px; }
   .vgaf-about-logo { width: 74px; height: 74px; border-radius: 18px; }
 }
+
+/* Guide cards — inner structured items, all inside the red card */
+.vgaf-guide-steps {
+  list-style: none;
+  margin: 2px 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+}
+.vgaf-guide-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 7px 9px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+.vgaf-guide-step-icon {
+  display: inline-flex;
+  margin-top: 1px;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+.vgaf-guide-step-icon .vgaf-icon { width: 14px; height: 14px; }
+.vgaf-guide-card .vgaf-details-hint { margin-top: auto; }
