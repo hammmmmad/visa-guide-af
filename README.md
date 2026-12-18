@@ -93,6 +93,7 @@ You can edit or delete the sample article from the admin panel like any other ar
 Open `/admin/`:
 
 1. **Sign in** with an administrator or editor account.
+   - **Interface language:** the admin panel can be viewed in **English**, **دری (Dari)** or **پښتو (Pashto)** using the language selector on the sign-in screen or in the top bar. Dari and Pashto switch the layout to right-to-left. The choice is remembered in a non-sensitive `vgaf_admin_lang` preference cookie scoped to `/admin`; article content, category names and media filenames are never translated.
 2. **Dashboard** — totals for published articles, drafts, categories and images; the five most recent published articles; quick actions and the publishing workflow.
 3. **News Management** — searchable, filterable (status, category) table of all articles with pagination. Row actions: preview, edit, publish/unpublish (editors + admins), delete (admins only).
 4. **Article editor**
@@ -185,7 +186,7 @@ Indexes cover article listing/sorting, category lookups, translation lookups and
 - **Input validation & sanitization:** server-side validation on all fields and limits; content is rendered as escaped text (no HTML injection); only `http(s)` source URLs are accepted.
 - **Uploads:** validated by magic bytes (PNG, JPEG, GIF, WebP — not by filename or client MIME), size-limited, served from generated filenames in `/uploads/` with inline disposition.
 - **Headers & CSP:** security headers on responses; the admin panel uses a strict Content-Security-Policy (`script-src 'self'`, `style-src 'self'`, no inline scripts/styles), `X-Frame-Options: DENY`, `nosniff`, and no third-party resources.
-- **Secrets:** credentials and configuration live only in server environment variables / `.env` (git-ignored). The frontend never stores tokens in `localStorage`/`sessionStorage`; the admin CSRF token is kept in memory only. `.env.example` contains placeholders only.
+- **Secrets:** credentials and configuration live only in server environment variables / `.env` (git-ignored). The frontend never stores tokens in `localStorage`/`sessionStorage`; the admin CSRF token is kept in memory only. `.env.example` contains placeholders only. The only cookie written by admin frontend code is the non-sensitive `vgaf_admin_lang` interface-language preference (`SameSite=Strict`, `Path=/admin`), which carries no credentials or tokens.
 - **Static protection:** server config, database, uploads folder listing, and `.env` are not served as static files.
 
 ---
@@ -198,6 +199,7 @@ admin/
   index.html                Admin SPA shell
   admin.css                 Admin panel styles
   admin.js                  Admin panel application (routing, API, views)
+  i18n.js                   Admin interface translations (English · دری · پښتو) and language switcher
 server.js                   Server entrypoint
 server/
   app.js                    HTTP routing (API, admin, uploads, static site)

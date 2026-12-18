@@ -1,0 +1,775 @@
+'use strict';
+
+/* ==========================================================================
+   Visa Guide AF — Admin Panel localisation (English · دری · پښتو)
+   --------------------------------------------------------------------------
+   - Loaded from the same origin before admin.js. No CDN, no inline scripts,
+     no inline styles, no eval.
+   - The chosen interface language is stored in a non-sensitive preference
+     cookie scoped to /admin (never a session or credential).
+   - Sessions and CSRF tokens remain in admin.js memory only.
+   ========================================================================== */
+
+(function () {
+    var COOKIE_NAME = 'vgaf_admin_lang';
+    var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+
+    var LANGS = [
+        { code: 'en', label: 'English', dir: 'ltr' },
+        { code: 'fa', label: 'دری', dir: 'rtl' },
+        { code: 'ps', label: 'پښتو', dir: 'rtl' }
+    ];
+    var SUPPORTED = { en: true, fa: true, ps: true };
+
+    var DOC_TITLES = {
+        en: 'Visa Guide AF — News Management System',
+        fa: 'ویزا گاید اف — سیستم مدیریت اخبار',
+        ps: 'ویزا ګایډ اف — د خبرونو مدیریت سیستم'
+    };
+
+    /* ----------------------------------------------------------------------
+       Exact interface strings
+       ---------------------------------------------------------------------- */
+
+    var TRANSLATIONS = {
+        /* Shell, login and navigation */
+        'ADMIN PANEL': { fa: 'پنل مدیریت', ps: 'د مدیریت پنل' },
+        'News Management System': { fa: 'سیستم مدیریت اخبار', ps: 'د خبرونو مدیریت سیستم' },
+        'Visa Guide AF — News Management System': { fa: 'ویزا گاید اف — سیستم مدیریت اخبار', ps: 'ویزا ګایډ اف — د خبرونو مدیریت سیستم' },
+        'Trusted immigration news, managed in one place.': { fa: 'اخبار معتبر مهاجرت، همه در یک جا مدیریت می‌شوند.', ps: 'د کډوالۍ باوري خبرونه، په یو ځای کې مدیریت کېږي.' },
+        'Write, review and publish updates for Afghan nationals in Dari, Pashto and English.': { fa: 'به‌روزرسانی‌ها را برای اتباع افغانستان به دری، پښتو و انگلیسی بنویسید، بازبینی و منتشر کنید.', ps: 'د افغان اتباعو لپاره تازه معلومات په دري، پښتو او انګلیسي کې ولیکئ، بیاکتنه او خپاره یې کړئ.' },
+        'Multilingual publishing in three languages': { fa: 'انتشار چندزبانه به سه زبان', ps: 'په درې ژبو کې څو ژبنی خپرول' },
+        'Draft, preview and publish workflow': { fa: 'روند پیش‌نویس، پیش‌نمایش و انتشار', ps: 'د مسودې، مخکتنې او خپرولو بهیر' },
+        'Secure sessions and protected media library': { fa: 'نشست‌های امن و کتابخانه محافظت‌شده رسانه‌ها', ps: 'خوندي ناستې او خوندي شوی د رسنیو کتابتون' },
+        'Administrator sign in': { fa: 'ورود مدیر', ps: 'د مدیر ننوتل' },
+        'Enter your credentials to open the dashboard.': { fa: 'برای باز کردن داشبورد، اطلاعات ورود خود را وارد کنید.', ps: 'ډشبورډ پرانیستلو لپاره خپل د ننوتلو معلومات ولیکئ.' },
+        'Username': { fa: 'نام کاربری', ps: 'کارن نوم' },
+        'Password': { fa: 'رمز عبور', ps: 'پټ نوم' },
+        'Your admin username': { fa: 'نام کاربری مدیر', ps: 'ستاسو د مدیر کارن نوم' },
+        'Your password': { fa: 'رمز عبور شما', ps: 'ستاسو پټ نوم' },
+        'Show password': { fa: 'نمایش رمز عبور', ps: 'پټ نوم ښودل' },
+        'Hide password': { fa: 'پنهان کردن رمز عبور', ps: 'پټ نوم پټول' },
+        'Sign in securely': { fa: 'ورود امن', ps: 'خوندي ننوتل' },
+        'Signing in…': { fa: 'در حال ورود…', ps: 'ننوتل روان دي…' },
+        'Protected area — authorized administrators only.': { fa: 'منطقه محافظت‌شده — فقط مدیران مجاز.', ps: 'خوندي سیمه — یوازې مجاز مدیران.' },
+        'Back to website': { fa: 'بازگشت به وب‌سایت', ps: 'بیرته وېبسایټ ته' },
+        'View website': { fa: 'مشاهده وب‌سایت', ps: 'وېبسایټ وګورئ' },
+        'Content Studio': { fa: 'استودیوی محتوا', ps: 'د منځپانګې سټوډیو' },
+        'Workspace': { fa: 'فضای کاری', ps: 'کاري ځای' },
+        'Dashboard': { fa: 'داشبورد', ps: 'ډشبورډ' },
+        'News Management': { fa: 'مدیریت اخبار', ps: 'د خبرونو مدیریت' },
+        'Categories': { fa: 'دسته‌بندی‌ها', ps: 'کټګورۍ' },
+        'Media Library': { fa: 'کتابخانه رسانه‌ها', ps: 'د رسنیو کتابتون' },
+        'Sign out': { fa: 'خروج', ps: 'وتل' },
+        'Open navigation': { fa: 'باز کردن منو', ps: 'لارښود پرانیستل' },
+        'Close navigation': { fa: 'بستن منو', ps: 'لارښود بندول' },
+        'Admin navigation': { fa: 'منوی مدیریت', ps: 'د مدیریت لارښود' },
+        'Main sections': { fa: 'بخش‌های اصلی', ps: 'اصلي برخې' },
+        'Authorized administrators only': { fa: 'فقط مدیران مجاز', ps: 'یوازې مجاز مدیران' },
+        'Administrator': { fa: 'مدیر', ps: 'مدیر' },
+        'Editor': { fa: 'ویرایشگر', ps: 'سمونګر' },
+        'Admin': { fa: 'مدیر', ps: 'مدیر' },
+        'Article Editor': { fa: 'ویرایشگر مقاله', ps: 'د مقالې سمونګر' },
+        'New Article': { fa: 'مقاله جدید', ps: 'نوې مقاله' },
+        'Search articles': { fa: 'جستجوی مقالات', ps: 'مقالې لټول' },
+        'Refresh list': { fa: 'تازه‌سازی فهرست', ps: 'لست تازه کړئ' },
+        'Close preview': { fa: 'بستن پیش‌نمایش', ps: 'مخکتنه بندول' },
+        'Close dialog': { fa: 'بستن پنجره', ps: 'ډیالوګ بندول' },
+        'Admin panel language': { fa: 'زبان پنل مدیریت', ps: 'د مدیریت پنل ژبه' },
+        'Language': { fa: 'زبان', ps: 'ژبه' },
+        'Refresh': { fa: 'تازه‌سازی', ps: 'تازه کول' },
+        'Preview': { fa: 'پیش‌نمایش', ps: 'مخکتنه' },
+        'Next': { fa: 'بعدی', ps: 'بل' },
+        'Previous': { fa: 'قبلی', ps: 'مخکینی' },
+        'Actions': { fa: 'عملیات', ps: 'کړنې' },
+        'Status': { fa: 'وضعیت', ps: 'حالت' },
+        'Created': { fa: 'تاریخ ایجاد', ps: 'جوړ شوی' },
+        'Category': { fa: 'دسته‌بندی', ps: 'کټګوري' },
+        'Article': { fa: 'مقاله', ps: 'مقاله' },
+        'Articles': { fa: 'مقالات', ps: 'مقالې' },
+        'Content': { fa: 'محتوا', ps: 'منځپانګه' },
+        'Overview': { fa: 'نمای کلی', ps: 'عمومي کتنه' },
+        'Taxonomy': { fa: 'طبقه‌بندی', ps: 'طبقه‌بندي' },
+        'Media': { fa: 'رسانه‌ها', ps: 'رسنۍ' },
+        'Languages': { fa: 'زبان‌ها', ps: 'ژبې' },
+        'Translations': { fa: 'ترجمه‌ها', ps: 'ژباړې' },
+        'Dari': { fa: 'دری', ps: 'دري' },
+        'Pashto': { fa: 'پښتو', ps: 'پښتو' },
+        'English': { fa: 'انگلیسی', ps: 'انګلیسي' },
+        'Dari — دری': { fa: 'دری', ps: 'دري' },
+        'Pashto — پښتو': { fa: 'پښتو', ps: 'پښتو' },
+        'English — English': { fa: 'انگلیسی', ps: 'انګلیسي' },
+        'Da': { fa: 'دری', ps: 'دري' },
+        'Pa': { fa: 'پښتو', ps: 'پښتو' },
+        'En': { fa: 'انگلیسی', ps: 'انګلیسي' },
+
+        /* Session, login and generic errors */
+        'Enter both your username and password.': { fa: 'نام کاربری و رمز عبور را وارد کنید.', ps: 'کارن نوم او پټ نوم دواړه ولیکئ.' },
+        'The security token could not be loaded. Refresh the page and try again.': { fa: 'توکن امنیتی بارگذاری نشد. صفحه را تازه کنید و دوباره تلاش کنید.', ps: 'امنیتي ټوکن بار نه شو. پاڼه تازه کړئ او بیا هڅه وکړئ.' },
+        'Unexpected response from the server. Please try again.': { fa: 'پاسخ غیرمنتظره از سرور. لطفاً دوباره تلاش کنید.', ps: 'له سرور څخه غیر متوقع ځواب. مهرباني وکړئ بیا هڅه وکړئ.' },
+        'Sign in failed. Please try again.': { fa: 'ورود ناموفق بود. لطفاً دوباره تلاش کنید.', ps: 'ننوتل ناکام شو. مهرباني وکړئ بیا هڅه وکړئ.' },
+        'Invalid username or password.': { fa: 'نام کاربری یا رمز عبور نادرست است.', ps: 'کارن نوم یا پټ نوم ناسم دي.' },
+        'Your session has expired. Please sign in again.': { fa: 'نشست شما منقضی شده است. لطفاً دوباره وارد شوید.', ps: 'ستاسو ناسته پای ته رسېدلې. مهرباني وکړئ بیا ننوځئ.' },
+        'Could not reach the server. Check your connection and refresh.': { fa: 'امکان اتصال به سرور نبود. اتصال خود را بررسی و صفحه را تازه کنید.', ps: 'سرور ته لاسرسی نه شو. خپل اتصال وګورئ او پاڼه تازه کړئ.' },
+        'Could not start a secure session. Refresh the page and try again.': { fa: 'ایجاد نشست امن ممکن نشد. صفحه را تازه کنید و دوباره تلاش کنید.', ps: 'خوندي ناسته نه شوه پیل کېدای. پاڼه تازه کړئ او بیا هڅه وکړئ.' },
+        'You have been signed out.': { fa: 'شما خارج شدید.', ps: 'تاسو وتلي یاست.' },
+        'Sign out of the admin panel?': { fa: 'از پنل مدیریت خارج می‌شوید؟', ps: 'له مدیریت پنل څخه وځئ؟' },
+        'You will need to enter your password again to manage news and media.': { fa: 'برای مدیریت اخبار و رسانه‌ها باید دوباره رمز عبور خود را وارد کنید.', ps: 'د خبرونو او رسنیو د مدیریت لپاره به بیا خپل پټ نوم ولیکئ.' },
+        'Stay signed in': { fa: 'در حساب بمانید', ps: 'ننوتلي پاتې شئ' },
+        'Cancel': { fa: 'لغو', ps: 'لغوه' },
+        'Are you sure?': { fa: 'آیا مطمئن هستید؟', ps: 'ایا ډاډه یاست؟' },
+        'Confirm': { fa: 'تأیید', ps: 'تایید' },
+        'Cross-site requests are not allowed.': { fa: 'درخواست‌های بین‌سایتی مجاز نیستند.', ps: 'د بېلابېلو سایټونو غوښتنې نه منل کیږي.' },
+        'Request origin is not allowed.': { fa: 'منبع درخواست مجاز نیست.', ps: 'د غوښتنې اصلي سرچینه نه منل کیږي.' },
+        'Invalid request origin.': { fa: 'منبع درخواست نادرست است.', ps: 'د غوښتنې سرچینه ناسمه ده.' },
+        'You do not have permission to perform this action.': { fa: 'شما اجازه انجام این کار را ندارید.', ps: 'تاسو دې کار ته اجازه نه لرئ.' },
+        'Network error. Check your connection and try again.': { fa: 'خطای شبکه. اتصال خود را بررسی و دوباره تلاش کنید.', ps: 'د شبکې تېروتنه. خپل اتصال وګورئ او بیا هڅه وکړئ.' },
+        'Security token is missing or expired. Please refresh and try again.': { fa: 'توکن امنیتی وجود ندارد یا منقضی شده است. لطفاً صفحه را تازه کنید و دوباره تلاش کنید.', ps: 'امنیتي ټوکن نشته یا پای ته رسېدلی. مهرباني وکړئ تازه کړئ او بیا هڅه وکړئ.' },
+        'Security token is invalid. Please refresh the page and try again.': { fa: 'توکن امنیتی نامعتبر است. لطفاً صفحه را تازه کنید و دوباره تلاش کنید.', ps: 'امنیتي ټوکن ناسم دی. مهرباني وکړئ پاڼه تازه کړئ او بیا هڅه وکړئ.' },
+        'Authentication required. Please sign in again.': { fa: 'احراز هویت لازم است. لطفاً دوباره وارد شوید.', ps: 'تصدیق ته اړتیا ده. مهرباني وکړئ بیا ننوځئ.' },
+        'Something went wrong. Please try again.': { fa: 'مشکلی پیش آمد. لطفاً دوباره تلاش کنید.', ps: 'یوه ستونزه رامنځته شوه. مهرباني وکړئ بیا هڅه وکړئ.' },
+        'An unexpected server error occurred.': { fa: 'خطای غیرمنتظره سرور رخ داد.', ps: 'د سرور غیر متوقع تېروتنه رامنځته شوه.' },
+        'The action could not be completed.': { fa: 'این عملیات تکمیل نشد.', ps: 'دا کړنه بشپړه نه شوه.' },
+        'Request body is too large.': { fa: 'حجم درخواست بیش از حد مجاز است.', ps: 'د غوښتنې حجم ډېر لوی دی.' },
+        'Method not allowed.': { fa: 'این روش مجاز نیست.', ps: 'دا طریقه نه منل کیږي.' },
+        'Not found.': { fa: 'یافت نشد.', ps: 'و نه موندل شو.' },
+        'API endpoint not found.': { fa: 'سرویس مورد نظر یافت نشد.', ps: 'غوښتل شوی سرویس و نه موندل شو.' },
+        'Invalid JSON body.': { fa: 'ساختار JSON نامعتبر است.', ps: 'JSON جوړښت ناسم دی.' },
+        'Invalid category filter.': { fa: 'فیلتر دسته‌بندی نامعتبر است.', ps: 'د کټګورۍ فلټر ناسم دی.' },
+        'Invalid URL.': { fa: 'نشانی نامعتبر است.', ps: 'URL ناسم دی.' },
+        'Bad request.': { fa: 'درخواست نامعتبر است.', ps: 'ناسمه غوښتنه.' },
+        'Admin panel is not installed.': { fa: 'پنل مدیریت نصب نشده است.', ps: 'د مدیریت پنل نه دی نصب شوی.' },
+        'Internal server error.': { fa: 'خطای داخلی سرور.', ps: 'د سرور داخلي تېروتنه.' },
+        'Username must be 3-32 characters using letters, numbers, dots, dashes or underscores.': { fa: 'نام کاربری باید بین 3 تا 32 کاراکتر باشد و فقط شامل حروف، اعداد، نقطه، خط تیره یا زیرخط باشد.', ps: 'کارن نوم باید له 3 څخه تر 32 پورې توري وي او یوازې توري، عددونه، ټکي، لیکې یا لاندې کرښې ولري.' },
+        'An administrator with this username already exists.': { fa: 'مدیری با این نام کاربری از قبل وجود دارد.', ps: 'په دې کارن نوم سره مدیر مخکې شتون لري.' },
+
+        /* Dashboard */
+        'Here is what is happening across the Visa Guide AF news feed. Publish verified updates for Afghan nationals in three languages.': { fa: 'آنچه در خوراک خبری ویزا گاید اف می‌گذرد، در یک نگاه. به‌روزرسانی‌های تأییدشده را برای اتباع افغانستان به سه زبان منتشر کنید.', ps: 'د ویزا ګایډ اف د خبرونو په خوراک کې څه روان دي، په یوه کتنه. تایید شوي تازه معلومات د افغان اتباعو لپاره په درې ژبو خپاره کړئ.' },
+        'Here is what is happening across the Visa Guide AF news feed. You can write, edit and publish articles in three languages.': { fa: 'آنچه در خوراک خبری ویزا گاید اف می‌گذرد، در یک نگاه. می‌توانید مقالات را به سه زبان بنویسید، ویرایش و منتشر کنید.', ps: 'د ویزا ګایډ اف د خبرونو په خوراک کې څه روان دي، په یوه کتنه. تاسو کولی شئ مقالې په درې ژبو ولیکئ، سمې او خپرې کړئ.' },
+        'New article': { fa: 'مقاله جدید', ps: 'نوې مقاله' },
+        'All news': { fa: 'همه اخبار', ps: 'ټول خبرونه' },
+        'News overview': { fa: 'نمای کلی اخبار', ps: 'د خبرونو عمومي کتنه' },
+        'Published articles': { fa: 'مقالات منتشرشده', ps: 'خپرې شوې مقالې' },
+        'Draft articles': { fa: 'مقالات پیش‌نویس', ps: 'مسودې مقالې' },
+        'Images in library': { fa: 'تصاویر در کتابخانه', ps: 'په کتابتون کې انځورونه' },
+        'Recent published articles': { fa: 'آخرین مقالات منتشرشده', ps: 'وروستي خپرې شوې مقالې' },
+        'The newest articles currently live on the website.': { fa: 'جدیدترین مقالاتی که هم‌اکنون روی وب‌سایت هستند.', ps: 'تر ټولو نوي مقالې چې اوس مهال په وېبسایټ کې دي.' },
+        'View all': { fa: 'مشاهده همه', ps: 'ټول وګورئ' },
+        'No articles have been published yet. Create an article and publish it to see it here.': { fa: 'هنوز هیچ مقاله‌ای منتشر نشده است. یک مقاله بسازید و منتشر کنید تا در اینجا دیده شود.', ps: 'تر دې دمه هیڅ مقاله نه ده خپره شوې. یوه مقاله جوړه او خپره یې کړئ څو دلته ښکاره شي.' },
+        'Quick actions': { fa: 'عملیات سریع', ps: 'ژر کړنې' },
+        'Write a new article': { fa: 'نوشتن مقاله جدید', ps: 'نوې مقاله لیکل' },
+        'Create a draft in Dari, Pashto and English': { fa: 'ایجاد پیش‌نویس به دری، پښتو و انگلیسی', ps: 'په دري، پښتو او انګلیسي کې مسوده جوړول' },
+        'Open media library': { fa: 'باز کردن کتابخانه رسانه‌ها', ps: 'د رسنیو کتابتون پرانیستل' },
+        'Upload, replace and manage cover images': { fa: 'بارگذاری، جایگزینی و مدیریت تصاویر جلد', ps: 'د پوښ انځورونه پورته، بدل او مدیریت کړئ' },
+        'Manage categories': { fa: 'مدیریت دسته‌بندی‌ها', ps: 'کټګورۍ مدیریت کړئ' },
+        'View categories': { fa: 'مشاهده دسته‌بندی‌ها', ps: 'کټګورۍ وګورئ' },
+        'Add, edit or remove news categories': { fa: 'افزودن، ویرایش یا حذف دسته‌بندی‌های خبری', ps: 'د خبرونو کټګورۍ اضافه، سمې یا حذف کړئ' },
+        'See the categories used for news filtering': { fa: 'مشاهده دسته‌بندی‌های مورد استفاده برای فیلتر اخبار', ps: 'هغه کټګورۍ وګورئ چې د خبرونو لپاره کارول کیږي' },
+        'Publishing workflow': { fa: 'روند انتشار', ps: 'د خپرولو بهیر' },
+        'Write in three languages': { fa: 'نوشتن به سه زبان', ps: 'په درې ژبو لیکل' },
+        'Add a title, short description and full content for Dari, Pashto and English.': { fa: 'برای دری، پښتو و انگلیسی عنوان، خلاصه و متن کامل اضافه کنید.', ps: 'د دري، پښتو او انګلیسي لپاره سرلیک، لنډیز او بشپړ متن اضافه کړئ.' },
+        'Upload a cover image': { fa: 'بارگذاری تصویر جلد', ps: 'د پوښ انځور پورته کول' },
+        'JPG, PNG, WebP or GIF from your device. Images are validated and stored safely.': { fa: 'JPG، PNG، WebP یا GIF از دستگاه شما. تصاویر اعتبارسنجی و به‌صورت امن ذخیره می‌شوند.', ps: 'له وسیلې څخه JPG، PNG، WebP یا GIF. انځورونه تایید او په خوندي ډول ذخیره کیږي.' },
+        'Preview and publish': { fa: 'پیش‌نمایش و انتشار', ps: 'مخکتنه او خپرول' },
+        'Check the card exactly as visitors will see it, then publish it to the homepage.': { fa: 'کارت را دقیقاً همان‌گونه که بازدیدکنندگان می‌بینند بررسی کنید، سپس آن را در صفحه اصلی منتشر کنید.', ps: 'کارت په هماغه ډول چې لیدونکي یې ګوري وګورئ، بیا یې په کور پاڼه کې خپور کړئ.' },
+        'Dashboard could not be loaded': { fa: 'داشبورد بارگذاری نشد', ps: 'ډشبورډ بار نه شو' },
+        'Loading dashboard…': { fa: 'در حال بارگذاری داشبورد…', ps: 'ډشبورډ بارېږي…' },
+        'Loading…': { fa: 'در حال بارگذاری…', ps: 'بارېږي…' },
+        'Loading admin panel…': { fa: 'در حال بارگذاری پنل مدیریت…', ps: 'د مدیریت پنل بارېږي…' },
+
+        /* News list */
+        'Loading articles…': { fa: 'در حال بارگذاری مقالات…', ps: 'مقالې بارېږي…' },
+        'Write, review and publish immigration updates in Dari, Pashto and English. Drafts stay private until you publish them.': { fa: 'به‌روزرسانی‌های مهاجرت را به دری، پښتو و انگلیسی بنویسید، بازبینی و منتشر کنید. پیش‌نویس‌ها تا زمان انتشار خصوصی می‌مانند.', ps: 'د کډوالۍ تازه معلومات په دري، پښتو او انګلیسي کې ولیکئ، بیاکتنه او خپاره یې کړئ. مسودې تر خپرېدو پورې پټې پاتې کیږي.' },
+        'Search titles or descriptions…': { fa: 'جستجو در عنوان‌ها یا توضیحات…', ps: 'سرلیکونه یا تشریحات ولټوئ…' },
+        'Filter by status': { fa: 'فیلتر بر اساس وضعیت', ps: 'د حالت له مخې فلټر' },
+        'Filter by category': { fa: 'فیلتر بر اساس دسته‌بندی', ps: 'د کټګورۍ له مخې فلټر' },
+        'All statuses': { fa: 'همه وضعیت‌ها', ps: 'ټول حالتونه' },
+        'Published': { fa: 'منتشرشده', ps: 'خپور' },
+        'Drafts': { fa: 'پیش‌نویس‌ها', ps: 'مسودې' },
+        'All categories': { fa: 'همه دسته‌بندی‌ها', ps: 'ټولې کټګورۍ' },
+        'Publication date': { fa: 'تاریخ انتشار', ps: 'د خپرولو نېټه' },
+        'News list could not be loaded': { fa: 'فهرست اخبار بارگذاری نشد', ps: 'د خبرونو لست بار نه شو' },
+        'Articles could not be loaded.': { fa: 'مقالات بارگذاری نشدند.', ps: 'مقالې بار نه شوې.' },
+        'Try again': { fa: 'تلاش مجدد', ps: 'بیا هڅه' },
+        'No articles match these filters': { fa: 'هیچ مقاله‌ای با این فیلترها مطابقت ندارد', ps: 'هیڅ مقاله له دې فلټرونو سره سمون نه لري' },
+        'Try a different keyword, status or category to find the article you are looking for.': { fa: 'کلمه کلیدی، وضعیت یا دسته‌بندی دیگری را امتحان کنید تا مقاله مورد نظر را پیدا کنید.', ps: 'بله کلیمه، حالت یا کټګوري وآزمایئ څو هغه مقاله چې په لټه کې یې یاست پیدا شي.' },
+        'No articles yet': { fa: 'هنوز مقاله‌ای وجود ندارد', ps: 'تر دې دمه هیڅ مقاله نشته' },
+        'Create your first news article. You can save it as a draft, preview it and publish it when it is ready.': { fa: 'اولین مقاله خبری خود را بسازید. می‌توانید آن را به‌عنوان پیش‌نویس ذخیره، پیش‌نمایش و در زمان آماده بودن منتشر کنید.', ps: 'خپله لومړنۍ خبرې مقاله جوړه کړئ. تاسو کولی شئ د مسودې په توګه یې خوندي، مخکتنه او چې چمتو شوه یې خپره کړئ.' },
+        'Clear filters': { fa: 'پاک کردن فیلترها', ps: 'فلټرونه پاک کړئ' },
+        'Uncategorised': { fa: 'بدون دسته‌بندی', ps: 'بې کټګورۍ' },
+        'Untitled draft': { fa: 'پیش‌نویس بدون عنوان', ps: 'بې سرلیکه مسوده' },
+        'Untitled article': { fa: 'مقاله بدون عنوان', ps: 'بې سرلیکه مقاله' },
+        'this article': { fa: 'این مقاله', ps: 'دا مقاله' },
+        'Preview article': { fa: 'پیش‌نمایش مقاله', ps: 'د مقالې مخکتنه' },
+        'Edit article': { fa: 'ویرایش مقاله', ps: 'مقاله سمول' },
+        'Move back to drafts': { fa: 'بازگرداندن به پیش‌نویس‌ها', ps: 'بیرته مسودو ته' },
+        'Publish article': { fa: 'انتشار مقاله', ps: 'مقاله خپرول' },
+        'Delete article': { fa: 'حذف مقاله', ps: 'مقاله حذف کړئ' },
+        'Draft': { fa: 'پیش‌نویس', ps: 'مسوده' },
+        'Draft — only signed-in staff can see this article.': { fa: 'پیش‌نویس — فقط کارکنان واردشده می‌توانند این مقاله را ببینند.', ps: 'مسوده — یوازې ننوتلي کارکوونکي کولی شي دا مقاله وګوري.' },
+        'Live on the website': { fa: 'روی وب‌سایت فعال است', ps: 'په وېبسایټ کې فعال دی' },
+        'Publish this article?': { fa: 'این مقاله منتشر شود؟', ps: 'دا مقاله خپره شي؟' },
+        'Unpublish this article?': { fa: 'انتشار این مقاله لغو شود؟', ps: 'د دې مقالې خپرول لغوه شي؟' },
+        'Move this article back to drafts?': { fa: 'این مقاله به پیش‌نویس‌ها بازگردانده شود؟', ps: 'دا مقاله بیرته مسودو ته ورشي؟' },
+        'Unpublish': { fa: 'لغو انتشار', ps: 'خپرول لغوه کول' },
+        'Only administrators can delete articles.': { fa: 'فقط مدیران می‌توانند مقالات را حذف کنند.', ps: 'یوازې مدیران کولی شي مقالې حذف کړي.' },
+        'Delete this article permanently?': { fa: 'این مقاله برای همیشه حذف شود؟', ps: 'دا مقاله تل لپاره حذف شي؟' },
+        'Keep article': { fa: 'نگه داشتن مقاله', ps: 'مقاله وساتئ' },
+        'Article deleted.': { fa: 'مقاله حذف شد.', ps: 'مقاله حذف شوه.' },
+        'The article could not be deleted.': { fa: 'مقاله حذف نشد.', ps: 'مقاله حذف نه شوه.' },
+        'The article could not be published.': { fa: 'مقاله منتشر نشد.', ps: 'مقاله خپره نه شوه.' },
+        'The article could not be unpublished.': { fa: 'لغو انتشار مقاله ممکن نشد.', ps: 'د مقالې خپرول لغوه نه شو.' },
+        'Article moved to drafts and hidden from the website.': { fa: 'مقاله به پیش‌نویس‌ها منتقل و از وب‌سایت پنهان شد.', ps: 'مقاله مسودو ته ولېږدول شوه او له وېبسایټ څخه پټه شوه.' },
+        'Article published — it is now live on the website.': { fa: 'مقاله منتشر شد — اکنون روی وب‌سایت فعال است.', ps: 'مقاله خپره شوه — اوس په وېبسایټ کې ده.' },
+        'Please complete all required fields before publishing.': { fa: 'لطفاً قبل از انتشار همه فیلدهای الزامی را تکمیل کنید.', ps: 'مهرباني وکړئ د خپرولو دمخه ټول اړین ځایونه ډک کړئ.' },
+        'Please fix the highlighted fields.': { fa: 'لطفاً فیلدهای مشخص‌شده را اصلاح کنید.', ps: 'مهرباني وکړئ په نښه شوي ځایونه سم کړئ.' },
+        'Please complete all required fields before publishing. Open the article to complete the highlighted fields.': { fa: 'لطفاً قبل از انتشار همه فیلدهای الزامی را تکمیل کنید. مقاله را باز کنید و فیلدهای مشخص‌شده را تکمیل نمایید.', ps: 'مهرباني وکړئ د خپرولو دمخه ټول اړین ځایونه ډک کړئ. مقاله پرانیزئ او په نښه شوي ځایونه ډک کړئ.' },
+
+        /* Editor */
+        'Article not found.': { fa: 'مقاله یافت نشد.', ps: 'مقاله و نه موندل شوه.' },
+        'Article not found': { fa: 'مقاله یافت نشد', ps: 'مقاله و نه موندل شوه' },
+        'This article may have been deleted or the link is incorrect.': { fa: 'ممکن است این مقاله حذف شده باشد یا لینک اشتباه باشد.', ps: 'کېدای شي دا مقاله حذف شوې وي یا لینک ناسم وي.' },
+        'Back to news': { fa: 'بازگشت به اخبار', ps: 'بیرته خبرونو ته' },
+        'The editor could not be loaded': { fa: 'ویرایشگر بارگذاری نشد', ps: 'سمونګر بار نه شو' },
+        'Loading article…': { fa: 'در حال بارگذاری مقاله…', ps: 'مقاله بارېږي…' },
+        'Preparing editor…': { fa: 'آماده‌سازی ویرایشگر…', ps: 'سمونګر چمتو کېږي…' },
+        'Draft article': { fa: 'مقاله پیش‌نویس', ps: 'مسوده مقاله' },
+        'Published article': { fa: 'مقاله منتشرشده', ps: 'خپره شوې مقاله' },
+        'Create a new article': { fa: 'ایجاد مقاله جدید', ps: 'نوې مقاله جوړول' },
+        'Write the story in Dari, Pashto and English, upload a cover image, preview it and publish when ready.': { fa: 'مطلب را به دری، پښتو و انگلیسی بنویسید، تصویر جلد بارگذاری کنید، پیش‌نمایش دهید و در زمان آماده بودن منتشر کنید.', ps: 'کیسه په دري، پښتو او انګلیسي کې ولیکئ، د پوښ انځور پورته کړئ، مخکتنه یې وکړئ او چې چمتو شوه یې خپره کړئ.' },
+        'Update the content, cover image or publishing settings. Save your changes before leaving this page.': { fa: 'محتوا، تصویر جلد یا تنظیمات انتشار را به‌روزرسانی کنید. قبل از ترک این صفحه تغییرات را ذخیره کنید.', ps: 'منځپانګه، د پوښ انځور یا د خپرولو تنظیمات تازه کړئ. له دې پاڼې تلو دمخه خپل بدلونونه خوندي کړئ.' },
+        'Article content': { fa: 'محتوای مقاله', ps: 'د مقالې منځپانګه' },
+        'Each language has its own title, summary and full content. All three are required to publish.': { fa: 'هر زبان عنوان، خلاصه و محتوای کامل خود را دارد. برای انتشار، هر سه لازم است.', ps: 'هره ژبه خپل سرلیک، لنډیز او بشپړ متن لري. د خپرولو لپاره هر درې اړین دي.' },
+        'Article language': { fa: 'زبان مقاله', ps: 'د مقالې ژبه' },
+        'Writing in': { fa: 'نوشتن به', ps: 'لیکل په' },
+        'Title': { fa: 'عنوان', ps: 'سرلیک' },
+        'Short description': { fa: 'خلاصه کوتاه', ps: 'لنډیز' },
+        'Full content': { fa: 'متن کامل', ps: 'بشپړ متن' },
+        'Source name': { fa: 'نام منبع', ps: 'د سرچینې نوم' },
+        'Source URL': { fa: 'نشانی منبع', ps: 'د سرچینې URL' },
+        'Optional': { fa: 'اختیاری', ps: 'اختیاري' },
+        'Shown on the news card. Between 10 and 300 characters.': { fa: 'روی کارت خبر نمایش داده می‌شود. بین 10 تا 300 کاراکتر.', ps: 'په خبر کارت کې ښودل کیږي. د 10 څخه تر 300 پورې توري.' },
+        'Separate paragraphs with a blank line. They appear as separate paragraphs on the website. Between 20 and 20,000 characters.': { fa: 'پاراگراف‌ها را با یک خط خالی جدا کنید. در وب‌سایت به‌صورت پاراگراف‌های جدا نمایش داده می‌شوند. بین 20 تا 20,000 کاراکتر.', ps: 'پاراګرافونه په یوه خالي کرښه سره جلا کړئ. په وېبسایټ کې جلا جلا پاراګرافونه ښکاري. د 20 څخه تر 20,000 پورې توري.' },
+        'Right-to-left text · Required to publish': { fa: 'متن راست‌به‌چپ · برای انتشار الزامی است', ps: 'ښي-کيڼ متن · د خپرولو لپاره اړین' },
+        'Left-to-right text · Required to publish': { fa: 'متن چپ‌به‌راست · برای انتشار الزامی است', ps: 'کيڼ-ښي متن · د خپرولو لپاره اړین' },
+        'Publishing settings': { fa: 'تنظیمات انتشار', ps: 'د خپرولو تنظیمات' },
+        'Primary language': { fa: 'زبان اصلی', ps: 'اصلي ژبه' },
+        'Used as a fallback when a translation is missing and when generating the slug.': { fa: 'هنگام نبود ترجمه و هنگام ساخت نامک (slug) به‌عنوان جایگزین استفاده می‌شود.', ps: 'کله چې ژباړه نشته او د سلاګ جوړولو پر مهال د بدیل په توګه کارول کیږي.' },
+        'Select a category…': { fa: 'یک دسته‌بندی انتخاب کنید…', ps: 'یوه کټګوري وټاکئ…' },
+        'Shown on the news card and used to order articles (newest first).': { fa: 'روی کارت خبر نمایش داده می‌شود و برای ترتیب مقالات (جدیدترین اول) استفاده می‌شود.', ps: 'په خبر کارت کې ښودل کیږي او د مقالو د ترتیب (نوي لومړی) لپاره کارول کیږي.' },
+        'Slug': { fa: 'اسلاگ', ps: 'سلاګ' },
+        'Lowercase letters, numbers and single hyphens. Leave blank to generate it automatically.': { fa: 'حروف کوچک انگلیسی، اعداد و خط تیره (-). برای ساخت خودکار خالی بگذارید.', ps: 'کوچني انګلیسي توري، عددونه او یو لېنکه (-). د اتوماتیک جوړېدو لپاره یې خالي پرېږدئ.' },
+        'Cover image': { fa: 'تصویر جلد', ps: 'د پوښ انځور' },
+        'No cover image yet': { fa: 'هنوز تصویر جلد وجود ندارد', ps: 'تر دې دمه د پوښ انځور نشته' },
+        'Upload cover image': { fa: 'بارگذاری تصویر جلد', ps: 'د پوښ انځور پورته کړئ' },
+        'Cover image preview': { fa: 'پیش‌نمایش تصویر جلد', ps: 'د پوښ انځور مخکتنه' },
+        'Article cover preview': { fa: 'پیش‌نمایش تصویر جلد مقاله', ps: 'د مقالې د پوښ مخکتنه' },
+        'Uploading cover image…': { fa: 'در حال بارگذاری تصویر جلد…', ps: 'د پوښ انځور پورته کېږي…' },
+        'Please keep this page open.': { fa: 'لطفاً این صفحه را باز نگه دارید.', ps: 'مهرباني وکړئ دا پاڼه پرانیستې وساتئ.' },
+        'Replace image': { fa: 'جایگزینی تصویر', ps: 'انځور بدل کړئ' },
+        'Remove': { fa: 'حذف', ps: 'لرې کول' },
+        'Preview before publishing': { fa: 'پیش‌نمایش قبل از انتشار', ps: 'مخکتنه د خپرولو دمخه' },
+        'Save draft': { fa: 'ذخیره پیش‌نویس', ps: 'مسوده خوندي کړئ' },
+        'Save changes': { fa: 'ذخیره تغییرات', ps: 'بدلونونه خوندي کړئ' },
+        'Publish': { fa: 'انتشار', ps: 'خپرول' },
+        'Changes to a live article appear on the website as soon as you save.': { fa: 'تغییرات مقاله منتشرشده به‌محض ذخیره در وب‌سایت نمایش داده می‌شوند.', ps: 'د خپرې شوې مقالې بدلونونه سمدلاسه چې خوندي کړئ په وېبسایټ کې ښکاري.' },
+        'Cover image uploaded': { fa: 'تصویر جلد بارگذاری شد', ps: 'د پوښ انځور پورته شو' },
+        'Cover image is required before publishing.': { fa: 'تصویر جلد قبل از انتشار الزامی است.', ps: 'د خپرولو دمخه د پوښ انځور اړین دی.' },
+        'Title is required.': { fa: 'عنوان الزامی است.', ps: 'سرلیک اړین دی.' },
+        'Short description is required.': { fa: 'خلاصه کوتاه الزامی است.', ps: 'لنډیز اړین دی.' },
+        'Full content is required.': { fa: 'متن کامل الزامی است.', ps: 'بشپړ متن اړین دی.' },
+        'Add a title for this language or clear its fields.': { fa: 'برای این زبان عنوان اضافه کنید یا فیلدهای آن را پاک کنید.', ps: 'دې ژبې ته سرلیک اضافه کړئ یا د هغې ځایونه پاک کړئ.' },
+        'Category is required before publishing.': { fa: 'دسته‌بندی قبل از انتشار الزامی است.', ps: 'د خپرولو دمخه کټګوري اړین ده.' },
+        'Publication date is not valid.': { fa: 'تاریخ انتشار معتبر نیست.', ps: 'د خپرولو نېټه سمه نه ده.' },
+        'Selected category does not exist.': { fa: 'دسته‌بندی انتخاب‌شده وجود ندارد.', ps: 'ټاکل شوې کټګوري نشته.' },
+        'Choose a valid category.': { fa: 'یک دسته‌بندی معتبر انتخاب کنید.', ps: 'یوه سمه کټګوري وټاکئ.' },
+        'Cover image must be an uploaded image from the media library.': { fa: 'تصویر جلد باید تصویری بارگذاری‌شده از کتابخانه رسانه‌ها باشد.', ps: 'د پوښ انځور باید له رسنیو کتابتون څخه پورته شوی انځور وي.' },
+        'Cover image file was not found. Upload it again.': { fa: 'فایل تصویر جلد پیدا نشد. دوباره آن را بارگذاری کنید.', ps: 'د پوښ انځور فایل و نه موندل شو. بیا یې پورته کړئ.' },
+        'This slug is already in use. Choose another one.': { fa: 'این اسلاگ قبلاً استفاده شده است. اسلاگ دیگری انتخاب کنید.', ps: 'دا سلاګ مخکې کارول شوی. بل وټاکئ.' },
+        'This slug is already in use.': { fa: 'این اسلاگ قبلاً استفاده شده است.', ps: 'دا سلاګ مخکې کارول شوی.' },
+        'Source URL must be a valid http:// or https:// address.': { fa: 'نشانی منبع باید یک آدرس معتبر http:// یا https:// باشد.', ps: 'د سرچینې URL باید سم http:// یا https:// پته وي.' },
+        'Source URL must be at most {x} characters.': { fa: 'نشانی منبع باید حداکثر {x} کاراکتر باشد.', ps: 'د سرچینې URL باید تر ټولو ډېر {x} توري وي.' },
+        'Category selected': { fa: 'دسته‌بندی انتخاب شد', ps: 'کټګوري وټاکل شوه' },
+        'Publication date set': { fa: 'تاریخ انتشار تعیین شد', ps: 'د خپرولو نېټه وټاکل شوه' },
+        'Publishing checklist': { fa: 'چک‌لیست انتشار', ps: 'د خپرولو چک لست' },
+        'Ready to publish': { fa: 'آماده انتشار', ps: 'د خپرولو لپاره چمتو' },
+        'Draft saved. Only signed-in staff can see it until you publish.': { fa: 'پیش‌نویس ذخیره شد. تا زمان انتشار فقط کارکنان واردشده می‌توانند آن را ببینند.', ps: 'مسوده خوندي شوه. تر خپرېدو پورې یوازې ننوتلي کارکوونکي یې لیدلی شي.' },
+        'Changes saved. The live article has been updated.': { fa: 'تغییرات ذخیره شد. مقاله منتشرشده به‌روزرسانی شد.', ps: 'بدلونونه خوندي شول. خپره شوې مقاله تازه شوه.' },
+        'Cover image uploaded. Remember to save the article.': { fa: 'تصویر جلد بارگذاری شد. یادتان باشد مقاله را ذخیره کنید.', ps: 'د پوښ انځور پورته شو. په یاد ولرئ چې مقاله خوندي کړئ.' },
+        'It will be moved back to drafts and hidden from the public website immediately. Unsaved changes in this editor will be discarded.': { fa: 'این مقاله فوراً به پیش‌نویس‌ها بازگردانده و از وب‌سایت عمومی پنهان می‌شود. تغییرات ذخیره‌نشده در این ویرایشگر از بین می‌روند.', ps: 'دا مقاله به سمدلاسه بیرته مسودو ته وګرځول شي او له عام وېبسایټ څخه پټه شي. په دې سمونګر کې خوندي نه شوي بدلونونه له منځه ځي.' },
+        'Keep live': { fa: 'فعال نگه دارید', ps: 'فعال وساتئ' },
+        'The article could not be saved. Please try again.': { fa: 'مقاله ذخیره نشد. لطفاً دوباره تلاش کنید.', ps: 'مقاله خوندي نه شوه. مهرباني وکړئ بیا هڅه وکړئ.' },
+        'The server did not return the uploaded image.': { fa: 'سرور تصویر بارگذاری‌شده را برنگرداند.', ps: 'سرور پورته شوی انځور بیرته راونه کړ.' },
+        'The server returned an unexpected response.': { fa: 'سرور پاسخ غیرمنتظره برگرداند.', ps: 'سرور غیر متوقع ځواب راست کړ.' },
+        'The cover image could not be uploaded.': { fa: 'تصویر جلد بارگذاری نشد.', ps: 'د پوښ انځور پورته نه شو.' },
+        'Draft saved. Only signed-in staff can see it until you publish.': { fa: 'پیش‌نویس ذخیره شد. تا زمان انتشار فقط کارکنان واردشده می‌توانند آن را ببینند.', ps: 'مسوده خوندي شوه. تر خپرېدو پورې یوازې ننوتلي کارکوونکي یې لیدلی شي.' },
+        'Slug may contain lowercase letters, numbers and single hyphens (2-120 characters).': { fa: 'اسلاگ فقط می‌تواند شامل حروف کوچک انگلیسی، اعداد و خط تیره (-) باشد (بین 2 تا 120 کاراکتر).', ps: 'سلاګ کولی شي یوازې کوچني انګلیسي توري، عددونه او یو لیکه (-) ولري (له 2 څخه تر 120 پورې توري).' },
+        'Slug may contain lowercase letters, numbers and single hyphens (2-80 characters).': { fa: 'اسلاگ فقط می‌تواند شامل حروف کوچک انگلیسی، اعداد و خط تیره (-) باشد (بین 2 تا 80 کاراکتر).', ps: 'سلاګ کولی شي یوازې کوچني انګلیسي توري، عددونه او یو لیکه (-) ولري (له 2 څخه تر 80 پورې توري).' },
+
+        /* Preview modal */
+        'Article preview': { fa: 'پیش‌نمایش مقاله', ps: 'د مقالې مخکتنه' },
+        'Preview language': { fa: 'زبان پیش‌نمایش', ps: 'د مخکتنې ژبه' },
+        'Nothing is published from this preview.': { fa: 'از این پیش‌نمایش چیزی منتشر نمی‌شود.', ps: 'له دې مخکتنې هیڅ شی نه خپرېږي.' },
+        'Nothing is published from this preview. This is how the article card looks on the website.': { fa: 'از این پیش‌نمایش چیزی منتشر نمی‌شود. کارت مقاله در وب‌سایت این‌گونه دیده می‌شود.', ps: 'له دې مخکتنې هیڅ شی نه خپرېږي. د مقاله کارت په وېبسایټ کې همداسې ښکاري.' },
+        'Only signed-in administrators can see this preview.': { fa: 'فقط مدیران واردشده می‌توانند این پیش‌نمایش را ببینند.', ps: 'یوازې ننوتلي مدیران کولی شي دا مخکتنه وګوري.' },
+        'Preparing preview…': { fa: 'آماده‌سازی پیش‌نمایش…', ps: 'مخکتنه چمتو کېږي…' },
+        'The preview could not be loaded.': { fa: 'پیش‌نمایش بارگذاری نشد.', ps: 'مخکتنه بار نه شوه.' },
+        'The preview could not be opened.': { fa: 'پیش‌نمایش باز نشد.', ps: 'مخکتنه پرانیستل نه شوه.' },
+        'No full content has been written for this language yet.': { fa: 'هنوز متن کاملی برای این زبان نوشته نشده است.', ps: 'تر دې دمه دې ژبې لپاره بشپړ متن نه دی لیکل شوی.' },
+        'Source:': { fa: 'منبع:', ps: 'سرچینه:' },
+
+        /* Categories */
+        'Loading categories…': { fa: 'در حال بارگذاری دسته‌بندی‌ها…', ps: 'کټګورۍ بارېږي…' },
+        'Organize news updates so visitors can filter the homepage feed by topic.': { fa: 'به‌روزرسانی‌های خبری را سازمان‌دهی کنید تا بازدیدکنندگان بتوانند خوراک صفحه اصلی را بر اساس موضوع فیلتر کنند.', ps: 'د خبرونو تازه معلومات تنظیم کړئ څو لیدونکي وکولی شي د کور پاڼې خوراک د موضوع له مخې فلټر کړي.' },
+        'New category': { fa: 'دسته‌بندی جدید', ps: 'نوې کټګوري' },
+        'Only administrators can create, edit or delete categories. You can still assign existing categories when writing articles.': { fa: 'فقط مدیران می‌توانند دسته‌بندی‌ها را ایجاد، ویرایش یا حذف کنند. هنگام نوشتن مقالات همچنان می‌توانید دسته‌بندی‌های موجود را انتخاب کنید.', ps: 'یوازې مدیران کولی شي کټګورۍ جوړې، سمې یا حذف کړي. تاسو بیا هم کولی شئ د مقالو د لیکلو پر مهال موجودې کټګورۍ وټاکئ.' },
+        'No categories yet': { fa: 'هنوز دسته‌بندی وجود ندارد', ps: 'تر دې دمه کټګوري نشته' },
+        'Create your first category so articles can be organised and filtered on the website.': { fa: 'اولین دسته‌بندی خود را بسازید تا مقالات در وب‌سایت سازمان‌دهی و فیلتر شوند.', ps: 'خپله لومړنۍ کټګوري جوړه کړئ څو مقالې په وېبسایټ کې تنظیم او فلټر شي.' },
+        'An administrator needs to create categories before articles can be published.': { fa: 'مدیر باید قبل از انتشار مقالات، دسته‌بندی‌ها را ایجاد کند.', ps: 'مدیر باید د مقالو له خپرېدو دمخه کټګورۍ جوړې کړي.' },
+        'Categories could not be loaded': { fa: 'دسته‌بندی‌ها بارگذاری نشدند', ps: 'کټګورۍ بار نه شوې' },
+        'Edit category': { fa: 'ویرایش دسته‌بندی', ps: 'کټګوري سمول' },
+        'Create a category': { fa: 'ایجاد دسته‌بندی', ps: 'کټګوري جوړول' },
+        'Create category': { fa: 'ایجاد دسته‌بندی', ps: 'کټګوري جوړول' },
+        'Category name': { fa: 'نام دسته‌بندی', ps: 'د کټګورۍ نوم' },
+        'e.g. Immigration News': { fa: 'مثلاً اخبار مهاجرت', ps: 'لکه د کډوالۍ خبرونه' },
+        'The default name, used when a language name below is left blank.': { fa: 'نام پیش‌فرض که وقتی نام زبانی در زیر خالی گذاشته شود استفاده می‌شود.', ps: 'اصلي نوم چې کله لاندې د یوې ژبې نوم خالي وي کارول کیږي.' },
+        'Lowercase letters, numbers and single hyphens. Used for the homepage category filter.': { fa: 'حروف کوچک انگلیسی، اعداد و خط تیره (-). برای فیلتر دسته‌بندی در صفحه اصلی استفاده می‌شود.', ps: 'کوچني انګلیسي توري، عددونه او یو لېنکه (-). د کور پاڼې د کټګورۍ فلټر لپاره کارول کیږي.' },
+        'Category name is required.': { fa: 'نام دسته‌بندی الزامی است.', ps: 'د کټګورۍ نوم اړین دی.' },
+        'Dari name': { fa: 'نام دری', ps: 'د دري نوم' },
+        'Pashto name': { fa: 'نام پښتو', ps: 'د پښتو نوم' },
+        'English name': { fa: 'نام انگلیسی', ps: 'د انګلیسي نوم' },
+        'Category created.': { fa: 'دسته‌بندی ایجاد شد.', ps: 'کټګوري جوړه شوه.' },
+        'Category updated.': { fa: 'دسته‌بندی به‌روزرسانی شد.', ps: 'کټګوري تازه شوه.' },
+        'Category deleted.': { fa: 'دسته‌بندی حذف شد.', ps: 'کټګوري حذف شوه.' },
+        'The category could not be saved. Please try again.': { fa: 'دسته‌بندی ذخیره نشد. لطفاً دوباره تلاش کنید.', ps: 'کټګوري خوندي نه شوه. مهرباني وکړئ بیا هڅه وکړئ.' },
+        'The category could not be deleted.': { fa: 'دسته‌بندی حذف نشد.', ps: 'کټګوري حذف نه شوه.' },
+        'Only administrators can manage categories.': { fa: 'فقط مدیران می‌توانند دسته‌بندی‌ها را مدیریت کنند.', ps: 'یوازې مدیران کولی شي کټګورۍ مدیریت کړي.' },
+        'Only administrators can delete categories.': { fa: 'فقط مدیران می‌توانند دسته‌بندی‌ها را حذف کنند.', ps: 'یوازې مدیران کولی شي کټګورۍ حذف کړي.' },
+        'Delete this category?': { fa: 'این دسته‌بندی حذف شود؟', ps: 'دا کټګوري حذف شي؟' },
+        'Delete category': { fa: 'حذف دسته‌بندی', ps: 'کټګوري حذف کړئ' },
+        'Keep category': { fa: 'نگه داشتن دسته‌بندی', ps: 'کټګوري وساتئ' },
+        'Category not found.': { fa: 'دسته‌بندی یافت نشد.', ps: 'کټګوري و نه موندل شوه.' },
+        'A category with this slug already exists.': { fa: 'دسته‌بندی با این اسلاگ قبلاً وجود دارد.', ps: 'په دې سلاګ سره کټګوري مخکې شتون لري.' },
+
+        /* Media library */
+        'Loading media library…': { fa: 'در حال بارگذاری کتابخانه رسانه‌ها…', ps: 'د رسنیو کتابتون بارېږي…' },
+        'Upload image': { fa: 'بارگذاری تصویر', ps: 'انځور پورته کړئ' },
+        'Upload cover images from your device, see where each image is used, and replace or remove files.': { fa: 'تصاویر جلد را از دستگاه خود بارگذاری کنید، ببینید هر تصویر کجا استفاده شده و فایل‌ها را جایگزین یا حذف کنید.', ps: 'د پوښ انځورونه له خپلې وسیلې پورته کړئ، وګورئ هر انځور چېرته کارول شوی او فایلونه بدل یا حذف یې کړئ.' },
+        'Editors can upload and replace images. Only administrators can delete images from the library.': { fa: 'ویرایشگران می‌توانند تصاویر را بارگذاری و جایگزین کنند. فقط مدیران می‌توانند تصاویر را از کتابخانه حذف کنند.', ps: 'سمونګر کولی شي انځورونه پورته او بدل کړي. یوازې مدیران کولی شي انځورونه له کتابتون څخه حذف کړي.' },
+        'Media library summary': { fa: 'خلاصه کتابخانه رسانه‌ها', ps: 'د رسنیو د کتابتون لنډیز' },
+        'Uploaded images': { fa: 'تصاویر بارگذاری‌شده', ps: 'پورته شوي انځورونه' },
+        'stored': { fa: 'ذخیره‌شده', ps: 'ذخیره شوی' },
+        'image': { fa: 'تصویر', ps: 'انځور' },
+        'images': { fa: 'تصویر', ps: 'انځور' },
+        'Image': { fa: 'تصویر', ps: 'انځور' },
+        'No images uploaded yet': { fa: 'هنوز تصویری بارگذاری نشده است', ps: 'تر دې دمه هیڅ انځور نه دی پورته شوی' },
+        'Media library could not be loaded': { fa: 'کتابخانه رسانه‌ها بارگذاری نشد', ps: 'د رسنیو کتابتون بار نه شو' },
+        'Copy URL': { fa: 'کپی نشانی', ps: 'URL کاپي کړئ' },
+        'Replace': { fa: 'جایگزینی', ps: 'بدلول' },
+        'Copy the public URL of this image': { fa: 'کپی نشانی عمومی این تصویر', ps: 'د دې انځور عام URL کاپي کړئ' },
+        'Replace this image everywhere it is used': { fa: 'جایگزینی این تصویر در همه جاهایی که استفاده شده', ps: 'دا انځور هر چېرته چې کارول شوی بدل کړئ' },
+        'Delete image': { fa: 'حذف تصویر', ps: 'انځور حذف کړئ' },
+        'Not used by any article': { fa: 'در هیچ مقاله‌ای استفاده نشده', ps: 'په هیڅ مقاله کې نه کارول شوی' },
+        'Choose an image file.': { fa: 'یک فایل تصویری انتخاب کنید.', ps: 'یو انځوریز فایل وټاکئ.' },
+        'Unsupported image type. Use a JPG, PNG, WebP or GIF image.': { fa: 'نوع تصویر پشتیبانی نمی‌شود. از تصویر JPG، PNG، WebP یا GIF استفاده کنید.', ps: 'د انځور ډول نه ملاتړ کیږي. JPG، PNG، WebP یا GIF انځور وکاروئ.' },
+        'The selected file is empty.': { fa: 'فایل انتخاب‌شده خالی است.', ps: 'ټاکل شوی فایل خالي دی.' },
+        'The file picker is not available on this page.': { fa: 'انتخاب‌گر فایل در این صفحه در دسترس نیست.', ps: 'د فایل ټاکونکی په دې پاڼه کې نشته.' },
+        'The image could not be uploaded.': { fa: 'تصویر بارگذاری نشد.', ps: 'انځور پورته نه شو.' },
+        'The image could not be replaced.': { fa: 'تصویر جایگزین نشد.', ps: 'انځور بدل نه شو.' },
+        'The image could not be deleted.': { fa: 'تصویر حذف نشد.', ps: 'انځور حذف نه شو.' },
+        'Image deleted from the media library.': { fa: 'تصویر از کتابخانه رسانه‌ها حذف شد.', ps: 'انځور له رسنیو کتابتون څخه حذف شو.' },
+        'Image URL copied to clipboard.': { fa: 'نشانی تصویر در کلیپ‌بورد کپی شد.', ps: 'د انځور URL په کلیپ بورډ کې کاپي شو.' },
+        'Only administrators can delete images.': { fa: 'فقط مدیران می‌توانند تصاویر را حذف کنند.', ps: 'یوازې مدیران کولی شي انځورونه حذف کړي.' },
+        'Delete this image permanently?': { fa: 'این تصویر برای همیشه حذف شود؟', ps: 'دا انځور تل لپاره حذف شي؟' },
+        'Keep image': { fa: 'نگه داشتن تصویر', ps: 'انځور وساتئ' },
+        'The selected image could not be processed.': { fa: 'پردازش تصویر انتخاب‌شده ممکن نشد.', ps: 'ټاکل شوی انځور پروسس نه شو.' },
+        'Choose an image file to upload.': { fa: 'یک فایل تصویری برای بارگذاری انتخاب کنید.', ps: 'د پورته کولو لپاره یو انځوریز فایل وټاکئ.' },
+        'The uploaded file is empty.': { fa: 'فایل بارگذاری‌شده خالی است.', ps: 'پورته شوی فایل خالي دی.' },
+        'Unsupported or invalid image. Upload a JPG, PNG, WebP or GIF image.': { fa: 'تصویر پشتیبانی‌نشده یا نامعتبر است. یک تصویر JPG، PNG، WebP یا GIF بارگذاری کنید.', ps: 'نه ملاتړ شوی یا ناسم انځور. JPG، PNG، WebP یا GIF انځور پورته کړئ.' },
+        'Image upload must use multipart/form-data.': { fa: 'بارگذاری تصویر باید با multipart/form-data انجام شود.', ps: 'د انځور پورته کول باید په multipart/form-data سره وي.' },
+        'Image not found.': { fa: 'تصویر یافت نشد.', ps: 'انځور و نه موندل شو.' },
+        'Invalid image name.': { fa: 'نام تصویر نامعتبر است.', ps: 'د انځور نوم ناسم دی.' }
+    };
+
+    /* ----------------------------------------------------------------------
+       Dynamic phrases (counts, interpolated messages and confirmation text)
+       ---------------------------------------------------------------------- */
+
+    function plural(n, one, many) {
+        return String(n) === '1' ? one : many;
+    }
+
+    function langWord(name, lang) {
+        var map = {
+            fa: { Dari: 'دری', Pashto: 'پښتو', English: 'انگلیسی', 'Dari name': 'نام دری', 'Pashto name': 'نام پښتو', 'English name': 'نام انگلیسی' },
+            ps: { Dari: 'دري', Pashto: 'پښتو', English: 'انګلیسي', 'Dari name': 'د دري نوم', 'Pashto name': 'د پښتو نوم', 'English name': 'د انګلیسي نوم' }
+        };
+        return (map[lang] && map[lang][name]) || name;
+    }
+
+    function monthName(shortName, lang) {
+        var fa = ['جنوری', 'فبروری', 'مارچ', 'اپریل', 'می', 'جون', 'جولای', 'اگست', 'سپتمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
+        var ps = ['جنوري', 'فبروري', 'مارچ', 'اپریل', 'مې', 'جون', 'جولای', 'اګست', 'سپتمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
+        var idx = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(shortName);
+        if (idx < 0) return shortName;
+        return (lang === 'ps' ? ps : fa)[idx];
+    }
+
+    function localizeDate(text, lang) {
+        if (typeof text !== 'string' || !text) return text;
+        return text.replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})\b/g, function (_, day, month, year) {
+            return day + ' ' + monthName(month, lang) + ' ' + year;
+        });
+    }
+
+    var RULES = [
+        /* Greetings and titles */
+        { re: /^Welcome back, (.+)\.$/, fa: 'خوش آمدید، {1}.', ps: 'بیرته ښه راغلاست، {1}.' },
+        { re: /^Welcome back, (.+)$/, fa: 'خوش آمدید، {1}', ps: 'بیرته ښه راغلاست، {1}' },
+        { re: /^Edit Article #(\d+)$/, fa: 'ویرایش مقاله #{1}', ps: 'مقاله سمول #{1}' },
+
+        /* Tables and pagination */
+        { re: /^Showing (\d+)[–-](\d+) of (\d+) articles?$/, fa: 'نمایش {1}–{2} از {3} مقاله', ps: 'ښودل {1}–{2} له {3} څخه مقالې' },
+        { re: /^Page (\d+) of (\d+)$/, fa: 'صفحه {1} از {2}', ps: 'پاڼه {1} له {2}' },
+        { re: /^(\d+) articles?$/, fa: '{1} مقاله', ps: function (m) { return m[1] + ' ' + plural(m[1], 'مقاله', 'مقالې'); } },
+        { re: /^(\d+) published · (\d+) drafts?$/, fa: '{1} منتشر · {2} پیش‌نویس', ps: function (m) { return m[1] + ' خپور · ' + m[2] + ' ' + plural(m[2], 'مسوده', 'مسودې'); } },
+        { re: /^Used by (\d+) articles?$/, fa: 'استفاده‌شده در {1} مقاله', ps: 'په {1} مقاله کې کارول شوی' },
+        { re: /^\+(\d+) more articles?$/, fa: '+{1} مقاله دیگر', ps: '+{1} نورې مقالې' },
+        { re: /^(Published articles|Draft articles|Categories|Images in library): (\d+)$/, fa: function (m, lang) { return (DICT[lang][m[1]] || m[1]) + ': ' + m[2]; }, ps: function (m, lang) { return (DICT[lang][m[1]] || m[1]) + ': ' + m[2]; } },
+
+        /* Language indicators */
+        { re: /^(Dari|Pashto|English) \((.+?)\) — (available|missing)$/, fa: function (m, lang) { return langWord(m[1], lang) + ' — ' + (m[3] === 'available' ? 'موجود' : 'ناموجود'); }, ps: function (m, lang) { return langWord(m[1], lang) + ' — ' + (m[3] === 'available' ? 'شته' : 'نسته'); } },
+        { re: /^(Dari|Pashto|English) \((.+?)\) content complete$/, fa: function (m, lang) { return 'محتوای ' + langWord(m[1], lang) + ' کامل است'; }, ps: function (m, lang) { return 'د ' + langWord(m[1], lang) + ' منځپانګه بشپړه ده'; } },
+        { re: /^(\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})$/, fa: function (m, lang) { return m[1] + ' ' + monthName(m[2], lang) + ' ' + m[3]; }, ps: function (m, lang) { return m[1] + ' ' + monthName(m[2], lang) + ' ' + m[3]; } },
+
+        /* Live article status line */
+        { re: /^Live on the website · (.+)\. Changes appear as soon as you save\.$/, fa: function (m, lang) { return 'روی وب‌سایت فعال است · ' + localizeDate(m[1], lang) + '. تغییرات به‌محض ذخیره نمایش داده می‌شوند.'; }, ps: function (m, lang) { return 'په وېبسایټ کې فعال دی · ' + localizeDate(m[1], lang) + '. بدلونونه سمدلاسه چې خوندي کړئ ښکاري.'; } },
+        { re: /^Live on the website\. Changes appear as soon as you save\.$/, fa: 'روی وب‌سایت فعال است. تغییرات به‌محض ذخیره نمایش داده می‌شوند.', ps: 'په وېبسایټ کې فعال دی. بدلونونه سمدلاسه چې خوندي کړئ ښکاري.' },
+
+        /* Quoted confirmations and toasts */
+        { re: /^“(.+)” will appear on the public news feed immediately\. It must be complete in Dari, Pashto and English, with a category and cover image\.$/, fa: '«{1}» فوراً در خوراک خبری عمومی نمایش داده می‌شود. باید به دری، پښتو و انگلیسی کامل باشد و دسته‌بندی و تصویر جلد داشته باشد.', ps: '«{1}» به سمدلاسه په عام خبرونو کې ښکاره کیږي. باید په دري، پښتو او انګلیسي کې بشپړ وي او کټګوري او د پوښ انځور ولري.' },
+        { re: /^“(.+)” will be hidden from the public website immediately\. You can publish it again at any time\.$/, fa: '«{1}» فوراً از وب‌سایت عمومی پنهان می‌شود. در هر زمان می‌توانید آن را دوباره منتشر کنید.', ps: '«{1}» به سمدلاسه له عام وېبسایټ څخه پټیږي. تاسو کولی شئ هر وخت یې بیا خپور کړئ.' },
+        { re: /^“(.+)” and all of its language versions will be removed\. The cover image stays in the media library\. This cannot be undone\.$/, fa: '«{1}» و همه نسخه‌های زبانی آن حذف می‌شوند. تصویر جلد در کتابخانه رسانه‌ها باقی می‌ماند. این کار قابل بازگشت نیست.', ps: '«{1}» او ټولې ژبې نسخې به یې لرې شي. د پوښ انځور په رسنیو کتابتون کې پاتې کیږي. دا کار نشي بېرته کېدای.' },
+        { re: /^“(.+)” is assigned to (\d+) articles?\. Categories that are in use cannot be deleted until those articles are reassigned\.$/, fa: '«{1}» به {2} مقاله اختصاص یافته است. دسته‌بندی‌هایی که در حال استفاده هستند تا زمانی که آن مقالات بازتخصیص نشوند حذف نمی‌شوند.', ps: '«{1}» له {2} مقالو سره تړاو لري. هغه کټګورۍ چې کارول کیږي نشي حذف کېدای تر څو چې هغه مقالې بیا وټاکل شي.' },
+        { re: /^“(.+)” will be removed permanently\. This cannot be undone\.$/, fa: '«{1}» برای همیشه حذف می‌شود. این کار قابل بازگشت نیست.', ps: '«{1}» تل لپاره لرې کیږي. دا کار نشي بېرته کېدای.' },
+        { re: /^“(.+)” uploaded to the media library\.$/, fa: '«{1}» در کتابخانه رسانه‌ها بارگذاری شد.', ps: '«{1}» په رسنیو کتابتون کې پورته شو.' },
+        { re: /^“(.+)” will be removed from the media library\. Images that are used by an article cannot be deleted until the article's cover is changed\. This cannot be undone\.$/, fa: '«{1}» از کتابخانه رسانه‌ها حذف می‌شود. تصاویری که در یک مقاله استفاده شده‌اند تا زمانی که تصویر جلد آن مقاله تغییر نکند حذف نمی‌شوند. این کار قابل بازگشت نیست.', ps: '«{1}» له رسنیو کتابتون څخه لرې کیږي. هغه انځورونه چې په یوه مقاله کې کارول شوي نشي حذف کېدای تر څو چې د هغې مقالې د پوښ انځور بدل شي. دا کار نشي بېرته کېدای.' },
+        { re: /^Image replaced\.(?: It was updated on (\d+) articles?\.)?$/, fa: function (m) { return m[1] ? 'تصویر جایگزین شد. در ' + m[1] + ' مقاله به‌روزرسانی شد.' : 'تصویر جایگزین شد.'; }, ps: function (m) { return m[1] ? 'انځور بدل شو. په ' + m[1] + ' مقاله کې تازه شو.' : 'انځور بدل شو.'; } },
+        { re: /^Image URL: (.+)$/, fa: 'نشانی تصویر: {1}', ps: 'د انځور URL: {1}' },
+        { re: /^Source: (.+)$/, fa: 'منبع: {1}', ps: 'سرچینه: {1}' },
+
+        /* Server-side conflict / validation messages */
+        { re: /^This category is assigned to (\d+) articles?\. Reassign (?:it|them) before deleting\.$/, fa: function (m) { return 'این دسته‌بندی به ' + m[1] + ' مقاله اختصاص یافته است. قبل از حذف، ' + (m[1] === '1' ? 'آن را' : 'آن‌ها را') + ' به دسته‌بندی دیگری منتقل کنید.'; }, ps: function (m) { return 'دا کټګوري ' + m[1] + ' مقالو ته ټاکل شوې ده. د حذف دمخه یې ' + (m[1] === '1' ? 'هغه' : 'هغوی') + ' بلې کټګورۍ ته ولېږدئ.'; } },
+        { re: /^This image is used by (\d+) articles?\. Replace the cover image there first\.$/, fa: function (m) { return 'این تصویر در ' + m[1] + ' مقاله استفاده شده است. ابتدا تصویر جلد آن را جایگزین کنید.'; }, ps: function (m) { return 'دا انځور په ' + m[1] + ' مقاله کې کارول شوی. لومړی د هغې د پوښ انځور بدل کړئ.'; } },
+        { re: /^Too many failed sign-in attempts\. Please try again in (\d+) minutes?\.$/, fa: function (m) { return 'تلاش‌های ناموفق ورود بیش از حد مجاز است. لطفاً ' + m[1] + ' دقیقه دیگر دوباره تلاش کنید.'; }, ps: function (m) { return 'د ننوتلو ناکامې هڅې ډېرې شوې. مهرباني وکړئ ' + m[1] + ' دقیقې وروسته بیا هڅه وکړئ.'; } },
+        { re: /^Request failed \((\d+)\)\.$/, fa: 'درخواست ناموفق بود ({1}).', ps: 'غوښتنه ناکامه شوه ({1}).' },
+        { re: /^Image is too large \((.+)\)\. Maximum size is (\d+) MB\.$/, fa: 'تصویر بیش از حد بزرگ است ({1}). حداکثر حجم {2} مگابایت است.', ps: 'انځور ډېر لوی دی ({1}). تر ټولو ډېر حجم {2} MB دی.' },
+        { re: /^Image is too large\. Maximum size is (\d+) MB\.$/, fa: 'تصویر بیش از حد بزرگ است. حداکثر حجم {1} مگابایت است.', ps: 'انځور ډېر لوی دی. تر ټولو ډېر حجم {1} MB دی.' },
+        { re: /^JPG, PNG, WebP or GIF cover images up to (\d+) MB\. Publishing makes this article visible on the website immediately\.$/, fa: 'تصاویر جلد JPG، PNG، WebP یا GIF تا {1} مگابایت. انتشار این مقاله را فوراً در وب‌سایت قابل مشاهده می‌کند.', ps: 'د پوښ انځورونه JPG، PNG، WebP یا GIF تر {1} MB پورې. خپرول دا مقاله سمدلاسه په وېبسایټ کې ښکاره کوي.' },
+        { re: /^JPG, PNG, WebP or GIF · up to (\d+) MB$/, fa: 'JPG، PNG، WebP یا GIF · تا {1} مگابایت', ps: 'JPG، PNG، WebP یا GIF · تر {1} MB' },
+        { re: /^PNG, JPG, WebP, GIF · max (\d+) MB per image$/, fa: 'PNG، JPG، WebP، GIF · حداکثر {1} مگابایت برای هر تصویر', ps: 'PNG، JPG، WebP، GIF · تر ټولو ډېر {1} MB فی انځور' },
+        { re: /^Upload a JPG, PNG, WebP or GIF cover image \(up to (\d+) MB\)\. Images are validated on the server and can be reused across articles\.$/, fa: 'یک تصویر جلد JPG، PNG، WebP یا GIF بارگذاری کنید (تا {1} مگابایت). تصاویر در سرور اعتبارسنجی می‌شوند و می‌توانند در چندین مقاله استفاده شوند.', ps: 'د پوښ یو JPG، PNG، WebP یا GIF انځور پورته کړئ (تر {1} MB). انځورونه په سرور کې تایید کیږي او په څو مقالو کې کارول کېدای شي.' },
+
+        /* Field-length validation */
+        { re: /^Title must be between (\d+) and (\d+) characters\.$/, fa: 'عنوان باید بین {1} تا {2} کاراکتر باشد.', ps: 'سرلیک باید د {1} څخه تر {2} پورې توري وي.' },
+        { re: /^Short description must be between (\d+) and (\d+) characters\.$/, fa: 'خلاصه کوتاه باید بین {1} تا {2} کاراکتر باشد.', ps: 'لنډیز باید د {1} څخه تر {2} پورې توري وي.' },
+        { re: /^Full content must be between (\d+) and (\d+) characters\.$/, fa: 'متن کامل باید بین {1} تا {2} کاراکتر باشد.', ps: 'بشپړ متن باید د {1} څخه تر {2} پورې توري وي.' },
+        { re: /^Short description must be at most (\d+) characters\.$/, fa: 'خلاصه کوتاه باید حداکثر {1} کاراکتر باشد.', ps: 'لنډیز باید تر ټولو ډېر {1} توري وي.' },
+        { re: /^Full content must be at most (\d+) characters\.$/, fa: 'متن کامل باید حداکثر {1} کاراکتر باشد.', ps: 'بشپړ متن باید تر ټولو ډېر {1} توري وي.' },
+        { re: /^Source name must be at most (\d+) characters\.$/, fa: 'نام منبع باید حداکثر {1} کاراکتر باشد.', ps: 'د سرچینې نوم باید تر ټولو ډېر {1} توري وي.' },
+        { re: /^Source URL must be at most (\d+) characters\.$/, fa: 'نشانی منبع باید حداکثر {1} کاراکتر باشد.', ps: 'د سرچینې URL باید تر ټولو ډېر {1} توري وي.' },
+        { re: /^Category name must be between (\d+) and (\d+) characters\.$/, fa: 'نام دسته‌بندی باید بین {1} تا {2} کاراکتر باشد.', ps: 'د کټګورۍ نوم باید د {1} څخه تر {2} پورې توري وي.' },
+        { re: /^(Dari name|Pashto name|English name) must be at most (\d+) characters\.$/, fa: function (m, lang) { return langWord(m[1], lang) + ' باید حداکثر ' + m[2] + ' کاراکتر باشد.'; }, ps: function (m, lang) { return langWord(m[1], lang) + ' باید تر ټولو ډېر ' + m[2] + ' توري وي.'; } },
+
+        /* Generic aria-label / tooltip patterns (after all exact labels) */
+        { re: /^Cover image (.+)$/, fa: 'تصویر جلد {1}', ps: 'د پوښ انځور {1}' },
+        { re: /^Preview (.+)$/, fa: 'پیش‌نمایش {1}', ps: 'د {1} مخکتنه' },
+        { re: /^Edit (.+)$/, fa: 'ویرایش {1}', ps: 'د {1} سمول' },
+        { re: /^Delete (.+)$/, fa: 'حذف {1}', ps: 'د {1} حذف' },
+        { re: /^Publish (.+)$/, fa: 'انتشار {1}', ps: 'د {1} خپرول' },
+        { re: /^Unpublish (.+)$/, fa: 'لغو انتشار {1}', ps: 'د {1} خپرول لغو کول' }
+    ];
+
+    /* ----------------------------------------------------------------------
+       Lookup engine
+       ---------------------------------------------------------------------- */
+
+    var DICT = { en: null, fa: Object.create(null), ps: Object.create(null) };
+    Object.keys(TRANSLATIONS).forEach(function (key) {
+        DICT.fa[key] = TRANSLATIONS[key].fa;
+        DICT.ps[key] = TRANSLATIONS[key].ps;
+    });
+    var HAS = Object.prototype.hasOwnProperty;
+
+    var currentLang = 'en';
+
+    function translateCore(core, lang) {
+        if (lang === 'en' || !core) return core;
+        var dict = DICT[lang];
+        if (HAS.call(dict, core)) return dict[core];
+        for (var i = 0; i < RULES.length; i++) {
+            var rule = RULES[i];
+            var match = rule.re.exec(core);
+            if (!match) continue;
+            var output = rule[lang];
+            if (typeof output === 'function') return output(match, lang);
+            return output.replace(/\{(\d+)\}/g, function (_, idx) {
+                var value = match[Number(idx)];
+                return value == null ? '' : value;
+            });
+        }
+        return core;
+    }
+
+    function translateWithWhitespace(raw, lang) {
+        if (typeof raw !== 'string' || !raw) return raw;
+        var match = /^(\s*)([\s\S]*?)(\s*)$/.exec(raw);
+        if (!match || !match[2]) return raw;
+        if (lang === 'en') return raw;
+        var translated = translateCore(match[2], lang);
+        return translated === match[2] ? raw : match[1] + translated + match[3];
+    }
+
+    /* ----------------------------------------------------------------------
+       DOM translation (text nodes + attributes)
+       ---------------------------------------------------------------------- */
+
+    var TEXT_SKIP = [
+        'head', 'script', 'style', 'noscript', 'svg', 'textarea',
+        '.admin-lang-select',
+        '[data-i18n-skip]',
+        /* Article, category and media data — never translate stored content */
+        '.preview-content p:not(.preview-empty)', '.preview-title', '.preview-excerpt', '.preview-category', '.preview-source a',
+        '.article-link', '.article-slug', '.recent-title', '.recent-meta > span:not(.status-badge):not(:last-child)',
+        '.cat-name', '.cat-slug', '.cat-trans-name',
+        '.media-name', '.media-used-list a', '.sidebar-user-name',
+        '.category-pill', '#newsCategoryFilter option:not([value=""])', '#edCategory option:not([value=""])',
+        '.tag-raw'
+    ].join(', ');
+
+    var ATTR_SKIP = [
+        'option', '[data-i18n-skip]',
+        '.preview-content', '.preview-title', '.preview-excerpt',
+        '.article-link', '.recent-title', '.cat-name', '.cat-trans-name', '.media-name', '.sidebar-user-name'
+    ].join(', ');
+
+    var textSources = new WeakMap();
+    var textOutputs = new WeakMap();
+    var attrSources = new WeakMap();
+
+    function closestMatches(el, selector) {
+        if (!el || typeof el.closest !== 'function') return false;
+        try { return Boolean(el.closest(selector)); } catch (error) { return false; }
+    }
+
+    function processTextNode(node) {
+        if (!node || node.nodeType !== 3) return;
+        var parent = node.parentElement;
+        if (!parent || closestMatches(parent, TEXT_SKIP)) return;
+        var value = node.data;
+        var source = textSources.get(node);
+        var lastOutput = textOutputs.get(node);
+        if (source === undefined || value !== lastOutput) source = value;
+        var output = translateWithWhitespace(source, currentLang);
+        textSources.set(node, source);
+        textOutputs.set(node, output);
+        if (value !== output) node.data = output;
+    }
+
+    function processAttr(el, attr) {
+        if (!el || el.nodeType !== 1 || !el.hasAttribute || !el.hasAttribute(attr)) return;
+        if (el.matches && el.matches(ATTR_SKIP)) return;
+        if (closestMatches(el, ATTR_SKIP)) return;
+        var value = el.getAttribute(attr);
+        var map = attrSources.get(el);
+        if (!map) { map = Object.create(null); attrSources.set(el, map); }
+        var entry = map[attr];
+        var source = (!entry || value !== entry.out) ? value : entry.src;
+        var output = translateWithWhitespace(source, currentLang);
+        map[attr] = { src: source, out: output };
+        if (value !== output) el.setAttribute(attr, output);
+    }
+
+    function walkAndTranslate(root) {
+        if (!root) return;
+        if (root.nodeType === 3) { processTextNode(root); return; }
+        if (root.nodeType !== 1) return;
+        if (root.matches && root.matches(TEXT_SKIP)) return;
+        for (var i = 0; i < ATTRS.length; i++) {
+            if (root.hasAttribute(ATTRS[i])) processAttr(root, ATTRS[i]);
+        }
+        var child = root.firstChild;
+        while (child) {
+            walkAndTranslate(child);
+            child = child.nextSibling;
+        }
+    }
+
+    /* ----------------------------------------------------------------------
+       Language switcher UI
+       ---------------------------------------------------------------------- */
+
+    var GLOBE_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>';
+    var CARET_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>';
+
+    function buildSwitcher(extraClass) {
+        var label = document.createElement('label');
+        label.className = 'admin-lang-switch' + (extraClass ? ' ' + extraClass : '');
+        label.setAttribute('data-admin-lang-switch', '1');
+
+        var iconHost = document.createElement('span');
+        iconHost.className = 'admin-lang-icon';
+        iconHost.innerHTML = GLOBE_SVG;
+
+        var select = document.createElement('select');
+        select.className = 'admin-lang-select';
+        select.setAttribute('aria-label', 'Admin panel language');
+        select.setAttribute('data-i18n-skip', '1');
+        for (var i = 0; i < LANGS.length; i++) {
+            var option = document.createElement('option');
+            option.value = LANGS[i].code;
+            option.textContent = LANGS[i].label;
+            select.appendChild(option);
+        }
+        select.value = currentLang;
+        select.addEventListener('change', function () {
+            setLang(select.value);
+        });
+
+        var caretHost = document.createElement('span');
+        caretHost.className = 'admin-lang-caret';
+        caretHost.innerHTML = CARET_SVG;
+
+        label.appendChild(iconHost);
+        label.appendChild(select);
+        label.appendChild(caretHost);
+        return label;
+    }
+
+    function syncSwitchers() {
+        var selects = document.querySelectorAll('.admin-lang-select');
+        var label = translateCore('Admin panel language', currentLang);
+        for (var i = 0; i < selects.length; i++) {
+            if (selects[i].value !== currentLang) selects[i].value = currentLang;
+            if (selects[i].getAttribute('aria-label') !== label) selects[i].setAttribute('aria-label', label);
+        }
+    }
+
+    function mountSwitchers() {
+        var login = document.getElementById('loginView');
+        if (login && !login.querySelector('.admin-lang-switch-login')) {
+            login.appendChild(buildSwitcher('admin-lang-switch-login'));
+        }
+        var topbarActions = document.querySelector('#adminShell .topbar-actions');
+        if (topbarActions && !topbarActions.querySelector('.admin-lang-switch')) {
+            topbarActions.insertBefore(buildSwitcher('admin-lang-switch-topbar'), topbarActions.firstChild);
+        }
+        syncSwitchers();
+    }
+
+    /* ----------------------------------------------------------------------
+       Preference cookie + document language
+       ---------------------------------------------------------------------- */
+
+    function readCookie(name) {
+        var parts = String(document.cookie || '').split(';');
+        for (var i = 0; i < parts.length; i++) {
+            var part = parts[i].trim();
+            var idx = part.indexOf('=');
+            if (idx > 0 && part.slice(0, idx) === name) {
+                try { return decodeURIComponent(part.slice(idx + 1)); } catch (error) { return ''; }
+            }
+        }
+        return '';
+    }
+
+    function writeCookie(name, value) {
+        document.cookie = name + '=' + encodeURIComponent(value) + '; Path=/admin; Max-Age=31536000; SameSite=Strict';
+    }
+
+    function applyDocumentLanguage(lang) {
+        currentLang = lang;
+        var meta = LANGS[0];
+        for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === lang) meta = LANGS[i];
+        var html = document.documentElement;
+        if (html) {
+            html.setAttribute('lang', lang);
+            html.setAttribute('dir', meta.dir);
+            html.setAttribute('data-admin-lang', lang);
+        }
+        document.title = DOC_TITLES[lang] || DOC_TITLES.en;
+    }
+
+    function translatePage() {
+        if (document.body) walkAndTranslate(document.body);
+        document.title = DOC_TITLES[currentLang] || DOC_TITLES.en;
+    }
+
+    function setLang(lang) {
+        if (!SUPPORTED[lang]) lang = 'en';
+        applyDocumentLanguage(lang);
+        syncSwitchers();
+        translatePage();
+        if (typeof MutationObserver !== 'undefined') {
+            /* Cookie is written only after a real user choice or explicit call. */
+            writeCookie(COOKIE_NAME, lang);
+        }
+    }
+
+    /* ----------------------------------------------------------------------
+       Live DOM observer
+       ---------------------------------------------------------------------- */
+
+    function startObserver() {
+        if (typeof MutationObserver === 'undefined' || !document.documentElement) return;
+        var observer = new MutationObserver(function (mutations) {
+            for (var i = 0; i < mutations.length; i++) {
+                var mutation = mutations[i];
+                if (mutation.type === 'characterData') {
+                    processTextNode(mutation.target);
+                } else if (mutation.type === 'attributes') {
+                    processAttr(mutation.target, mutation.attributeName);
+                } else if (mutation.type === 'childList') {
+                    for (var j = 0; j < mutation.addedNodes.length; j++) {
+                        var added = mutation.addedNodes[j];
+                        if (added.nodeType === 3) processTextNode(added);
+                        else if (added.nodeType === 1) walkAndTranslate(added);
+                    }
+                }
+            }
+        });
+        observer.observe(document.documentElement, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+            attributes: true,
+            attributeFilter: ATTRS
+        });
+    }
+
+    /* ----------------------------------------------------------------------
+       Init
+       ---------------------------------------------------------------------- */
+
+    function init() {
+        var saved = readCookie(COOKIE_NAME);
+        var initial = SUPPORTED[saved] ? saved : 'en';
+        applyDocumentLanguage(initial);
+        mountSwitchers();
+        translatePage();
+        startObserver();
+    }
+
+    window.AdminI18n = {
+        languages: LANGS.map(function (lang) { return { code: lang.code, label: lang.label, dir: lang.dir }; }),
+        getLang: function () { return currentLang; },
+        setLang: setLang,
+        t: function (text) { return translateWithWhitespace(String(text == null ? '' : text), currentLang); }
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init, { once: true });
+    } else {
+        init();
+    }
+})();
