@@ -559,14 +559,39 @@ textarea.vgaf-input { min-height: 92px; resize: vertical; }
 .vgaf-summary-total span:last-child { color: var(--vgaf-red); }
 .vgaf-payment-box {
   margin-top: 14px;
-  padding: 14px;
+  padding: 15px;
   border-radius: 16px;
-  border: 1px dashed var(--vgaf-border);
-  background: var(--vgaf-surface-2);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(150deg, #C30000 0%, #A30000 58%, #870000 100%);
+  color: #FFFFFF;
   font-size: 12.5px;
-  color: var(--vgaf-muted);
+  box-shadow: 0 12px 28px rgba(195, 0, 0, 0.22);
 }
-.vgaf-payment-box-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: var(--vgaf-text); font-weight: 800; }
+.vgaf-payment-box p { color: rgba(255, 255, 255, 0.9); }
+.vgaf-payment-box-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: #FFFFFF; font-weight: 800; }
+.vgaf-payment-box .vgaf-hesabpay-logo {
+  height: 36px;
+  width: auto;
+  border-radius: 9px;
+  background: #FFFFFF;
+  padding: 3px 9px;
+  border: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+.vgaf-payment-box .vgaf-btn-soft {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: none;
+}
+.vgaf-payment-box .vgaf-btn-soft:hover { background: rgba(255, 255, 255, 0.28); color: #FFFFFF; }
+.vgaf-payment-box .vgaf-btn-soft:disabled { opacity: 0.55; }
+.vgaf-payment-box .vgaf-notice {
+  background: rgba(0, 0, 0, 0.22);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.vgaf-payment-box .vgaf-notice .vgaf-icon { color: #FFFFFF; }
 .vgaf-hesabpay-logo { height: 34px; width: auto; border-radius: 8px; background: #FFFFFF; padding: 3px 8px; border: 1px solid var(--vgaf-border); }
 .vgaf-receipt { display: grid; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--vgaf-border); font-size: 13px; }
 .vgaf-receipt-row { display: flex; justify-content: space-between; gap: 10px; }
