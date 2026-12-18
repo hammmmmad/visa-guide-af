@@ -3,7 +3,7 @@
 /* ==========================================================================
    VISA GUIDE AF — Public Web App shared runtime
    - Language (Dari / Pashto / English) + theme (light / dark) persistence
-   - Fixed bottom navigation (More · Categories · Home · Representative · Payments)
+   - Fixed bottom navigation (More · Categories · Home · Agent · Payments)
    - Supabase public RPC client (publishable key from meta tags)
    - Cart (localStorage) + WhatsApp / fees settings helpers
    ========================================================================== */
@@ -163,7 +163,7 @@
             noFeeConfigured: 'د دې مورد لپاره د ثبت فیس نه دی ټاکل شوی', viewCart: 'سبد وګورئ', appFollowing: 'د تعقیب لپاره مرجع شمېره له ځان سره وساتئ.'
         },
         en: {
-            navMore: 'More', navCategories: 'Categories', navHome: 'Home', navRep: 'Representative', navPayments: 'Payments',
+            navMore: 'More', navCategories: 'Categories', navHome: 'Home', navRep: 'Agent', navPayments: 'Payments',
             moreTitle: 'More', moreSubtitle: 'Quick access to all sections', close: 'Close',
             selectLanguage: 'Select language', language: 'Language', themeLight: 'Light mode', themeDark: 'Dark mode',
             loading: 'Loading…', loadError: 'Could not load data', retry: 'Try again',
@@ -172,7 +172,7 @@
             priceOnRequest: 'Price on request', expired: 'Expired', deadline: 'Deadline', registrationFee: 'Registration fee',
             currencyAfn: 'AFN', currencyLabel: 'Currency', back: 'Back', home: 'Home',
             moreHumanitarian: 'Humanitarian Visa', moreScholarships: 'Scholarships', moreJobs: 'Job Opportunities', moreSoftware: 'Software Development',
-            moreCart: 'Cart & Applications', moreContact: 'Contact', moreFaq: 'FAQ', moreGuide: 'Guides', moreRep: 'Representative',
+            moreCart: 'Cart & Applications', moreContact: 'Contact', moreFaq: 'FAQ', moreGuide: 'Guides', moreRep: 'Agent',
             catTitle: 'Service Categories', catSubtitle: 'Choose the service you need and submit your application online.',
             catVisa: 'Humanitarian Visa', catVisaDesc: 'Humanitarian visa programs and countries with requirements, documents and registration fees.',
             catScholarships: 'Scholarships & Education', catScholarshipsDesc: 'Scholarships for Grade 12 graduates, Bachelor, Master and PhD students.',
