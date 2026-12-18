@@ -200,6 +200,17 @@ HesabPay Developer Portal setup:
 
 Until `HESABPAY_API_KEY` is configured, `/create` returns `503` and no payment is simulated or marked paid. Browser redirects return to `payment-result.html` and are never treated as payment proof.
 
+### Direct transfer payment mode (active, no merchant account required)
+
+Because a HesabPay business/merchant account is not available, the site payment section uses **direct transfer + receipt verification** (`payment_mode = manual_transfer`):
+
+- **AfPay / HesabPay bank-transfer account:** `9004134538514047`
+- **HesabPay wallet number:** `0783873265`
+- **ATOMA / Momo account:** `0778501861` (shown with the ATOMA logo)
+- **HesabPay QR image:** `/images/hesabpay-qr.jpg`
+
+Customers transfer the exact registration fee, then submit the payment method, payer name, sender account, transaction/receipt number, optional note and optional receipt image. `POST /functions/v1/hesabpay/manual-payment` validates the application reference + phone, uploads the receipt to the private `payment-proofs` bucket and stores a pending `manual_transfer` record via `hesabpay_submit_manual_payment`. An administrator reviews the receipt in Admin → Payment Management (signed URL preview) and marks the application Payment Status = Paid, which also marks the pending transfer record paid. No online charge is simulated; API hosted checkout remains optional when a business API key is later configured.
+
 ## 4. Admin panel guide
 
 Open `/admin/`:

@@ -536,6 +536,30 @@
         return payload;
     }
 
+    async function handlePaymentProofUrl(path) {
+        assertConfigured();
+        var token = await ensureFreshToken(false);
+        if (!token) throw new BackendError(401, 'Authentication required. Please sign in again.');
+        var cleanPath = String(path || '').trim();
+        if (!/^proof-[A-Za-z0-9._-]{3,150}$/.test(cleanPath)) {
+            throw new BackendError(400, 'Invalid payment proof path.');
+        }
+        var response = await safeFetch(
+            SUPABASE_URL + '/storage/v1/object/sign/payment-proofs/' + encodeURIComponent(cleanPath),
+            {
+                method: 'POST',
+                headers: authHeaders(token, { 'Content-Type': 'application/json' }),
+                body: JSON.stringify({ expiresIn: 600 })
+            }
+        );
+        var payload = await readJson(response);
+        if (!response.ok) throw responseError(response, payload, 'The payment proof could not be opened.');
+        var signed = payload && (payload.signedURL || payload.signedUrl);
+        if (!signed || typeof signed !== 'string') throw new BackendError(502, 'The server did not return a signed proof URL.');
+        var url = /^https?:\/\//i.test(signed) ? signed : (SUPABASE_URL + '/storage/v1' + (signed.charAt(0) === '/' ? signed : '/' + signed));
+        return { url: url, expires_in: 600 };
+    }
+
     async function handleSiteImageUpload(formData) {
         assertConfigured();
         var token = await ensureFreshToken(false);
@@ -713,6 +737,7 @@
         if (pathname === '/api/admin/payments' && method === 'GET') return rpc('admin_list_payments', {});
 
         if (pathname === '/api/admin/hesabpay-status' && method === 'GET') return handleHesabpayStatus();
+        if (pathname === '/api/admin/payment-proof' && method === 'GET') return handlePaymentProofUrl(query.get('path') || '');
 
         if (pathname === '/api/admin/settings' && method === 'GET') return rpc('admin_get_settings', {});
         if (pathname === '/api/admin/settings' && method === 'POST') {

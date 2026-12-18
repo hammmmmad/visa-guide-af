@@ -570,11 +570,15 @@
 
         function renderPay() {
             setHeader(true);
+            var hb = (V.settings && V.settings.hesabpay) || {};
+            var manualMode = hb.enabled === true && hb.payment_mode !== 'api_checkout';
             var payUrl = safeUrl(V.settings && V.settings.website && V.settings.website.payment_url);
             var waPay = V.waOpportunityLink(item);
-            body.innerHTML = '<p class="opp-modal-lead">' + esc(T('payExplain')) + '</p>' +
+            var leadText = manualMode ? T('manualPayNote') : T('payExplain');
+            body.innerHTML = '<p class="opp-modal-lead">' + esc(leadText) + '</p>' +
                 '<div class="opp-pay-summary"><div><span>' + esc(T('serviceFeeNote')) + '</span><strong>' + (fee > 0 ? esc(V.formatMoney(fee, d.currency)) : esc(T('noFee'))) + '</strong></div><span class="opp-pay-tag">' + V.icon('credit-card', 15) + esc(T('statusPendingPayment')) + '</span></div>' +
                 '<div class="opp-notice-soft">' + V.icon('shield', 16) + '<span>' + esc(T('feeSeparateNote')) + '</span></div>' +
+                (manualMode ? V.manualAccountsHtml() : '') +
                 '<div class="opp-modal-actions">' +
                     '<button type="button" class="vgaf-btn" data-opp-open-register>' + V.icon('users', 17) + '<span>' + esc(T('payGoRegister')) + '</span></button>' +
                     '<a class="vgaf-btn opp-btn-wa" href="' + esc(waPay) + '" target="_blank" rel="noopener">' + V.waIcon() + '<span>' + esc(T('continueOnWhatsApp')) + '</span></a>' +

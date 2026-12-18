@@ -2303,3 +2303,89 @@ a.vgaf-contact-info-card { transition: transform 0.16s ease, box-shadow 0.16s ea
   text-align: start;
 }
 .vgaf-pr-note .vgaf-icon { margin-top: 2px; flex-shrink: 0; }
+
+/* ==========================================================================
+   Direct manual payments — accounts, QR and receipt submission
+   ========================================================================== */
+.vgaf-manual-pay { display: grid; gap: 10px; margin-top: 10px; }
+.vgaf-manual-pay-head { display: flex; align-items: center; gap: 9px; }
+.vgaf-manual-pay-icon {
+  width: 36px; height: 36px; display: inline-grid; place-items: center; border-radius: 11px;
+  background: linear-gradient(150deg, #C30000, #8E0000); color: #FFFFFF; flex-shrink: 0;
+  box-shadow: 0 7px 16px rgba(195, 0, 0, 0.22);
+}
+.vgaf-manual-pay-icon .vgaf-icon { width: 18px; height: 18px; }
+.vgaf-manual-pay-head h3 { margin: 0; font-size: 14.5px; font-weight: 850; color: var(--vgaf-text); }
+.vgaf-manual-pay-note { margin: 0; font-size: 12.3px; line-height: 1.75; color: var(--vgaf-muted); }
+.vgaf-pay-accounts { display: grid; gap: 8px; }
+.vgaf-pay-account {
+  display: flex; align-items: center; gap: 9px;
+  padding: 10px 11px; border-radius: 14px;
+  background: var(--vgaf-surface-2); border: 1px solid var(--vgaf-border);
+  color: var(--vgaf-text);
+}
+.vgaf-pay-account-icon {
+  width: 34px; height: 34px; display: inline-grid; place-items: center; border-radius: 11px;
+  background: #C30000; color: #FFFFFF; flex-shrink: 0;
+}
+.vgaf-pay-account-icon .vgaf-icon { width: 17px; height: 17px; }
+.vgaf-pay-account-info { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.vgaf-pay-account-label {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  font-size: 11px; font-weight: 700; color: var(--vgaf-muted); line-height: 1.55;
+}
+.vgaf-pay-brand-logo {
+  height: 20px; width: auto; max-width: 76px; object-fit: contain;
+  border-radius: 6px; background: #FFFFFF; padding: 1px 3px; border: 1px solid var(--vgaf-border);
+}
+.vgaf-pay-account-number { font-size: 14px; font-weight: 900; letter-spacing: 0.04em; color: var(--vgaf-text); line-height: 1.5; word-break: break-all; }
+.vgaf-pay-copy {
+  flex-shrink: 0; min-height: 34px; padding: 6px 10px; border-radius: 10px;
+  border: 1px solid #F1C4C4; background: var(--vgaf-red-soft); color: #C30000;
+  font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+  transition: background 0.16s ease, transform 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.vgaf-pay-copy:hover { background: #FADADA; transform: translateY(-1px); }
+.vgaf-pay-qr-wrap {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 11px; border-radius: 16px;
+  background: #FFF6F6; border: 1px solid #F1C4C4;
+}
+.vgaf-app.dark-mode .vgaf-pay-qr-wrap { background: #1A1111; border-color: #4A2020; }
+.vgaf-pay-qr {
+  width: 118px; height: 136px; flex-shrink: 0; display: grid; place-items: center;
+  border-radius: 12px; background: #FFFFFF; padding: 4px; border: 1px solid #F1C4C4;
+  overflow: hidden;
+}
+.vgaf-pay-qr img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 8px; }
+.vgaf-pay-qr-wrap strong { display: block; font-size: 13px; font-weight: 850; color: #9E0000; margin-bottom: 3px; }
+.vgaf-pay-qr-wrap span { display: block; font-size: 12px; line-height: 1.7; color: var(--vgaf-muted); }
+.vgaf-manual-pay-extra {
+  display: flex; align-items: flex-start; gap: 7px;
+  padding: 9px 10px; border-radius: 12px;
+  background: var(--vgaf-surface-2); border: 1px solid var(--vgaf-border);
+  color: var(--vgaf-muted); font-size: 12px; line-height: 1.7;
+}
+.vgaf-manual-pay-extra .vgaf-icon { color: #C30000; margin-top: 2px; flex-shrink: 0; }
+.vgaf-pay-submit-btn { width: 100%; margin-top: 2px; }
+.vgaf-pay-success-note {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin-top: 10px; padding: 11px 12px; border-radius: 13px;
+  background: #E7F6EE; color: #0E6B4D; border: 1px solid #B8E5CE;
+  font-size: 12.5px; font-weight: 650; line-height: 1.7;
+}
+.vgaf-pay-success-note .vgaf-icon { margin-top: 2px; flex-shrink: 0; }
+.vgaf-pay-modal .opp-modal-body { display: grid; gap: 2px; }
+.vgaf-pay-modal .vgaf-field { margin-bottom: 11px; }
+.vgaf-pay-modal textarea.vgaf-input { min-height: 82px; resize: vertical; }
+.vgaf-pay-file {
+  width: 100%; padding: 9px; border: 1px dashed #E2B4B4; border-radius: 12px;
+  background: var(--vgaf-surface-2); color: var(--vgaf-text); font-size: 12px;
+}
+.vgaf-pay-modal .opp-form-error { margin-bottom: 10px; }
+@media (max-width: 520px) {
+  .vgaf-pay-account { flex-wrap: wrap; }
+  .vgaf-pay-copy { margin-inline-start: 43px; }
+  .vgaf-pay-qr-wrap { justify-content: center; text-align: center; }
+}

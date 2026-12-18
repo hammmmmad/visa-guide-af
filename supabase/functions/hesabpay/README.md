@@ -10,6 +10,7 @@ Implemented from the official HesabPay API v1 documentation (`https://docs.hesab
 | `/functions/v1/hesabpay/create` | POST | Create a hosted checkout session for a submitted application (`application_id`, `reference`, `phone`) |
 | `/functions/v1/hesabpay/verify` | POST | Check local payment status (optionally reconcile via official Check Transaction when `HESABPAY_MERCHANT_ACCOUNT` is configured) |
 | `/functions/v1/hesabpay/webhook` | POST | Verify `signature` + `timestamp` with HesabPay, then process `payment_success` / `payment_failure` idempotently |
+| `/functions/v1/hesabpay/manual-payment` | POST | Direct wallet/bank transfer confirmation: validates reference + phone, uploads optional receipt image to private `payment-proofs` bucket, stores a pending `manual_transfer` record |
 
 ## Official provider endpoints used
 

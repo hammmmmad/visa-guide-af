@@ -177,6 +177,7 @@ async function handleStatus(): Promise<Response> {
         webhook_url: WEBHOOK_URL,
         webhook_events: ['payment_success', 'payment_failure'],
         merchant_account_configured: Boolean(MERCHANT_ACCOUNT),
+        manual_payment_available: Boolean(SUPABASE_URL && SERVICE_KEY),
         missing_env: missingEnv(),
     });
 }
@@ -434,6 +435,127 @@ async function handleWebhook(request: Request): Promise<Response> {
     return jsonResponse({ success: true, ignored: 'unhandled_event' });
 }
 
+function dataUrlBytes(input: unknown, declaredMime: unknown): { bytes: Uint8Array; mime: string; ext: string } | { error: string } {
+    let raw = typeof input === 'string' ? input.trim() : '';
+    if (!raw) return { error: 'empty' };
+    let mime = cleanText(declaredMime, 40).toLowerCase();
+    const dataMatch = raw.match(/^data:(image\/(?:jpeg|jpg|png|webp));base64,(.+)$/i);
+    if (dataMatch) {
+        mime = dataMatch[1].toLowerCase() === 'image/jpg' ? 'image/jpeg' : dataMatch[1].toLowerCase();
+        raw = dataMatch[2];
+    }
+    const allowed: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+    if (!allowed[mime]) return { error: 'unsupported_type' };
+    let binary: string;
+    try { binary = atob(raw); } catch { return { error: 'invalid_base64' }; }
+    if (binary.length < 20) return { error: 'empty' };
+    if (binary.length > 5 * 1024 * 1024) return { error: 'too_large' };
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    return { bytes, mime, ext: allowed[mime] };
+}
+
+async function uploadProof(bytes: Uint8Array, mime: string, ext: string): Promise<{ ok: boolean; path: string; error: string }> {
+    const filename = `proof-${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
+    try {
+        const response = await fetchWithTimeout(`${SUPABASE_URL}/storage/v1/object/payment-proofs/${encodeURIComponent(filename)}`, {
+            method: 'POST',
+            headers: {
+                apikey: SERVICE_KEY,
+                Authorization: `Bearer ${SERVICE_KEY}`,
+                'Content-Type': mime,
+                'x-upsert': 'false',
+            },
+            body: bytes,
+        }, 20000);
+        if (!response.ok) {
+            const payload = await readJson(response);
+            return { ok: false, path: '', error: cleanText((payload && (payload.message || payload.error)) || `Storage upload failed (${response.status}).`, 250) };
+        }
+        return { ok: true, path: filename, error: '' };
+    } catch (error) {
+        return { ok: false, path: '', error: cleanText((error as Error)?.message || 'Storage upload failed.', 250) };
+    }
+}
+
+async function handleManualPayment(request: Request): Promise<Response> {
+    if (!SUPABASE_URL || !SERVICE_KEY) {
+        return jsonResponse({ ok: false, status: 503, error: 'Payment backend is not configured.' }, 503);
+    }
+    const body = await readJson(request).catch(() => null);
+    if (!body) return jsonResponse({ ok: false, status: 400, error: 'Invalid JSON body.' }, 400);
+
+    const reference = cleanText(body.reference, 60).toUpperCase();
+    const phone = digits(body.phone);
+    const method = cleanText(body.method, 40);
+    const payerName = cleanText(body.payer_name, 120);
+    const senderAccount = cleanText(body.sender_account, 80);
+    const transactionRef = cleanText(body.transaction_ref, 120);
+    const note = cleanText(body.note, 1000);
+    if (reference.length < 4 || phone.length < 4) return jsonResponse({ ok: false, status: 422, error: 'Application reference and phone are required.' }, 422);
+    if (!['afpay_account', 'hesabpay_number', 'atoma_account'].includes(method)) return jsonResponse({ ok: false, status: 422, error: 'Select a valid payment method.' }, 422);
+    if (payerName.length < 2) return jsonResponse({ ok: false, status: 422, error: 'Payer name is required.' }, 422);
+    if (senderAccount.length < 3) return jsonResponse({ ok: false, status: 422, error: 'Sender account or wallet number is required.' }, 422);
+    if (transactionRef.length < 3) return jsonResponse({ ok: false, status: 422, error: 'Transaction or reference number is required.' }, 422);
+
+    const { app, error: lookupError } = await findApplicationByReference(reference);
+    if (lookupError) return jsonResponse({ ok: false, status: 502, error: lookupError }, 502);
+    if (!app || digits(app.phone) !== phone) return jsonResponse({ ok: false, status: 404, error: 'Application not found.' }, 404);
+    if (app.payment_status === 'paid') return jsonResponse({ ok: false, status: 409, error: 'This application is already paid.' }, 409);
+    const total = Number(app.total_amount);
+    if (!Number.isFinite(total) || total <= 0) return jsonResponse({ ok: false, status: 400, error: 'This application does not have a payable amount.' }, 400);
+
+    let proofPath = '';
+    if (body.proof_base64) {
+        const parsed = dataUrlBytes(body.proof_base64, body.proof_mime);
+        if ('error' in parsed) {
+            const map: Record<string, string> = {
+                empty: 'The receipt image is empty.',
+                unsupported_type: 'Receipt image must be JPG, PNG or WebP.',
+                invalid_base64: 'The receipt image could not be read.',
+                too_large: 'Receipt image is too large. Maximum size is 5 MB.',
+            };
+            return jsonResponse({ ok: false, status: 422, error: map[parsed.error] || 'Invalid receipt image.' }, 422);
+        }
+        const uploaded = await uploadProof(parsed.bytes, parsed.mime, parsed.ext);
+        if (!uploaded.ok) {
+            console.error('HesabPay manual proof upload failed', uploaded.error);
+            return jsonResponse({ ok: false, status: 502, error: 'Could not upload the receipt image.' }, 502);
+        }
+        proofPath = uploaded.path;
+    }
+
+    const applied = await rpc('hesabpay_submit_manual_payment', {
+        p_application_id: Number(app.id),
+        p_user_id: reference,
+        p_method: method,
+        p_payer_name: payerName,
+        p_sender_account: senderAccount,
+        p_transaction_ref: transactionRef,
+        p_note: note,
+        p_proof_path: proofPath,
+    });
+    if (!applied.ok) return jsonResponse({ ok: false, status: 502, error: applied.error || 'Could not save payment details.' }, 502);
+    const result = applied.data || {};
+    if (result.ok !== true) {
+        const reason = cleanText(result.error, 60);
+        if (reason === 'already_paid') return jsonResponse({ ok: false, status: 409, error: 'This application is already paid.' }, 409);
+        if (reason === 'not_found') return jsonResponse({ ok: false, status: 404, error: 'Application not found.' }, 404);
+        if (reason === 'no_payable_amount') return jsonResponse({ ok: false, status: 400, error: 'This application does not have a payable amount.' }, 400);
+        return jsonResponse({ ok: false, status: 422, error: 'Please check the payment details and try again.' }, 422);
+    }
+    return jsonResponse({
+        ok: true,
+        transaction_id: result.transaction_id,
+        reference: result.reference,
+        status: 'pending',
+        payment_status: 'pending',
+        amount: result.amount,
+        currency: result.currency,
+        proof_uploaded: Boolean(proofPath),
+    });
+}
+
 Deno.serve(async (request: Request): Promise<Response> => {
     if (request.method === 'OPTIONS') {
         return new Response(null, { status: 204, headers: CORS_HEADERS });
@@ -445,6 +567,7 @@ Deno.serve(async (request: Request): Promise<Response> => {
         if (request.method === 'GET' && action === 'status') return await handleStatus();
         if (request.method === 'POST' && action === 'create') return await handleCreate(request);
         if (request.method === 'POST' && action === 'verify') return await handleVerify(request);
+        if (request.method === 'POST' && action === 'manual-payment') return await handleManualPayment(request);
         if (request.method === 'POST' && (action === 'webhook' || action === 'callback')) return await handleWebhook(request);
         if (action === '') return await handleStatus();
         return jsonResponse({ ok: false, status: 404, error: 'API endpoint not found.' }, 404);

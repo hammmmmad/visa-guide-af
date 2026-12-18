@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/app.css?v=20261235">
+    <link rel="stylesheet" href="/app.css?v=20261236">
     <meta name="theme-color" content="#C30000">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -87,13 +87,14 @@
                         <span data-i18n="hesabpayTitle"></span>
                     </div>
                     <p id="cartPayNote" style="margin:0 0 10px" data-i18n="hesabpayNote"></p>
+                    <div id="cartManualAccounts"></div>
                     <button type="button" class="vgaf-btn vgaf-btn-soft vgaf-btn-block" id="payBtn" data-i18n="payWithHesabPay" disabled></button>
                     <div id="payInfo" class="vgaf-notice" style="margin:10px 0 0" hidden></div>
                 </div>
             </aside>
         </div>
     </main>
-    <script src="/app.js?v=20261235" defer></script>
+    <script src="/app.js?v=20261236" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var V = window.VGAF;
@@ -114,6 +115,9 @@
             var recentWrap = document.getElementById('recentAppsWrap');
             var busy = false;
             var lastPhone = '';
+            function paymentSettings() { return (V.settings && V.settings.hesabpay) || {}; }
+            function isManualMode() { var hb = paymentSettings(); return hb.enabled === true && hb.payment_mode !== 'api_checkout'; }
+            function isPayEnabled() { return paymentSettings().enabled === true; }
 
             function statusKey(type, value) {
                 if (type === 'payment') {
@@ -161,10 +165,14 @@
                     }).join('') + '</div>';
                     regPanel.hidden = false;
                 }
-                var payEnabled = Boolean(V.settings && V.settings.hesabpay && V.settings.hesabpay.enabled === true);
+                var payEnabled = isPayEnabled();
+                var manualMode = isManualMode();
                 var cartPayNote = document.getElementById('cartPayNote');
-                if (cartPayNote) cartPayNote.textContent = V.t(payEnabled ? 'hesabpayNoteReady' : 'hesabpayNote');
+                if (cartPayNote) cartPayNote.textContent = V.t(payEnabled ? (manualMode ? 'manualPayNote' : 'hesabpayNoteReady') : 'hesabpayNote');
+                var manualHost = document.getElementById('cartManualAccounts');
+                if (manualHost) manualHost.innerHTML = (payEnabled && manualMode) ? V.manualAccountsHtml() : '';
                 payBtn.disabled = !(payEnabled && V.cart.read().length > 0);
+                payBtn.textContent = V.t(manualMode ? 'manualPayOpen' : 'payWithHesabPay');
                 summaryItems.textContent = String(V.cart.count());
                 summaryTotal.textContent = V.formatMoney(V.cart.total(), V.settings.website.default_currency || 'AFN');
             }
@@ -196,6 +204,109 @@
                 formError.textContent = message;
                 formError.hidden = !message;
             }
+            function fileToBase64(file) {
+                return new Promise(function (resolve, reject) {
+                    var reader = new FileReader();
+                    reader.onload = function () { resolve(String(reader.result || '')); };
+                    reader.onerror = function () { reject(new Error('file')); };
+                    reader.readAsDataURL(file);
+                });
+            }
+            function closeManualModal() {
+                var layer = document.getElementById('manualPayLayer');
+                if (layer) layer.remove();
+                document.body.classList.remove('opp-modal-open');
+                document.removeEventListener('keydown', manualEsc);
+            }
+            function manualEsc(event) { if (event.key === 'Escape') closeManualModal(); }
+            function openManualPayModal(app, phone, feedbackBox) {
+                if (!(isPayEnabled() && isManualMode())) { showPaymentNotConfigured(feedbackBox); return; }
+                if (!app || app.payment_status === 'paid') { V.toast(V.t('payAlreadyPaid'), 'info'); return; }
+                closeManualModal();
+                var hb = paymentSettings();
+                var acc = hb.accounts || {};
+                var methods = [];
+                if (acc.afpay_account) methods.push(['afpay_account', V.t('manualPayMethodAfpay') + ' — ' + acc.afpay_account]);
+                if (acc.hesabpay_number) methods.push(['hesabpay_number', V.t('manualPayMethodHesabpay') + ' — ' + acc.hesabpay_number]);
+                if (acc.atoma_account) methods.push(['atoma_account', V.t('manualPayMethodAtoma') + ' — ' + acc.atoma_account]);
+                if (!methods.length) { showPaymentNotConfigured(feedbackBox); return; }
+                var layer = document.createElement('div');
+                layer.className = 'opp-modal-backdrop vgaf-pay-modal';
+                layer.id = 'manualPayLayer';
+                layer.innerHTML = '<div class="opp-modal" role="dialog" aria-modal="true" aria-labelledby="manualPayTitle">' +
+                    '<div class="opp-modal-head"><div><p class="opp-modal-eyebrow">' + V.icon('wallet', 14) + '<span>' + V.esc(V.t('manualPayTitle')) + '</span></p>' +
+                        '<h2 id="manualPayTitle">' + V.esc(V.t('manualPayModalTitle')) + '</h2><p class="opp-modal-ref">' + V.esc(V.t('applicationRef')) + ': ' + V.esc(app.reference) + ' · ' + V.esc(V.formatMoney(app.total_amount, app.currency)) + '</p></div>' +
+                        '<button type="button" class="opp-modal-close" data-manual-close aria-label="' + V.esc(V.t('close')) + '">' + V.icon('x', 20) + '</button></div>' +
+                    '<div class="opp-modal-body">' +
+                        '<p class="opp-modal-lead">' + V.esc(V.t('manualPayModalLead')) + '</p>' +
+                        '<div class="opp-form-error" id="manualPayError" role="alert" hidden></div>' +
+                        '<form id="manualPayForm" novalidate>' +
+                            '<div class="vgaf-field"><label class="vgaf-label" for="manualMethod">' + V.esc(V.t('manualPayMethodLabel')) + ' *</label>' +
+                                '<select class="vgaf-input" id="manualMethod">' + methods.map(function (m) { return '<option value="' + V.esc(m[0]) + '">' + V.esc(m[1]) + '</option>'; }).join('') + '</select></div>' +
+                            '<div class="vgaf-field"><label class="vgaf-label" for="manualPayer">' + V.esc(V.t('manualPayPayer')) + ' *</label><input class="vgaf-input" id="manualPayer" type="text" maxlength="120" autocomplete="name"></div>' +
+                            '<div class="vgaf-field"><label class="vgaf-label" for="manualSender">' + V.esc(V.t('manualPaySender')) + ' *</label><input class="vgaf-input" id="manualSender" type="text" maxlength="80" inputmode="numeric" placeholder="0792665622"></div>' +
+                            '<div class="vgaf-field"><label class="vgaf-label" for="manualTxRef">' + V.esc(V.t('manualPayTxRef')) + ' *</label><input class="vgaf-input" id="manualTxRef" type="text" maxlength="120" placeholder="123456789"></div>' +
+                            '<div class="vgaf-field"><label class="vgaf-label" for="manualNote">' + V.esc(V.t('manualPayNoteLabel')) + '</label><textarea class="vgaf-input" id="manualNote" rows="3" maxlength="1000"></textarea></div>' +
+                            '<div class="vgaf-field"><label class="vgaf-label" for="manualProof">' + V.esc(V.t('manualPayProof')) + '</label><input class="vgaf-pay-file" id="manualProof" type="file" accept="image/jpeg,image/png,image/webp"></div>' +
+                            '<div class="opp-modal-actions"><button type="submit" class="vgaf-btn" id="manualPaySubmit">' + V.icon('send', 17) + '<span>' + V.esc(V.t('manualPaySubmit')) + '</span></button>' +
+                            '<button type="button" class="vgaf-btn vgaf-btn-outline" data-manual-close>' + V.esc(V.t('close')) + '</button></div>' +
+                        '</form></div></div>';
+                layer.addEventListener('click', function (event) { if (event.target === layer || event.target.closest('[data-manual-close]')) closeManualModal(); });
+                document.body.appendChild(layer);
+                document.body.classList.add('opp-modal-open');
+                document.addEventListener('keydown', manualEsc);
+                var form = layer.querySelector('#manualPayForm');
+                var errorBox = layer.querySelector('#manualPayError');
+                form.addEventListener('submit', async function (event) {
+                    event.preventDefault();
+                    errorBox.hidden = true;
+                    var method = form.querySelector('#manualMethod').value;
+                    var payer = form.querySelector('#manualPayer').value.trim();
+                    var sender = form.querySelector('#manualSender').value.trim();
+                    var txref = form.querySelector('#manualTxRef').value.trim();
+                    var note = form.querySelector('#manualNote').value.trim();
+                    var file = form.querySelector('#manualProof').files && form.querySelector('#manualProof').files[0];
+                    if (payer.length < 2 || sender.length < 3 || txref.length < 3) {
+                        errorBox.textContent = V.t('manualPayErr'); errorBox.hidden = false; return;
+                    }
+                    var proofBase64 = '', proofMime = '';
+                    if (file) {
+                        if (!/^image\/(jpeg|png|webp)$/i.test(file.type || '') || file.size > 5 * 1024 * 1024) {
+                            errorBox.textContent = V.t('manualPayErrFile'); errorBox.hidden = false; return;
+                        }
+                        try { proofBase64 = await fileToBase64(file); proofMime = file.type; }
+                        catch (e) { errorBox.textContent = V.t('manualPayErrFile'); errorBox.hidden = false; return; }
+                    }
+                    var btn = form.querySelector('#manualPaySubmit');
+                    btn.disabled = true;
+                    btn.innerHTML = V.icon('clock', 17) + '<span>' + V.esc(V.t('manualPaySubmitting')) + '</span>';
+                    try {
+                        var res = await V.hesabpay.manualSubmit({
+                            reference: app.reference, phone: phone, method: method,
+                            payer_name: payer, sender_account: sender, transaction_ref: txref, note: note,
+                            proof_base64: proofBase64, proof_mime: proofMime
+                        });
+                        if (!res || res.ok !== true) throw new Error(V.t('errGeneric'));
+                        app.payment_status = 'pending';
+                        if (app.status === 'new' || app.status === 'pending') app.status = 'pending_payment';
+                        window.__lastApplication = app;
+                        closeManualModal();
+                        V.toast(V.t('manualPaySuccess'), 'success');
+                        var box = feedbackBox || document.getElementById('receiptPayInfo') || payInfo;
+                        if (box) { box.innerHTML = V.icon('check-circle', 18) + '<span>' + V.esc(V.t('manualPaySuccess')) + '</span>'; box.hidden = false; }
+                    } catch (error) {
+                        var msg = (error && error.message) || V.t('errGeneric');
+                        errorBox.textContent = msg; errorBox.hidden = false;
+                        btn.disabled = false;
+                        btn.innerHTML = V.icon('send', 17) + '<span>' + V.esc(V.t('manualPaySubmit')) + '</span>';
+                    }
+                });
+            }
+            function startPayment(app, phone, btn, box) {
+                if (isManualMode()) { openManualPayModal(app, phone, box); return; }
+                startHesabpay(app, phone, btn, box);
+            }
+
             async function startHesabpay(app, phone, btn, box) {
                 if (!V.settings || !V.settings.hesabpay || V.settings.hesabpay.enabled !== true) {
                     showPaymentNotConfigured(box);
@@ -240,7 +351,8 @@
             function paintReceipt(app) {
                 window.__lastApplication = app;
                 var lang = V.getLang();
-                var payEnabled = Boolean(V.settings && V.settings.hesabpay && V.settings.hesabpay.enabled === true);
+                var payEnabled = isPayEnabled();
+                var manualMode = isManualMode();
                 var itemsHtml = (app.items || []).map(function (it) {
                     return '<div class="vgaf-receipt-row"><span>' + V.esc(V.pickLang(it.title, lang) || V.t('service')) + ' × ' + (it.quantity || 1) + '</span><span>' + V.esc(V.formatMoney(it.line_total, app.currency)) + '</span></div>';
                 }).join('');
@@ -256,8 +368,9 @@
                     '<div style="margin-top:10px">' + itemsHtml + '</div>' +
                     '<div class="vgaf-payment-box">' +
                         '<div class="vgaf-payment-box-head"><img class="vgaf-hesabpay-logo" src="/images/hesabpay.png" alt="HesabPay"><span>' + V.esc(V.t('hesabpayTitle')) + '</span></div>' +
-                        '<p style="margin:0 0 10px">' + V.esc(V.t(payEnabled ? 'hesabpayNoteReady' : 'hesabpayNote')) + '</p>' +
-                        (app.payment_status === 'paid' ? '' : '<button type="button" class="vgaf-btn vgaf-btn-outline" id="receiptPayBtn">' + V.icon('credit-card', 16) + '<span>' + V.esc(V.t('payWithHesabPay')) + '</span></button>') +
+                        '<p style="margin:0 0 10px">' + V.esc(V.t(payEnabled ? (manualMode ? 'manualPayNote' : 'hesabpayNoteReady') : 'hesabpayNote')) + '</p>' +
+                        ((payEnabled && manualMode) ? V.manualAccountsHtml() : '') +
+                        (app.payment_status === 'paid' ? '' : '<button type="button" class="vgaf-btn vgaf-btn-outline vgaf-pay-submit-btn" id="receiptPayBtn">' + V.icon(manualMode ? 'wallet' : 'credit-card', 16) + '<span>' + V.esc(V.t(payEnabled && manualMode ? 'manualPayOpen' : 'payWithHesabPay')) + '</span></button>') +
                         '<div id="receiptPayInfo" class="vgaf-notice" style="margin:10px 0 0" hidden></div>' +
                     '</div>' +
                     '<div class="vgaf-actions-row" style="margin-top:12px">' +
@@ -275,7 +388,7 @@
                 var receiptPay = document.getElementById('receiptPayBtn');
                 if (receiptPay) receiptPay.addEventListener('click', function () {
                     if (!payEnabled) { showPaymentNotConfigured(document.getElementById('receiptPayInfo')); return; }
-                    startHesabpay(app, lastPhone || ((V.myApps.read()[0] && V.myApps.read()[0].phone) || ''), receiptPay, document.getElementById('receiptPayInfo'));
+                    startPayment(app, lastPhone || ((V.myApps.read()[0] && V.myApps.read()[0].phone) || ''), receiptPay, document.getElementById('receiptPayInfo'));
                 });
             }
             function showPaymentNotConfigured(targetBox) {
@@ -360,7 +473,7 @@
                     '<div class="vgaf-receipt-row"><span>' + V.esc(V.t('paymentStatus')) + '</span><span class="vgaf-badge ' + badgeClass('payment', app.payment_status) + '">' + V.esc(V.t(statusKey('payment', app.payment_status))) + '</span></div>' +
                     '<div class="vgaf-receipt-row"><span>' + V.esc(V.t('total')) + '</span><span>' + V.esc(V.formatMoney(app.total_amount, app.currency)) + '</span></div>' +
                     itemsHtml + '</div>' +
-                    ((V.settings && V.settings.hesabpay && V.settings.hesabpay.enabled === true && app.payment_status !== 'paid' && Number(app.total_amount) > 0) ? '<div style="margin-top:10px"><button type="button" class="vgaf-btn vgaf-btn-sm" id="trackedPayBtn">' + V.icon('credit-card', 16) + '<span>' + V.esc(V.t('payWithHesabPay')) + '</span></button><div id="trackedPayInfo" class="vgaf-notice" style="margin-top:10px" hidden></div></div>' : '') +
+                    ((isPayEnabled() && app.payment_status !== 'paid' && Number(app.total_amount) > 0) ? '<div style="margin-top:10px">' + (isManualMode() ? V.manualAccountsHtml() : '') + '<button type="button" class="vgaf-btn vgaf-btn-sm vgaf-pay-submit-btn" id="trackedPayBtn">' + V.icon(isManualMode() ? 'wallet' : 'credit-card', 16) + '<span>' + V.esc(V.t(isManualMode() ? 'manualPayOpen' : 'payWithHesabPay')) + '</span></button><div id="trackedPayInfo" class="vgaf-notice" style="margin-top:10px" hidden></div></div>' : '') +
                     '</div>';
             }
             async function lookupApplication(ref, phone) {
@@ -372,7 +485,7 @@
                         trackResult.innerHTML = renderTrackedApplication(res.application);
                         var trackedPay = trackResult.querySelector('#trackedPayBtn');
                         if (trackedPay) trackedPay.addEventListener('click', function () {
-                            startHesabpay(res.application, phone, trackedPay, trackResult.querySelector('#trackedPayInfo'));
+                            startPayment(res.application, phone, trackedPay, trackResult.querySelector('#trackedPayInfo'));
                         });
                     }
                     else trackResult.innerHTML = '<div class="vgaf-notice"><span>' + V.icon('alert-circle', 18) + '</span><span>' + V.esc(V.t('trackNotFound')) + '</span></div>';

@@ -519,6 +519,86 @@
         payPendingConfirm: 'Payment is being confirmed. The status will update after official HesabPay verification.'
     });
 
+
+    Object.assign(STR.fa, {
+        manualPayTitle: 'روش‌های پرداخت مستقیم',
+        manualPayNote: 'مبلغ فیس را به یکی از حساب‌های زیر انتقال دهید، سپس اطلاعات پرداخت و تصویر رسید را ثبت کنید تا پس از تأیید مدیر، وضعیت درخواست به «پرداخت‌شده» تغییر کند.',
+        manualPayOpen: 'ثبت اطلاعات پرداخت و رسید',
+        manualPaySuccess: 'اطلاعات پرداخت شما ثبت شد و در انتظار تأیید مدیر است.',
+        manualPayCopy: 'کپی',
+        manualPayCopied: 'کپی شد',
+        manualPayMethodAfpay: 'حساب AfPay / حساب‌پی (قابل دریافت حواله بانکی)',
+        manualPayMethodHesabpay: 'شماره حساب‌پی',
+        manualPayMethodAtoma: 'حساب ATOMA / Momo',
+        manualPayQrTitle: 'اسکن QR حساب‌پی',
+        manualPayQrHint: 'برای پرداخت با اپلیکیشن حساب‌پی، کد QR را اسکن کنید.',
+        manualPayModalTitle: 'ثبت اطلاعات پرداخت',
+        manualPayModalLead: 'پس از انتقال مبلغ به یکی از حساب‌های بالا، اطلاعات پرداخت و تصویر رسید را وارد کنید.',
+        manualPayMethodLabel: 'روش پرداخت',
+        manualPayPayer: 'نام پرداخت‌کننده',
+        manualPaySender: 'شماره حساب / والت فرستنده',
+        manualPayTxRef: 'شماره تراکنش / رسید',
+        manualPayNoteLabel: 'یادداشت (اختیاری)',
+        manualPayProof: 'تصویر رسید (اختیاری - حداکثر ۵ مگابایت)',
+        manualPaySubmit: 'ارسال اطلاعات پرداخت',
+        manualPaySubmitting: 'در حال ارسال…',
+        manualPayErr: 'لطفاً فیلدهای الزامی را کامل کنید.',
+        manualPayErrFile: 'تصویر رسید باید JPG، PNG یا WebP و کمتر از ۵ مگابایت باشد.',
+        manualPayPending: 'در انتظار تأیید پرداخت'
+    });
+    Object.assign(STR.ps, {
+        manualPayTitle: 'د مستقیم تادیې لارې',
+        manualPayNote: 'فیس مبلغ لاندې یوې حساب ته انتقال کړئ، بیا د تادیې معلومات او د رسید انځور ثبت کړئ ترڅو د مدیر له تصدیق وروسته د غوښتنې حالت «تادیه شوې» ته بدل شي.',
+        manualPayOpen: 'د تادیې معلومات او رسید ثبت کړئ',
+        manualPaySuccess: 'ستاسو د تادیې معلومات ثبت شول او د مدیر د تصدیق په تمه دي.',
+        manualPayCopy: 'کاپي',
+        manualPayCopied: 'کاپي شو',
+        manualPayMethodAfpay: 'AfPay / حساب پی حساب (بانکي حواله مني)',
+        manualPayMethodHesabpay: 'د حساب پی شمېره',
+        manualPayMethodAtoma: 'ATOMA / Momo حساب',
+        manualPayQrTitle: 'د حساب پی QR سکن',
+        manualPayQrHint: 'د حساب پی اپلیکیشن سره د تادیې لپاره QR کوډ سکن کړئ.',
+        manualPayModalTitle: 'د تادیې معلومات ثبت کړئ',
+        manualPayModalLead: 'له مبلغ انتقال وروسته، د تادیې معلومات او د رسید انځور ولیکئ.',
+        manualPayMethodLabel: 'د تادیې طریقه',
+        manualPayPayer: 'د تادیې کوونکي نوم',
+        manualPaySender: 'د لیږدونکي حساب / والټ شمېره',
+        manualPayTxRef: 'د معاملې / رسید شمېره',
+        manualPayNoteLabel: 'یادښت (اختیاري)',
+        manualPayProof: 'د رسید انځور (اختیاري - تر ۵ MB)',
+        manualPaySubmit: 'د تادیې معلومات واستوئ',
+        manualPaySubmitting: 'لیږل کیږي…',
+        manualPayErr: 'مهرباني وکړئ اړین ځایونه ډک کړئ.',
+        manualPayErrFile: 'د رسید انځور باید JPG، PNG یا WebP او له ۵ MB کم وي.',
+        manualPayPending: 'د تادیې د تصدیق په تمه'
+    });
+    Object.assign(STR.en, {
+        manualPayTitle: 'Direct payment methods',
+        manualPayNote: 'Transfer the fee to one of the accounts below, then submit your payment details and receipt image. After admin verification, the application payment status changes to Paid.',
+        manualPayOpen: 'Submit payment details & receipt',
+        manualPaySuccess: 'Your payment details were submitted and are awaiting admin verification.',
+        manualPayCopy: 'Copy',
+        manualPayCopied: 'Copied',
+        manualPayMethodAfpay: 'AfPay / HesabPay account (accepts bank transfers)',
+        manualPayMethodHesabpay: 'HesabPay number',
+        manualPayMethodAtoma: 'ATOMA / Momo account',
+        manualPayQrTitle: 'HesabPay QR scan',
+        manualPayQrHint: 'Scan the QR code with the HesabPay app to pay.',
+        manualPayModalTitle: 'Submit payment details',
+        manualPayModalLead: 'After transferring the amount to one of the accounts above, enter your payment details and upload the receipt image.',
+        manualPayMethodLabel: 'Payment method',
+        manualPayPayer: 'Payer name',
+        manualPaySender: 'Sender account / wallet number',
+        manualPayTxRef: 'Transaction / receipt number',
+        manualPayNoteLabel: 'Note (optional)',
+        manualPayProof: 'Receipt image (optional — max 5 MB)',
+        manualPaySubmit: 'Submit payment details',
+        manualPaySubmitting: 'Submitting…',
+        manualPayErr: 'Please complete the required fields.',
+        manualPayErrFile: 'Receipt image must be JPG, PNG or WebP under 5 MB.',
+        manualPayPending: 'Awaiting payment verification'
+    });
+
     function safeStorageGet(key) {
         try { return window.localStorage.getItem(key); } catch (e) { return null; }
     }
@@ -706,6 +786,34 @@
     }
     function hesabpayVerify(reference, phone) {
         return edgeFunction('hesabpay/verify', { reference: String(reference || ''), phone: String(phone || '') });
+    }
+    function hesabpayManualSubmit(payload) {
+        return edgeFunction('hesabpay/manual-payment', payload || {});
+    }
+    function manualAccountsHtml() {
+        var hb = (currentSettings && currentSettings.hesabpay) || {};
+        if (hb.enabled !== true) return '';
+        var acc = hb.accounts && typeof hb.accounts === 'object' ? hb.accounts : {};
+        var rows = [];
+        function row(iconName, label, value, logoHtml) {
+            if (!value) return '';
+            return '<div class="vgaf-pay-account">' +
+                '<span class="vgaf-pay-account-icon">' + icon(iconName, 17) + '</span>' +
+                '<div class="vgaf-pay-account-info"><span class="vgaf-pay-account-label">' + (logoHtml || '') + '<span>' + esc(label) + '</span></span><strong dir="ltr" class="vgaf-pay-account-number">' + esc(value) + '</strong></div>' +
+                '<button type="button" class="vgaf-pay-copy" data-pay-copy="' + esc(value) + '">' + esc(t('manualPayCopy')) + '</button>' +
+            '</div>';
+        }
+        rows.push(row('credit-card', t('manualPayMethodAfpay'), acc.afpay_account));
+        rows.push(row('wallet', t('manualPayMethodHesabpay'), acc.hesabpay_number));
+        rows.push(row('phone', t('manualPayMethodAtoma'), acc.atoma_account, '<img class="vgaf-pay-brand-logo" src="/images/atoma-logo.png" alt="ATOMA">'));
+        var qr = acc.qr_image_url ? '<div class="vgaf-pay-qr-wrap"><a class="vgaf-pay-qr" href="' + esc(acc.qr_image_url) + '" target="_blank" rel="noopener" title="' + esc(t('manualPayQrTitle')) + '"><img src="' + esc(acc.qr_image_url) + '" alt="' + esc(t('manualPayQrTitle')) + '" loading="lazy"></a><div><strong>' + esc(t('manualPayQrTitle')) + '</strong><span>' + esc(t('manualPayQrHint')) + '</span></div></div>' : '';
+        return '<div class="vgaf-manual-pay">' +
+            '<div class="vgaf-manual-pay-head"><span class="vgaf-manual-pay-icon">' + icon('wallet', 19) + '</span><h3>' + esc(t('manualPayTitle')) + '</h3></div>' +
+            '<p class="vgaf-manual-pay-note">' + esc(t('manualPayNote')) + '</p>' +
+            '<div class="vgaf-pay-accounts">' + rows.filter(Boolean).join('') + '</div>' +
+            qr +
+            (hb.instructions && String(hb.instructions).trim() ? '<div class="vgaf-manual-pay-extra">' + icon('info', 15) + '<span>' + esc(hb.instructions) + '</span></div>' : '') +
+        '</div>';
     }
 
     function mergeSettings(raw) {
@@ -1165,6 +1273,32 @@
         if (event.key === CART_KEY) updateCartBadge();
     });
 
+    /* --------------------------- Copy helper ----------------------------- */
+    document.addEventListener('click', function (event) {
+        var btn = event.target && event.target.closest ? event.target.closest('[data-pay-copy]') : null;
+        if (!btn) return;
+        var value = btn.getAttribute('data-pay-copy') || '';
+        if (!value) return;
+        function done() {
+            toast(t('manualPayCopied'), 'success');
+            var original = btn.textContent;
+            btn.textContent = t('manualPayCopied');
+            setTimeout(function () { if (btn.isConnected) btn.textContent = original; }, 1600);
+        }
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(value).then(done).catch(function () { fallbackCopy(value, done); });
+            } else fallbackCopy(value, done);
+        } catch (e) { fallbackCopy(value, done); }
+    });
+    function fallbackCopy(value, done) {
+        try {
+            var ta = document.createElement('textarea');
+            ta.value = value; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done();
+        } catch (e) { /* ignore */ }
+    }
+
     /* ------------------------------- Init -------------------------------- */
     var readyResolve;
     var ready = new Promise(function (resolve) { readyResolve = resolve; });
@@ -1228,7 +1362,8 @@
             total: cartTotal
         },
         myApps: { read: readMyApps, remember: rememberApplication },
-        hesabpay: { status: hesabpayStatus, start: hesabpayStart, verify: hesabpayVerify },
+        hesabpay: { status: hesabpayStatus, start: hesabpayStart, verify: hesabpayVerify, manualSubmit: hesabpayManualSubmit },
+        manualAccountsHtml: manualAccountsHtml,
         applyI18n: applyI18n
     };
 })();

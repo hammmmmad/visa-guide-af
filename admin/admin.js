@@ -4249,13 +4249,14 @@
                     <section class="panel panel-table">
                         <div class="panel-head panel-head-compact"><div><h2 class="panel-title">Payment transactions</h2><p class="panel-subtitle">Provider records and manual audit entries.</p></div></div>
                         <div class="table-wrap">${state.paymentsView.transactions.length ? `<table class="data-table">
-                            <thead><tr><th scope="col">Reference</th><th scope="col">Provider</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Date</th></tr></thead>
-                            <tbody>${state.paymentsView.transactions.map((tx) => `<tr>
+                            <thead><tr><th scope="col">Reference</th><th scope="col">Provider</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Date</th><th scope="col" class="th-actions">Actions</th></tr></thead>
+                            <tbody>${state.paymentsView.transactions.map((tx) => `<tr data-tx-row="${esc(tx.id)}">
                                 <td><strong>${esc(tx.reference || '—')}</strong><span class="table-sub">${esc(tx.provider_reference || tx.session_id || '')}${tx.failure_reason ? ' · ' + esc(tx.failure_reason) : ''}</span></td>
-                                <td>${esc(tx.provider || '')}</td>
+                                <td>${esc(tx.provider || '')}${tx.provider_payload && tx.provider_payload.proof_path ? '<span class="table-sub">Receipt attached</span>' : ''}</td>
                                 <td>${esc(Number(tx.amount || 0).toLocaleString('en-US'))} ${esc(tx.currency || 'AFN')}</td>
                                 <td>${paymentStatusBadge(tx.status)}</td>
                                 <td class="cell-date">${esc(formatDate(tx.created_at))}</td>
+                                <td class="cell-actions"><div class="row-actions"><button type="button" class="icon-btn" data-tx-action="view" data-id="${esc(tx.id)}" title="View payment details" aria-label="View payment details ${esc(tx.reference || tx.id)}">${icon('eye', 16)}</button></div></td>
                             </tr>`).join('')}</tbody></table>` : '<div class="empty-state"><span class="empty-state-icon">' + icon('credit-card', 24) + '</span><h3 class="empty-state-title">No payment transactions yet</h3><p class="empty-state-text">Verified HesabPay transactions will appear here after integration.</p></div>'}</div>
                     </section>
                 </div>`;
@@ -4264,6 +4265,77 @@
             if (token !== state.viewToken) return;
             content.innerHTML = errorPanelHtml('Payments could not be loaded', error.message);
         }
+    }
+
+    function findLoadedTransaction(id) {
+        const view = state.paymentsView;
+        if (!view || !Array.isArray(view.transactions)) return null;
+        return view.transactions.find((t) => Number(t.id) === Number(id)) || null;
+    }
+
+    function openPaymentTxModal(tx) {
+        if (!tx) return;
+        const payload = tx.provider_payload && typeof tx.provider_payload === 'object' ? tx.provider_payload : {};
+        const methodLabels = { afpay_account: 'AfPay / HesabPay bank transfer', hesabpay_number: 'HesabPay wallet', atoma_account: 'ATOMA / Momo' };
+        const rows = [
+            ['Reference', tx.reference || '—'],
+            ['Provider', tx.provider || '—'],
+            ['Amount', `${Number(tx.amount || 0).toLocaleString('en-US')} ${tx.currency || 'AFN'}`],
+            ['Status', tx.status || '—'],
+            ['Transaction / reference', tx.provider_reference || '—'],
+            ['Session ID', tx.session_id || '—'],
+            ['Failure reason', tx.failure_reason || '—'],
+            ['Created', formatDate(tx.created_at)],
+            ['Paid at', tx.paid_at ? formatDate(tx.paid_at) : '—'],
+        ];
+        if (tx.provider === 'manual_transfer') {
+            rows.push(['Payment method', methodLabels[payload.method] || payload.method || '—']);
+            rows.push(['Payer name', payload.payer_name || '—']);
+            rows.push(['Sender account / wallet', payload.sender_account || '—']);
+            rows.push(['Transaction / receipt no.', payload.transaction_ref || tx.provider_reference || '—']);
+            rows.push(['Applicant note', payload.note || '—']);
+            rows.push(['Submitted at', payload.submitted_at || '—']);
+        }
+        const proofPath = typeof payload.proof_path === 'string' ? payload.proof_path : '';
+        const app = state.appsView && Array.isArray(state.appsView.items) ? state.appsView.items.find((a) => Number(a.id) === Number(tx.application_id)) : null;
+        const modal = openModal(`
+            <div class="modal-head">
+                <div><p class="modal-eyebrow">${icon('credit-card', 14)} Payment Transaction #${esc(tx.id)}</p><h2 id="txModalTitle">${esc(tx.reference || 'Payment details')}</h2></div>
+                <button type="button" class="icon-btn" data-modal-close aria-label="Close dialog">${icon('x', 18)}</button>
+            </div>
+            <div class="modal-body-scroll" style="padding:16px">
+                <div class="help-box" style="margin-bottom:12px">${tx.provider === 'manual_transfer' ? 'Customer-submitted direct transfer details. Verify the receipt and the received amount before marking the application as Paid.' : tx.provider === 'manual_admin' ? 'Manual administrative payment-status change / audit record.' : 'HesabPay provider transaction record.'}</div>
+                <div class="preview-line" style="display:grid;gap:7px">
+                    ${rows.map(([label, value]) => `<div><strong>${esc(label)}:</strong> ${esc(value)}</div>`).join('')}
+                </div>
+                ${proofPath ? `<div class="field" style="margin-top:12px"><label class="field-label">Receipt image</label><button type="button" class="btn btn-outline" id="viewProofBtn">${icon('image', 15)} View receipt image</button><div id="proofPreview" style="margin-top:10px"></div></div>` : ''}
+                <div class="modal-foot" style="border:0;padding:0;margin:12px 0 0;background:transparent">
+                    ${app ? `<button type="button" class="btn btn-outline" id="openTxAppBtn">${icon('shopping-bag', 15)} Open application ${esc(app.reference)}</button>` : ''}
+                    <button type="button" class="btn btn-primary" data-modal-close>Close</button>
+                </div>
+            </div>`, { className: 'modal modal-lg', labelledBy: 'txModalTitle' });
+        if (!modal) return;
+        const proofBtn = modal.querySelector('#viewProofBtn');
+        if (proofBtn) proofBtn.addEventListener('click', async () => {
+            if (!/^proof-[A-Za-z0-9._-]{3,150}$/.test(proofPath)) { toast('Invalid receipt path.', 'error'); return; }
+            proofBtn.disabled = true;
+            try {
+                const res = await api(`/api/admin/payment-proof?path=${encodeURIComponent(proofPath)}`);
+                if (!res || !res.url) throw new Error('Could not open receipt.');
+                const preview = modal.querySelector('#proofPreview');
+                if (preview) {
+                    preview.innerHTML = `<a href="${esc(res.url)}" target="_blank" rel="noopener"><img src="${esc(res.url)}" alt="Payment receipt" style="max-width:100%;max-height:420px;border-radius:14px;border:1px solid #E6E7EB"></a><p class="field-hint">Link expires in 10 minutes.</p>`;
+                }
+                try { window.open(res.url, '_blank', 'noopener'); } catch (e) { /* inline preview still shown */ }
+            } catch (error) {
+                if (error.status !== 401) toast(error.message || 'The receipt could not be opened.', 'error');
+            } finally {
+                if (proofBtn.isConnected) proofBtn.disabled = false;
+            }
+        });
+        const appBtn = modal.querySelector('#openTxAppBtn');
+        if (appBtn && app) appBtn.addEventListener('click', () => { closeModal(); openApplicationModal(app); });
+        hydrateIcons(modal);
     }
 
     /* ------------------------- HesabPay Settings ------------------------- */
@@ -4281,57 +4353,84 @@
             const status = results[1] || {};
             state.settingsCache = data;
             const pay = (data && data.hesabpay) || {};
-            const ready = status.configured === true;
+            const acc = pay.accounts && typeof pay.accounts === 'object' ? pay.accounts : {};
+            const apiReady = status.configured === true;
             const envName = String(status.environment || pay.environment || 'sandbox');
             const webhookUrl = status.webhook_url || '/functions/v1/hesabpay/webhook';
             const siteUrl = status.site_url || pay.site_url || 'https://visaguide.abrdns.com';
             const missing = Array.isArray(status.missing_env) ? status.missing_env : [];
+            const mode = pay.payment_mode === 'api_checkout' ? 'api_checkout' : 'manual_transfer';
+            const isManual = mode === 'manual_transfer';
+            const active = pay.enabled === true && (isManual || apiReady);
             const secrets = [
-                ['HESABPAY_API_KEY', 'Required — API key from HesabPay Developer Portal (server-side secret only).'],
-                ['HESABPAY_ENV', 'Required — sandbox or production (sandbox is used unless production is explicitly set).'],
-                ['HESABPAY_MERCHANT_ACCOUNT', 'Optional — receiver wallet number for conservative Check Transaction reconciliation.'],
-                ['VGAF_SITE_URL', 'Optional — public site URL for redirects (default https://visaguide.abrdns.com).'],
+                ['HESABPAY_API_KEY', 'Required only for API checkout — API key from HesabPay Developer Portal.'],
+                ['HESABPAY_ENV', 'Optional — sandbox or production for API checkout.'],
+                ['HESABPAY_MERCHANT_ACCOUNT', 'Optional — receiver wallet number for Check Transaction reconciliation.'],
+                ['VGAF_SITE_URL', 'Optional — public site URL for API redirects (default https://visaguide.abrdns.com).'],
             ];
             content.innerHTML = `
                 ${pageHead({
                     eyebrow: 'System',
-                    title: 'HesabPay Settings',
-                    subtitle: 'Official HesabPay hosted checkout integration: payment sessions, verified webhooks, transaction reconciliation and application payment statuses.',
+                    title: 'HesabPay & Direct Payment Settings',
+                    subtitle: 'Manage direct wallet/bank transfer accounts (HesabPay, AfPay, ATOMA) and optional HesabPay API hosted checkout.',
                 })}
                 <section class="panel settings-panel">
                     <div class="settings-logo-row">
                         <img src="/images/hesabpay.png" alt="HesabPay" class="settings-logo">
-                        <div>${ready
-                            ? `<span class="status-badge status-published">${icon('check-circle', 13)} Configured · ${esc(envName)}</span>`
-                            : `<span class="status-badge status-expired">${icon('alert-circle', 13)} Not configured</span>`}</div>
+                        <div>${active
+                            ? `<span class="status-badge status-published">${icon('check-circle', 13)} ${isManual ? 'Direct transfer active' : `API checkout active · ${esc(envName)}`}</span>`
+                            : `<span class="status-badge status-draft">${icon('clock', 13)} Payments disabled</span>`}</div>
                     </div>
                     <div class="help-box" style="margin-bottom:18px">
-                        ${ready
-                            ? `<strong>Integration status: configured (${esc(envName)}).</strong> Hosted checkout session creation, webhook signature verification and idempotent payment processing are active in the secure Edge Function.`
-                            : `<strong>Integration status: not configured.</strong> The secure Edge Function is deployed but cannot create payments until the required server-side secrets are set in Supabase Edge Function secrets.`}
-                        ${missing.length ? `<br><strong>Missing server secrets:</strong> ${missing.map((x) => `<code>${esc(x)}</code>`).join(' ')}` : ''}
-                        <br>Amounts are always read from the database, browser redirects are never trusted as payment proof, and applications are marked Paid only after a verified HesabPay webhook (or verified Check Transaction reconciliation when the merchant account is configured).
-                        <br><a href="https://docs.hesab.com/" target="_blank" rel="noopener"><strong>Official HesabPay API documentation</strong></a>
+                        <strong>Direct transfer mode</strong> does not require a HesabPay merchant/business account. Customers transfer the exact fee to your HesabPay/AfPay account, HesabPay number or ATOMA/Momo account, then submit the transaction reference and receipt image. An administrator verifies the receipt in Payment Management and marks the application Paid.
+                        <br><strong>HesabPay API checkout</strong> is optional and requires a business API key. Current API status: ${apiReady ? `configured (${esc(envName)})` : 'not configured'}${missing.length ? ` — missing ${missing.map((x) => `<code>${esc(x)}</code>`).join(' ')}` : ''}.
                     </div>
                     <form id="hesabpaySettingsForm" class="settings-form" novalidate>
                         <div class="form-section-error" id="settingsError" role="alert" hidden></div>
                         <div class="settings-section">
-                            <h2>Live configuration</h2>
-                            <p>Values reported by the Edge Function <code>GET /functions/v1/hesabpay/status</code> (no secret is ever returned to the dashboard).</p>
-                            <div class="help-box">
-                                <strong>Environment:</strong> <code>${esc(envName)}</code> · <strong>Provider API:</strong> <code>${esc(status.api_base_url || (envName === 'production' ? 'https://api.hesab.com' : 'https://api-sandbox.hesab.com'))}</code>
-                                <br><strong>Public site URL:</strong> <code>${esc(siteUrl)}</code>
-                                <br><strong>Webhook receiver URL:</strong> <code>${esc(webhookUrl)}</code>
-                                <br><strong>Webhook events:</strong> <code>payment_success</code> <code>payment_failure</code>
-                                <br><strong>Success redirect:</strong> <code>${esc(siteUrl)}/payment-result.html?status=success</code>
-                                <br><strong>Failure redirect:</strong> <code>${esc(siteUrl)}/payment-result.html?status=failure</code>
-                                <br><strong>Merchant account reconciliation:</strong> ${status.merchant_account_configured ? 'configured' : 'not configured (webhook is the primary source of truth)'}
+                            <h2>Direct transfer accounts (shown on the website)</h2>
+                            <p>These non-secret account details and the QR image are shown to applicants in the Payments section and on opportunity detail pages.</p>
+                            <div class="form-grid-2">
+                                <div class="field">
+                                    <label class="field-label" for="hpAfpayAccount">AfPay / HesabPay bank-transfer account</label>
+                                    <input class="input" id="hpAfpayAccount" type="text" maxlength="60" dir="ltr" value="${esc(acc.afpay_account || '9004134538514047')}">
+                                    <p class="field-hint">Accepts bank transfers (حواله بانکی).</p>
+                                </div>
+                                <div class="field">
+                                    <label class="field-label" for="hpWalletNumber">HesabPay wallet number</label>
+                                    <input class="input" id="hpWalletNumber" type="text" maxlength="60" dir="ltr" value="${esc(acc.hesabpay_number || '0783873265')}">
+                                    <p class="field-hint">HesabPay account number for wallet transfers and QR name checks.</p>
+                                </div>
+                                <div class="field">
+                                    <label class="field-label" for="hpAtomaAccount">ATOMA / Momo account <img src="/images/atoma-logo.png" alt="ATOMA" style="height:20px;vertical-align:middle;margin-inline-start:6px;border:1px solid #E6E7EB;border-radius:6px;padding:1px 4px;background:#fff"></label>
+                                    <input class="input" id="hpAtomaAccount" type="text" maxlength="60" dir="ltr" value="${esc(acc.atoma_account || '0778501861')}">
+                                    <p class="field-hint">ATOMA/Momo wallet number shown with the ATOMA logo.</p>
+                                </div>
+                                <div class="field">
+                                    <label class="field-label" for="hpQrImage">HesabPay QR image URL</label>
+                                    <input class="input" id="hpQrImage" type="text" maxlength="300" dir="ltr" value="${esc(acc.qr_image_url || '/images/hesabpay-qr.jpg')}">
+                                    <p class="field-hint">Default: <code>/images/hesabpay-qr.jpg</code></p>
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin:4px 0 12px">
+                                <div><div class="field-label" style="margin-bottom:5px">HesabPay QR preview</div><img src="${esc(acc.qr_image_url || '/images/hesabpay-qr.jpg')}" alt="HesabPay QR" style="width:120px;border-radius:12px;border:1px solid #E6E7EB;background:#fff;padding:4px"></div>
+                                <div><div class="field-label" style="margin-bottom:5px">ATOMA / Momo logo preview</div><img src="/images/atoma-logo.png" alt="ATOMA" style="height:44px;border-radius:10px;border:1px solid #E6E7EB;background:#fff;padding:4px"></div>
+                            </div>
+                            <div class="field">
+                                <label class="field-label" for="hpInstructions">Direct transfer instructions for applicants</label>
+                                <textarea class="input textarea" id="hpInstructions" rows="3" maxlength="1000">${esc(pay.instructions || 'مبلغ فیس را به یکی از حساب‌های زیر انتقال دهید و سپس اطلاعات پرداخت و رسید را ثبت کنید.')}</textarea>
                             </div>
                         </div>
                         <div class="settings-section">
-                            <h2>Non-secret display settings</h2>
-                            <p>Safe to manage from the dashboard. These values are stored in the database; secrets are never stored or returned here.</p>
+                            <h2>Payment mode &amp; activation</h2>
                             <div class="form-grid-2">
+                                <div class="field">
+                                    <label class="field-label" for="hpMode">Payment mode</label>
+                                    <select class="input select" id="hpMode">
+                                        <option value="manual_transfer"${mode === 'manual_transfer' ? ' selected' : ''}>Direct transfer + receipt verification (no merchant account required)</option>
+                                        <option value="api_checkout"${mode === 'api_checkout' ? ' selected' : ''}>HesabPay API hosted checkout (requires business API key)</option>
+                                    </select>
+                                </div>
                                 <div class="field">
                                     <label class="field-label" for="hpLabel">Provider label</label>
                                     <input class="input" id="hpLabel" type="text" maxlength="40" value="${esc(pay.provider_label || 'HesabPay')}">
@@ -4340,28 +4439,23 @@
                                     <label class="field-label" for="hpCurrency">Currency</label>
                                     <input class="input" id="hpCurrency" type="text" maxlength="8" value="${esc(pay.currency || 'AFN')}">
                                 </div>
+                                <div class="field">
+                                    <label class="field-label" for="hpNotes">Payment notes for applicants</label>
+                                    <input class="input" id="hpNotes" type="text" maxlength="2000" value="${esc(pay.notes || '')}">
+                                </div>
                             </div>
-                            <div class="field">
-                                <label class="field-label" for="hpNotes">Payment instructions for applicants</label>
-                                <textarea class="input textarea" id="hpNotes" rows="3" maxlength="2000">${esc(pay.notes || '')}</textarea>
-                            </div>
+                            <label class="checkbox-row"><input type="checkbox" id="hpEnabled"${pay.enabled === true ? ' checked' : ''}><span>Enable payment section on the website</span></label>
+                            <p class="field-hint" id="hpModeHint" style="margin-top:6px">${isManual ? 'Direct transfer mode works without an API key. Receipts are verified manually by an administrator.' : (apiReady ? 'API checkout is configured and ready.' : 'API checkout requires HESABPAY_API_KEY in Supabase Edge Function secrets before it can be enabled.')}</p>
                         </div>
                         <div class="settings-section">
-                            <h2>Activation</h2>
-                            <p>Online payment can only be enabled from here after the Edge Function reports <strong>Configured</strong> (API key secret present).</p>
-                            <label class="checkbox-row"><input type="checkbox" id="hpEnabled"${pay.enabled === true ? ' checked' : ''}${ready ? '' : ' disabled'}><span>Enable HesabPay online payment on the website${ready ? '' : ' (disabled until official API credentials are configured)'}</span></label>
-                        </div>
-                        <div class="settings-section">
-                            <h2>Required server-side secrets and setup</h2>
-                            <p>Store real values only as Supabase Edge Function secrets — never in HTML, frontend JavaScript, browser storage, public APIs or Git.</p>
+                            <h2>HesabPay API checkout (optional)</h2>
+                            <p>API status reported by <code>GET /functions/v1/hesabpay/status</code>. No secret is ever returned to the dashboard.</p>
                             <div class="help-box">
-                                ${secrets.map(([name, desc]) => `<div style="margin-bottom:6px"><code>${esc(name)}</code> — ${esc(desc)}</div>`).join('')}
-                                <br><strong>HesabPay Developer Portal setup:</strong>
-                                <br>1. Verify the domain <code>visaguide.abrdns.com</code> in Developer profile → Registered domains using the DNS TXT record shown by HesabPay.
-                                <br>2. Register the webhook receiver URL above in Developer profile → Webhooks and subscribe to <code>payment_success</code> and <code>payment_failure</code>.
-                                <br>3. Set the Edge Function secrets with <code>supabase secrets set HESABPAY_API_KEY=... HESABPAY_ENV=production</code> and deploy the <code>hesabpay</code> function (<code>verify_jwt = false</code>).
-                                <br>4. Confirm status is <strong>Configured</strong> here, enable online payment and make a real test payment before announcing it.
-                                <br><strong>Server module:</strong> <code>supabase/functions/hesabpay/index.ts</code> — official API routes only, no invented endpoints or simulated success.
+                                <strong>API configured:</strong> ${apiReady ? 'Yes' : 'No'} · <strong>Environment:</strong> <code>${esc(envName)}</code> · <strong>Provider API:</strong> <code>${esc(status.api_base_url || (envName === 'production' ? 'https://api.hesab.com' : 'https://api-sandbox.hesab.com'))}</code>
+                                <br><strong>Webhook receiver URL:</strong> <code>${esc(webhookUrl)}</code> (events: <code>payment_success</code>, <code>payment_failure</code>)
+                                <br><strong>Public site URL:</strong> <code>${esc(siteUrl)}</code>
+                                <br>${secrets.map(([name, desc]) => `<div><code>${esc(name)}</code> — ${esc(desc)}</div>`).join('')}
+                                <br><a href="https://docs.hesab.com/" target="_blank" rel="noopener"><strong>Official HesabPay API documentation</strong></a>
                             </div>
                         </div>
                         <div class="modal-foot" style="border:0;padding:0;margin:0;background:transparent">
@@ -4371,17 +4465,42 @@
                 </section>`;
             hydrateIcons(content);
             const form = content.querySelector('#hesabpaySettingsForm');
+            const modeSelect = content.querySelector('#hpMode');
+            const enabledBox = content.querySelector('#hpEnabled');
+            const modeHint = content.querySelector('#hpModeHint');
+            const syncMode = () => {
+                const apiMode = modeSelect.value === 'api_checkout';
+                if (apiMode && !apiReady) {
+                    enabledBox.checked = false;
+                    enabledBox.disabled = true;
+                    modeHint.textContent = 'API checkout requires HESABPAY_API_KEY in Supabase Edge Function secrets before it can be enabled.';
+                } else {
+                    enabledBox.disabled = false;
+                    modeHint.textContent = apiMode ? 'API checkout is configured and ready.' : 'Direct transfer mode works without an API key. Receipts are verified manually by an administrator.';
+                }
+                const img = content.querySelector('img[alt="HesabPay QR"]');
+                const qrInput = content.querySelector('#hpQrImage');
+                if (img && qrInput) img.src = qrInput.value.trim() || '/images/hesabpay-qr.jpg';
+            };
+            modeSelect.addEventListener('change', syncMode);
+            content.querySelector('#hpQrImage').addEventListener('input', syncMode);
+            syncMode();
             let saving = false;
             form.addEventListener('submit', async (event) => {
                 event.preventDefault();
                 if (saving) return;
                 const errorBox = content.querySelector('#settingsError');
                 errorBox.hidden = true;
+                const chosenMode = modeSelect.value === 'api_checkout' ? 'api_checkout' : 'manual_transfer';
+                if (chosenMode === 'api_checkout' && !apiReady) {
+                    errorBox.textContent = 'HesabPay API checkout cannot be enabled until HESABPAY_API_KEY is configured. Use direct transfer mode or set the secret first.';
+                    errorBox.hidden = false;
+                    return;
+                }
                 saving = true;
                 const btn = content.querySelector('#hpSaveBtn');
                 btn.disabled = true;
                 try {
-                    const enabledBox = content.querySelector('#hpEnabled');
                     const res = await api('/api/admin/settings', {
                         method: 'POST',
                         json: {
@@ -4390,10 +4509,18 @@
                                 provider_label: content.querySelector('#hpLabel').value.trim(),
                                 currency: content.querySelector('#hpCurrency').value.trim(),
                                 notes: content.querySelector('#hpNotes').value.trim(),
-                                enabled: Boolean(ready && enabledBox && enabledBox.checked),
+                                payment_mode: chosenMode,
+                                enabled: Boolean(enabledBox.checked),
                                 environment: envName,
-                                integration_ready: Boolean(ready),
+                                integration_ready: Boolean(apiReady),
                                 site_url: siteUrl,
+                                instructions: content.querySelector('#hpInstructions').value.trim(),
+                                accounts: {
+                                    afpay_account: content.querySelector('#hpAfpayAccount').value.trim(),
+                                    hesabpay_number: content.querySelector('#hpWalletNumber').value.trim(),
+                                    atoma_account: content.querySelector('#hpAtomaAccount').value.trim(),
+                                    qr_image_url: content.querySelector('#hpQrImage').value.trim(),
+                                },
                             },
                         },
                     });
@@ -4812,6 +4939,13 @@
                     }
                 });
             }
+            return;
+        }
+
+        const txActionEl = target.closest('[data-tx-action]');
+        if (txActionEl) {
+            const tx = findLoadedTransaction(Number(txActionEl.dataset.id));
+            if (tx && txActionEl.dataset.txAction === 'view') openPaymentTxModal(tx);
             return;
         }
 
