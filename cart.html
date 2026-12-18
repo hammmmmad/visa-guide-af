@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/app.css?v=20261220">
+    <link rel="stylesheet" href="/app.css?v=20261221">
 </head>
 <body class="light-mode vgaf-app" data-vgaf-app="1">
     <div id="appTopControls"></div>
@@ -26,7 +26,7 @@
         <div class="vgaf-two-col" id="cartLayout">
             <section>
                 <div id="cartItemsWrap"></div>
-                <section class="vgaf-panel" id="registrationPanel" style="margin-top:16px">
+                <section class="vgaf-panel" id="registrationPanel" style="margin-top:16px" hidden>
                     <h2 class="vgaf-section-title" data-i18n="registrationDetails"></h2>
                     <div class="vgaf-form-error" id="formError" hidden></div>
                     <form id="applicationForm" novalidate autocomplete="off" style="margin-top:12px">
@@ -77,7 +77,7 @@
                         <span data-i18n="hesabpayTitle"></span>
                     </div>
                     <p style="margin:0 0 10px" data-i18n="hesabpayNote"></p>
-                    <button type="button" class="vgaf-btn vgaf-btn-soft vgaf-btn-block" id="payBtn" data-i18n="payWithHesabPay"></button>
+                    <button type="button" class="vgaf-btn vgaf-btn-soft vgaf-btn-block" id="payBtn" data-i18n="payWithHesabPay" disabled></button>
                     <div id="payInfo" class="vgaf-notice" style="margin:10px 0 0" hidden></div>
                 </div>
             </aside>

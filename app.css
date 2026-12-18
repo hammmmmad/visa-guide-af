@@ -590,15 +590,16 @@ textarea.vgaf-input { min-height: 92px; resize: vertical; }
 .vgaf-payment-box p { color: rgba(255, 255, 255, 0.9); }
 .vgaf-payment-box-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: #FFFFFF; font-weight: 800; }
 .vgaf-payment-box .vgaf-hesabpay-logo {
-  height: 46px;
+  height: 48px;
   width: auto;
-  border-radius: 0;
-  background: transparent;
-  padding: 0;
+  border-radius: 12px;
+  background: #FFFFFF;
+  padding: 5px 10px;
   border: 0;
-  box-shadow: none;
-  filter: brightness(0) invert(1);
-  opacity: 0.96;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  filter: none;
+  opacity: 1;
+  object-fit: contain;
 }
 .vgaf-payment-box .vgaf-btn-soft {
   background: rgba(255, 255, 255, 0.18);
