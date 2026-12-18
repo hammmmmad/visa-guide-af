@@ -37,6 +37,26 @@
 }
 .vgaf-app *, .vgaf-app *::before, .vgaf-app *::after { box-sizing: border-box; }
 .vgaf-app a { color: inherit; text-decoration: none; }
+.vgaf-app a.vgaf-card,
+.vgaf-app a.vgaf-card:visited { color: #FFFFFF; }
+.vgaf-app a.vgaf-btn,
+.vgaf-app a.vgaf-btn:visited { color: #FFFFFF; }
+.vgaf-app a.vgaf-btn-outline,
+.vgaf-app a.vgaf-btn-outline:visited { color: var(--vgaf-red); }
+.vgaf-app a.vgaf-btn-outline:hover { color: var(--vgaf-red); }
+.vgaf-app a.vgaf-btn-soft { color: var(--vgaf-red); }
+.vgaf-app a.vgaf-icon-btn,
+.vgaf-app a.vgaf-icon-btn:visited { color: #FFFFFF; }
+.vgaf-app a.vgaf-icon-btn:hover { color: var(--vgaf-red); }
+.vgaf-app a.vgaf-tab { color: var(--vgaf-text); }
+.vgaf-app a.vgaf-tab.active { color: #FFFFFF; }
+.vgaf-app a.vgaf-more-link { color: #17171A; }
+.vgaf-app a.vgaf-more-link:hover { color: var(--vgaf-red); }
+.vgaf-app a.vgaf-back-link { color: var(--vgaf-muted); }
+.vgaf-app a.vgaf-back-link:hover { color: var(--vgaf-red); }
+.vgaf-app a.vgaf-nav-item { color: rgba(255, 255, 255, 0.86); }
+.vgaf-app a.vgaf-nav-item:hover,
+.vgaf-app a.vgaf-nav-item.active { color: #FFFFFF; }
 .vgaf-app button, .vgaf-app input, .vgaf-app select, .vgaf-app textarea { font-family: inherit; }
 .vgaf-app img { max-width: 100%; }
 .vgaf-app [hidden] { display: none !important; }
@@ -252,13 +272,13 @@
   padding: 4px;
   flex-shrink: 0;
 }
-.vgaf-card-title { margin: 0; font-size: 17px; font-weight: 850; line-height: 1.35; position: relative; z-index: 1; }
-.vgaf-card-sub { margin: 0; font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.82); position: relative; z-index: 1; }
+.vgaf-card-title { margin: 0; font-size: 17px; font-weight: 850; line-height: 1.35; position: relative; z-index: 1; color: #FFFFFF; }
+.vgaf-card-sub { margin: 0; font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.88); position: relative; z-index: 1; }
 .vgaf-card-desc {
   margin: 0;
   font-size: 13px;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.92);
   position: relative;
   z-index: 1;
   display: -webkit-box;
@@ -563,20 +583,22 @@ textarea.vgaf-input { min-height: 92px; resize: vertical; }
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: linear-gradient(150deg, #C30000 0%, #A30000 58%, #870000 100%);
-  color: #FFFFFF;
+  color: #FFFFFF !important;
   font-size: 12.5px;
   box-shadow: 0 12px 28px rgba(195, 0, 0, 0.22);
 }
 .vgaf-payment-box p { color: rgba(255, 255, 255, 0.9); }
 .vgaf-payment-box-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: #FFFFFF; font-weight: 800; }
 .vgaf-payment-box .vgaf-hesabpay-logo {
-  height: 36px;
+  height: 46px;
   width: auto;
-  border-radius: 9px;
-  background: #FFFFFF;
-  padding: 3px 9px;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
   border: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  box-shadow: none;
+  filter: brightness(0) invert(1);
+  opacity: 0.96;
 }
 .vgaf-payment-box .vgaf-btn-soft {
   background: rgba(255, 255, 255, 0.18);
@@ -854,3 +876,18 @@ body.vgaf-has-bottom-nav { padding-bottom: calc(92px + env(safe-area-inset-botto
 @media (prefers-reduced-motion: reduce) {
   .vgaf-app *, .vgaf-more-sheet, .vgaf-more-backdrop, .vgaf-lang-menu { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
+
+
+/* Strong white text for everything placed on red HesabPay payment surfaces */
+.vgaf-payment-box,
+.vgaf-payment-box h1,
+.vgaf-payment-box h2,
+.vgaf-payment-box h3,
+.vgaf-payment-box span,
+.vgaf-payment-box p,
+.vgaf-payment-box strong,
+.vgaf-payment-box div {
+  color: #FFFFFF;
+}
+.vgaf-payment-box .vgaf-btn-soft { color: #FFFFFF !important; background: rgba(255, 255, 255, 0.18) !important; border: 1px solid rgba(255, 255, 255, 0.5) !important; }
+.vgaf-payment-box .vgaf-btn-soft:hover { background: rgba(255, 255, 255, 0.28) !important; color: #FFFFFF !important; }
