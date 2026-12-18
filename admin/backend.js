@@ -243,12 +243,7 @@
         }
     }
 
-    async function handleLogin(body) {
-        if (!configured()) throw new BackendError(503, 'Could not start a secure session. Refresh the page and try again.');
-        var username = String(body && body.username ? body.username : '').trim();
-        var password = body && typeof body.password === 'string' ? body.password : '';
-        if (!username || !password) throw new BackendError(401, 'Invalid username or password.');
-        var email = username.indexOf('@') > 0 ? username : (username.toLowerCase() + '@vgaf.local');
+    async function tryPasswordGrant(email, password) {
         var response = await safeFetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
             method: 'POST',
             headers: {
@@ -259,16 +254,43 @@
             body: JSON.stringify({ email: email, password: password })
         });
         var payload = await readJson(response);
-        if (!response.ok || !payload || !payload.access_token) {
-            if (response.status === 429) {
+        if (response.ok && payload && payload.access_token) return { response: response, payload: payload };
+        return {
+            response: response,
+            payload: payload,
+            status: response.status,
+            isBadCredentials: response.status === 400 || response.status === 401
+        };
+    }
+
+    async function handleLogin(body) {
+        if (!configured()) throw new BackendError(503, 'Could not start a secure session. Refresh the page and try again.');
+        var username = String(body && body.username ? body.username : '').trim();
+        var password = body && typeof body.password === 'string' ? body.password.trim() : '';
+        if (!username || !password) throw new BackendError(401, 'Invalid username or password.');
+        var email = username.indexOf('@') > 0 ? username : (username.toLowerCase() + '@vgaf.local');
+
+        var attempts = [password];
+        var lower = password.toLowerCase();
+        if (lower !== password) attempts.push(lower);
+
+        var result = null;
+        for (var i = 0; i < attempts.length; i += 1) {
+            result = await tryPasswordGrant(email, attempts[i]);
+            if (result.response && result.payload && result.payload.access_token) break;
+            if (!result.isBadCredentials) break;
+        }
+
+        if (!result || !result.payload || !result.payload.access_token) {
+            if (result && result.response && result.response.status === 429) {
                 throw new BackendError(429, 'Too many failed sign-in attempts. Please try again in 1 minute.');
             }
-            if (response.status === 400 || response.status === 401) {
+            if (result && result.isBadCredentials) {
                 throw new BackendError(401, 'Invalid username or password.');
             }
-            throw responseError(response, payload, 'Sign in failed. Please try again.');
+            throw responseError(result ? result.response : null, result ? result.payload : null, 'Sign in failed. Please try again.');
         }
-        var session = storeAuthPayload(payload);
+        var session = storeAuthPayload(result.payload);
         return {
             user: session.user,
             csrfToken: 'supabase',
