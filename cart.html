@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/app.css?v=20261227">
+    <link rel="stylesheet" href="/app.css?v=20261228">
 </head>
 <body class="light-mode vgaf-app" data-vgaf-app="1">
     <div id="appTopControls"></div>
@@ -83,7 +83,7 @@
             </aside>
         </div>
     </main>
-    <script src="/app.js?v=20261227" defer></script>
+    <script src="/app.js?v=20261228" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var V = window.VGAF;
@@ -108,12 +108,12 @@
                 if (type === 'payment') {
                     return ({ pending: 'paymentPending', paid: 'paymentPaid', failed: 'paymentFailed', refunded: 'paymentRefunded' })[value] || value;
                 }
-                return ({ pending: 'statusPending', under_review: 'statusUnderReview', approved: 'statusApproved', rejected: 'statusRejected', completed: 'statusCompleted' })[value] || value;
+                return ({ new: 'statusNew', pending: 'statusPending', pending_payment: 'statusPendingPayment', paid: 'statusPaid', under_review: 'statusUnderReview', approved: 'statusApproved', rejected: 'statusRejected', completed: 'statusCompleted' })[value] || value;
             }
             function badgeClass(type, value) {
                 if (value === 'paid' || value === 'approved' || value === 'completed') return ' is-success';
                 if (value === 'failed' || value === 'rejected') return ' is-danger';
-                if (value === 'pending' || value === 'under_review') return ' is-warning';
+                if (value === 'pending' || value === 'pending_payment' || value === 'under_review') return ' is-warning';
                 return ' is-muted';
             }
             function itemTitle(item) {

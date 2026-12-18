@@ -1886,3 +1886,90 @@ html[data-admin-lang="ps"] .lang-native { display: none; }
     font-size: 12.5px;
 }
 .nav-link[hidden], .nav-section-label[hidden], [data-admin-only][hidden] { display: none !important; }
+
+/* ==========================================================================
+   Jobs & Scholarships upgrade — dynamic fields, PDF import, statuses
+   ========================================================================== */
+.status-badge.status-expired { background: #FDECEC; color: #B42318; border-color: #F5C2C0; }
+.status-badge.status-new { background: #E8F1FF; color: #1D4ED8; border-color: #BFD6FF; }
+.status-badge.status-pending_payment { background: #FFF4D6; color: #8A5A00; border-color: #F1DBA1; }
+.cf-row {
+    display: grid;
+    grid-template-columns: minmax(130px, 1fr) 120px 105px minmax(180px, 1.4fr) minmax(140px, 1fr) auto;
+    gap: 8px;
+    align-items: start;
+    padding: 10px;
+    margin-bottom: 8px;
+    border: 1px solid var(--line, #E6E7EB);
+    border-radius: 14px;
+    background: var(--surface-2, #F7F7F9);
+}
+.cf-row .input, .cf-row .textarea { min-height: 38px; font-size: 12.5px; }
+.cf-row .textarea { min-height: 64px; resize: vertical; }
+.cf-row-actions { display: flex; align-items: center; gap: 4px; }
+.cf-row-actions .icon-btn { width: 34px; height: 34px; }
+.cf-row .cf-options { grid-column: 1 / -1; }
+@media (max-width: 860px) {
+    .cf-row { grid-template-columns: 1fr 1fr; }
+    .cf-row .cf-icon, .cf-row .cf-options { grid-column: 1 / -1; }
+    .cf-row .cf-value { grid-column: 1 / -1; }
+}
+.preview-line {
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border: 1px solid var(--line, #E6E7EB);
+    border-radius: 10px;
+    background: var(--surface-2, #F7F7F9);
+    font-size: 12.5px;
+    line-height: 1.6;
+    word-break: break-word;
+}
+.preview-line strong { color: var(--ink, #17171A); font-weight: 750; }
+.pdf-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 24px 16px;
+    border: 2px dashed #D8B4B4;
+    border-radius: 18px;
+    background: #FFF8F8;
+    color: #6B1A1A;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background 0.16s ease;
+}
+.pdf-dropzone:hover { border-color: #C30000; background: #FFF1F1; }
+.pdf-dropzone-icon {
+    width: 50px; height: 50px; display: grid; place-items: center;
+    border-radius: 15px; background: #C30000; color: #FFFFFF; margin-bottom: 4px;
+}
+.pdf-dropzone span:last-of-type { font-size: 12px; color: #7A5A5A; }
+.pdf-file-list { display: grid; gap: 9px; margin-top: 10px; }
+.pdf-file-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 12px;
+    border: 1.5px solid var(--line, #E6E7EB);
+    border-radius: 14px;
+    background: #FFFFFF;
+    cursor: pointer;
+}
+.pdf-file-card.is-selected { border-color: #C30000; box-shadow: 0 0 0 3px rgba(195, 0, 0, 0.09); }
+.pdf-file-card.is-error { opacity: 0.75; cursor: default; background: #FFF7F7; }
+.pdf-file-card input { margin-top: 4px; accent-color: #C30000; }
+.pdf-file-main { display: grid; gap: 3px; min-width: 0; }
+.pdf-file-main strong { font-size: 13px; color: var(--ink, #17171A); word-break: break-word; }
+.pdf-file-meta { font-size: 11.5px; color: var(--muted, #6B707A); }
+.pdf-file-excerpt {
+    margin-top: 3px;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: #5A5E66;
+    background: #F7F7F9;
+    border-radius: 9px;
+    padding: 7px 9px;
+    word-break: break-word;
+}

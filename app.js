@@ -9,8 +9,15 @@
    ========================================================================== */
 
 (function () {
-    var LANGS = ['fa', 'ps', 'en'];
+    var ALL_LANGS = ['fa', 'ps', 'en'];
+    var LANGS = ALL_LANGS;
     var DEFAULT_LANG = 'fa';
+    function getPageLangs() {
+        var raw = (document.body && document.body.dataset && document.body.dataset.vgafLangs) ? document.body.dataset.vgafLangs : '';
+        if (!raw) return ALL_LANGS;
+        var allowed = raw.split(',').map(function (x) { return x.trim(); }).filter(function (x) { return ALL_LANGS.indexOf(x) !== -1; });
+        return allowed.length ? allowed : ALL_LANGS;
+    }
 
     function metaContent(name) {
         var el = document.querySelector('meta[name="' + name + '"]');
@@ -28,6 +35,8 @@
             contact_phone: '0792665622',
             default_currency: 'AFN',
             default_language: 'fa',
+            whatsapp_message_template: '',
+            payment_url: '',
             fees: { visa_individual: 2000, visa_family: 2500, scholarship: 3000, job: 1500 }
         },
         hesabpay: {
@@ -74,7 +83,7 @@
             visaEmpty: 'هنوز برنامه ویزای بشردوستانه ثبت نشده', visaEmptyHint: 'به‌زودی برنامه‌های جدید از طریق پنل مدیریت اضافه خواهد شد.',
             visaProgram: 'برنامه ویزای بشردوستانه', country: 'کشور',
             scholarshipsTitle: 'بورسیه‌های تحصیلی', scholarshipsSubtitle: 'بر اساس سطح تحصیلی خود بورسیه مناسب را انتخاب و درخواست نمایید.',
-            allLevels: 'همه', levelHighSchool: 'فارغان صنف دوازدهم', levelBachelor: 'لیسانس', levelMaster: 'ماستری', levelPhD: 'دوکتورا', levelOther: 'سایر فرصت‌ها',
+            allLevels: 'همه', levelHighSchool: 'فارغان صنف دوازدهم', levelDiploma: 'دیپلوم', levelBachelor: 'لیسانس', levelMaster: 'ماستری', levelPhD: 'دوکتورا', levelPostdoc: 'پسادوکتورا', levelOther: 'سایر فرصت‌ها',
             scholarshipDetails: 'جزئیات بورسیه', destinationCountry: 'کشور مقصد', educationLevel: 'سطح تحصیلی', applicationDeadline: 'آخرین مهلت درخواست',
             benefitsFunding: 'مزایا و بودجه', requirements: 'شرایط واجد شرایط', requiredDocuments: 'اسناد مورد نیاز', applicationInstructions: 'رهنمودهای درخواست',
             registrationFee: 'فیس ثبت‌نام ویزا گاید', paymentOptions: 'گزینه‌های ثبت‌نام و پرداخت',
@@ -216,7 +225,7 @@
             visaEmpty: 'No humanitarian visa programs yet', visaEmptyHint: 'New programs will appear here automatically from the Admin Dashboard.',
             visaProgram: 'Humanitarian Visa Program', country: 'Country',
             scholarshipsTitle: 'Scholarships & Education', scholarshipsSubtitle: 'Choose a scholarship based on your education level and apply.',
-            allLevels: 'All', levelHighSchool: 'High School Graduates (Grade 12)', levelBachelor: 'Bachelor\'s Degree', levelMaster: 'Master\'s Degree', levelPhD: 'PhD', levelOther: 'Other Opportunities',
+            allLevels: 'All', levelHighSchool: 'High School Graduates (Grade 12)', levelDiploma: 'Diploma', levelBachelor: 'Bachelor\'s Degree', levelMaster: 'Master\'s Degree', levelPhD: 'PhD', levelPostdoc: 'Postdoctoral', levelOther: 'Other Opportunities',
             scholarshipDetails: 'Scholarship details', destinationCountry: 'Destination country', educationLevel: 'Education level', applicationDeadline: 'Application deadline',
             benefitsFunding: 'Benefits & funding', requirements: 'Eligibility requirements', requiredDocuments: 'Required documents', applicationInstructions: 'Application instructions',
             registrationFee: 'Visa Guide registration fee', paymentOptions: 'Registration & payment options',
@@ -255,6 +264,232 @@
         }
     };
 
+
+    Object.assign(STR.fa, {
+        "register": "ثبت‌نام",
+        "payServiceFee": "پرداخت فیس خدمات",
+        "officialApplication": "درخواست رسمی",
+        "officialLinkUnavailable": "لینک رسمی در دسترس نیست",
+        "viewDetails": "مشاهده جزئیات",
+        "opportunityDetails": "جزئیات فرصت",
+        "registerTitle": "ثبت‌نام در فرصت",
+        "registerSubtitle": "معلومات خود را وارد کنید تا شماره ثبت‌نام یکتا دریافت کنید.",
+        "whatsappNumber": "شماره واتساپ",
+        "emailOptional": "ایمیل (اختیاری)",
+        "countryResidence": "کشور اقامت",
+        "opportunityTitle": "عنوان فرصت",
+        "referenceNumber": "شماره مرجع",
+        "additionalInfo": "معلومات اضافی (اختیاری)",
+        "submitRegistration": "ارسال ثبت‌نام",
+        "submittingRegistration": "در حال ثبت…",
+        "registrationSuccess": "ثبت‌نام شما با موفقیت انجام شد",
+        "registrationId": "شماره ثبت‌نام یکتا",
+        "registrationStatusNote": "وضعیت اولیه: جدید · وضعیت پرداخت: در انتظار پرداخت",
+        "registrationSavedHint": "این شماره را برای پیگیری نگه دارید. تیم ویزا گاید اف از طریق واتساپ با شما تماس می‌گیرد.",
+        "trackInCart": "پیگیری در بخش پرداخت‌ها",
+        "continueOnWhatsApp": "ادامه در واتساپ",
+        "payTitle": "پرداخت فیس خدمات ویزا گاید",
+        "payExplain": "فیس خدمات ویزا گاید جدا از هزینه‌های کارفرما یا دانشگاه است. پرداخت آنلاین حساب‌پی هنوز فعال نشده و هیچ پرداخت ساختگی انجام نمی‌شود؛ پس از ثبت‌نام، هماهنگی پرداخت از طریق واتساپ انجام می‌شود.",
+        "payGoRegister": "ثبت‌نام و هماهنگی پرداخت",
+        "serviceFeeNote": "فیس خدمات ثبت‌نام ویزا گاید",
+        "feeSeparateNote": "این مبلغ فقط فیس خدمات ثبت‌نام ویزا گاید است و جدا از هرگونه هزینه کارفرما یا دانشگاه می‌باشد.",
+        "officialWebsite": "وب‌سایت رسمی",
+        "applicationLinkLabel": "لینک رسمی درخواست",
+        "showMore": "نمایش بیشتر",
+        "showLess": "نمایش کمتر",
+        "publishedOn": "تاریخ انتشار",
+        "fundingStatus": "وضعیت بودجه",
+        "employmentStatus": "وضعیت استخدام",
+        "vacanciesLabel": "تعداد بست‌ها",
+        "categoryLabel": "دسته‌بندی",
+        "institutionLabel": "دانشگاه / نهاد",
+        "departmentLabel": "دیپارتمنت",
+        "levelLabel": "سطح تحصیلی",
+        "opportunityTypeLabel": "نوع فرصت",
+        "cityLabel": "شهر",
+        "studyLocationLabel": "محل تحصیل",
+        "sectionJobSummary": "خلاصه شغل",
+        "sectionEmployment": "جزئیات استخدام",
+        "sectionAcademic": "معلومات تحصیلی",
+        "sectionFunding": "بودجه و مزایا",
+        "sectionApplication": "معلومات درخواست",
+        "sectionNotes": "یادداشت‌های مهم",
+        "sectionOrgInfo": "معلومات سازمان",
+        "sectionFAQ": "سوالات متداول",
+        "sectionSimilar": "بورسیه‌های مشابه",
+        "sectionRelated": "رشته‌های مرتبط",
+        "sectionExtra": "معلومات اضافی",
+        "sectionEligibility": "شرایط واجد شرایط بودن",
+        "sectionSummary": "درباره فرصت",
+        "statusNew": "جدید",
+        "statusPending": "در انتظار",
+        "statusPendingPayment": "در انتظار پرداخت",
+        "statusPaid": "پرداخت‌شده",
+        "deadlinePassedNotice": "مهلت این فرصت به پایان رسیده است.",
+        "officialSource": "منبع رسمی",
+        "lastVerified": "آخرین بررسی",
+        "programDuration": "مدت برنامه",
+        "fundingTypeLabel": "نوع بودجه",
+        "tuitionCoverage": "پوشش شهریه",
+        "annualFunding": "بودجه سالانه",
+        "monthlyStipend": "کمک هزینه ماهانه",
+        "accommodation": "اقامت",
+        "travelExpenses": "هزینه‌های سفر",
+        "healthInsurance": "بیمه صحی",
+        "otherBenefits": "سایر مزایا و جزئیات بودجه",
+        "degreeRequirements": "شرایط مدرک تحصیلی",
+        "gpaRequirements": "شرایط معدل (GPA)",
+        "languageRequirements": "شرایط زبان",
+        "mediumOfInstruction": "زبان تدریس",
+        "genderEligibility": "شرایط جنسیت",
+        "nationalityEligibility": "شرایط تابعیت",
+        "eligibleCountries": "کشورهای واجد شرایط",
+        "availablePrograms": "برنامه‌های موجود",
+        "academicField": "رشته تحصیلی",
+        "contactEmailLabel": "ایمیل تماس",
+        "whatsappContactLabel": "واتساپ تماس",
+        "openingDateLabel": "تاریخ آغاز درخواست",
+        "programStartLabel": "تاریخ شروع برنامه",
+        "faqLabel": "سوالات متداول",
+        "similarLabel": "بورسیه‌های مشابه",
+        "relatedLabel": "رشته‌های مرتبط",
+        "experienceRequiredLabel": "تجربه مورد نیاز",
+        "educationRequiredLabel": "تحصیلات مورد نیاز",
+        "salaryLabel": "معاش",
+        "contractTypeLabel": "نوع قرارداد",
+        "contractDurationLabel": "مدت قرارداد",
+        "probationLabel": "دوره آزمایشی",
+        "contractExtensionLabel": "تمدید قرارداد",
+        "travelRequiredLabel": "نیاز به سفر",
+        "nationalityLabel": "تابعیت",
+        "genderLabel": "جنسیت",
+        "functionalAreaLabel": "حوزه کاری",
+        "announcementTypeLabel": "نوع اعلان",
+        "jobReferenceLabel": "شماره مرجع شغل",
+        "organizationInfo": "معلومات سازمان",
+        "jobLocationLabel": "موقعیت",
+        "lastDateLabel": "آخرین مهلت",
+        "applicationLinkUnavailable": "لینک رسمی درخواست ثبت نشده است",
+        "registrationStepNote": "پس از ثبت‌نام، تیم ویزا گاید اف در واتساپ با شما تماس می‌گیرد.",
+        "notSpecified": "مشخص نشده",
+        "sharedBy": "منتشرشده توسط ویزا گاید اف",
+        "noDeadlineLabel": "مهلت اعلام نشده",
+        "selectFileHint": "فایل PDF را انتخاب کنید",
+        "officialSourceNote": "برای معلومات کامل به منبع رسمی مراجعه کنید."
+});
+    Object.assign(STR.en, {
+        "register": "Register",
+        "payServiceFee": "Pay Service Fee",
+        "officialApplication": "Official Application",
+        "officialLinkUnavailable": "Official link not available",
+        "viewDetails": "View Details",
+        "opportunityDetails": "Opportunity details",
+        "registerTitle": "Register for this opportunity",
+        "registerSubtitle": "Enter your details to receive a unique registration ID.",
+        "whatsappNumber": "WhatsApp number",
+        "emailOptional": "Email (optional)",
+        "countryResidence": "Country of residence",
+        "opportunityTitle": "Opportunity title",
+        "referenceNumber": "Reference number",
+        "additionalInfo": "Additional information (optional)",
+        "submitRegistration": "Submit registration",
+        "submittingRegistration": "Submitting…",
+        "registrationSuccess": "Your registration was submitted successfully",
+        "registrationId": "Unique registration ID",
+        "registrationStatusNote": "Initial status: New · Payment status: Pending Payment",
+        "registrationSavedHint": "Keep this ID for tracking. The Visa Guide AF team will contact you on WhatsApp.",
+        "trackInCart": "Track in Payments",
+        "continueOnWhatsApp": "Continue on WhatsApp",
+        "payTitle": "Pay Visa Guide AF service fee",
+        "payExplain": "The Visa Guide AF service fee is separate from any employer or university fees. HesabPay online payment is not enabled yet and no payment is simulated; after registration, payment is coordinated via WhatsApp.",
+        "payGoRegister": "Register & coordinate payment",
+        "serviceFeeNote": "Visa Guide AF registration service fee",
+        "feeSeparateNote": "This amount is only the Visa Guide AF registration service fee and is separate from any employer or university fee.",
+        "officialWebsite": "Official website",
+        "applicationLinkLabel": "Official application link",
+        "showMore": "Show more",
+        "showLess": "Show less",
+        "publishedOn": "Published",
+        "fundingStatus": "Funding",
+        "employmentStatus": "Employment",
+        "vacanciesLabel": "Vacancies",
+        "categoryLabel": "Category",
+        "institutionLabel": "University / Institution",
+        "departmentLabel": "Department",
+        "levelLabel": "Study level",
+        "opportunityTypeLabel": "Opportunity type",
+        "cityLabel": "City",
+        "studyLocationLabel": "Study location",
+        "sectionJobSummary": "Job summary",
+        "sectionEmployment": "Employment details",
+        "sectionAcademic": "Academic information",
+        "sectionFunding": "Funding & benefits",
+        "sectionApplication": "Application information",
+        "sectionNotes": "Important notes",
+        "sectionOrgInfo": "Organization information",
+        "sectionFAQ": "Frequently asked questions",
+        "sectionSimilar": "Similar scholarships",
+        "sectionRelated": "Related fields",
+        "sectionExtra": "Additional information",
+        "sectionEligibility": "Eligibility criteria",
+        "sectionSummary": "About the opportunity",
+        "statusNew": "New",
+        "statusPending": "Pending",
+        "statusPendingPayment": "Pending Payment",
+        "statusPaid": "Paid",
+        "deadlinePassedNotice": "The deadline for this opportunity has passed.",
+        "officialSource": "Official source",
+        "lastVerified": "Last verified",
+        "programDuration": "Program duration",
+        "fundingTypeLabel": "Funding type",
+        "tuitionCoverage": "Tuition coverage",
+        "annualFunding": "Annual funding",
+        "monthlyStipend": "Monthly stipend",
+        "accommodation": "Accommodation",
+        "travelExpenses": "Travel expenses",
+        "healthInsurance": "Health insurance",
+        "otherBenefits": "Other benefits & funding details",
+        "degreeRequirements": "Degree requirements",
+        "gpaRequirements": "GPA requirements",
+        "languageRequirements": "Language requirements",
+        "mediumOfInstruction": "Medium of instruction",
+        "genderEligibility": "Gender eligibility",
+        "nationalityEligibility": "Nationality eligibility",
+        "eligibleCountries": "Eligible countries",
+        "availablePrograms": "Available programs",
+        "academicField": "Academic field",
+        "contactEmailLabel": "Contact email",
+        "whatsappContactLabel": "WhatsApp contact",
+        "openingDateLabel": "Application opening date",
+        "programStartLabel": "Program start date",
+        "faqLabel": "Frequently asked questions",
+        "similarLabel": "Similar scholarships",
+        "relatedLabel": "Related fields",
+        "experienceRequiredLabel": "Experience required",
+        "educationRequiredLabel": "Education required",
+        "salaryLabel": "Salary",
+        "contractTypeLabel": "Contract type",
+        "contractDurationLabel": "Contract duration",
+        "probationLabel": "Probation period",
+        "contractExtensionLabel": "Contract extension",
+        "travelRequiredLabel": "Travel required",
+        "nationalityLabel": "Nationality",
+        "genderLabel": "Gender",
+        "functionalAreaLabel": "Functional area",
+        "announcementTypeLabel": "Announcement type",
+        "jobReferenceLabel": "Job reference number",
+        "organizationInfo": "Organization information",
+        "jobLocationLabel": "Location",
+        "lastDateLabel": "Application deadline",
+        "applicationLinkUnavailable": "Official application link is not available",
+        "registrationStepNote": "After registration, the Visa Guide AF team will contact you on WhatsApp.",
+        "notSpecified": "Not specified",
+        "sharedBy": "Published by Visa Guide AF",
+        "noDeadlineLabel": "Deadline not announced",
+        "selectFileHint": "Choose a PDF file",
+        "officialSourceNote": "Refer to the official source for full details."
+});
+
     function safeStorageGet(key) {
         try { return window.localStorage.getItem(key); } catch (e) { return null; }
     }
@@ -263,7 +498,9 @@
     }
     function getLang() {
         var saved = safeStorageGet('vgaf-lang');
-        return LANGS.indexOf(saved) !== -1 ? saved : DEFAULT_LANG;
+        var allowed = getPageLangs();
+        if (allowed.indexOf(saved) !== -1) return saved;
+        return allowed.indexOf(DEFAULT_LANG) !== -1 ? DEFAULT_LANG : allowed[0];
     }
     function getTheme() {
         return safeStorageGet('srs-theme') === 'dark' ? 'dark' : 'light';
@@ -345,6 +582,8 @@
         flag: '<path d="M4 22V4M4 4c4-2 8 2 12 0v10c-4 2-8-2-12 0"/>',
         send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
         sparkles: '<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/>',
+        refresh: '<path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"/><path d="M3 21v-5h5"/>',
+        folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
         users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
         'book-open': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2Z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7Z"/>',
         shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>',
@@ -442,6 +681,56 @@
         var sep = link.indexOf('?') === -1 ? '?' : '&';
         return link + sep + 'text=' + encodeURIComponent(msg);
     }
+    function opportunityReference(item) {
+        var d = item && item.data ? item.data : {};
+        var keys = ['reference_number', 'reference_id', 'opportunity_id', 'opportunity_reference'];
+        for (var i = 0; i < keys.length; i += 1) {
+            var v = d[keys[i]];
+            if (v != null && String(v).trim()) return String(v).trim();
+        }
+        return '';
+    }
+    function opportunityTitle(item, lang) {
+        var d = item && item.data ? item.data : {};
+        return pickLang(d.title, lang || getLang()) || pickLang(d.country_name, lang || getLang()) || (item && item.kind === 'job' ? t('job') : t('scholarship'));
+    }
+    function waOpportunityLink(item) {
+        var lang = getLang();
+        var title = opportunityTitle(item, lang);
+        var ref = opportunityReference(item);
+        var type = item && item.kind === 'job' ? t('job') : t('scholarship');
+        var template = (currentSettings && currentSettings.website && currentSettings.website.whatsapp_message_template) || '';
+        var msg = String(template || '').trim();
+        if (msg) {
+            msg = msg.replace(/\{title\}/g, title).replace(/\{reference\}/g, ref || 'N/A').replace(/\{type\}/g, type);
+        } else {
+            msg = lang === 'en'
+                ? 'Hello VISA GUIDE AF, I am interested in ' + title + (ref ? ' (Reference: ' + ref + ')' : '') + '. Please provide more information.'
+                : 'سلام ویزا گاید اف، من به ' + title + (ref ? ' (مرجع: ' + ref + ')' : '') + ' علاقه‌مند هستم. لطفاً معلومات بیشتر بدهید.';
+        }
+        var link = defaultWaLink();
+        var sep = link.indexOf('?') === -1 ? '?' : '&';
+        return link + sep + 'text=' + encodeURIComponent(msg);
+    }
+    function isNA(value) {
+        if (value == null) return true;
+        if (typeof value === 'object') {
+            if (Array.isArray(value)) return value.length === 0;
+            var vals = Object.keys(value).map(function (k) { return value[k]; }).filter(function (v) { return typeof v === 'string' && v.trim(); });
+            return vals.length === 0;
+        }
+        var s = String(value).trim().toLowerCase();
+        return !s || s === 'n/a' || s === 'na' || s === 'none' || s === 'null' || s === '—' || s === '-';
+    }
+    function statusLabel(status) {
+        var map = {
+            new: 'statusNew', pending: 'statusPending', pending_payment: 'statusPendingPayment', paid: 'statusPaid',
+            under_review: 'statusUnderReview', approved: 'statusApproved', rejected: 'statusRejected', completed: 'statusCompleted',
+            payment_pending: 'paymentPending', payment_paid: 'paymentPaid', payment_failed: 'paymentFailed', payment_refunded: 'paymentRefunded'
+        };
+        var key = map[status];
+        return key && key !== status ? t(key) : String(status || '');
+    }
     function currencyWord() {
         return t('currencyAfn');
     }
@@ -473,7 +762,7 @@
     }
     function levelLabel(level) {
         var map = {
-            high_school: 'levelHighSchool', bachelor: 'levelBachelor', master: 'levelMaster', phd: 'levelPhD', other: 'levelOther'
+            high_school: 'levelHighSchool', diploma: 'levelDiploma', bachelor: 'levelBachelor', master: 'levelMaster', phd: 'levelPhD', postdoctoral: 'levelPostdoc', other: 'levelOther'
         };
         return t(map[level] || 'levelOther');
     }
@@ -635,11 +924,11 @@
         host.innerHTML =
             '<div class="vgaf-lang-wrap" data-vgaf-lang-wrap>' +
                 '<button type="button" class="vgaf-control-btn" data-vgaf-lang-toggle aria-haspopup="listbox" aria-expanded="false" aria-label="' + esc(t('selectLanguage')) + '">' +
-                    icon('globe', 18) + '<span>' + esc(lang === 'en' ? 'English' : (lang === 'ps' ? 'پښتو' : 'دری')) + '</span>' +
+                    icon('globe', 18) + '<span>' + esc(lang === 'en' ? 'English' : (lang === 'ps' ? 'پښتو' : 'فارسی')) + '</span>' +
                 '</button>' +
                 '<div class="vgaf-lang-menu" role="listbox" aria-label="' + esc(t('selectLanguage')) + '">' +
-                    ['fa', 'ps', 'en'].map(function (code) {
-                        var label = code === 'en' ? 'English' : (code === 'ps' ? 'پښتو' : 'دری');
+                    getPageLangs().map(function (code) {
+                        var label = code === 'en' ? 'English' : (code === 'ps' ? 'پښتو' : 'فارسی');
                         return '<button type="button" role="option" class="vgaf-lang-option' + (code === lang ? ' active' : '') + '" data-vgaf-lang="' + code + '" aria-selected="' + (code === lang ? 'true' : 'false') + '">' +
                             '<span>' + label + '</span><span class="vgaf-lang-check">' + icon('check', 15) + '</span></button>';
                     }).join('') +
@@ -680,7 +969,8 @@
         }
     }
     function setLang(lang) {
-        if (LANGS.indexOf(lang) === -1) lang = DEFAULT_LANG;
+        var allowed = getPageLangs();
+        if (allowed.indexOf(lang) === -1) lang = allowed.indexOf(DEFAULT_LANG) !== -1 ? DEFAULT_LANG : allowed[0];
         safeStorageSet('vgaf-lang', lang);
         if (document.body && document.body.dataset.vgafApp === '1') {
             applyDocumentLanguage();
@@ -850,6 +1140,12 @@
         getSettings: getSettings,
         get settings() { return currentSettings; },
         waLink: waLink,
+        waOpportunityLink: waOpportunityLink,
+        opportunityReference: opportunityReference,
+        opportunityTitle: opportunityTitle,
+        isNA: isNA,
+        statusLabel: statusLabel,
+        getPageLangs: getPageLangs,
         formatMoney: formatMoney,
         formatDate: formatDate,
         isExpired: isExpired,

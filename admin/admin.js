@@ -63,6 +63,7 @@
         pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
         trash: '<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/>',
         upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
+        download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
         refresh: '<path d="M3 12a9 9 0 0 1 15.5-6.4L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.4L3 16M3 21v-5h5"/>',
         search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
         calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
@@ -2856,50 +2857,132 @@
             { key: 'conditions', label: 'Application conditions', type: 'i18n-textarea' },
             { key: 'documents', label: 'Required documents', type: 'i18n-textarea' },
             { key: 'instructions', label: 'Application instructions', type: 'i18n-textarea' },
+            { key: 'featured', label: 'Featured opportunity', type: 'checkbox' },
+            { key: 'payment_url', label: 'Payment URL (optional)', type: 'url' },
         ],
         scholarship: [
             { section: 'Basic information' },
             { key: 'title', label: 'Scholarship title', type: 'i18n-text', required: true },
-            { key: 'country_name', label: 'Destination country', type: 'i18n-text' },
-            { key: 'country_code', label: 'Country code (e.g. tr)', type: 'text', placeholder: 'tr' },
-            { key: 'flag_url', label: 'Country flag image', type: 'image' },
+            { key: 'institution', label: 'University / Institution', type: 'text' },
+            { key: 'department', label: 'Department', type: 'text' },
+            { key: 'logo_url', label: 'Institution logo', type: 'image' },
             { key: 'image_url', label: 'Cover image', type: 'image' },
-            { key: 'level', label: 'Education level', type: 'select', options: EDUCATION_LEVEL_OPTIONS },
+            { key: 'country_name', label: 'Country', type: 'i18n-text' },
+            { key: 'country_code', label: 'Country code (e.g. tr)', type: 'text', placeholder: 'ie' },
+            { key: 'city', label: 'City', type: 'text' },
+            { key: 'study_location', label: 'Study location', type: 'text' },
+            { key: 'category', label: 'Scholarship category', type: 'select', allowEmpty: true, options: [['Scholarship', 'Scholarship'], ['Fellowship', 'Fellowship'], ['Grant', 'Grant'], ['Award', 'Award'], ['Other', 'Other']] },
+            { key: 'reference_id', label: 'Opportunity reference ID', type: 'text' },
+            { key: 'opportunity_type', label: 'Opportunity type', type: 'text' },
+            { key: 'flag_url', label: 'Country flag image', type: 'image' },
+            { key: 'publication_date', label: 'Publication date', type: 'date' },
             { key: 'deadline', label: 'Application deadline', type: 'date' },
             { key: 'fee', label: 'Visa Guide registration fee', type: 'number' },
             { key: 'currency', label: 'Currency', type: 'text', placeholder: 'AFN' },
+            { key: 'payment_url', label: 'Payment URL (optional)', type: 'url' },
+            { key: 'featured', label: 'Featured opportunity', type: 'checkbox' },
             { key: 'short_description', label: 'Short description', type: 'i18n-textarea' },
+            { section: 'Academic information' },
+            { key: 'level', label: 'Study level', type: 'select', allowEmpty: true, options: [['high_school', 'High School'], ['diploma', 'Diploma'], ['bachelor', "Bachelor's Degree"], ['master', "Master's Degree"], ['phd', 'PhD'], ['postdoctoral', 'Postdoctoral'], ['other', 'Other']] },
+            { key: 'academic_field', label: 'Academic field', type: 'text' },
+            { key: 'available_programs', label: 'Available programs', type: 'i18n-textarea' },
+            { key: 'degree_requirements', label: 'Degree requirements', type: 'i18n-textarea' },
+            { key: 'gpa_requirements', label: 'GPA requirements', type: 'text' },
+            { key: 'academic_qualifications', label: 'Academic qualifications', type: 'i18n-textarea' },
+            { key: 'language_requirements', label: 'Language requirements', type: 'i18n-textarea' },
+            { key: 'ielts_toefl', label: 'IELTS / TOEFL requirement', type: 'text' },
+            { key: 'medium_of_instruction', label: 'Medium of instruction', type: 'text' },
+            { key: 'gender_eligibility', label: 'Gender eligibility', type: 'text' },
+            { key: 'nationality_eligibility', label: 'Nationality eligibility', type: 'text' },
+            { key: 'eligible_countries', label: 'Eligible countries', type: 'text' },
+            { section: 'Funding information' },
+            { key: 'funding_type', label: 'Funding type', type: 'select', allowEmpty: true, options: [['Fully Funded', 'Fully Funded'], ['Partially Funded', 'Partially Funded'], ['Self-Funded', 'Self-Funded']] },
+            { key: 'tuition_coverage', label: 'Tuition coverage', type: 'text' },
+            { key: 'monthly_stipend', label: 'Monthly stipend', type: 'text' },
+            { key: 'annual_funding', label: 'Annual funding', type: 'text' },
+            { key: 'accommodation', label: 'Accommodation', type: 'text' },
+            { key: 'travel_expenses', label: 'Travel expenses', type: 'text' },
+            { key: 'health_insurance', label: 'Health insurance', type: 'text' },
+            { key: 'benefits', label: 'Other benefits / funding details', type: 'i18n-textarea' },
             { section: 'Scholarship details' },
-            { key: 'description', label: 'Description', type: 'i18n-textarea' },
-            { key: 'eligibility', label: 'Eligibility requirements', type: 'i18n-textarea' },
+            { key: 'description', label: 'Scholarship description', type: 'i18n-textarea' },
+            { key: 'eligibility', label: 'Eligibility criteria', type: 'i18n-textarea' },
             { key: 'documents', label: 'Required documents', type: 'i18n-textarea' },
-            { key: 'benefits', label: 'Benefits and funding', type: 'i18n-textarea' },
-            { key: 'instructions', label: 'Application instructions', type: 'i18n-textarea' },
+            { key: 'instructions', label: 'Application steps', type: 'i18n-textarea' },
+            { key: 'important_notes', label: 'Important notes', type: 'i18n-textarea' },
+            { key: 'faq', label: 'Frequently asked questions (FAQ)', type: 'i18n-textarea' },
+            { section: 'Application information' },
+            { key: 'opening_date', label: 'Application opening date', type: 'date' },
+            { key: 'program_start_date', label: 'Program start date', type: 'date' },
+            { key: 'program_duration', label: 'Program duration', type: 'text' },
+            { key: 'application_url', label: 'Official application link', type: 'url', placeholder: 'https://…' },
+            { key: 'official_website', label: 'Official scholarship website', type: 'url', placeholder: 'https://…' },
+            { key: 'official_source', label: 'Official source', type: 'url', placeholder: 'https://…' },
+            { key: 'contact_email', label: 'Contact email', type: 'text' },
+            { key: 'whatsapp_contact', label: 'WhatsApp contact', type: 'text' },
+            { key: 'similar_scholarships', label: 'Similar scholarships', type: 'text' },
+            { key: 'related_fields', label: 'Related academic fields', type: 'text' },
+            { key: 'last_verified_date', label: 'Last verification date', type: 'date' },
         ],
         job: [
             { section: 'Basic information' },
             { key: 'title', label: 'Job title', type: 'i18n-text', required: true },
             { key: 'organization', label: 'Organization / Company', type: 'text' },
-            { key: 'logo_url', label: 'Company logo', type: 'image' },
+            { key: 'logo_url', label: 'Organization logo', type: 'image' },
             { key: 'image_url', label: 'Cover image', type: 'image' },
             { key: 'country', label: 'Country', type: 'text' },
-            { key: 'country_code', label: 'Country code (e.g. de)', type: 'text', placeholder: 'de' },
+            { key: 'country_code', label: 'Country code (e.g. de)', type: 'text', placeholder: 'af' },
+            { key: 'city', label: 'City', type: 'text' },
             { key: 'location', label: 'Location', type: 'text' },
-            { key: 'employment_type', label: 'Employment type', type: 'text', placeholder: 'Full-time' },
+            { key: 'reference_number', label: 'Job reference number', type: 'text' },
+            { key: 'announcement_type', label: 'Announcement type', type: 'select', allowEmpty: true, options: [['New Announcement', 'New Announcement'], ['Re-announcement', 'Re-announcement'], ['Other', 'Other']] },
             { key: 'category', label: 'Job category', type: 'text' },
+            { key: 'functional_area', label: 'Functional area', type: 'text' },
+            { key: 'flag_url', label: 'Country flag image', type: 'image' },
+            { key: 'publication_date', label: 'Publication date', type: 'date' },
             { key: 'deadline', label: 'Application deadline', type: 'date' },
             { key: 'fee', label: 'Visa Guide registration fee (0 = no paid service)', type: 'number' },
             { key: 'currency', label: 'Currency', type: 'text', placeholder: 'AFN' },
-            { key: 'salary', label: 'Salary', type: 'text' },
-            { key: 'contact', label: 'Contact information', type: 'text' },
-            { key: 'application_url', label: 'Application link', type: 'url', placeholder: 'https://…' },
+            { key: 'payment_url', label: 'Payment URL (optional)', type: 'url' },
+            { key: 'featured', label: 'Featured opportunity', type: 'checkbox' },
             { key: 'short_description', label: 'Short description', type: 'i18n-textarea' },
-            { section: 'Job details' },
+            { key: 'job_summary', label: 'Job summary', type: 'i18n-textarea' },
             { key: 'description', label: 'Job description', type: 'i18n-textarea' },
-            { key: 'responsibilities', label: 'Responsibilities', type: 'i18n-textarea' },
+            { section: 'Employment details' },
+            { key: 'employment_type', label: 'Employment type', type: 'select', allowEmpty: true, options: [['Full Time', 'Full-time'], ['Part Time', 'Part-time'], ['Contract', 'Contract'], ['Internship', 'Internship'], ['Remote', 'Remote']] },
+            { key: 'vacancies', label: 'Number of vacancies', type: 'number' },
+            { key: 'salary', label: 'Salary / Salary range', type: 'text' },
+            { key: 'experience_required', label: 'Experience required', type: 'text' },
+            { key: 'education_required', label: 'Education required', type: 'text' },
+            { key: 'contract_type', label: 'Contract type', type: 'text' },
+            { key: 'contract_duration', label: 'Contract duration', type: 'text' },
+            { key: 'probation_period', label: 'Probation period', type: 'text' },
+            { key: 'contract_extension', label: 'Contract extension', type: 'select', allowEmpty: true, options: [['Yes', 'Yes'], ['No', 'No']] },
+            { key: 'travel_required', label: 'Travel required', type: 'select', allowEmpty: true, options: [['Yes', 'Yes'], ['No', 'No']] },
+            { key: 'nationality', label: 'Nationality requirements', type: 'text' },
+            { key: 'gender', label: 'Gender requirements', type: 'select', allowEmpty: true, options: [['Male', 'Male'], ['Female', 'Female'], ['Any', 'Any']] },
+            { section: 'Qualifications' },
+            { key: 'academic_qualifications', label: 'Academic qualifications', type: 'i18n-textarea' },
+            { key: 'experience_details', label: 'Required experience', type: 'i18n-textarea' },
+            { key: 'technical_skills', label: 'Technical skills', type: 'i18n-textarea' },
+            { key: 'language_requirements', label: 'Language requirements', type: 'i18n-textarea' },
+            { key: 'communication_skills', label: 'Communication skills', type: 'i18n-textarea' },
+            { key: 'other_requirements', label: 'Other requirements', type: 'i18n-textarea' },
             { key: 'qualifications', label: 'Qualifications and requirements', type: 'i18n-textarea' },
+            { section: 'Application details' },
+            { key: 'application_url', label: 'Official application link', type: 'url', placeholder: 'https://…' },
+            { key: 'official_website', label: 'Official website', type: 'url', placeholder: 'https://…' },
+            { key: 'contact_email', label: 'Contact email', type: 'text' },
+            { key: 'whatsapp_contact', label: 'WhatsApp contact', type: 'text' },
+            { key: 'instructions', label: 'Application instructions / Submission guidelines', type: 'i18n-textarea' },
+            { key: 'additional_instructions', label: 'Additional instructions', type: 'i18n-textarea' },
+            { section: 'Additional sections' },
+            { key: 'responsibilities', label: 'Key responsibilities', type: 'i18n-textarea' },
+            { key: 'benefits', label: 'Benefits', type: 'i18n-textarea' },
             { key: 'documents', label: 'Required documents', type: 'i18n-textarea' },
-            { key: 'instructions', label: 'Application procedure', type: 'i18n-textarea' },
+            { key: 'important_notes', label: 'Important notes', type: 'i18n-textarea' },
+            { key: 'organization_information', label: 'Organization information', type: 'i18n-textarea' },
+            { key: 'additional_information', label: 'Additional information', type: 'i18n-textarea' },
         ],
         software: [
             { section: 'Basic information' },
@@ -2909,6 +2992,7 @@
             { key: 'price', label: 'Price', type: 'number' },
             { key: 'currency', label: 'Currency', type: 'text', placeholder: 'AFN' },
             { key: 'delivery_time', label: 'Estimated delivery time', type: 'text', placeholder: '2 weeks' },
+            { key: 'featured', label: 'Featured service', type: 'checkbox' },
             { key: 'short_description', label: 'Short description', type: 'i18n-textarea' },
             { section: 'Service details' },
             { key: 'description', label: 'Service description', type: 'i18n-textarea' },
@@ -2918,12 +3002,13 @@
     };
 
     const APP_STATUS_LABELS = {
-        pending: 'Pending', under_review: 'Under Review', approved: 'Approved', rejected: 'Rejected', completed: 'Completed',
+        new: 'New', pending: 'Pending', pending_payment: 'Pending Payment', paid: 'Paid',
+        under_review: 'Under Review', approved: 'Approved', rejected: 'Rejected', completed: 'Completed',
     };
     const PAYMENT_STATUS_LABELS = {
         pending: 'Pending', paid: 'Paid', failed: 'Failed', refunded: 'Refunded',
     };
-    const I18N_LANGS = [['fa', 'Dari'], ['ps', 'Pashto'], ['en', 'English']];
+    const I18N_LANGS = [['fa', 'Persian'], ['en', 'English']];
 
     function i18nAny(value) {
         if (value == null) return '';
@@ -2981,12 +3066,16 @@
             if (d.fee != null) bits.push(`${Number(d.fee).toLocaleString('en-US')} ${d.currency || 'AFN'}`);
         } else if (item.kind === 'scholarship') {
             const lvl = EDUCATION_LEVEL_OPTIONS.find((o) => o[0] === d.level);
+            if (d.institution) bits.push(String(d.institution));
             if (lvl) bits.push(lvl[1]);
             if (d.country_name) bits.push(i18nAny(d.country_name));
+            if (d.reference_id) bits.push(`Ref: ${d.reference_id}`);
+            if (d.deadline) bits.push(`Deadline: ${d.deadline}`);
             if (d.fee != null) bits.push(`${Number(d.fee).toLocaleString('en-US')} ${d.currency || 'AFN'}`);
         } else if (item.kind === 'job') {
             if (d.organization) bits.push(String(d.organization));
             if (d.location) bits.push(String(d.location));
+            if (d.reference_number) bits.push(`Ref: ${d.reference_number}`);
             if (d.deadline) bits.push(`Deadline: ${d.deadline}`);
             if (Number(d.fee) > 0) bits.push(`${Number(d.fee).toLocaleString('en-US')} ${d.currency || 'AFN'}`);
             else bits.push('No fee');
@@ -2999,8 +3088,22 @@
         return bits.filter(Boolean).join(' · ');
     }
 
-    function itemStatusBadge(status) {
-        if (status === 'published') return `<span class="status-badge status-published">${icon('check-circle', 13)} Published</span>`;
+    function isItemExpired(item) {
+        if (!item || item.status !== 'published') return false;
+        const d = item.data && typeof item.data === 'object' ? item.data : {};
+        const deadline = d.deadline || '';
+        if (!deadline) return false;
+        const dt = new Date(String(deadline).length === 10 ? deadline + 'T23:59:59Z' : deadline);
+        return !Number.isNaN(dt.getTime()) && dt.getTime() < Date.now();
+    }
+
+    function itemStatusBadge(status, data) {
+        if (status === 'published') {
+            if (isItemExpired({ status, data })) {
+                return `<span class="status-badge status-expired">${icon('alert-circle', 13)} Expired</span>`;
+            }
+            return `<span class="status-badge status-published">${icon('check-circle', 13)} Published</span>`;
+        }
         if (status === 'archived') return `<span class="status-badge status-archived">${icon('file-text', 13)} Archived</span>`;
         return `<span class="status-badge status-draft">${icon('clock', 13)} Draft</span>`;
     }
@@ -3036,7 +3139,7 @@
                 eyebrow: meta.eyebrow,
                 title: meta.title,
                 subtitle: meta.subtitle,
-                actions: `<button type="button" class="btn btn-primary" data-action="new-item" data-kind="${esc(view.kind)}">${icon('plus', 17)} Add New</button>`,
+                actions: `${(view.kind === 'job' || view.kind === 'scholarship') ? `<button type="button" class="btn btn-outline" data-action="import-pdf" data-kind="${esc(view.kind)}">${icon('upload', 17)} Import PDF</button>` : ''}<button type="button" class="btn btn-primary" data-action="new-item" data-kind="${esc(view.kind)}">${icon('plus', 17)} Add New</button>`,
             })}
             <section class="panel panel-table">
                 <div class="toolbar" role="search">
@@ -3050,6 +3153,7 @@
                             <select id="itemsStatusFilter" class="input select">
                                 <option value="">All statuses</option>
                                 <option value="published"${view.status === 'published' ? ' selected' : ''}>Published</option>
+                                <option value="expired"${view.status === 'expired' ? ' selected' : ''}>Expired</option>
                                 <option value="draft"${view.status === 'draft' ? ' selected' : ''}>Draft</option>
                                 <option value="archived"${view.status === 'archived' ? ' selected' : ''}>Archived</option>
                             </select>
@@ -3067,7 +3171,8 @@
             const search = (view.search || '').toLowerCase();
             const status = view.status || '';
             const items = view.items.filter((item) => {
-                if (status && item.status !== status) return false;
+                if (status === 'expired') { if (!isItemExpired(item)) return false; }
+                else if (status && item.status !== status) return false;
                 if (search && !(`${item.kind} ${itemDisplayTitle(item)} ${JSON.stringify(item.data || {})}`.toLowerCase().includes(search))) return false;
                 return true;
             });
@@ -3104,15 +3209,17 @@
                                 </div>
                             </td>
                             <td>${esc(itemMetaLine(item) || '—')}</td>
-                            <td>${itemStatusBadge(item.status)}</td>
+                            <td>${itemStatusBadge(item.status, item.data)}</td>
                             <td class="cell-date">${esc(formatDate(item.updated_at || item.created_at))}</td>
                             <td class="cell-actions">
                                 <div class="row-actions">
+                                    <button type="button" class="icon-btn" data-item-action="preview" data-id="${esc(item.id)}" title="Preview" aria-label="Preview ${esc(itemDisplayTitle(item))}">${icon('eye', 15)}</button>
                                     <button type="button" class="icon-btn" data-item-action="edit" data-id="${esc(item.id)}" title="Edit ${esc(meta.singular)}" aria-label="Edit ${esc(itemDisplayTitle(item))}">${icon('pencil', 15)}</button>
+                                    <button type="button" class="icon-btn" data-item-action="duplicate" data-id="${esc(item.id)}" title="Duplicate" aria-label="Duplicate ${esc(itemDisplayTitle(item))}">${icon('newspaper', 14)}</button>
                                     ${item.status === 'published'
                                         ? `<button type="button" class="icon-btn icon-btn-warn" data-item-action="unpublish" data-id="${esc(item.id)}" title="Unpublish" aria-label="Unpublish ${esc(itemDisplayTitle(item))}">${icon('file-text', 15)}</button>`
                                         : `<button type="button" class="icon-btn icon-btn-success" data-item-action="publish" data-id="${esc(item.id)}" title="Publish" aria-label="Publish ${esc(itemDisplayTitle(item))}">${icon('send', 15)}</button>`}
-                                    ${view.kind === 'job' && item.status !== 'archived'
+                                    ${item.status !== 'archived'
                                         ? `<button type="button" class="icon-btn" data-item-action="archive" data-id="${esc(item.id)}" title="Archive" aria-label="Archive ${esc(itemDisplayTitle(item))}">${icon('folder', 15)}</button>`
                                         : ''}
                                     ${isAdmin()
@@ -3167,31 +3274,45 @@
                 </div>
             </div>`;
         }
+        if (field.type === 'checkbox') {
+            const checked = data[key] === true || data[key] === 'true' || data[key] === 'Yes' || data[key] === 1 || data[key] === '1';
+            return `<div class="field"><label class="checkbox-row"><input type="checkbox" data-plain-field="${esc(key)}"${checked ? ' checked' : ''}><span>${label}</span></label></div>`;
+        }
         if (field.type === 'select') {
             const value = data[key] != null ? String(data[key]) : '';
             const options = field.options || [];
             return `<div class="field">
                 <label class="field-label" for="item_${esc(key)}">${label}</label>
                 <select class="input select" id="item_${esc(key)}" data-plain-field="${esc(key)}"${field.feeLinked ? ' data-fee-type-select="1"' : ''}>
+                    ${field.allowEmpty ? '<option value="">— N/A (not specified) —</option>' : ''}
                     ${options.map(([val, text]) => `<option value="${esc(val)}"${val === value ? ' selected' : ''}>${esc(text)}</option>`).join('')}
                 </select>
             </div>`;
         }
         const value = data[key] != null ? data[key] : '';
+        if (field.type === 'textarea') {
+            return `<div class="field">
+                <label class="field-label" for="item_${esc(key)}">${label}</label>
+                <textarea class="input textarea" id="item_${esc(key)}" data-plain-field="${esc(key)}" rows="3" maxlength="20000" placeholder="${esc(field.placeholder || 'Leave blank for N/A')}">${esc(value)}</textarea>
+            </div>`;
+        }
         const type = field.type === 'number' ? 'number' : field.type === 'date' ? 'date' : field.type === 'url' ? 'url' : 'text';
+        const ph = field.placeholder || (field.type === 'number' || field.type === 'date' ? '' : 'Leave blank for N/A');
         return `<div class="field">
             <label class="field-label" for="item_${esc(key)}">${label}</label>
-            <input class="input" id="item_${esc(key)}" type="${type}" data-plain-field="${esc(key)}" value="${esc(value)}" placeholder="${esc(field.placeholder || '')}"${type === 'number' ? ' step="any" min="0"' : ''}>
+            <input class="input" id="item_${esc(key)}" type="${type}" data-plain-field="${esc(key)}" value="${esc(value)}" placeholder="${esc(ph)}"${type === 'number' ? ' step="any" min="0"' : ''}>
         </div>`;
     }
 
-    async function openItemModal(kind, item) {
+    async function openItemModal(kind, item, prefillData) {
         const meta = ITEM_KIND_META[kind];
         if (!meta) return;
         const presets = await loadFeesPresets();
-        const data = item && item.data && typeof item.data === 'object' ? JSON.parse(JSON.stringify(item.data)) : {};
+        const data = prefillData && typeof prefillData === 'object'
+            ? JSON.parse(JSON.stringify(prefillData))
+            : (item && item.data && typeof item.data === 'object' ? JSON.parse(JSON.stringify(item.data)) : {});
         if (!data.currency) data.currency = 'AFN';
-        if (!item) {
+        if (!item && !prefillData) {
             if (kind === 'visa') {
                 if (!data.fee_type) data.fee_type = 'individual';
                 if (data.fee == null) data.fee = presets.individual;
@@ -3206,7 +3327,6 @@
             }
         }
         if (kind === 'visa' && !data.fee_type) data.fee_type = 'individual';
-        if (kind === 'scholarship' && !data.level) data.level = 'high_school';
         if (kind === 'software' && !data.category) data.category = 'website';
 
         const fields = ITEM_FIELDS[kind] || [];
@@ -3245,6 +3365,12 @@
                     ${kind === 'job' ? `<div class="help-box" style="margin-bottom:14px">${icon('info', 15)} Default registration fee: <strong>${esc(String(presets.job))} AFN</strong>. Set fee to 0 to disable the paid registration icon for this job.</div>` : ''}
                     ${fieldsHtml}
                     <div class="item-form-section">
+                        <h3 class="item-form-section-title">Custom fields</h3>
+                        <div id="customFieldsList"></div>
+                        <button type="button" class="btn btn-outline btn-sm" id="addCustomFieldBtn">${icon('plus', 15)} Add custom field</button>
+                        <p class="field-hint">Add extra fields, remove or reorder them. Leave values empty or N/A to hide them on the public page.</p>
+                    </div>
+                    <div class="item-form-section">
                         <h3 class="item-form-section-title">Publishing</h3>
                         <div class="form-grid-2">
                             <div class="field">
@@ -3264,6 +3390,7 @@
                 </div>
                 <div class="modal-foot">
                     <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+                    <button type="button" class="btn btn-outline" id="itemPreviewBtn">${icon('eye', 16)} Preview</button>
                     <button type="submit" class="btn btn-primary" id="itemSaveBtn">${icon('save', 16)} ${item ? 'Save changes' : 'Create'}</button>
                 </div>
             </form>`, {
@@ -3319,9 +3446,65 @@
                 });
             }
         });
-        form.addEventListener('submit', async (event) => {
-            event.preventDefault();
-            errorBox.hidden = true;
+
+        // Custom fields (add / remove / reorder / dynamic types)
+        let customFields = Array.isArray(data.custom_fields)
+            ? data.custom_fields.filter((x) => x && typeof x === 'object').map((x, i) => ({
+                label: String(x.label || ''), type: String(x.type || 'text'), value: x.value == null ? '' : String(x.value),
+                icon: String(x.icon || 'info'), options: String(x.options || ''), order: i,
+            }))
+            : [];
+        const customList = modal.querySelector('#customFieldsList');
+        if (customList) {
+            const cfRowHtml = (cf, idx) => `<div class="cf-row" data-cf-idx="${idx}">
+                <input class="input cf-label" data-cf-prop="label" type="text" maxlength="120" placeholder="Field label" value="${esc(cf.label)}">
+                <select class="input select cf-type" data-cf-prop="type">${['text','textarea','date','url','select','checkbox'].map((t) => `<option value="${t}"${cf.type === t ? ' selected' : ''}>${t}</option>`).join('')}</select>
+                <input class="input cf-icon" data-cf-prop="icon" type="text" maxlength="30" placeholder="Icon" value="${esc(cf.icon || 'info')}">
+                ${cf.type === 'textarea'
+                    ? `<textarea class="input textarea cf-value" data-cf-prop="value" rows="2" maxlength="20000" placeholder="Value (or N/A)">${esc(cf.value)}</textarea>`
+                    : `<input class="input cf-value" data-cf-prop="value" type="text" maxlength="500" placeholder="Value (or N/A)" value="${esc(cf.value)}">`}
+                <input class="input cf-options" data-cf-prop="options" type="text" maxlength="300" placeholder="Options (comma separated, for select)" value="${esc(cf.options || '')}">
+                <div class="cf-row-actions">
+                    <button type="button" class="icon-btn" data-cf-action="up" title="Move up" aria-label="Move field up"${idx === 0 ? ' disabled' : ''}>${icon('chevron-left', 14)}</button>
+                    <button type="button" class="icon-btn" data-cf-action="down" title="Move down" aria-label="Move field down"${idx === customFields.length - 1 ? ' disabled' : ''}>${icon('chevron-right', 14)}</button>
+                    <button type="button" class="icon-btn icon-btn-danger" data-cf-action="remove" title="Remove field" aria-label="Remove field">${icon('trash', 14)}</button>
+                </div>
+            </div>`;
+            const renderCustom = () => {
+                customList.innerHTML = customFields.length ? customFields.map(cfRowHtml).join('') : '<p class="field-hint">No custom fields yet.</p>';
+                hydrateIcons(customList);
+            };
+            renderCustom();
+            const addBtn = modal.querySelector('#addCustomFieldBtn');
+            if (addBtn) addBtn.addEventListener('click', () => {
+                customFields.push({ label: '', type: 'text', value: '', icon: 'info', options: '', order: customFields.length });
+                renderCustom();
+            });
+            customList.addEventListener('input', (event) => {
+                const row = event.target.closest('[data-cf-idx]'); if (!row) return;
+                const idx = Number(row.getAttribute('data-cf-idx')); const prop = event.target.getAttribute('data-cf-prop');
+                if (!prop || !customFields[idx]) return;
+                customFields[idx][prop] = event.target.value;
+            });
+            customList.addEventListener('change', (event) => {
+                const row = event.target.closest('[data-cf-idx]'); if (!row) return;
+                const idx = Number(row.getAttribute('data-cf-idx')); const prop = event.target.getAttribute('data-cf-prop');
+                if (!prop || !customFields[idx]) return;
+                customFields[idx][prop] = event.target.value;
+                if (prop === 'type') renderCustom();
+            });
+            customList.addEventListener('click', (event) => {
+                const btn = event.target.closest('[data-cf-action]'); if (!btn) return;
+                const row = btn.closest('[data-cf-idx]'); if (!row) return;
+                const idx = Number(row.getAttribute('data-cf-idx')); const act = btn.getAttribute('data-cf-action');
+                if (act === 'remove') customFields.splice(idx, 1);
+                else if (act === 'up' && idx > 0) { const t = customFields[idx - 1]; customFields[idx - 1] = customFields[idx]; customFields[idx] = t; }
+                else if (act === 'down' && idx < customFields.length - 1) { const t = customFields[idx + 1]; customFields[idx + 1] = customFields[idx]; customFields[idx] = t; }
+                renderCustom();
+            });
+        }
+
+        const collectItemForm = () => {
             const out = {};
             let badNumber = null;
             for (const field of fields) {
@@ -3343,11 +3526,27 @@
                         if (!Number.isFinite(num)) { badNumber = field.label; break; }
                         out[key] = num;
                     }
+                } else if (field.type === 'checkbox') {
+                    const input = modal.querySelector(`[data-plain-field="${key}"]`);
+                    out[key] = Boolean(input && input.checked);
                 } else {
                     const input = modal.querySelector(`[data-plain-field="${key}"]`);
                     out[key] = input ? input.value.trim() : '';
                 }
             }
+            if (!badNumber) {
+                const cfs = customFields
+                    .map((cf, i) => ({ label: String(cf.label || '').trim(), type: String(cf.type || 'text'), value: String(cf.value == null ? '' : cf.value).trim(), icon: String(cf.icon || 'info').trim(), options: String(cf.options || '').trim(), order: i }))
+                    .filter((cf) => cf.label || cf.value || cf.options);
+                if (cfs.length || (data.custom_fields && data.custom_fields.length)) out.custom_fields = cfs;
+            }
+            return { out, badNumber };
+        };
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            errorBox.hidden = true;
+            const { out, badNumber } = collectItemForm();
             if (badNumber) { errorBox.textContent = `${badNumber} must be a valid number.`; errorBox.hidden = false; return; }
             const status = modal.querySelector('#itemStatus').value;
             const sortOrder = Number(modal.querySelector('#itemSortOrder').value) || 0;
@@ -3370,7 +3569,184 @@
                 if (saveBtn.isConnected) saveBtn.disabled = false;
             }
         });
+        const previewBtn = modal.querySelector('#itemPreviewBtn');
+        if (previewBtn) previewBtn.addEventListener('click', () => {
+            const { out, badNumber } = collectItemForm();
+            if (badNumber) { toast(`${badNumber} must be a valid number.`, 'error'); return; }
+            openItemPreviewModal(kind, out);
+        });
         hydrateIcons(modal);
+    }
+
+    function formatBytes(bytes) {
+        const n = Number(bytes) || 0;
+        if (n < 1024) return `${n} B`;
+        if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+        return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    async function openPdfImportModal(kind) {
+        const meta = ITEM_KIND_META[kind];
+        if (!meta) return;
+        if (!window.VGAFPDFImport || typeof window.VGAFPDFImport.extract !== 'function') {
+            toast('The PDF reader is not available. Refresh the page and try again.', 'error');
+            return;
+        }
+        const modal = openModal(`
+            <div class="modal-head">
+                <div>
+                    <p class="modal-eyebrow">${icon('upload', 14)} PDF Import</p>
+                    <h2 id="pdfImportTitle">Import PDF — ${esc(meta.singular)}</h2>
+                </div>
+                <button type="button" class="icon-btn" data-modal-close aria-label="Close dialog">${icon('x', 18)}</button>
+            </div>
+            <div class="modal-body-scroll" style="padding:16px">
+                <div class="help-box" style="margin-bottom:14px">
+                    ${icon('info', 15)} Choose one or more PDF files. Text is extracted in your browser, including tables and lists. Scanned pages are processed with OCR when available. Nothing is saved until you review the editable fields and click Create or Save changes.
+                </div>
+                <label class="pdf-dropzone" for="pdfFilesInput">
+                    <span class="pdf-dropzone-icon">${icon('upload', 26)}</span>
+                    <strong>Select PDF files</strong>
+                    <span>Multi-PDF upload supported · text and scanned pages · max 15 MB per file</span>
+                    <input id="pdfFilesInput" type="file" accept="application/pdf,.pdf" multiple hidden>
+                </label>
+                <div id="pdfImportStatus" class="field-hint" role="status" aria-live="polite" style="margin:10px 0"></div>
+                <div id="pdfFileList" class="pdf-file-list"></div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+                <button type="button" class="btn btn-primary" id="pdfParseBtn" disabled>${icon('file-text', 16)} Continue to editable preview</button>
+            </div>`, { className: 'modal modal-lg', labelledBy: 'pdfImportTitle' });
+        if (!modal) return;
+        const input = modal.querySelector('#pdfFilesInput');
+        const statusBox = modal.querySelector('#pdfImportStatus');
+        const listBox = modal.querySelector('#pdfFileList');
+        const parseBtn = modal.querySelector('#pdfParseBtn');
+        const entries = [];
+        let selected = -1;
+        let processing = false;
+
+        const renderList = () => {
+            if (!entries.length) { listBox.innerHTML = ''; parseBtn.disabled = true; return; }
+            listBox.innerHTML = entries.map((entry, idx) => {
+                const ok = !entry.error && entry.text && entry.text.trim().length > 0;
+                const disabled = !ok;
+                const excerpt = ok ? entry.text.replace(/\s+/g, ' ').trim().slice(0, 320) : '';
+                return `<label class="pdf-file-card${idx === selected ? ' is-selected' : ''}${disabled ? ' is-error' : ''}">
+                    <input type="radio" name="pdfImportChoice" value="${idx}"${idx === selected ? ' checked' : ''}${disabled ? ' disabled' : ''}>
+                    <span class="pdf-file-main">
+                        <strong>${esc(entry.name)}</strong>
+                        <span class="pdf-file-meta">${entry.loading ? 'Extracting…' : entry.error ? esc(entry.error) : `${esc(entry.pageCount)} page(s) · ${esc(entry.text.trim().length.toLocaleString('en-US'))} characters${entry.ocrPages ? ` · OCR: ${esc(entry.ocrPages)} page(s)` : ''} · ${esc(formatBytes(entry.size))}`}</span>
+                        ${excerpt ? `<span class="pdf-file-excerpt">${esc(excerpt)}${entry.text.trim().length > 320 ? '…' : ''}</span>` : ''}
+                    </span>
+                </label>`;
+            }).join('');
+        };
+        listBox.addEventListener('change', (event) => {
+            const radio = event.target.closest('input[name="pdfImportChoice"]');
+            if (!radio) return;
+            selected = Number(radio.value);
+            renderList();
+            parseBtn.disabled = selected < 0 || processing;
+        });
+
+        const handleFiles = async (fileList) => {
+            const files = Array.from(fileList || []).filter((f) => /\.pdf$/i.test(f.name || '') || f.type === 'application/pdf');
+            if (!files.length) { statusBox.textContent = 'Please choose PDF files.'; return; }
+            if (processing) return;
+            processing = true;
+            parseBtn.disabled = true;
+            for (const file of files) {
+                const entry = { file, name: file.name || 'document.pdf', size: file.size || 0, loading: true, text: '', pageCount: 0, ocrPages: 0, error: '' };
+                entries.push(entry);
+                const idx = entries.length - 1;
+                if (file.size > 15 * 1024 * 1024) {
+                    entry.loading = false;
+                    entry.error = 'File is larger than 15 MB.';
+                    renderList();
+                    continue;
+                }
+                renderList();
+                statusBox.textContent = `Reading ${file.name} (${entries.filter((e) => !e.loading).length + 1} of ${entries.length})…`;
+                try {
+                    const result = await window.VGAFPDFImport.extract(file, {
+                        onProgress: (message) => { statusBox.textContent = `${file.name}: ${message}`; },
+                    });
+                    entry.text = result.text || '';
+                    entry.pageCount = result.pageCount || 0;
+                    entry.ocrPages = result.ocrPages || 0;
+                    entry.loading = false;
+                    if (!entry.text.trim()) entry.error = 'No readable text found in this PDF.';
+                } catch (error) {
+                    entry.loading = false;
+                    entry.error = (error && error.message) || 'Could not read this PDF.';
+                }
+                if (selected < 0 && !entry.error && entry.text.trim()) selected = idx;
+                renderList();
+            }
+            processing = false;
+            const okCount = entries.filter((e) => !e.loading && !e.error && e.text.trim()).length;
+            statusBox.textContent = okCount ? `${okCount} PDF file(s) ready. Select a file and continue to the editable preview.` : 'No readable text could be extracted from the selected PDF files.';
+            parseBtn.disabled = selected < 0;
+        };
+
+        input.addEventListener('change', () => { handleFiles(input.files).catch(() => {}); input.value = ''; });
+        parseBtn.addEventListener('click', async () => {
+            const entry = entries[selected];
+            if (!entry || !entry.text || !entry.text.trim()) return;
+            parseBtn.disabled = true;
+            try {
+                const parsed = window.VGAFPDFImport.parse(entry.text, kind);
+                parsed.source_pdf_name = entry.name;
+                const presets = await loadFeesPresets();
+                if (parsed.fee == null) parsed.fee = kind === 'job' ? presets.job : presets.scholarship;
+                if (!parsed.currency) parsed.currency = 'AFN';
+                closeModal();
+                openItemModal(kind, null, parsed).catch((error) => toast((error && error.message) || 'The item form could not be opened.', 'error'));
+            } catch (error) {
+                parseBtn.disabled = false;
+                toast((error && error.message) || 'The extracted text could not be parsed.', 'error');
+            }
+        });
+        hydrateIcons(modal);
+    }
+
+    function openItemPreviewModal(kind, data) {
+        const meta = ITEM_KIND_META[kind];
+        const skipKeys = new Set(['custom_fields']);
+        const rows = [];
+        for (const field of (ITEM_FIELDS[kind] || [])) {
+            if (field.section || skipKeys.has(field.key)) continue;
+            const v = data[field.key];
+            let text = '';
+            if (v && typeof v === 'object') text = I18N_LANGS.map(([l]) => v[l]).filter(Boolean).join(' / ');
+            else if (v === true) text = 'Yes';
+            else if (v != null) text = String(v);
+            if (!text || /^(n\/a|na|none)$/i.test(text.trim())) continue;
+            const short = text.length > 140 ? text.slice(0, 140) + '…' : text;
+            const labelText = window.AdminI18n && typeof window.AdminI18n.t === 'function' ? window.AdminI18n.t(field.label) : field.label;
+            rows.push(`<div class="preview-line"><strong>${esc(labelText)}:</strong> ${esc(short)}</div>`);
+        }
+        if (Array.isArray(data.custom_fields)) {
+            data.custom_fields.forEach((cf) => {
+                if (cf && cf.label && cf.value && !/^(n\/a|na)$/i.test(String(cf.value).trim())) {
+                    rows.push(`<div class="preview-line"><strong>${esc(cf.label)}:</strong> ${esc(String(cf.value).slice(0, 140))}</div>`);
+                }
+            });
+        }
+        const modal = openModal(`
+            <div class="modal-head">
+                <div><p class="modal-eyebrow">${icon(meta.icon, 14)} Preview</p><h2 id="itemPreviewTitle">${esc(itemDisplayTitle({ kind, data }))}</h2></div>
+                <button type="button" class="icon-btn" data-modal-close aria-label="Close dialog">${icon('x', 18)}</button>
+            </div>
+            <div class="modal-body-scroll" style="padding:16px">
+                <div class="help-box" style="margin-bottom:12px">This is how the announcement information is organized. Empty or N/A fields are hidden on the public page.</div>
+                ${rows.length ? rows.join('') : '<p>No information entered yet.</p>'}
+            </div>
+            <div class="modal-foot"><button type="button" class="btn btn-outline" data-modal-close>Close preview</button></div>`, {
+            className: 'modal modal-lg', labelledBy: 'itemPreviewTitle',
+        });
+        if (modal) hydrateIcons(modal);
     }
 
     function findLoadedItem(id) {
@@ -3414,21 +3790,23 @@
                 eyebrow: 'Requests & Payments',
                 title: 'Applications & Orders',
                 subtitle: 'Review submitted applications, inspect selected services and update application and payment statuses.',
-                actions: `<a class="btn btn-outline" href="#/payments">${icon('credit-card', 16)} Payment Management</a>`,
+                actions: `<button type="button" class="btn btn-outline" data-action="export-applications">${icon('download', 16)} Export CSV</button><a class="btn btn-outline" href="#/payments">${icon('credit-card', 16)} Payment Management</a>`,
             })}
             <section class="stat-grid" aria-label="Applications overview">
                 ${statCardHtml({ label: 'Total applications', value: s.total || 0, iconName: 'shopping-bag', primary: true })}
-                ${statCardHtml({ label: 'Pending', value: s.pending || 0, iconName: 'clock' })}
-                ${statCardHtml({ label: 'Under Review', value: s.under_review || 0, iconName: 'file-text' })}
+                ${statCardHtml({ label: 'New', value: s.new || 0, iconName: 'file-text' })}
+                ${statCardHtml({ label: 'Pending Payment', value: s.pending_payment || 0, iconName: 'wallet' })}
+                ${statCardHtml({ label: 'Paid', value: s.paid || 0, iconName: 'credit-card' })}
+                ${statCardHtml({ label: 'Under Review', value: s.under_review || 0, iconName: 'clock' })}
                 ${statCardHtml({ label: 'Completed', value: s.completed || 0, iconName: 'check-circle' })}
                 ${statCardHtml({ label: 'Pending payments', value: s.payment_pending || 0, iconName: 'wallet' })}
-                ${statCardHtml({ label: 'Paid orders', value: s.paid || 0, iconName: 'credit-card' })}
+                ${statCardHtml({ label: 'Paid orders', value: s.paid_orders != null ? s.paid_orders : (s.payment_paid || 0), iconName: 'check-circle' })}
             </section>
             <section class="panel panel-table">
                 <div class="toolbar" role="search">
                     <div class="search-box">
                         <span class="search-box-icon">${icon('search', 17)}</span>
-                        <input id="appsSearch" class="input search-input" type="search" placeholder="Search reference, name, phone or email…" maxlength="100" aria-label="Search applications" autocomplete="off">
+                        <input id="appsSearch" class="input search-input" type="search" placeholder="Search reference, opportunity, name, phone, email or country…" maxlength="100" aria-label="Search applications" autocomplete="off">
                     </div>
                     <div class="toolbar-selects">
                         <label class="select-wrap"><span class="sr-only">Filter by application status</span>
@@ -3458,9 +3836,12 @@
             const list = view.items.filter((app) => {
                 if (view.status && app.status !== view.status) return false;
                 if (view.payment && app.payment_status !== view.payment) return false;
-                if (search && !(`${app.reference} ${app.full_name} ${app.phone} ${app.email}`.toLowerCase().includes(search))) return false;
+                const itemText = (app.items || []).map((it) => `${i18nAny(it.title)} ${JSON.stringify(it.meta || {})}`).join(' ');
+                const hay = `${app.reference || ''} ${app.full_name || ''} ${app.phone || ''} ${app.email || ''} ${app.country_residence || ''} ${app.opportunity_reference || ''} ${app.opportunity_kind || ''} ${itemText}`;
+                if (search && !hay.toLowerCase().includes(search)) return false;
                 return true;
             });
+            view.filtered = list;
             if (!list.length) {
                 wrap.innerHTML = `<div class="empty-state"><span class="empty-state-icon">${icon('shopping-bag', 24)}</span><h3 class="empty-state-title">${view.items.length ? 'No applications match these filters' : 'No applications yet'}</h3><p class="empty-state-text">${view.items.length ? 'Try a different keyword or status.' : 'Submitted applications from the website will appear here automatically.'}</p></div>`;
                 hydrateIcons(wrap);
@@ -3473,9 +3854,9 @@
                 </tr></thead>
                 <tbody>${list.map((app) => `
                     <tr data-application-row="${esc(app.id)}">
-                        <td><strong>${esc(app.reference)}</strong><span class="table-sub">#${esc(app.id)}</span></td>
-                        <td>${esc(app.full_name)}<span class="table-sub">${esc(app.phone)}${app.email ? ' · ' + esc(app.email) : ''}</span></td>
-                        <td>${(app.items || []).length}</td>
+                        <td><strong>${esc(app.reference)}</strong><span class="table-sub">#${esc(app.id)}${app.opportunity_reference ? ' · Ref: ' + esc(app.opportunity_reference) : ''}</span></td>
+                        <td>${esc(app.full_name)}<span class="table-sub">${esc(app.phone)}${app.email ? ' · ' + esc(app.email) : ''}${app.country_residence ? ' · ' + esc(app.country_residence) : ''}</span></td>
+                        <td>${(app.items || []).length}${(app.items || [])[0] ? `<span class="table-sub">${esc(i18nAny(app.items[0].title) || app.items[0].service_type)}</span>` : ''}</td>
                         <td>${esc(Number(app.total_amount).toLocaleString('en-US'))} ${esc(app.currency || 'AFN')}</td>
                         <td>${applicationStatusBadge(app.status)}</td>
                         <td>${paymentStatusBadge(app.payment_status)}</td>
@@ -3492,6 +3873,39 @@
         searchInput.addEventListener('input', () => { view.search = searchInput.value.trim(); draw(); });
         statusFilter.addEventListener('change', () => { view.status = statusFilter.value; draw(); });
         paymentFilter.addEventListener('change', () => { view.payment = paymentFilter.value; draw(); });
+    }
+
+    function exportApplicationsCsv() {
+        const view = state.appsView;
+        const rows = (view && Array.isArray(view.filtered) ? view.filtered : (view && view.items) || []);
+        if (!rows.length) { toast('There are no applications to export.', 'info'); return; }
+        const headers = ['Reference', 'Application status', 'Payment status', 'Full name', 'WhatsApp', 'Email', 'Country of residence', 'Opportunity type', 'Opportunity title', 'Opportunity reference', 'Additional information', 'Total amount', 'Currency', 'Admin note', 'Created at'];
+        const escCsv = (value) => {
+            let text = value == null ? '' : String(value);
+            if (/^[=+@-]/.test(text)) text = "'" + text;
+            return '"' + text.replace(/"/g, '""') + '"';
+        };
+        const lines = [headers.map(escCsv).join(',')];
+        rows.forEach((app) => {
+            const item = (app.items || [])[0] || {};
+            lines.push([
+                app.reference, APP_STATUS_LABELS[app.status] || app.status, PAYMENT_STATUS_LABELS[app.payment_status] || app.payment_status,
+                app.full_name, app.phone, app.email, app.country_residence,
+                app.opportunity_kind || item.service_type || '', i18nAny(item.title) || '', app.opportunity_reference || '',
+                app.additional_info, app.total_amount, app.currency || 'AFN', app.admin_note, app.created_at,
+            ].map(escCsv).join(','));
+        });
+        const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const stamp = new Date().toISOString().slice(0, 10);
+        link.href = url;
+        link.download = `visa-guide-applications-${stamp}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+        toast(`${rows.length} application(s) exported.`, 'success');
     }
 
     function findLoadedApplication(id) {
@@ -3517,7 +3931,10 @@
                     <div class="form-section-error" id="appFormError" role="alert" hidden></div>
                     <div class="help-box" style="margin-bottom:14px">
                         <strong>Applicant:</strong> ${esc(app.full_name)} · ${esc(app.phone)}${app.email ? ' · ' + esc(app.email) : ''}<br>
-                        <strong>Submitted:</strong> ${esc(formatDate(app.created_at))} · <strong>Notes:</strong> ${esc(app.notes || '—')}
+                        <strong>Country of residence:</strong> ${esc(app.country_residence || '—')} · <strong>Submitted:</strong> ${esc(formatDate(app.created_at))}<br>
+                        <strong>Opportunity:</strong> ${esc((app.items || [])[0] ? i18nAny(app.items[0].title) : '—')} · <strong>Reference:</strong> ${esc(app.opportunity_reference || '—')}<br>
+                        <strong>Payment reference:</strong> ${esc(app.payment_reference || '—')} · <strong>Notes:</strong> ${esc(app.notes || '—')}<br>
+                        <strong>Additional information:</strong> ${esc(app.additional_info || '—')}
                     </div>
                     <div class="status-inline-form" style="margin-bottom:14px">
                         ${applicationStatusBadge(app.status)} ${paymentStatusBadge(app.payment_status)}
@@ -3610,7 +4027,7 @@
                 })}
                 <section class="stat-grid" aria-label="Payment overview">
                     ${statCardHtml({ label: 'Pending payments', value: s.payment_pending || 0, iconName: 'clock', primary: true })}
-                    ${statCardHtml({ label: 'Paid orders', value: s.paid || 0, iconName: 'check-circle' })}
+                    ${statCardHtml({ label: 'Paid orders', value: s.paid_orders != null ? s.paid_orders : (s.payment_paid || 0), iconName: 'check-circle' })}
                     ${statCardHtml({ label: 'Failed payments', value: s.payment_failed || 0, iconName: 'x-circle' })}
                     ${statCardHtml({ label: 'Refunded', value: s.payment_refunded || 0, iconName: 'refresh' })}
                     ${statCardHtml({ label: 'Paid amount', value: `${Number(s.paid_amount || 0).toLocaleString('en-US')} AFN`, iconName: 'credit-card' })}
@@ -3792,6 +4209,11 @@
                                 <div class="field"><label class="field-label" for="wsContactEmail">Contact email</label><input class="input" id="wsContactEmail" type="email" maxlength="120" value="${esc(w.contact_email || '')}"></div>
                                 <div class="field"><label class="field-label" for="wsContactPhone">Contact phone</label><input class="input" id="wsContactPhone" type="text" maxlength="40" value="${esc(w.contact_phone || '')}"></div>
                             </div>
+                            <div class="field" style="margin-top:12px">
+                                <label class="field-label" for="wsWhatsappTemplate">WhatsApp message template (optional)</label>
+                                <textarea class="input textarea" id="wsWhatsappTemplate" rows="3" maxlength="1000" placeholder="Hello VISA GUIDE AF, I am interested in {title} (Reference: {reference}). Please provide more information.">${esc(w.whatsapp_message_template || '')}</textarea>
+                                <p class="field-hint">Placeholders: <code>{title}</code>, <code>{reference}</code>, <code>{type}</code>. The opportunity title and reference are filled in automatically on each detail page.</p>
+                            </div>
                         </div>
                         <div class="settings-section">
                             <h2>Localization</h2>
@@ -3799,7 +4221,7 @@
                                 <div class="field"><label class="field-label" for="wsDefaultCurrency">Default currency</label><input class="input" id="wsDefaultCurrency" type="text" maxlength="8" value="${esc(w.default_currency || 'AFN')}"></div>
                                 <div class="field"><label class="field-label" for="wsDefaultLanguage">Default language</label>
                                     <select class="input select" id="wsDefaultLanguage">
-                                        ${[['fa', 'Dari'], ['ps', 'Pashto'], ['en', 'English']].map(([v, l]) => `<option value="${v}"${(w.default_language || 'fa') === v ? ' selected' : ''}>${l}</option>`).join('')}
+                                        ${[['fa', 'Persian'], ['en', 'English']].map(([v, l]) => `<option value="${v}"${(w.default_language || 'fa') === v ? ' selected' : ''}>${l}</option>`).join('')}
                                     </select>
                                 </div>
                             </div>
@@ -3831,11 +4253,12 @@
                 const value = {
                     site_name: {
                         fa: content.querySelector('[data-site-name="fa"]').value.trim(),
-                        ps: content.querySelector('[data-site-name="ps"]').value.trim(),
+                        ps: (sn && typeof sn === 'object' ? sn.ps : '') || '',
                         en: content.querySelector('[data-site-name="en"]').value.trim(),
                     },
                     whatsapp_number: content.querySelector('#wsWhatsappNumber').value.trim(),
                     whatsapp_link: content.querySelector('#wsWhatsappLink').value.trim(),
+                    whatsapp_message_template: content.querySelector('#wsWhatsappTemplate').value.trim(),
                     contact_email: content.querySelector('#wsContactEmail').value.trim(),
                     contact_phone: content.querySelector('#wsContactPhone').value.trim(),
                     default_currency: content.querySelector('#wsDefaultCurrency').value.trim(),
@@ -4040,6 +4463,11 @@
                 openItemModal(actionEl.dataset.kind, null).catch((error) => toast((error && error.message) || 'The item form could not be opened.', 'error'));
                 return;
             }
+            if (action === 'import-pdf') {
+                openPdfImportModal(actionEl.dataset.kind).catch((error) => toast((error && error.message) || 'The PDF import dialog could not be opened.', 'error'));
+                return;
+            }
+            if (action === 'export-applications') { exportApplicationsCsv(); return; }
             if (action === 'refresh-items' || action === 'refresh-applications') { renderRoute(); return; }
             if (action === 'clear-item-filters') {
                 if (state.itemsView) { state.itemsView.search = ''; state.itemsView.status = ''; paintItemsView(); }
@@ -4105,6 +4533,12 @@
             if (!item) return;
             if (action === 'edit') {
                 openItemModal(item.kind, item).catch((error) => toast((error && error.message) || 'The item form could not be opened.', 'error'));
+            } else if (action === 'preview') {
+                openItemPreviewModal(item.kind, item.data || {});
+            } else if (action === 'duplicate') {
+                const copy = JSON.parse(JSON.stringify(item.data || {}));
+                copy.featured = false;
+                openItemModal(item.kind, null, copy).then(() => toast('Duplicated as a new draft. Review the fields and save.', 'info')).catch((error) => toast((error && error.message) || 'The item form could not be opened.', 'error'));
             } else if (action === 'publish' || action === 'unpublish' || action === 'archive') {
                 const next = action === 'publish' ? 'published' : action === 'unpublish' ? 'draft' : 'archived';
                 api(`/api/admin/items/${item.id}/status`, { method: 'POST', json: { status: next } })

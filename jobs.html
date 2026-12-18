@@ -10,9 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/app.css?v=20261227">
+    <link rel="stylesheet" href="/app.css?v=20261228">
 </head>
-<body class="light-mode vgaf-app" data-vgaf-app="1">
+<body class="light-mode vgaf-app" data-vgaf-app="1" data-vgaf-langs="fa,en">
     <div id="appTopControls"></div>
     <main class="vgaf-main">
         <a class="vgaf-back-link" href="/categories.html"><span class="vgaf-back-icon"></span><span data-i18n="back"></span></a>
@@ -23,80 +23,13 @@
         </header>
         <div id="jobsResults" aria-live="polite"></div>
     </main>
-    <script src="/app.js?v=20261227" defer></script>
+    <script src="/app.js?v=20261228" defer></script>
+    <script src="/opportunity.js?v=20261228" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            var V = window.VGAF;
-            var results = document.getElementById('jobsResults');
-            var items = [];
-            var loaded = false;
-            function flagOrLogo(d) {
-                if (d.logo_url) return '<img class="vgaf-logo-img" src="' + V.esc(d.logo_url) + '" alt="" loading="lazy">';
-                var code = String(d.country_code || '').toLowerCase();
-                var src = d.flag_url || (code ? 'https://flagcdn.com/w80/' + encodeURIComponent(code) + '.png' : '');
-                if (src) return '<img class="vgaf-flag" src="' + V.esc(src) + '" alt="" loading="lazy">';
-                return '<span class="vgaf-card-icon">' + V.icon('briefcase', 24) + '</span>';
-            }
-            function paint() {
-                if (!loaded) { results.innerHTML = '<div class="vgaf-state"><div class="vgaf-spinner"></div>' + V.esc(V.t('loading')) + '</div>'; return; }
-                if (!items.length) {
-                    results.innerHTML = '<div class="vgaf-state"><div class="vgaf-state-icon">' + V.icon('briefcase', 26) + '</div><h3>' + V.esc(V.t('jobsEmpty')) + '</h3><p>' + V.esc(V.t('jobsEmptyHint')) + '</p></div>';
-                    return;
-                }
-                var lang = V.getLang();
-                results.innerHTML = '<section class="vgaf-grid">' + items.map(function (item) {
-                    var d = item.data || {};
-                    var title = V.pickLang(d.title, lang) || V.t('job');
-                    var org = String(d.organization || '');
-                    var country = V.pickLang(d.country_name, lang) || String(d.country || '');
-                    var location = String(d.location || '');
-                    var place = [country, location].filter(Boolean).join(' · ');
-                    var expired = V.isExpired(d.deadline);
-                    var fee = Number(d.fee != null ? d.fee : 0);
-                    var hasFee = Number.isFinite(fee) && fee > 0;
-                    var shareName = title + (org ? ' — ' + org : '');
-                    return '<article class="vgaf-card" data-id="' + item.id + '" data-href="/job.html?id=' + encodeURIComponent(item.id) + '">' +
-                        '<div class="vgaf-card-top">' + flagOrLogo(d) +
-                            '<span class="vgaf-chip' + (expired ? ' is-expired' : '') + '">' + V.icon(expired ? 'alert-circle' : 'briefcase', 13) + V.esc(expired ? V.t('expired') : (d.employment_type || V.t('job'))) + '</span></div>' +
-                        '<div><h2 class="vgaf-card-title">' + V.esc(title) + '</h2>' +
-                        (org ? '<p class="vgaf-card-sub">' + V.esc(org) + '</p>' : '') + '</div>' +
-                        (place ? '<p class="vgaf-card-desc">' + V.icon('map-pin', 13) + ' ' + V.esc(place) + '</p>' : '') +
-                        '<div class="vgaf-card-meta">' +
-                            (d.employment_type ? '<span class="vgaf-chip">' + V.icon('clock', 13) + V.esc(d.employment_type) + '</span>' : '') +
-                            (d.deadline ? '<span class="vgaf-chip' + (expired ? ' is-expired' : '') + '">' + V.icon('calendar', 13) + V.esc(expired ? V.t('deadlinePassed') : V.formatDate(d.deadline)) + '</span>' : '') +
-                            (hasFee ? '<span class="vgaf-chip">' + V.icon('banknote', 13) + V.esc(V.formatMoney(fee, d.currency)) + '</span>' : '') +
-                        '</div>' +
-                        '<div class="vgaf-card-actions">' +
-                            (hasFee && !expired ? '<button type="button" class="vgaf-icon-btn" data-cart-add title="' + V.esc(V.t('paidRegistrationService')) + '" aria-label="' + V.esc(V.t('paidRegistrationService')) + '">' + V.icon('shopping-cart', 21) + '</button>' : '') +
-                            '<a class="vgaf-icon-btn" href="' + V.esc(V.waLink(shareName)) + '" target="_blank" rel="noopener" title="' + V.esc(V.t('whatsapp')) + '" aria-label="' + V.esc(V.t('whatsapp')) + '">' + V.waIcon() + '</a>' +
-                            '<span class="vgaf-details-hint">' + V.esc(V.t('details')) + V.icon('arrow-right', 14) + '</span>' +
-                        '</div></article>';
-                }).join('') + '</section>';
-            }
-            function findItem(id) { return items.find(function (x) { return Number(x.id) === Number(id); }); }
-            results.addEventListener('click', function (event) {
-                var card = event.target.closest('.vgaf-card');
-                if (!card) return;
-                if (event.target.closest('.vgaf-icon-btn[href]')) return;
-                if (event.target.closest('[data-cart-add]')) {
-                    event.preventDefault(); event.stopPropagation();
-                    var it = findItem(card.getAttribute('data-id'));
-                    if (it) V.cart.add(it);
-                    return;
-                }
-                window.location.href = card.getAttribute('data-href');
-            });
-            function textStrings() {
-                document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = V.t(el.getAttribute('data-i18n')); });
-                var backIcon = document.querySelector('.vgaf-back-icon'); if (backIcon) backIcon.innerHTML = V.icon('arrow-left', 15);
-            }
-            textStrings(); paint();
-            V.ready.then(function () { textStrings(); return V.rpc('public_items', { p_kind: 'job' }); }).then(function (data) {
-                items = (data && data.items) || [];
-                loaded = true; paint();
-            }).catch(function () { loaded = true; items = []; paint(); });
-            window.addEventListener('vgaf:langchange', function () { textStrings(); paint(); });
-            window.addEventListener('vgaf:settings', function () { paint(); });
+            var backIcon = document.querySelector('.vgaf-back-icon');
+            if (backIcon && window.VGAF) backIcon.innerHTML = window.VGAF.icon('arrow-left', 15);
+            if (window.VGAFOpportunity) VGAFOpportunity.initList({ kind: 'job', hostId: 'jobsResults' });
         });
     </script>
 </body>
