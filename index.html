@@ -1322,15 +1322,16 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
         @media (max-width: 420px) { .home-services-grid { gap: 10px; } .home-service-card { padding: 14px; } .home-service-title { font-size: 13.5px; } }
     </style>
     <!-- PWA -->
-    <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#FFFFFF">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#C30000">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="VISA GUIDE AF">
-    <link rel="icon" href="/icons/icon-192.png">
+    <meta name="apple-mobile-web-app-title" content="Visa Guide AF">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-    <link rel="stylesheet" href="/pwa-assets/app-shell.css">
+    <link rel="stylesheet" href="/pwa.css?v=1">
 </head>
 
 <body class="light-mode">
@@ -2209,7 +2210,7 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
         if (window.lucide) lucide.createIcons();
 
     </script>
-    <script src="/pwa-assets/app-shell.js" defer></script>
+    <script src="/pwa.js?v=1" defer></script>
 </body>
 
 </html>

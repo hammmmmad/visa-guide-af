@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Visa Guide AF — راهنمای ویزا",
+  "short_name": "Visa Guide AF",
+  "description": "خدمات ویزای بشردوستانه، بورسیه‌ها، فرصت‌های شغلی و رهنمودهای مهاجرتی برای افغانستان و متقاضیان بین‌المللی.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFFFFF",
+  "theme_color": "#C30000",
+  "lang": "fa",
+  "dir": "rtl",
+  "categories": ["education", "government", "travel"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "شغل‌ها", "short_name": "Jobs", "url": "/jobs.html", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "بورسیه‌ها", "short_name": "Scholarships", "url": "/scholarships.html", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "رهنمودها", "short_name": "Guides", "url": "/guide.html", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}
