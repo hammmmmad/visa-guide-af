@@ -303,15 +303,19 @@ body.dark-mode .badge {
 }
 
 .hero-logo {
-    width: 88px;
-    height: 88px;
-    border-radius: 20px;
-    object-fit: cover;
-    box-shadow:
-        0 1px 3px rgba(0, 0, 0, 0.1),
-        0 8px 32px rgba(0, 0, 0, 0.1);
-    margin-bottom: 24px;
-    border: 0.5px solid var(--separator);
+    width: auto;
+    height: 122px;
+    max-width: 100%;
+    object-fit: contain;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    filter: drop-shadow(0 8px 18px rgba(195, 0, 0, 0.18));
+    margin-bottom: 18px;
+}
+body.dark-mode .hero-logo {
+    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.16));
 }
 
 .hero-title {
@@ -1364,7 +1368,7 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
 <main>
         <section class="hero">
             <div class="badge"><i class="fas fa-star-of-life"></i> <span data-key="trusted">خدمات معتبر مهاجرت</span></div>
-            <img src="images/na.png" class="hero-logo" alt="Visa Guide">
+            <img src="images/logo.png" class="hero-logo" alt="Visa Guide">
             <h1 class="hero-title" data-key="heroTitle">خدمات مهاجرت برای افغان‌ها</h1>
             <div class="hero-desc" id="heroDesc"><strong>VISA GUIDE AF</strong> بزرگترین مرجع مشاوره مهاجرت و ثبت‌نام ویزای بشردوستانه برای <strong>افغان‌ها</strong> — همراه مطمئن شما تا امنیت و آرامش.</div>
             <div class="hero-actions">
