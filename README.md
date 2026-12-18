@@ -84,7 +84,7 @@ Staff sign in with a username and password. The admin panel converts a username 
 Current initial account:
 
 - Username: `admin` (email `admin@vgaf.local`)
-- Password: `Admin12345` (change it from Supabase Auth when possible)
+- Password: `admin12345` (all lowercase; change it from Supabase Auth when possible)
 
 To create another staff account, use the Auth Admin API with the secret key (server-side only):
 
