@@ -1926,3 +1926,143 @@ a.vgaf-contact-info-card { transition: transform 0.16s ease, box-shadow 0.16s ea
 }
 .vgaf-guide-step-icon .vgaf-icon { width: 14px; height: 14px; }
 .vgaf-guide-card .vgaf-details-hint { margin-top: auto; }
+
+/* ==========================================================================
+   Documents page — red cards, white icons and white text
+   ========================================================================== */
+.vgaf-doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 15px; align-items: stretch; }
+.vgaf-doc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 18px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(155deg, #C30000 0%, #AB0000 55%, #870000 100%);
+  color: #FFFFFF;
+  box-shadow: 0 14px 32px rgba(195, 0, 0, 0.24);
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.vgaf-doc-card:hover { transform: translateY(-3px); box-shadow: 0 20px 42px rgba(195, 0, 0, 0.32); }
+.vgaf-doc-card::after {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  inset-inline-end: -66px;
+  inset-block-start: -76px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+.vgaf-doc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
+.vgaf-doc-icon {
+  width: 48px;
+  height: 48px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+.vgaf-doc-icon .vgaf-icon { width: 24px; height: 24px; }
+.vgaf-doc-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.vgaf-doc-state .vgaf-icon { width: 13px; height: 13px; }
+.vgaf-doc-title { margin: 0; font-size: 15.5px; line-height: 1.6; font-weight: 850; color: #FFFFFF; position: relative; z-index: 1; }
+.vgaf-doc-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 11.8px;
+  font-weight: 650;
+  position: relative;
+  z-index: 1;
+}
+.vgaf-doc-date .vgaf-icon { width: 14px; height: 14px; color: #FFFFFF; }
+.vgaf-doc-actions { display: grid; gap: 7px; margin-top: auto; padding-top: 4px; position: relative; z-index: 1; }
+.vgaf-doc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF !important;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.16s ease, background 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.vgaf-doc-btn:hover { background: rgba(255, 255, 255, 0.26); color: #FFFFFF !important; transform: translateY(-1px); }
+.vgaf-doc-btn:active { transform: scale(0.97); }
+.vgaf-doc-btn.is-primary { background: #FFFFFF; color: #9E0000 !important; border-color: #FFFFFF; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16); }
+.vgaf-doc-btn.is-primary:hover { background: #FFF2F2; color: #7A0000 !important; }
+.vgaf-doc-btn.is-disabled { opacity: 0.55; cursor: not-allowed; pointer-events: none; }
+.vgaf-doc-btn .vgaf-icon, .vgaf-doc-btn i.fa-solid { width: 16px; height: 16px; font-size: 16px; }
+
+/* Notice / redirect dialog */
+.vgaf-doc-notice-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(12, 12, 15, 0.68);
+  backdrop-filter: blur(4px);
+}
+.vgaf-doc-notice {
+  width: min(100%, 460px);
+  padding: 22px;
+  border-radius: 24px;
+  background: linear-gradient(150deg, #C30000 0%, #A40000 58%, #820000 100%);
+  color: #FFFFFF;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+  text-align: center;
+  direction: inherit;
+  font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+}
+.vgaf-doc-notice-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 10px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
+.vgaf-doc-notice-icon .vgaf-icon { width: 28px; height: 28px; }
+.vgaf-doc-notice h3 { margin: 0 0 7px; font-size: 18px; font-weight: 900; color: #FFFFFF; }
+.vgaf-doc-notice p { margin: 0 0 15px; font-size: 13px; line-height: 1.85; color: rgba(255, 255, 255, 0.95); }
+.vgaf-doc-notice-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.vgaf-doc-notice-actions .vgaf-doc-btn { width: auto; min-width: 118px; }
+@media (max-width: 520px) {
+  .vgaf-doc-grid { grid-template-columns: 1fr; }
+  .vgaf-doc-notice { padding: 18px; }
+}

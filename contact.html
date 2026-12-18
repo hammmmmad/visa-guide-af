@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/app.css?v=20261231">
+    <link rel="stylesheet" href="/app.css?v=20261232">
 </head>
 <body class="light-mode vgaf-app" data-vgaf-app="1">
     <div id="appTopControls"></div>
@@ -62,12 +62,10 @@
 
             <aside class="vgaf-contact-side" aria-label="Contact information">
                 <div id="contactInfoCards" style="display:contents"></div>
-                <p class="vgaf-contact-social-title" id="contactSocialTitle"></p>
-                <div class="vgaf-contact-social-grid" id="contactSocialGrid"></div>
             </aside>
         </div>
     </main>
-    <script src="/app.js?v=20261231" defer></script>
+    <script src="/app.js?v=20261232" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var V = window.VGAF;
@@ -90,8 +88,7 @@
                     sentToast: 'پیام شما ثبت شد.',
                     infoAddressLabel: 'آدرس', infoAddress: 'ایبک، سمنگان، افغانستان',
                     infoWhatsappLabel: 'واتساپ', infoEmailLabel: 'ایمیل', infoHoursLabel: 'ساعات کاری', infoHours: 'شنبه تا پنجشنبه — ۸ صبح تا ۶ عصر',
-                    socialTitle: 'شبکه‌های اجتماعی', waPrefill: 'تماس از طریق فورم تماس',
-                    social: ['کانال واتساپ', 'تلگرام', 'فیسبوک', 'اینستاگرام']
+                    waPrefill: 'تماس از طریق فورم تماس'
                 },
                 ps: {
                     eyebrow: 'اړیکه', title: 'د اړیکې فورمه', subtitle: 'موږ ستاسو تر څنګ یو — خپل پیغام پریږدئ',
@@ -111,8 +108,7 @@
                     sentToast: 'ستاسو پیغام ثبت شو.',
                     infoAddressLabel: 'پته', infoAddress: 'ایبک، سمنګان، افغانستان',
                     infoWhatsappLabel: 'واټساپ', infoEmailLabel: 'ایمیل', infoHoursLabel: 'کاري ساعتونه', infoHours: 'شنبه تر پنجشنبې — ۸ سهار تر ۶ مازدیګر',
-                    socialTitle: 'ټولنیزې شبکې', waPrefill: 'د اړیکې فورمي له لارې اړیکه',
-                    social: ['د واټساپ چینل', 'ټیلیګرام', 'فیسبوک', 'انسټاګرام']
+                    waPrefill: 'د اړیکې فورمي له لارې اړیکه'
                 },
                 en: {
                     eyebrow: 'Contact Us', title: 'Contact Form', subtitle: 'We are with you — leave your message',
@@ -132,8 +128,7 @@
                     sentToast: 'Your message has been submitted.',
                     infoAddressLabel: 'Address', infoAddress: 'Aibak, Samangan, Afghanistan',
                     infoWhatsappLabel: 'WhatsApp', infoEmailLabel: 'Email', infoHoursLabel: 'Working hours', infoHours: 'Saturday to Thursday — 8 AM to 6 PM',
-                    socialTitle: 'Social Networks', waPrefill: 'Contact via the contact form',
-                    social: ['WhatsApp Channel', 'Telegram', 'Facebook', 'Instagram']
+                    waPrefill: 'Contact via the contact form'
                 }
             };
             var form = document.getElementById('contactForm');
@@ -180,7 +175,6 @@
                 setText('contactSubtitle', tr.subtitle);
                 setText('contactFormTitle', tr.formTitle);
                 setText('contactFormDesc', tr.formDesc);
-                setText('contactSocialTitle', tr.socialTitle);
                 var fIcon = document.getElementById('contactFormIcon');
                 if (fIcon) fIcon.innerHTML = V.icon('send', 21);
                 document.querySelectorAll('[data-contact]').forEach(function (el) {
@@ -209,15 +203,6 @@
                     return item.href
                         ? '<a class="vgaf-contact-info-card" href="' + V.esc(item.href) + '"' + (item.external ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>'
                         : '<div class="vgaf-contact-info-card">' + inner + '</div>';
-                }).join('');
-                var socialLinks = [
-                    { href: 'https://whatsapp.com/channel/0029Vae7U29AzNbpZIv5T81R', icon: '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>' },
-                    { href: 'https://t.me/visaguidee', icon: '<i class="fa-brands fa-telegram" aria-hidden="true"></i>' },
-                    { href: 'https://www.facebook.com/profile.php?id=61589943461514', icon: '<i class="fa-brands fa-facebook-f" aria-hidden="true"></i>' },
-                    { href: 'https://www.instagram.com/sarfraz_refugee_service', icon: '<i class="fa-brands fa-instagram" aria-hidden="true"></i>' }
-                ];
-                document.getElementById('contactSocialGrid').innerHTML = socialLinks.map(function (s, idx) {
-                    return '<a class="vgaf-contact-social-card" href="' + s.href + '" target="_blank" rel="noopener">' + s.icon + '<span>' + V.esc(tr.social[idx] || '') + '</span></a>';
                 }).join('');
                 document.title = 'VISA GUIDE AF — ' + tr.title;
             }

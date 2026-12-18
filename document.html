@@ -1,1281 +1,283 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
-    <title>مستندات و اخبار | VISA GUIDE AF</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="vgaf-supabase-url" content="https://kupggbtpgpggeqziajkh.supabase.co">
+    <meta name="vgaf-supabase-key" content="sb_publishable_DF6KISDi7ttCVVaD9tIrSA_qkBJXbH3">
+    <title>VISA GUIDE AF — اسناد و مدارک</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-        :root {
-            --ios-blue: #007AFF;
-            --ios-blue-dark: #0A84FF;
-            --ios-green: #34C759;
-            --ios-green-dark: #30D158;
-            --ios-red: #FF3B30;
-            --ios-red-dark: #FF453A;
-            --ios-orange: #FF9500;
-            --ios-purple: #AF52DE;
-            --ios-indigo: #5856D6;
-
-            --bg-primary: #FFFFFF;
-            --bg-secondary: #F2F2F7;
-            --bg-tertiary: #FFFFFF;
-
-            --label-primary: #000000;
-            --label-secondary: rgba(60, 60, 67, 0.6);
-            --label-tertiary: rgba(60, 60, 67, 0.3);
-
-            --separator: rgba(60, 60, 67, 0.18);
-
-            --fill-primary: rgba(120, 120, 128, 0.2);
-            --fill-secondary: rgba(120, 120, 128, 0.16);
-            --fill-tertiary: rgba(118, 118, 128, 0.12);
-
-            --nav-bg: rgba(255, 255, 255, 0.72);
-            --card-bg: #FFFFFF;
-            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
-
-            --accent: var(--ios-blue);
-            --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-
-            --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Vazirmatn',
-                'Segoe UI', system-ui, sans-serif;
-        }
-
-        body.dark-mode {
-            --bg-primary: #000000;
-            --bg-secondary: #1C1C1E;
-            --bg-tertiary: #2C2C2E;
-
-            --label-primary: #FFFFFF;
-            --label-secondary: rgba(235, 235, 245, 0.6);
-            --label-tertiary: rgba(235, 235, 245, 0.3);
-
-            --separator: rgba(84, 84, 88, 0.65);
-
-            --fill-primary: rgba(120, 120, 128, 0.36);
-            --fill-secondary: rgba(120, 120, 128, 0.32);
-            --fill-tertiary: rgba(118, 118, 128, 0.24);
-
-            --nav-bg: rgba(0, 0, 0, 0.72);
-            --card-bg: #1C1C1E;
-            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
-
-            --accent: var(--ios-blue-dark);
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            background: var(--bg-secondary);
-            color: var(--label-primary);
-            font-family: var(--font);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            transition: background 0.3s, color 0.3s;
-            -webkit-font-smoothing: antialiased;
-            font-size: 17px;
-            line-height: 1.4;
-        }
-
-        /* ============================================
-           NAVBAR
-           ============================================ */
-        .navbar {
-            position: sticky;
-            top: 12px;
-            z-index: 1000;
-            padding: 0 16px;
-            margin: 12px auto 0;
-            max-width: 1240px;
-            width: 100%;
-        }
-
-        .nav-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            padding: 8px 12px 8px 16px;
-            background: var(--nav-bg);
-            backdrop-filter: saturate(180%) blur(24px);
-            -webkit-backdrop-filter: saturate(180%) blur(24px);
-            border: 0.5px solid var(--separator);
-            border-radius: 24px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 32px rgba(0, 0, 0, 0.08);
-        }
-
-        .logo-wrap {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--label-primary);
-            flex-shrink: 0;
-        }
-
-        .logo-wrap img {
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
-            object-fit: cover;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s var(--spring);
-        }
-
-        .logo-wrap:hover img { transform: scale(1.05) rotate(-4deg); }
-
-        .logo-name {
-            font-weight: 700;
-            font-size: 15px;
-            letter-spacing: -0.3px;
-            color: var(--label-primary);
-            line-height: 1.1;
-        }
-
-        .logo-name small {
-            display: block;
-            font-weight: 500;
-            font-size: 11px;
-            color: var(--label-secondary);
-            margin-top: 2px;
-        }
-
-        .nav-wrap {
-            position: relative;
-            background: var(--fill-tertiary);
-            border-radius: 16px;
-            padding: 4px;
-        }
-
-        .nav-pill {
-            position: absolute;
-            top: 4px;
-            bottom: 4px;
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.03);
-            transition: left 0.45s var(--spring), width 0.45s var(--spring);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2px;
-            list-style: none;
-            position: relative;
-            z-index: 1;
-        }
-
-        .nav-links a {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            padding: 5px 12px 5px 6px;
-            border-radius: 12px;
-            text-decoration: none;
-            color: var(--label-secondary);
-            font-weight: 500;
-            font-size: 13px;
-            white-space: nowrap;
-            transition: color 0.25s ease;
-        }
-
-        .nav-links a:hover { color: var(--label-primary); }
-        .nav-links a.active { color: var(--label-primary); font-weight: 600; }
-
-        .nav-icon {
-            width: 28px;
-            height: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--fill-tertiary);
-            border-radius: 8px;
-            flex-shrink: 0;
-            transition: background 0.3s var(--spring), transform 0.3s var(--spring);
-        }
-
-        .nav-icon img { width: 15px; height: 15px; object-fit: contain; opacity: 0.7; transition: opacity 0.2s; }
-        body.dark-mode .nav-icon img { filter: brightness(0) invert(1); }
-        .nav-links a:hover .nav-icon { background: var(--fill-secondary); transform: scale(1.12) rotate(-5deg); }
-        .nav-links a.active .nav-icon { background: var(--accent); box-shadow: 0 3px 10px rgba(0, 122, 255, 0.35); transform: scale(1.05); }
-        .nav-links a.active .nav-icon img { filter: brightness(0) invert(1) !important; opacity: 1; }
-
-        .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-
-        .lang-globe { position: relative; }
-
-        .globe-trigger {
-            display: flex; align-items: center; gap: 6px;
-            padding: 7px 12px;
-            background: var(--fill-tertiary);
-            border: none;
-            border-radius: 12px;
-            font-family: var(--font);
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--label-primary);
-            cursor: pointer;
-            transition: background 0.2s, transform 0.2s var(--spring), box-shadow 0.2s;
-        }
-
-        .globe-trigger:hover { background: var(--fill-secondary); transform: translateY(-1px); }
-        .globe-trigger:active { transform: scale(0.96); }
-        .globe-trigger > i:first-child { transition: transform 0.4s var(--spring); }
-        .lang-globe.open .globe-trigger > i:first-child { transform: rotate(180deg); }
-        .globe-trigger > i.fa-chevron-down { font-size: 9px; color: var(--label-secondary); transition: transform 0.4s var(--spring); }
-        .lang-globe.open .globe-trigger > i.fa-chevron-down { transform: rotate(180deg); }
-        .lang-globe.open .globe-trigger { background: var(--fill-secondary); box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12); }
-
-        .lang-dropdown {
-            position: absolute;
-            top: calc(100% + 10px);
-            left: 0;
-            min-width: 190px;
-            background: var(--nav-bg);
-            backdrop-filter: saturate(180%) blur(24px);
-            -webkit-backdrop-filter: saturate(180%) blur(24px);
-            border-radius: 16px;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16), 0 0 0 0.5px var(--separator);
-            padding: 6px;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-12px) scale(0.92);
-            transform-origin: top left;
-            transition: opacity 0.25s ease, visibility 0.25s, transform 0.35s var(--spring);
-            z-index: 300;
-        }
-
-        html[dir="ltr"] .lang-dropdown { left: auto; right: 0; transform-origin: top right; }
-
-        .lang-globe.open .lang-dropdown { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
-
-        .lang-option {
-            display: flex; align-items: center; gap: 10px;
-            padding: 10px 12px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            color: var(--label-primary);
-            opacity: 0;
-            transform: translateX(12px) scale(0.9);
-            transition: opacity 0.25s ease, transform 0.35s var(--spring), background 0.15s;
-        }
-
-        .lang-globe.open .lang-option { opacity: 1; transform: translateX(0) scale(1); }
-        .lang-globe.open .lang-option:nth-child(1) { transition-delay: 0.06s; }
-        .lang-globe.open .lang-option:nth-child(2) { transition-delay: 0.12s; }
-        .lang-globe.open .lang-option:nth-child(3) { transition-delay: 0.18s; }
-
-        .lang-option:hover { background: var(--fill-tertiary); }
-        .lang-option.active { background: rgba(0, 122, 255, 0.08); }
-        body.dark-mode .lang-option.active { background: rgba(10, 132, 255, 0.14); }
-
-        .lang-option .flag {
-            width: 22px; height: 16px;
-            object-fit: cover;
-            border-radius: 3px;
-            box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12);
-            transition: transform 0.3s var(--spring);
-            flex-shrink: 0;
-        }
-        .lang-option:hover .flag { transform: scale(1.25) rotate(-4deg); }
-
-        .lang-option .check {
-            margin-inline-start: auto;
-            font-size: 13px;
-            color: var(--accent);
-            opacity: 0;
-            transform: scale(0) rotate(-90deg);
-            transition: all 0.35s var(--spring);
-        }
-        .lang-option.active .check { opacity: 1; transform: scale(1) rotate(0); }
-
-        .icon-btn {
-            width: 36px; height: 36px;
-            display: flex; align-items: center; justify-content: center;
-            background: var(--fill-tertiary);
-            border: none;
-            border-radius: 12px;
-            color: var(--label-primary);
-            cursor: pointer;
-            font-size: 14px;
-            transition: background 0.2s, transform 0.2s var(--spring);
-        }
-        .icon-btn:hover { background: var(--fill-secondary); transform: translateY(-1px); }
-        .icon-btn:active { transform: scale(0.92); }
-
-        .menu-btn { display: none; }
-        .hamburger { width: 20px; height: 15px; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
-        .hamburger span { display: block; width: 100%; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.4s var(--spring), opacity 0.25s ease; transform-origin: center; }
-        .menu-btn.active .hamburger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-        .menu-btn.active .hamburger span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-        .menu-btn.active .hamburger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-
-        /* ============================================
-           MAIN
-           ============================================ */
-        main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            flex: 1;
-            width: 100%;
-        }
-
-        .hero {
-            padding: 48px 0 32px;
-            text-align: center;
-        }
-
-        .badge {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 5px 12px;
-            background: rgba(0, 122, 255, 0.1);
-            color: var(--ios-blue);
-            font-size: 13px;
-            font-weight: 600;
-            border-radius: 100px;
-            margin-bottom: 20px;
-        }
-        body.dark-mode .badge { background: rgba(10, 132, 255, 0.16); color: var(--ios-blue-dark); }
-
-        .hero-title {
-            font-size: clamp(28px, 5vw, 44px);
-            font-weight: 700;
-            letter-spacing: -1px;
-            line-height: 1.15;
-            margin-bottom: 12px;
-            color: var(--label-primary);
-        }
-
-        .hero-desc {
-            font-size: 17px;
-            line-height: 1.5;
-            color: var(--label-secondary);
-            max-width: 620px;
-            margin: 0 auto;
-            font-weight: 400;
-        }
-
-        /* ============================================
-           DOC CARDS — iOS
-           ============================================ */
-        .doc-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 16px;
-            margin: 8px 0 56px;
-        }
-
-        .doc-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 24px 20px 20px;
-            box-shadow: var(--card-shadow);
-            border: 0.5px solid var(--separator);
-            transition: transform 0.25s var(--spring), box-shadow 0.25s;
-            min-height: 380px;
-        }
-
-        .doc-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 16px 40px rgba(0, 0, 0, 0.1);
-        }
-
-        .card-img-wrap {
-            width: 76px;
-            height: 76px;
-            border-radius: 20px;
-            overflow: hidden;
-            background: var(--fill-tertiary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 16px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-            transition: transform 0.35s var(--spring);
-        }
-
-        .doc-card:hover .card-img-wrap { transform: scale(1.05) rotate(-3deg); }
-
-        .card-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .doc-card h3 {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--label-primary);
-            margin-bottom: 8px;
-            line-height: 1.5;
-            letter-spacing: -0.1px;
-            min-height: 3.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex: 1;
-        }
-
-        .card-date {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            font-size: 12px;
-            color: var(--label-tertiary);
-            margin-bottom: 16px;
-            font-weight: 500;
-        }
-        .card-date i { font-size: 11px; }
-
-        /* Buttons group */
-        .btn-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            width: 100%;
-            margin-top: auto;
-        }
-
-        .btn-row {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            justify-content: center;
-            width: 100%;
-        }
-
-        /* iOS style doc buttons */
-        .doc-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 9px 14px;
-            border-radius: 11px;
-            font-family: var(--font);
-            font-size: 12.5px;
-            font-weight: 600;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            transition: transform 0.15s, opacity 0.15s, box-shadow 0.2s;
-            flex: 1;
-            min-width: 0;
-            min-width: 100px;
-        }
-
-        .doc-link:active { transform: scale(0.96); }
-
-        .doc-link i { font-size: 12px; }
-
-        .doc-link-pdf {
-            background: var(--ios-red);
-            color: #fff;
-            box-shadow: 0 3px 10px rgba(255, 59, 48, 0.3);
-        }
-        .doc-link-pdf:hover { box-shadow: 0 5px 16px rgba(255, 59, 48, 0.45); }
-
-        .doc-link-external {
-            background: var(--ios-blue);
-            color: #fff;
-            box-shadow: 0 3px 10px rgba(0, 122, 255, 0.3);
-        }
-        .doc-link-external:hover { box-shadow: 0 5px 16px rgba(0, 122, 255, 0.45); }
-
-        /* ============================================
-           TOAST — iOS Sheet
-           ============================================ */
-        .toast-snapper {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%) translateY(120px);
-            background: var(--nav-bg);
-            backdrop-filter: saturate(180%) blur(28px);
-            -webkit-backdrop-filter: saturate(180%) blur(28px);
-            border: 0.5px solid var(--separator);
-            border-radius: 22px;
-            padding: 22px 24px 20px;
-            max-width: 480px;
-            width: 92%;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
-            z-index: 9999;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.35s ease, visibility 0.35s, transform 0.5s var(--spring);
-            text-align: center;
-        }
-
-        .toast-snapper.active {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        .toast-icon {
-            font-size: 40px;
-            margin-bottom: 12px;
-            display: block;
-            line-height: 1;
-        }
-
-        .toast-title {
-            font-weight: 700;
-            font-size: 17px;
-            margin-bottom: 8px;
-            color: var(--label-primary);
-            letter-spacing: -0.2px;
-        }
-
-        .toast-msg {
-            color: var(--label-secondary);
-            font-size: 14px;
-            line-height: 1.55;
-            margin-bottom: 18px;
-        }
-
-        .toast-btn {
-            background: var(--accent);
-            border: none;
-            color: #fff;
-            padding: 11px 26px;
-            border-radius: 12px;
-            font-family: var(--font);
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 14px;
-            transition: transform 0.15s, box-shadow 0.2s;
-            box-shadow: 0 3px 12px rgba(0, 122, 255, 0.35);
-        }
-
-        .toast-btn:hover { box-shadow: 0 5px 18px rgba(0, 122, 255, 0.45); }
-        .toast-btn:active { transform: scale(0.96); }
-
-        .toast-close {
-            position: absolute;
-            top: 12px;
-            left: 14px;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: var(--fill-tertiary);
-            border: none;
-            color: var(--label-secondary);
-            font-size: 12px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s, transform 0.2s;
-        }
-
-        .toast-close:hover { background: var(--fill-secondary); transform: rotate(90deg); }
-
-        html[dir="ltr"] .toast-close { left: auto; right: 14px; }
-
-        /* ============================================
-           FOOTER
-           ============================================ */
-        .footer {
-            background: var(--bg-secondary);
-            border-top: 0.5px solid var(--separator);
-            margin-top: auto;
-            padding: 40px 0 32px;
-        }
-
-        .footer-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-        }
-
-        .footer-group {
-            background: var(--card-bg);
-            border-radius: 14px;
-            overflow: hidden;
-            border: 0.5px solid var(--separator);
-        }
-
-        .footer-group-header {
-            padding: 14px 16px 8px;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--label-secondary);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .footer-group-header i { font-size: 13px; color: var(--accent); }
-
-        .footer-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 11px 16px;
-            font-size: 14px;
-            color: var(--label-primary);
-            text-decoration: none;
-            border-top: 0.5px solid var(--separator);
-            transition: background 0.15s;
-        }
-
-        .footer-item:first-of-type { border-top: none; }
-        .footer-item:hover { background: var(--fill-tertiary); }
-        .footer-item i.fa-solid, .footer-item i.fab { width: 22px; text-align: center; font-size: 14px; color: var(--label-secondary); flex-shrink: 0; }
-        .footer-item.link i.fab { color: var(--accent); }
-
-        .footer-bottom {
-            max-width: 1200px;
-            margin: 24px auto 0;
-            padding: 16px 20px 0;
-            text-align: center;
-            font-size: 12px;
-            color: var(--label-tertiary);
-            border-top: 0.5px solid var(--separator);
-        }
-
-        .mobile-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.4);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s, visibility 0.3s;
-            z-index: 998;
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-        }
-        .mobile-overlay.show { opacity: 1; visibility: visible; }
-
-        /* ============================================
-           RESPONSIVE
-           ============================================ */
-        @media (max-width: 900px) {
-            .nav-wrap { position: static; background: none; padding: 0; border-radius: 0; }
-            .nav-pill { display: none; }
-            .nav-links { display: none; }
-
-            .nav-links.open {
-                display: flex;
-                position: fixed;
-                top: 84px;
-                left: 12px;
-                right: 12px;
-                flex-direction: column;
-                padding: 10px;
-                gap: 3px;
-                background: var(--nav-bg);
-                backdrop-filter: saturate(180%) blur(24px);
-                -webkit-backdrop-filter: saturate(180%) blur(24px);
-                border-radius: 18px;
-                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18), 0 0 0 0.5px var(--separator);
-                z-index: 999;
-                max-height: calc(100vh - 120px);
-                overflow-y: auto;
-                animation: sheetIn 0.4s var(--spring) both;
-            }
-
-            @keyframes sheetIn {
-                from { opacity: 0; transform: translateY(-16px) scale(0.96); }
-                to { opacity: 1; transform: translateY(0) scale(1); }
-            }
-
-            .nav-links.open li { opacity: 0; animation: itemIn 0.4s var(--spring) forwards; }
-            .nav-links.open li:nth-child(1) { animation-delay: 0.04s; }
-            .nav-links.open li:nth-child(2) { animation-delay: 0.08s; }
-            .nav-links.open li:nth-child(3) { animation-delay: 0.12s; }
-            .nav-links.open li:nth-child(4) { animation-delay: 0.16s; }
-            .nav-links.open li:nth-child(5) { animation-delay: 0.20s; }
-            .nav-links.open li:nth-child(6) { animation-delay: 0.24s; }
-            .nav-links.open li:nth-child(7) { animation-delay: 0.28s; }
-
-            @keyframes itemIn {
-                from { opacity: 0; transform: translateX(16px); }
-                to { opacity: 1; transform: translateX(0); }
-            }
-
-            .nav-links.open a {
-                padding: 8px 12px 8px 8px;
-                font-size: 15px;
-                justify-content: flex-start;
-                gap: 12px;
-                border-radius: 12px;
-            }
-            .nav-links.open a .nav-icon { width: 34px; height: 34px; }
-            .nav-links.open a.active { background: var(--fill-tertiary); }
-
-            .menu-btn { display: flex; }
-            .logo-name small { display: none; }
-        }
-
-        @media (max-width: 640px) {
-            .navbar { top: 8px; padding: 0 12px; margin-top: 8px; }
-            .nav-inner { padding: 6px 8px 6px 12px; border-radius: 20px; }
-            .logo-name { font-size: 14px; }
-            .logo-wrap img { width: 34px; height: 34px; border-radius: 10px; }
-            .nav-links.open { top: 76px; left: 8px; right: 8px; }
-
-            .hero { padding: 32px 0 24px; }
-            .hero-desc { font-size: 15px; }
-
-            .doc-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 40px; }
-            .doc-card { padding: 20px 16px 16px; min-height: 340px; border-radius: 16px; }
-            .card-img-wrap { width: 64px; height: 64px; border-radius: 16px; margin-bottom: 12px; }
-            .doc-card h3 { font-size: 14px; min-height: 3.5rem; }
-
-            .doc-link { font-size: 12px; padding: 9px 12px; min-width: 90px; }
-
-            .toast-snapper { max-width: 94%; padding: 18px 20px 16px; bottom: 16px; }
-            .toast-icon { font-size: 34px; }
-            .toast-title { font-size: 15px; }
-            .toast-msg { font-size: 13px; }
-
-            .footer-inner { grid-template-columns: 1fr; }
-            .footer { padding: 24px 0; }
-        }
-
-        @media (max-width: 400px) {
-            .globe-trigger span { display: none; }
-            .globe-trigger { padding: 8px 10px; }
-        }
-
-        @supports (padding-bottom: env(safe-area-inset-bottom)) {
-            body { padding-bottom: env(safe-area-inset-bottom); }
-        }
-    </style>
-    <link rel="stylesheet" href="/app.css?v=20261231">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/app.css?v=20261232">
 </head>
-
-<body class="light-mode">
-    <nav class="navbar">
-        <div class="nav-inner">
-            <a href="index.html" class="logo-wrap">
-                <img src="images/kha.jpg" alt="logo">
-                <div class="logo-name">VISA GUIDE AF<small>رهنمای ویزا</small></div>
-            </a>
-
-            <div class="nav-wrap">
-                <span class="nav-pill" id="navPill"></span>
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="index.html"><span class="nav-icon"><img src="images/home.png"></span> <span class="nav-label" data-key="home">خانه</span></a></li>
-                    <li><a href="services.html"><span class="nav-icon"><img src="images/customer.png"></span> <span class="nav-label" data-key="services">خدمات</span></a></li>
-                    <li><a href="agents.html"><span class="nav-icon"><img src="images/map.png"></span> <span class="nav-label" data-key="agents">نماینده گی</span></a></li>
-                    <li><a href="contact.html"><span class="nav-icon"><img src="images/call.png"></span> <span class="nav-label" data-key="contact">تماس</span></a></li>
-                    <li><a href="faq.html"><span class="nav-icon"><img src="images/f&a.png"></span> <span class="nav-label" data-key="faq">سوالات</span></a></li>
-                    <li><a href="news/day-news/day.html"><span class="nav-icon"><img src="images/event.png"></span> <span class="nav-label" data-key="news">اخبار</span></a></li>
-                    <li><a href="document.html" class="active"><span class="nav-icon"><img src="images/event.png"></span> <span class="nav-label" data-key="documents">مستندات</span></a></li>
-                </ul>
-            </div>
-
-            <div class="nav-actions">
-                <div class="lang-globe" id="langGlobe">
-                    <button class="globe-trigger" id="globeTrigger">
-                        <i class="fas fa-globe"></i>
-                        <span id="currentLangLabel">فارسی</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </button>
-                    <div class="lang-dropdown">
-                        <div class="lang-option active" data-lang="fa">
-                            <img src="https://flagcdn.com/w40/af.png" class="flag" alt="AF">
-                            <span>فارسی</span>
-                            <i class="fas fa-check check"></i>
-                        </div>
-                        <div class="lang-option" data-lang="en">
-                            <img src="https://flagcdn.com/w40/gb.png" class="flag" alt="EN">
-                            <span>English</span>
-                            <i class="fas fa-check check"></i>
-                        </div>
-                        <div class="lang-option" data-lang="ps">
-                            <img src="https://flagcdn.com/w40/af.png" class="flag" alt="PS">
-                            <span>پښتو</span>
-                            <i class="fas fa-check check"></i>
-                        </div>
-                    </div>
-                </div>
-                <button class="icon-btn" id="themeBtn" aria-label="theme"><i class="fas fa-moon"></i></button>
-                <button class="icon-btn menu-btn" id="menuBtn" aria-label="menu">
-                    <span class="hamburger">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </span>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <div class="mobile-overlay" id="mobileOverlay"></div>
-
-    <main>
-        <section class="hero">
-            <div class="badge"><i class="fas fa-file-shield"></i> <span data-key="docTitle">مستندات و اخبار تخصصی</span></div>
-            <h1 class="hero-title" data-key="docTitle">مستندات و اخبار تخصصی</h1>
-            <p class="hero-desc" data-key="docDesc">سیستم هوشمند: هر کارت بر اساس داده‌های خود رفتار می‌کند.</p>
-        </section>
-
-        <div class="doc-grid" id="docGrid"></div>
+<body class="light-mode vgaf-app" data-vgaf-app="1">
+    <div id="appTopControls"></div>
+    <main class="vgaf-main">
+        <a class="vgaf-back-link" href="/more.html"><span class="vgaf-back-icon"></span><span data-i18n="moreTitle"></span></a>
+        <header class="vgaf-page-head">
+            <p class="vgaf-eyebrow" id="docEyebrow"></p>
+            <h1 class="vgaf-page-title" id="docTitle"></h1>
+            <p class="vgaf-page-subtitle" id="docSubtitle"></p>
+        </header>
+        <section class="vgaf-doc-grid" id="docGrid" aria-live="polite"></section>
     </main>
-
-    <div class="toast-snapper" id="toastSnapper">
-        <button class="toast-close" id="toastClose"><i class="fas fa-times"></i></button>
-        <span class="toast-icon" id="toastIcon"><i class="fas fa-info-circle"></i></span>
-        <div class="toast-title" id="toastTitle">اطلاعیه</div>
-        <div class="toast-msg" id="toastMsg">متن پیام</div>
-        <button class="toast-btn" id="toastBtn">تأیید</button>
-    </div>
-
-    
-
+    <div id="docNoticeRoot"></div>
+    <script src="/app.js?v=20261232" defer></script>
     <script>
-        const T = {
-            fa: {
-                home: "خانه", services: "خدمات", ai: "هوش مصنوعی", contact: "تماس", faq: "سوالات", news: "اخبار",
-                agents: "نماینده گی", documents: "مستندات",
-                docTitle: "مستندات و اخبار تخصصی",
-                docDesc: "سیستم هوشمند: هر کارت بر اساس داده‌های خود رفتار می‌کند.",
-                footTitle1: "خدمات مهاجرت", footDesc1: "معتبرترین خدمات در افغانستان", footDesc2: "خدمات مهاجرتی جهانی",
-                footTitle2: "تماس با ما", footAddr: "ایبک، سمنگان، افغانستان", footTitle3: "شبکه‌های اجتماعی",
-                copy: "© 2026 VISA GUIDE AF — همه حقوق محفوظ است",
-                btnExternal: "منبع خارجی", btnPdf: "دانلود مدرک PDF",
-                btnViewExternal: "مشاهده منبع خارجی", btnNoPdf: "PDF موجود نیست", btnNoSource: "منبعی وجود ندارد",
-                toastHeadingNotice: "اطلاعیه", toastHeadingRedirect: "🌐 در حال هدایت به منبع خارجی",
-                toastPdfAvailable: "✅ کاربر گرامی نیازی نیست به منبع خارجی بروید. ما سند قوی‌تر از این منبع خارجی داریم. اگر مدرک PDF نمی‌بود، شما مستقیم به لینک هدایت می‌شدید.",
-                toastPdfUnavailable: "📄 PDF در دسترس نیست. در حال هدایت به منبع خارجی...",
-                toastNoSource: "⚠️ هیچ منبعی (PDF یا لینک) برای این خبر در دسترس نیست.",
-                toastPdfMissing: "❌ فایل PDF موجود نیست. لطفاً از منابع دیگر استفاده کنید.",
-                toastExternalMissing: "⚠️ منبع خارجی وجود ندارد. لطفاً از منابع دیگر استفاده کنید.",
-                btnConfirm: "تأیید", btnGoToSource: "رفتن به منبع"
-            },
-            en: {
-                home: "Home", services: "Services", ai: "AI Assistant", contact: "Contact", faq: "FAQ", news: "News",
-                agents: "Agents", documents: "Documents",
-                docTitle: "Documents & Specialized News",
-                docDesc: "Smart system: Each card behaves based on its own data.",
-                footTitle1: "Immigration Services", footDesc1: "Most reliable services in Afghanistan", footDesc2: "Global immigration services",
-                footTitle2: "Contact Us", footAddr: "Aibak, Samangan, Afghanistan", footTitle3: "Social Networks",
-                copy: "© 2026 VISA GUIDE AF — All rights reserved",
-                btnExternal: "External Source", btnPdf: "Download PDF Document",
-                btnViewExternal: "View External Source", btnNoPdf: "PDF Unavailable", btnNoSource: "No Source Available",
-                toastHeadingNotice: "Notice", toastHeadingRedirect: "🌐 Redirecting to External Source",
-                toastPdfAvailable: "✅ Dear user, you don't need to go to an external source. We have a stronger document than this external source. If the PDF document were not available, you would be directly redirected to the link.",
-                toastPdfUnavailable: "📄 PDF is not available. Redirecting to external source...",
-                toastNoSource: "⚠️ No source (PDF or link) is available for this news.",
-                toastPdfMissing: "❌ PDF file is not available. Please use other sources.",
-                toastExternalMissing: "⚠️ External source is missing. Please use other sources.",
-                btnConfirm: "Confirm", btnGoToSource: "Go to Source"
-            },
-            ps: {
-                home: "کور", services: "خدمات", ai: "AI", contact: "اړیکه", faq: "پوښتنې", news: "خبرونه",
-                agents: "استازي", documents: "اسناد",
-                docTitle: "اسناد او ځانګړي خبرونه",
-                docDesc: "هوشمند سیسټم: هر کارت د خپلو معلوماتو پر اساس چلند کوي.",
-                footTitle1: "د کډوالۍ خدمات", footDesc1: "افغانستان کې ترټولو معتبر خدمات", footDesc2: "نړیوال د کډوالۍ خدمات",
-                footTitle2: "اړیکه", footAddr: "ایبک, سمنګان، افغانستان", footTitle3: "ټولنیزې شبکې",
-                copy: "© 2026 VISA GUIDE AF — ټول حقونه خوندي",
-                btnExternal: "بهرنۍ سرچینه", btnPdf: "د PDF سند ډاونلوډ",
-                btnViewExternal: "بهرنۍ سرچینه کتل", btnNoPdf: "PDF شتون نلري", btnNoSource: "سرچینه شتون نلري",
-                toastHeadingNotice: "خبرتیا", toastHeadingRedirect: "🌐 بهرنۍ سرچینې ته د تګ په حال کې",
-                toastPdfAvailable: "✅ کارن گرامی، تاسو اړتیا نلرئ بهرنۍ سرچینې ته لاړ شئ. موږ د دې بهرنۍ سرچینې څخه قوي سند لرو. که چیرې د PDF سند نه و، تاسو به مستقیم لینک ته لارښوونه شوي یاست.",
-                toastPdfUnavailable: "📄 PDF شتون نلري. بهرنۍ سرچینې ته د تګ په حال کې...",
-                toastNoSource: "⚠️ د دې خبر لپاره هیڅ سرچینه (PDF یا لینک) شتون نلري.",
-                toastPdfMissing: "❌ د PDF فایل شتون نلري. مهرباني وکړئ له نورو سرچینو څخه کار واخلئ.",
-                toastExternalMissing: "⚠️ بهرنۍ سرچینه شتون نلري. مهرباني وکړئ له نورو سرچینو څخه کار واخلئ.",
-                btnConfirm: "تأیید", btnGoToSource: "سرچینې ته تلل"
-            }
-        };
-
-        const today = {
-            fa: "۲۰ ژوئن ۲۰۲۶ - ۳۰ جوزا ۱۴۰۴",
-            en: "June 20, 2026",
-            ps: "د ۲۰۲۶ کال د جون ۲۰ - ۳۰ جوزا ۱۴۰۴"
-        };
-
-        const docCards = [
-            {
-                id: 'news7',
-                image: 'plane.png',
-                titles: {
-                    fa: "اطلاعیه فوری: فرآیند تخلیه SIV، DV Lottery و گروههای اسپانسری از اول جولای آغاز میشود / نقش پیت هگست، ناو هواپیمابر و بندر کراچی در عملیات",
-                    en: "Urgent Notice: SIV Evacuation, DV Lottery and Sponsorship Groups to Begin July 1 / Role of Pete Hegseth, Aircraft Carrier and Karachi Port",
-                    ps: "بیړنۍ خبرتیا: د SIV ایستلو، DV لاټرۍ او سپانسرشپ ګروپونو بهیر د جولای له 1 څخه پیل کیږي / د پیټ هیګسیت، الوتکې وړونکې بېړۍ او کراچۍ بندر رول"
+        document.addEventListener('DOMContentLoaded', function () {
+            var V = window.VGAF;
+            var T = {
+                fa: {
+                    eyebrow: 'اسناد و مدارک',
+                    title: 'مستندات و اخبار تخصصی',
+                    subtitle: 'اسناد رسمی، PDFها و منابع معتبر مرتبط با فرصت‌های مهاجرتی را در یک جا مطالعه و دانلود کنید.',
+                    btnExternal: 'منبع خارجی',
+                    btnPdf: 'دانلود مدرک PDF',
+                    btnViewExternal: 'مشاهده منبع خارجی',
+                    btnNoPdf: 'PDF موجود نیست',
+                    btnNoSource: 'منبعی وجود ندارد',
+                    statePdf: 'PDF موجود',
+                    stateExternal: 'لینک خارجی',
+                    stateNone: 'بدون منبع',
+                    date: '۲۰ دسمبر ۲۰۲۶',
+                    toastHeadingNotice: 'اطلاعیه',
+                    toastHeadingRedirect: 'در حال هدایت به منبع خارجی',
+                    toastPdfAvailable: 'کاربر گرامی، نیازی نیست به منبع خارجی بروید؛ ما سند قوی‌تر و کامل‌تری از این منبع در اختیار داریم. ابتدا فایل PDF را دانلود و مطالعه کنید.',
+                    toastPdfUnavailable: 'برای این مورد PDF در دسترس نیست. با تأیید، به منبع خارجی هدایت می‌شوید.',
+                    toastNoSource: 'هیچ منبعی (PDF یا لینک خارجی) برای این مورد در دسترس نیست.',
+                    toastPdfMissing: 'فایل PDF موجود نیست. لطفاً از منابع دیگر استفاده کنید.',
+                    toastExternalMissing: 'منبع خارجی وجود ندارد. لطفاً از منابع دیگر استفاده کنید.',
+                    btnConfirm: 'تأیید',
+                    btnGoToSource: 'رفتن به منبع',
+                    btnClose: 'بستن'
                 },
-                externalLink: "https://www.state.gov/evacuation-operations-2026",
-                pdfLink: "docs/Operation_Negar_Brief.pdf",
-                hasPdf: true
-            },
-            {
-                id: 'news6',
-                image: 'capitol.png',
-                titles: {
-                    fa: "خبر فوری | تلاش جدید در کنگره آمریکا برای حمایت از متقاضیان افغان SIV",
-                    en: "Breaking | New effort in US Congress to support Afghan SIV applicants",
-                    ps: "بیړنی خبر | د امریکا کانګرس کې د افغان SIV غوښتونکو د ملاتړ لپاره نوې هڅه"
+                ps: {
+                    eyebrow: 'اسناد او مدرکونه',
+                    title: 'ځانګړي اسناد او خبرونه',
+                    subtitle: 'د کډوالۍ فرصتونو اړوند رسمي اسناد، PDF فایلونه او باوري سرچینې په یو ځای کې ولولئ او ډاونلوډ یې کړئ.',
+                    btnExternal: 'بهرنۍ سرچینه',
+                    btnPdf: 'د PDF سند ډاونلوډ',
+                    btnViewExternal: 'بهرنۍ سرچینه کتل',
+                    btnNoPdf: 'PDF شتون نلري',
+                    btnNoSource: 'سرچینه شتون نلري',
+                    statePdf: 'PDF شته',
+                    stateExternal: 'بهرنۍ لینک',
+                    stateNone: 'بې سرچینې',
+                    date: '۲۰ دسمبر ۲۰۲۶',
+                    toastHeadingNotice: 'خبرتیا',
+                    toastHeadingRedirect: 'بهرنۍ سرچینې ته د تګ په حال کې',
+                    toastPdfAvailable: 'کارن گرامی، تاسو اړتیا نلرئ بهرنۍ سرچینې ته لاړ شئ؛ موږ د دې سرچینې څخه قوي او بشپړ سند لرو. لومړی د PDF فایل ډاونلوډ او مطالعه کړئ.',
+                    toastPdfUnavailable: 'د دې مورد لپاره PDF شتون نلري. په تأیید سره بهرنۍ سرچینې ته لارښوونه کیږئ.',
+                    toastNoSource: 'د دې مورد لپاره هیڅ سرچینه (PDF یا بهرنۍ لینک) شتون نلري.',
+                    toastPdfMissing: 'د PDF فایل شتون نلري. مهرباني وکړئ له نورو سرچینو څخه کار واخلئ.',
+                    toastExternalMissing: 'بهرنۍ سرچینه شتون نلري. مهرباني وکړئ له نورو سرچینو څخه کار واخلئ.',
+                    btnConfirm: 'تأیید',
+                    btnGoToSource: 'سرچینې ته تلل',
+                    btnClose: 'بندول'
                 },
-                externalLink: "https://www.nooneleft.org/post/tell-your-representative-cosponsor-the-afghan-siv-amendments",
-                pdfLink: "#",
-                hasPdf: false
-            },
-            {
-                id: 'news7',
-                image: 'capitol.png',
-                titles: {
-                    fa: "خبر فوری | تلاش جدید در کنگره آمریکا برای حمایت از متقاضیان افغان SIV",
-                    en: "Breaking | New effort in US Congress to support Afghan SIV applicants",
-                    ps: "بیړنی خبر | د امریکا کانګرس کې د افغان SIV غوښتونکو د ملاتړ لپاره نوې هڅه"
-                },
-                externalLink: "https://www.congress.gov/bill/siv-support",
-                pdfLink: "docs/CROWCO_155_xml260616101540673.pdf",
-                hasPdf: true
-            },
-            {
-                id: 'news4',
-                image: 'capitol.png',
-                titles: {
-                    fa: "افزایش حمایت کنگره از پناهندگان؛ روزنه‌های امید برای متقاضیان P1 و P2",
-                    en: "Increasing congressional support for refugees; hope for P1 and P2 applicants",
-                    ps: "د کانګرس د پناهندګانو ملاتړ زیاتوالی؛ د P1 او P2 غوښتونکو لپاره د امید نوري"
-                },
-                externalLink: "https://www.foreign.senate.gov/press/dem/release/ranking-member-shaheen-representative-lieu-introduce-world-refugee-day-resolution-2026",
-                pdfLink: "docs/2026 World Refugee Day Resolution_Senate.pdf",
-                hasPdf: true
-            },
-            {
-                id: 'news1',
-                image: 'law.png',
-                titles: {
-                    fa: "دادگاه آمریکا پرونده ممنوعیت پناهندگان را به محاکمه کشاند؛ امید تازه برای متقاضیان برنامه USRAP و پناهندگان تحت P1-P2-Parole-i730",
-                    en: "US court brings refugee ban case to trial; new hope for USRAP applicants and refugees under P1-P2-Parole-i730",
-                    ps: "د امریکا محکمې د پناهندګۍ د بند قضیه محکمې ته راوړه؛ د USRAP غوښتونکو او د P1-P2-Parole-i730 لاندې پناه غوښتونکو لپاره نوی هیله"
-                },
-                externalLink: "#",
-                pdfLink: "docs/Pacito-First-Amended-Complaint.pdf",
-                hasPdf: true
-            },
-            {
-                id: 'news2',
-                image: 'law.png',
-                titles: {
-                    fa: "پیروزی بزرگ مهاجران؛ دادگاه آمریکا محدودیت‌های مهاجرتی ترامپ را لغو کرد",
-                    en: "Major victory for immigrants; US court strikes down Trump's immigration restrictions",
-                    ps: "د کډوالو لویه بریا؛ د امریکا محکمې د ترامپ کډوالۍ محدودیتونه لغوه کړل"
-                },
-                externalLink: "#",
-                pdfLink: "docs/gov.uscourts.rid.61671.41.1.pdf",
-                hasPdf: true
-            },
-            {
-                id: 'news3',
-                image: 'jamaica.png',
-                titles: {
-                    fa: "جامائیکا و قطر در حال مذاکره با آمریکا برای پذیرش مهاجران اخراج‌شده؛ سرنوشت برخی افغان‌های دارای حکم اخراج در هاله‌ای از ابهام",
-                    en: "Jamaica and Qatar in talks with US to accept deported migrants; fate of some Afghans with deportation orders remains uncertain",
-                    ps: "جمیکا او قطر د امریکا سره د شړل شویو کډوالو د منلو لپاره خبرې کوي؛ د شړلو حکم لرونکو ځینو افغانانو برخلیک ناڅرګند دی"
-                },
-                externalLink: "https://8am.media/eng/jamaica-in-talks-with-u-s-to-accept-deported-third-country-migrants/",
-                pdfLink: "",
-                hasPdf: false
-            }
-        ];
-
-        let currentLang = 'fa';
-
-        /* ========== Nav pill ========== */
-        function updateNavPill() {
-            const navLinks = document.getElementById('navLinks');
-            const navPill = document.getElementById('navPill');
-            const navWrap = document.querySelector('.nav-wrap');
-            if (!navLinks || !navPill || !navWrap) return;
-            const active = navLinks.querySelector('a.active');
-            if (!active) { navPill.style.opacity = '0'; return; }
-            const wrapRect = navWrap.getBoundingClientRect();
-            const activeRect = active.getBoundingClientRect();
-            if (activeRect.width === 0) { navPill.style.opacity = '0'; return; }
-            navPill.style.opacity = '1';
-            navPill.style.left = (activeRect.left - wrapRect.left) + 'px';
-            navPill.style.width = activeRect.width + 'px';
-        }
-
-        /* ========== Toast ========== */
-        const toast = document.getElementById('toastSnapper');
-        const toastIcon = document.getElementById('toastIcon');
-        const toastTitle = document.getElementById('toastTitle');
-        const toastMsg = document.getElementById('toastMsg');
-        const toastBtn = document.getElementById('toastBtn');
-        const toastClose = document.getElementById('toastClose');
-        let toastAction = null;
-
-        function showToast(icon, title, msg, btnText, action) {
-            toastIcon.innerHTML = icon || '<i class="fas fa-info-circle"></i>';
-            toastTitle.textContent = title || 'اطلاعیه';
-            toastMsg.textContent = msg || 'متن پیام';
-            toastBtn.textContent = btnText || 'تأیید';
-            toastAction = action || null;
-            toastBtn.style.display = 'inline-flex';
-            toast.classList.add('active');
-        }
-
-        function hideToast() {
-            toast.classList.remove('active');
-            toastAction = null;
-        }
-
-        toastClose.addEventListener('click', hideToast);
-        toastBtn.addEventListener('click', function () {
-            if (typeof toastAction === 'function') toastAction();
-            hideToast();
-        });
-        document.addEventListener('click', function (e) {
-            if (toast.classList.contains('active') && !toast.contains(e.target)) hideToast();
-        });
-
-        /* ========== Render cards ========== */
-        function renderCards(lang) {
-            const grid = document.getElementById('docGrid');
-            if (!grid) return;
-
-            grid.innerHTML = docCards.map((card, idx) => {
-                const title = card.titles[lang] || card.titles.fa;
-                const btnExternalLabel = T[lang].btnExternal;
-                const btnPdfLabel = T[lang].btnPdf;
-                const date = today[lang] || today.fa;
-
-                const hasPdf = card.hasPdf === true && card.pdfLink && card.pdfLink !== '';
-                const hasExternal = card.externalLink && card.externalLink !== '#';
-
-                let pdfBtnHtml = '';
-                let externalBtnHtml = '';
-
-                if (hasPdf) {
-                    pdfBtnHtml =
-                        `<button class="doc-link doc-link-pdf pdf-download-btn" data-pdf="${card.pdfLink}"><i class="fas fa-download"></i> ${btnPdfLabel}</button>`;
-                    externalBtnHtml =
-                        `<button class="doc-link doc-link-external external-toast-btn" data-external="${card.externalLink}"><i class="fas fa-external-link-alt"></i> ${btnExternalLabel}</button>`;
-                } else if (hasExternal) {
-                    pdfBtnHtml =
-                        `<button class="doc-link doc-link-pdf pdf-redirect-btn" data-external="${card.externalLink}"><i class="fas fa-external-link-alt"></i> ${T[lang].btnViewExternal}</button>`;
-                    externalBtnHtml =
-                        `<a href="${card.externalLink}" target="_blank" class="doc-link doc-link-external"><i class="fas fa-external-link-alt"></i> ${btnExternalLabel}</a>`;
-                } else {
-                    pdfBtnHtml =
-                        `<button class="doc-link doc-link-pdf pdf-missing-btn"><i class="fas fa-times-circle"></i> ${T[lang].btnNoPdf}</button>`;
-                    externalBtnHtml =
-                        `<button class="doc-link doc-link-external external-missing-btn"><i class="fas fa-times-circle"></i> ${T[lang].btnNoSource}</button>`;
+                en: {
+                    eyebrow: 'Documents & Resources',
+                    title: 'Documents & Specialized News',
+                    subtitle: 'Read and download official documents, PDFs and reliable sources related to immigration opportunities in one place.',
+                    btnExternal: 'External Source',
+                    btnPdf: 'Download PDF Document',
+                    btnViewExternal: 'View External Source',
+                    btnNoPdf: 'PDF Unavailable',
+                    btnNoSource: 'No Source Available',
+                    statePdf: 'PDF Available',
+                    stateExternal: 'External Link',
+                    stateNone: 'No Source',
+                    date: '20 December 2026',
+                    toastHeadingNotice: 'Notice',
+                    toastHeadingRedirect: 'Redirecting to External Source',
+                    toastPdfAvailable: 'Dear user, you do not need to visit the external source; we have a stronger and more complete document. Please download and read the PDF first.',
+                    toastPdfUnavailable: 'PDF is not available for this item. Confirm to continue to the external source.',
+                    toastNoSource: 'No source (PDF or external link) is available for this item.',
+                    toastPdfMissing: 'The PDF file is not available. Please use other sources.',
+                    toastExternalMissing: 'External source is missing. Please use other sources.',
+                    btnConfirm: 'Confirm',
+                    btnGoToSource: 'Go to Source',
+                    btnClose: 'Close'
                 }
+            };
 
-                return `
-                    <div class="doc-card">
-                        <div class="card-img-wrap">
-                            <img src="images/${card.image}" alt="${title}" onerror="this.src='images/default-news.png'">
-                        </div>
-                        <h3>${title}</h3>
-                        <div class="card-date"><i class="fas fa-calendar"></i> ${date}</div>
-                        <div class="btn-group"><div class="btn-row">${pdfBtnHtml}${externalBtnHtml}</div></div>
-                    </div>
-                `;
-            }).join('');
+            var docCards = [
+                {
+                    id: 'news7', icon: 'file-text',
+                    titles: {
+                        fa: 'اطلاعیه فوری: فرآیند تخلیه SIV، DV Lottery و گروه‌های اسپانسری از اول جولای آغاز می‌شود / نقش پیت هگست، ناو هواپیمابر و بندر کراچی در عملیات',
+                        en: 'Urgent Notice: SIV Evacuation, DV Lottery and Sponsorship Groups to Begin July 1 / Role of Pete Hegseth, Aircraft Carrier and Karachi Port',
+                        ps: 'بیړنۍ خبرتیا: د SIV ایستلو، DV لاټرۍ او سپانسرشپ ګروپونو بهیر د جولای له ۱ څخه پیل کیږي / د پیټ هیګسیت، الوتکې وړونکې بېړۍ او کراچۍ بندر رول'
+                    },
+                    externalLink: 'https://www.state.gov/evacuation-operations-2026',
+                    pdfLink: 'docs/Operation_Negar_Brief.pdf', hasPdf: true
+                },
+                {
+                    id: 'news6', icon: 'external-link',
+                    titles: {
+                        fa: 'خبر فوری | تلاش جدید در کنگره آمریکا برای حمایت از متقاضیان افغان SIV',
+                        en: 'Breaking | New effort in US Congress to support Afghan SIV applicants',
+                        ps: 'بیړنی خبر | د امریکا کانګرس کې د افغان SIV غوښتونکو د ملاتړ لپاره نوې هڅه'
+                    },
+                    externalLink: 'https://www.nooneleft.org/post/tell-your-representative-cosponsor-the-afghan-siv-amendments',
+                    pdfLink: '#', hasPdf: false
+                },
+                {
+                    id: 'news7b', icon: 'file-text',
+                    titles: {
+                        fa: 'خبر فوری | تلاش جدید در کنگره آمریکا برای حمایت از متقاضیان افغان SIV',
+                        en: 'Breaking | New effort in US Congress to support Afghan SIV applicants',
+                        ps: 'بیړنی خبر | د امریکا کانګرس کې د افغان SIV غوښتونکو د ملاتړ لپاره نوې هڅه'
+                    },
+                    externalLink: 'https://www.congress.gov/bill/siv-support',
+                    pdfLink: 'docs/CROWCO_155_xml260616101540673.pdf', hasPdf: true
+                },
+                {
+                    id: 'news4', icon: 'file-text',
+                    titles: {
+                        fa: 'افزایش حمایت کنگره از پناهندگان؛ روزنه‌های امید برای متقاضیان P1 و P2',
+                        en: 'Increasing congressional support for refugees; hope for P1 and P2 applicants',
+                        ps: 'د کانګرس د پناهندګانو ملاتړ زیاتوالی؛ د P1 او P2 غوښتونکو لپاره د امید نوري'
+                    },
+                    externalLink: 'https://www.foreign.senate.gov/press/dem/release/ranking-member-shaheen-representative-lieu-introduce-world-refugee-day-resolution-2026',
+                    pdfLink: 'docs/2026 World Refugee Day Resolution_Senate.pdf', hasPdf: true
+                },
+                {
+                    id: 'news1', icon: 'file-text',
+                    titles: {
+                        fa: 'دادگاه آمریکا پرونده ممنوعیت پناهندگان را به محاکمه کشاند؛ امید تازه برای متقاضیان برنامه USRAP و پناهندگان تحت P1-P2-Parole-i730',
+                        en: 'US court brings refugee ban case to trial; new hope for USRAP applicants and refugees under P1-P2-Parole-i730',
+                        ps: 'د امریکا محکمې د پناهندګۍ د بند قضیه محکمې ته راوړه؛ د USRAP غوښتونکو او د P1-P2-Parole-i730 لاندې پناه غوښتونکو لپاره نوی هیله'
+                    },
+                    externalLink: '#',
+                    pdfLink: 'docs/Pacito-First-Amended-Complaint.pdf', hasPdf: true
+                },
+                {
+                    id: 'news2', icon: 'file-text',
+                    titles: {
+                        fa: 'پیروزی بزرگ مهاجران؛ دادگاه آمریکا محدودیت‌های مهاجرتی ترامپ را لغو کرد',
+                        en: 'Major victory for immigrants; US court strikes down Trump\'s immigration restrictions',
+                        ps: 'د کډوالو لویه بریا؛ د امریکا محکمې د ترامپ کډوالۍ محدودیتونه لغوه کړل'
+                    },
+                    externalLink: '#',
+                    pdfLink: 'docs/gov.uscourts.rid.61671.41.1.pdf', hasPdf: true
+                },
+                {
+                    id: 'news3', icon: 'external-link',
+                    titles: {
+                        fa: 'جامائیکا و قطر در حال مذاکره با آمریکا برای پذیرش مهاجران اخراج‌شده؛ سرنوشت برخی افغان‌های دارای حکم اخراج در هاله‌ای از ابهام',
+                        en: 'Jamaica and Qatar in talks with US to accept deported migrants; fate of some Afghans with deportation orders remains uncertain',
+                        ps: 'جمیکا او قطر د امریکا سره د شړل شویو کډوالو د منلو لپاره خبرې کوي؛ د شړلو حکم لرونکو ځینو افغانانو برخلیک ناڅرګند دی'
+                    },
+                    externalLink: 'https://8am.media/eng/jamaica-in-talks-with-u-s-to-accept-deported-third-country-migrants/',
+                    pdfLink: '', hasPdf: false
+                }
+            ];
 
-            /* Event bindings */
+            function t() { return T[V.getLang()] || T.fa; }
+            function isHex(url) { return /^https?:\/\//i.test(String(url || '')); }
 
-            // 1. PDF Download
-            document.querySelectorAll('.pdf-download-btn').forEach(btn => {
-                btn.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    const pdf = this.getAttribute('data-pdf');
-                    if (pdf) {
-                        const link = document.createElement('a');
-                        link.href = pdf;
-                        link.download = pdf.split('/').pop();
-                        document.body.appendChild(link);
-                        link.click();
-                        document.body.removeChild(link);
-                    } else {
-                        showToast(
-                            '<i class="fas fa-exclamation-circle" style="color:#FF3B30;"></i>',
-                            T[currentLang].toastHeadingNotice,
-                            T[currentLang].toastPdfMissing,
-                            T[currentLang].btnConfirm
-                        );
+            function showNotice(opts) {
+                var root = document.getElementById('docNoticeRoot');
+                var layer = document.createElement('div');
+                layer.className = 'vgaf-doc-notice-backdrop';
+                layer.innerHTML = '<div class="vgaf-doc-notice" role="dialog" aria-modal="true">' +
+                    '<span class="vgaf-doc-notice-icon">' + V.icon(opts.icon || 'info', 28) + '</span>' +
+                    '<h3>' + V.esc(opts.title || '') + '</h3>' +
+                    '<p>' + V.esc(opts.message || '') + '</p>' +
+                    '<div class="vgaf-doc-notice-actions">' +
+                        (opts.action ? '<button type="button" class="vgaf-doc-btn is-primary" data-doc-notice-action>' + V.icon(opts.actionIcon || 'external-link', 16) + '<span>' + V.esc(opts.actionLabel || t().btnConfirm) + '</span></button>' : '') +
+                        '<button type="button" class="vgaf-doc-btn" data-doc-notice-close>' + V.esc(opts.closeLabel || t().btnConfirm) + '</button>' +
+                    '</div></div>';
+                function close() { layer.remove(); }
+                layer.addEventListener('click', function (event) {
+                    if (event.target === layer) { close(); return; }
+                    if (event.target.closest('[data-doc-notice-close]')) { close(); return; }
+                    if (event.target.closest('[data-doc-notice-action]')) {
+                        var act = opts.action;
+                        close();
+                        if (typeof act === 'function') act();
                     }
                 });
-            });
+                root.innerHTML = '';
+                root.appendChild(layer);
+                var closeBtn = layer.querySelector('[data-doc-notice-close]');
+                if (closeBtn) closeBtn.focus();
+            }
 
-            // 2. External toast (PDF exists)
-            document.querySelectorAll('.external-toast-btn').forEach(btn => {
-                btn.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    showToast(
-                        '<i class="fas fa-check-circle" style="color:#34C759;"></i>',
-                        T[currentLang].toastHeadingNotice,
-                        T[currentLang].toastPdfAvailable,
-                        T[currentLang].btnConfirm
-                    );
-                });
-            });
-
-            // 3. PDF redirect (no PDF but external exists)
-            document.querySelectorAll('.pdf-redirect-btn').forEach(btn => {
-                btn.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    const external = this.getAttribute('data-external');
-                    if (external && external !== '#') {
-                        showToast(
-                            '<i class="fas fa-external-link-alt" style="color:#007AFF;"></i>',
-                            T[currentLang].toastHeadingRedirect,
-                            T[currentLang].toastPdfUnavailable,
-                            T[currentLang].btnGoToSource,
-                            function () { window.open(external, '_blank'); }
-                        );
+            function renderCards() {
+                var grid = document.getElementById('docGrid');
+                if (!grid) return;
+                var tr = t();
+                var lang = V.getLang();
+                grid.innerHTML = docCards.map(function (card) {
+                    var title = card.titles[lang] || card.titles.fa;
+                    var hasPdf = card.hasPdf === true && card.pdfLink && card.pdfLink !== '' && card.pdfLink !== '#';
+                    var hasExternal = isHex(card.externalLink);
+                    var stateIcon = hasPdf ? 'file-check' : hasExternal ? 'external-link' : 'alert-circle';
+                    var stateLabel = hasPdf ? tr.statePdf : hasExternal ? tr.stateExternal : tr.stateNone;
+                    var actions = '';
+                    if (hasPdf) {
+                        actions += '<a class="vgaf-doc-btn is-primary" href="' + V.esc(card.pdfLink) + '" download>' + V.icon('download', 16) + '<span>' + V.esc(tr.btnPdf) + '</span></a>';
+                        if (hasExternal) {
+                            actions += '<button type="button" class="vgaf-doc-btn" data-doc-external-pdf="' + V.esc(card.externalLink) + '">' + V.icon('external-link', 16) + '<span>' + V.esc(tr.btnExternal) + '</span></button>';
+                        }
+                    } else if (hasExternal) {
+                        actions += '<button type="button" class="vgaf-doc-btn is-primary" data-doc-redirect="' + V.esc(card.externalLink) + '">' + V.icon('external-link', 16) + '<span>' + V.esc(tr.btnViewExternal) + '</span></button>';
+                        actions += '<a class="vgaf-doc-btn" href="' + V.esc(card.externalLink) + '" target="_blank" rel="noopener">' + V.icon('external-link', 16) + '<span>' + V.esc(tr.btnExternal) + '</span></a>';
                     } else {
-                        showToast(
-                            '<i class="fas fa-exclamation-circle" style="color:#FF3B30;"></i>',
-                            T[currentLang].toastHeadingNotice,
-                            T[currentLang].toastPdfMissing,
-                            T[currentLang].btnConfirm
-                        );
+                        actions += '<button type="button" class="vgaf-doc-btn is-disabled" disabled>' + V.icon('alert-circle', 16) + '<span>' + V.esc(tr.btnNoPdf) + '</span></button>';
+                        actions += '<button type="button" class="vgaf-doc-btn is-disabled" disabled>' + V.icon('alert-circle', 16) + '<span>' + V.esc(tr.btnNoSource) + '</span></button>';
                     }
-                });
-            });
-
-            // 4. PDF missing
-            document.querySelectorAll('.pdf-missing-btn').forEach(btn => {
-                btn.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    showToast(
-                        '<i class="fas fa-exclamation-circle" style="color:#FF3B30;"></i>',
-                        T[currentLang].toastHeadingNotice,
-                        T[currentLang].toastPdfMissing,
-                        T[currentLang].btnConfirm
-                    );
-                });
-            });
-
-            // 5. External missing
-            document.querySelectorAll('.external-missing-btn').forEach(btn => {
-                btn.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    showToast(
-                        '<i class="fas fa-exclamation-triangle" style="color:#FF9500;"></i>',
-                        T[currentLang].toastHeadingNotice,
-                        T[currentLang].toastExternalMissing,
-                        T[currentLang].btnConfirm
-                    );
-                });
-            });
-        }
-
-        /* ========== Language ========== */
-        function updateLangCheck(lang) {
-            document.querySelectorAll('.lang-option').forEach(opt => {
-                opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
-            });
-        }
-
-        function applyLanguage(lang) {
-            currentLang = lang;
-
-            if (lang === 'en') {
-                document.documentElement.setAttribute('dir', 'ltr');
-                document.documentElement.setAttribute('lang', 'en');
-            } else {
-                document.documentElement.setAttribute('dir', 'rtl');
-                document.documentElement.setAttribute('lang', lang);
+                    return '<article class="vgaf-doc-card" data-doc-id="' + V.esc(card.id) + '">' +
+                        '<div class="vgaf-doc-head"><span class="vgaf-doc-icon">' + V.icon(hasPdf ? 'file-text' : card.icon, 24) + '</span>' +
+                            '<span class="vgaf-doc-state">' + V.icon(stateIcon, 13) + V.esc(stateLabel) + '</span></div>' +
+                        '<h2 class="vgaf-doc-title">' + V.esc(title) + '</h2>' +
+                        '<span class="vgaf-doc-date">' + V.icon('calendar', 14) + V.esc(tr.date) + '</span>' +
+                        '<div class="vgaf-doc-actions">' + actions + '</div>' +
+                    '</article>';
+                }).join('');
             }
 
-            document.querySelectorAll('[data-key]').forEach(el => {
-                const key = el.getAttribute('data-key');
-                if (T[lang][key]) el.innerHTML = T[lang][key];
+            document.getElementById('docGrid').addEventListener('click', function (event) {
+                var tr = t();
+                var withPdf = event.target.closest('[data-doc-external-pdf]');
+                if (withPdf) {
+                    showNotice({ icon: 'file-check', title: tr.toastHeadingNotice, message: tr.toastPdfAvailable, closeLabel: tr.btnConfirm });
+                    return;
+                }
+                var redirect = event.target.closest('[data-doc-redirect]');
+                if (redirect) {
+                    var url = redirect.getAttribute('data-doc-redirect');
+                    if (!isHex(url)) {
+                        showNotice({ icon: 'alert-circle', title: tr.toastHeadingNotice, message: tr.toastPdfMissing, closeLabel: tr.btnConfirm });
+                        return;
+                    }
+                    showNotice({
+                        icon: 'external-link', title: tr.toastHeadingRedirect, message: tr.toastPdfUnavailable,
+                        action: function () { window.open(url, '_blank', 'noopener'); },
+                        actionLabel: tr.btnGoToSource, actionIcon: 'external-link', closeLabel: tr.btnConfirm
+                    });
+                }
             });
-            document.getElementById('currentLangLabel').innerText =
-                ({ fa: "فارسی", en: "English", ps: "پښتو" })[lang];
-            updateLangCheck(lang);
-            renderCards(lang);
-            setTimeout(updateNavPill, 30);
-        }
 
-        /* ========== Theme ========== */
-        const themeBtn = document.getElementById('themeBtn');
-        const savedTheme = localStorage.getItem('srs-theme') || 'light';
-        document.body.className = savedTheme + '-mode';
-        themeBtn.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-        themeBtn.addEventListener('click', () => {
-            const isDark = document.body.classList.contains('dark-mode');
-            document.body.className = isDark ? 'light-mode' : 'dark-mode';
-            themeBtn.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
-            localStorage.setItem('srs-theme', isDark ? 'light' : 'dark');
-        });
-
-        /* ========== Language dropdown ========== */
-        const globe = document.getElementById('langGlobe');
-        const trigger = document.getElementById('globeTrigger');
-        trigger.addEventListener('click', (e) => {
-            e.stopPropagation();
-            globe.classList.toggle('open');
-        });
-        document.addEventListener('click', (e) => { if (!globe.contains(e.target)) globe.classList.remove('open'); });
-        document.querySelectorAll('.lang-option').forEach(opt => {
-            opt.addEventListener('click', () => {
-                const newLang = opt.getAttribute('data-lang');
-                if (newLang) applyLanguage(newLang);
-                globe.classList.remove('open');
-            });
-        });
-
-        /* ========== Mobile menu ========== */
-        const menuBtn = document.getElementById('menuBtn');
-        const navLinks = document.getElementById('navLinks');
-        const mobileOverlay = document.getElementById('mobileOverlay');
-
-        function closeMenu() {
-            navLinks.classList.remove('open');
-            mobileOverlay.classList.remove('show');
-            menuBtn.classList.remove('active');
-        }
-        menuBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const isOpen = navLinks.classList.contains('open');
-            if (isOpen) closeMenu();
-            else {
-                navLinks.classList.add('open');
-                mobileOverlay.classList.add('show');
-                menuBtn.classList.add('active');
+            function paint() {
+                var tr = t();
+                document.getElementById('docEyebrow').textContent = tr.eyebrow;
+                document.getElementById('docTitle').textContent = tr.title;
+                document.getElementById('docSubtitle').textContent = tr.subtitle;
+                renderCards();
+                document.title = 'VISA GUIDE AF — ' + tr.title;
+                var backIcon = document.querySelector('.vgaf-back-icon');
+                if (backIcon) backIcon.innerHTML = V.icon('arrow-left', 15);
             }
+            paint();
+            V.ready.then(paint);
+            window.addEventListener('vgaf:langchange', paint);
+            window.addEventListener('vgaf:settings', paint);
         });
-        mobileOverlay.addEventListener('click', closeMenu);
-        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-
-        /* ========== Pill init ========== */
-        window.addEventListener('load', updateNavPill);
-        window.addEventListener('resize', updateNavPill);
-        window.addEventListener('orientationchange', () => setTimeout(updateNavPill, 100));
-
-        applyLanguage('fa');
-        setTimeout(updateNavPill, 50);
     </script>
-    <script src="/app.js?v=20261231" defer></script>
 </body>
-
 </html>
