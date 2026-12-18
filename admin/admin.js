@@ -78,6 +78,7 @@
         clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
         save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
         send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+        mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
         'arrow-left': '<path d="M19 12H5M12 19l-7-7 7-7"/>',
         'arrow-right': '<path d="M5 12h14M12 5l7 7-7 7"/>',
         'arrow-up-right': '<path d="M7 17 17 7M7 7h10v10"/>',
@@ -833,7 +834,7 @@
         if (parts.length === 2 && parts[0] === 'items' && ['visa', 'scholarship', 'job', 'software'].includes(parts[1])) {
             return { name: 'items', kind: parts[1], id: null, nav: 'items-' + parts[1] };
         }
-        if (parts.length === 1 && ['applications', 'payments', 'hesabpay', 'settings', 'staff'].includes(parts[0])) {
+        if (parts.length === 1 && ['messages', 'applications', 'payments', 'hesabpay', 'settings', 'staff'].includes(parts[0])) {
             return { name: parts[0], id: null, adminOnly: true };
         }
         return { name: 'dashboard', id: null, unknown: true };
@@ -845,6 +846,7 @@
         'news-editor': 'Article Editor',
         categories: 'News Categories',
         images: 'Media Library',
+        messages: 'Contact Messages',
         applications: 'Applications & Orders',
         payments: 'Payment Management',
         hesabpay: 'HesabPay Settings',
@@ -899,6 +901,7 @@
         else if (route.name === 'categories') renderCategories(token);
         else if (route.name === 'images') renderImages(token);
         else if (route.name === 'items') renderItemsView(token, route.kind);
+        else if (route.name === 'messages') renderMessagesView(token);
         else if (route.name === 'applications') renderApplicationsView(token);
         else if (route.name === 'payments') renderPaymentsView(token);
         else if (route.name === 'hesabpay') renderHesabpaySettings(token);
@@ -3755,6 +3758,202 @@
         return view.items.find((item) => Number(item.id) === Number(id)) || null;
     }
 
+    /* -------------------------- Contact Messages ------------------------- */
+
+    const MESSAGE_STATUS_LABELS = { new: 'New', read: 'Read', replied: 'Replied', archived: 'Archived' };
+
+    function messageStatusBadge(status) {
+        const label = MESSAGE_STATUS_LABELS[status] || status;
+        const cls = status === 'new' ? 'status-new' : status === 'replied' ? 'status-approved' : status === 'archived' ? 'status-archived' : 'status-pending';
+        return `<span class="status-badge ${cls}">${icon(status === 'new' ? 'mail' : status === 'replied' ? 'check-circle' : status === 'archived' ? 'folder' : 'eye', 13)} ${esc(label)}</span>`;
+    }
+
+    async function renderMessagesView(token) {
+        const content = $('#pageContent');
+        content.innerHTML = loadingPanel('Loading contact messages…');
+        try {
+            const data = await api('/api/admin/contact-messages');
+            if (token !== state.viewToken) return;
+            state.messagesView = {
+                items: Array.isArray(data.items) ? data.items : [],
+                stats: data.stats || {},
+                search: '',
+                status: '',
+                filtered: [],
+            };
+            paintMessagesView();
+        } catch (error) {
+            if (token !== state.viewToken) return;
+            content.innerHTML = errorPanelHtml('Contact messages could not be loaded', error.message);
+        }
+    }
+
+    function paintMessagesView() {
+        const view = state.messagesView;
+        if (!view) return;
+        const content = $('#pageContent');
+        const s = view.stats || {};
+        content.innerHTML = `
+            ${pageHead({
+                eyebrow: 'Requests & Payments',
+                title: 'Contact Messages',
+                subtitle: 'Review messages submitted from the public contact form, update their status and keep internal notes.',
+                actions: `<button type="button" class="btn btn-outline btn-sm" data-action="refresh-messages">${icon('refresh', 15)} Refresh</button>`,
+            })}
+            <section class="stat-grid" aria-label="Contact messages overview">
+                ${statCardHtml({ label: 'Total messages', value: s.total || 0, iconName: 'mail', primary: true })}
+                ${statCardHtml({ label: 'New messages', value: s.new || 0, iconName: 'mail' })}
+                ${statCardHtml({ label: 'Read', value: s.read || 0, iconName: 'eye' })}
+                ${statCardHtml({ label: 'Replied', value: s.replied || 0, iconName: 'check-circle' })}
+                ${statCardHtml({ label: 'Archived', value: s.archived || 0, iconName: 'folder' })}
+            </section>
+            <section class="panel panel-table">
+                <div class="toolbar" role="search">
+                    <div class="search-box">
+                        <span class="search-box-icon">${icon('search', 17)}</span>
+                        <input id="messagesSearch" class="input search-input" type="search" placeholder="Search reference, name, contact, subject or message…" maxlength="100" aria-label="Search contact messages" autocomplete="off">
+                    </div>
+                    <div class="toolbar-selects">
+                        <label class="select-wrap"><span class="sr-only">Filter by message status</span>
+                            <select id="messagesStatusFilter" class="input select">
+                                <option value="">All statuses</option>
+                                ${Object.keys(MESSAGE_STATUS_LABELS).map((k) => `<option value="${k}">${MESSAGE_STATUS_LABELS[k]}</option>`).join('')}
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <div id="messagesTableWrap" class="table-wrap"></div>
+            </section>`;
+        hydrateIcons(content);
+        const searchInput = $('#messagesSearch');
+        const statusFilter = $('#messagesStatusFilter');
+        const wrap = $('#messagesTableWrap');
+        const draw = () => {
+            const search = (view.search || '').toLowerCase();
+            const list = view.items.filter((msg) => {
+                if (view.status && msg.status !== view.status) return false;
+                if (search) {
+                    const hay = `${msg.reference} ${msg.full_name} ${msg.whatsapp} ${msg.email} ${msg.subject} ${msg.message}`.toLowerCase();
+                    if (!hay.includes(search)) return false;
+                }
+                return true;
+            });
+            view.filtered = list;
+            if (!list.length) {
+                wrap.innerHTML = `<div class="empty-state"><span class="empty-state-icon">${icon('mail', 24)}</span><h3 class="empty-state-title">${view.items.length ? 'No messages match these filters' : 'No contact messages yet'}</h3><p class="empty-state-text">${view.items.length ? 'Try a different keyword or status.' : 'Messages submitted from the contact form will appear here automatically.'}</p></div>`;
+                hydrateIcons(wrap);
+                return;
+            }
+            wrap.innerHTML = `<table class="data-table">
+                <thead><tr>
+                    <th scope="col">Reference</th><th scope="col">Sender</th><th scope="col">Subject</th><th scope="col">Status</th><th scope="col">Received</th><th scope="col" class="th-actions">Actions</th>
+                </tr></thead>
+                <tbody>${list.map((msg) => `
+                    <tr data-message-row="${esc(msg.id)}">
+                        <td><strong>${esc(msg.reference)}</strong><span class="table-sub">#${esc(msg.id)}</span></td>
+                        <td>${esc(msg.full_name)}<span class="table-sub">${esc(msg.whatsapp || '')}${msg.email ? (msg.whatsapp ? ' · ' : '') + esc(msg.email) : ''}</span></td>
+                        <td>${esc(msg.subject || '—')}<span class="table-sub">${esc(String(msg.message || '').slice(0, 60))}${String(msg.message || '').length > 60 ? '…' : ''}</span></td>
+                        <td>${messageStatusBadge(msg.status)}</td>
+                        <td class="cell-date">${esc(formatDate(msg.created_at))}</td>
+                        <td class="cell-actions"><div class="row-actions">
+                            <button type="button" class="icon-btn" data-message-action="view" data-id="${esc(msg.id)}" title="View message" aria-label="View message ${esc(msg.reference)}">${icon('eye', 16)}</button>
+                            <button type="button" class="icon-btn icon-btn-danger" data-message-action="delete" data-id="${esc(msg.id)}" title="Delete message" aria-label="Delete message ${esc(msg.reference)}">${icon('trash', 15)}</button>
+                        </div></td>
+                    </tr>`).join('')}
+                </tbody></table>`;
+            hydrateIcons(wrap);
+        };
+        draw();
+        searchInput.addEventListener('input', () => { view.search = searchInput.value.trim(); draw(); });
+        statusFilter.addEventListener('change', () => { view.status = statusFilter.value; draw(); });
+    }
+
+    function findLoadedMessage(id) {
+        const view = state.messagesView;
+        if (!view) return null;
+        return view.items.find((m) => Number(m.id) === Number(id)) || null;
+    }
+
+    function openMessageModal(msg) {
+        if (!msg) return;
+        const waDigits = String(msg.whatsapp || '').replace(/[^0-9]/g, '');
+        const waLink = waDigits ? 'https://wa.me/' + waDigits.replace(/^0/, '93') : '';
+        const modal = openModal(`
+            <div class="modal-head">
+                <div>
+                    <p class="modal-eyebrow">${icon('mail', 14)} Contact Message</p>
+                    <h2 id="messageModalTitle">${esc(msg.reference)}</h2>
+                </div>
+                <button type="button" class="icon-btn" data-modal-close aria-label="Close dialog">${icon('x', 18)}</button>
+            </div>
+            <form id="messageEditForm" class="modal-form" novalidate>
+                <div class="modal-body-scroll">
+                    <div class="form-section-error" id="messageFormError" role="alert" hidden></div>
+                    <div class="help-box" style="margin-bottom:14px">
+                        <strong>Sender:</strong> ${esc(msg.full_name)}<br>
+                        <strong>WhatsApp:</strong> ${esc(msg.whatsapp || '—')}${msg.email ? ' · <strong>Email:</strong> ' + esc(msg.email) : ''}<br>
+                        <strong>Subject:</strong> ${esc(msg.subject || '—')} · <strong>Received:</strong> ${esc(formatDate(msg.created_at))}
+                    </div>
+                    <div class="field">
+                        <label class="field-label">Message</label>
+                        <div class="preview-line" style="white-space:pre-wrap">${esc(msg.message || '')}</div>
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="field">
+                            <label class="field-label" for="messageStatusSelect">Status</label>
+                            <select class="input select" id="messageStatusSelect">
+                                ${Object.keys(MESSAGE_STATUS_LABELS).map((k) => `<option value="${k}"${k === msg.status ? ' selected' : ''}>${MESSAGE_STATUS_LABELS[k]}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label class="field-label">Quick reply</label>
+                            <div class="row-actions" style="padding-top:4px">
+                                ${waLink ? `<a class="btn btn-outline btn-sm" href="${esc(waLink)}" target="_blank" rel="noopener">${icon('send', 14)} WhatsApp</a>` : ''}
+                                ${msg.email ? `<a class="btn btn-outline btn-sm" href="mailto:${esc(msg.email)}?subject=${encodeURIComponent('Re: ' + (msg.subject || 'Visa Guide AF'))}">${icon('mail', 14)} Email</a>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="messageAdminNote">Internal note</label>
+                        <textarea class="input textarea" id="messageAdminNote" rows="3" maxlength="1500">${esc(msg.admin_note || '')}</textarea>
+                    </div>
+                </div>
+                <div class="modal-foot">
+                    <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="messageSaveBtn">${icon('save', 16)} Save changes</button>
+                </div>
+            </form>`, { className: 'modal modal-lg', labelledBy: 'messageModalTitle' });
+        if (!modal) return;
+        const form = modal.querySelector('#messageEditForm');
+        const errorBox = modal.querySelector('#messageFormError');
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            errorBox.hidden = true;
+            const btn = modal.querySelector('#messageSaveBtn');
+            btn.disabled = true;
+            try {
+                await api(`/api/admin/contact-messages/${msg.id}`, {
+                    method: 'PUT',
+                    json: {
+                        status: modal.querySelector('#messageStatusSelect').value,
+                        admin_note: modal.querySelector('#messageAdminNote').value.trim(),
+                    },
+                });
+                closeModal();
+                toast('Contact message updated.', 'success');
+                renderRoute();
+            } catch (error) {
+                if (error.status === 401) return;
+                errorBox.textContent = error.message || 'The message could not be updated.';
+                errorBox.hidden = false;
+                toast(error.message || 'The message could not be updated.', 'error');
+            } finally {
+                if (btn.isConnected) btn.disabled = false;
+            }
+        });
+        hydrateIcons(modal);
+    }
+
     /* ------------------------- Applications & Orders --------------------- */
 
     function applicationStatusBadge(status) {
@@ -4468,7 +4667,7 @@
                 return;
             }
             if (action === 'export-applications') { exportApplicationsCsv(); return; }
-            if (action === 'refresh-items' || action === 'refresh-applications') { renderRoute(); return; }
+            if (action === 'refresh-items' || action === 'refresh-applications' || action === 'refresh-messages') { renderRoute(); return; }
             if (action === 'clear-item-filters') {
                 if (state.itemsView) { state.itemsView.search = ''; state.itemsView.status = ''; paintItemsView(); }
                 return;
@@ -4562,6 +4761,35 @@
                         renderRoute();
                     } catch (error) {
                         if (error.status !== 401) toast(error.message || 'The item could not be deleted.', 'error');
+                    }
+                });
+            }
+            return;
+        }
+
+        const messageActionEl = target.closest('[data-message-action]');
+        if (messageActionEl) {
+            const id = Number(messageActionEl.dataset.id);
+            const msg = findLoadedMessage(id);
+            if (!msg) return;
+            if (messageActionEl.dataset.messageAction === 'view') {
+                openMessageModal(msg);
+            } else if (messageActionEl.dataset.messageAction === 'delete') {
+                confirmDialog({
+                    title: 'Delete this contact message?',
+                    message: `Message ${msg.reference} from ${msg.full_name} will be removed permanently. This cannot be undone.`,
+                    confirmLabel: 'Delete message',
+                    cancelLabel: 'Cancel',
+                    danger: true,
+                    icon: 'trash',
+                }).then(async (ok) => {
+                    if (!ok) return;
+                    try {
+                        await api(`/api/admin/contact-messages/${msg.id}`, { method: 'DELETE' });
+                        toast('Contact message deleted.', 'success');
+                        renderRoute();
+                    } catch (error) {
+                        if (error.status !== 401) toast(error.message || 'The message could not be deleted.', 'error');
                     }
                 });
             }

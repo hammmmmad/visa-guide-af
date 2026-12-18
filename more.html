@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/app.css?v=20261228">
+    <link rel="stylesheet" href="/app.css?v=20261229">
 </head>
 <body class="light-mode vgaf-app" data-vgaf-app="1">
     <div id="appTopControls"></div>
@@ -37,22 +37,18 @@
             </div>
         </section>
     </main>
-    <script src="/app.js?v=20261228" defer></script>
+    <script src="/app.js?v=20261229" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var V = window.VGAF;
             var grid = document.getElementById('moreGrid');
             var links = [
-                { href: '/humanitarian-visa.html', icon: 'plane', key: 'moreHumanitarian' },
-                { href: '/scholarships.html', icon: 'graduation-cap', key: 'moreScholarships' },
-                { href: '/jobs.html', icon: 'briefcase', key: 'moreJobs' },
                 { href: '/software-development.html', icon: 'code', key: 'moreSoftware' },
                 { href: '/cart.html', icon: 'shopping-cart', key: 'moreCart' },
                 { href: '/index.html#news', icon: 'file-text', key: 'moreNews' },
                 { href: '/contact.html', icon: 'phone', key: 'moreContact' },
                 { href: '/faq.html', icon: 'info', key: 'moreFaq' },
-                { href: '/guide.html', icon: 'book-open', key: 'moreGuide' },
-                { href: '/agents.html', icon: 'user', key: 'moreRep' }
+                { href: '/guide.html', icon: 'book-open', key: 'moreGuide' }
             ];
             function paint() {
                 grid.innerHTML = links.map(function (l) {

@@ -1,874 +1,155 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>رهنمودهای مهاجرتی | VISA GUIDE AF</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta name="vgaf-supabase-url" content="https://kupggbtpgpggeqziajkh.supabase.co">
+    <meta name="vgaf-supabase-key" content="sb_publishable_DF6KISDi7ttCVVaD9tIrSA_qkBJXbH3">
+    <title>VISA GUIDE AF — رهنمودهای مهاجرتی</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-        :root {
-            --ios-blue: #007AFF;
-            --ios-blue-dark: #0A84FF;
-            --ios-green: #34C759;
-            --ios-green-dark: #30D158;
-            --ios-red: #FF3B30;
-            --ios-orange: #FF9500;
-            --ios-purple: #AF52DE;
-            --ios-indigo: #5856D6;
-            --ios-yellow: #FFCC00;
-
-            --bg-primary: #FFFFFF;
-            --bg-secondary: #F2F2F7;
-            --bg-tertiary: #FFFFFF;
-
-            --label-primary: #000000;
-            --label-secondary: rgba(60, 60, 67, 0.6);
-            --label-tertiary: rgba(60, 60, 67, 0.3);
-
-            --separator: rgba(60, 60, 67, 0.18);
-
-            --fill-primary: rgba(120, 120, 128, 0.2);
-            --fill-secondary: rgba(120, 120, 128, 0.16);
-            --fill-tertiary: rgba(118, 118, 128, 0.12);
-
-            --nav-bg: rgba(255, 255, 255, 0.72);
-            --card-bg: #FFFFFF;
-            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
-
-            --accent: var(--ios-blue);
-
-            --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-
-            --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Vazirmatn',
-                'Segoe UI', system-ui, sans-serif;
-        }
-
-        body.dark-mode {
-            --bg-primary: #000000;
-            --bg-secondary: #1C1C1E;
-            --bg-tertiary: #2C2C2E;
-
-            --label-primary: #FFFFFF;
-            --label-secondary: rgba(235, 235, 245, 0.6);
-            --label-tertiary: rgba(235, 235, 245, 0.3);
-
-            --separator: rgba(84, 84, 88, 0.65);
-
-            --fill-primary: rgba(120, 120, 128, 0.36);
-            --fill-secondary: rgba(120, 120, 128, 0.32);
-            --fill-tertiary: rgba(118, 118, 128, 0.24);
-
-            --nav-bg: rgba(0, 0, 0, 0.72);
-            --card-bg: #1C1C1E;
-            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
-
-            --accent: var(--ios-blue-dark);
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            background: var(--bg-secondary);
-            color: var(--label-primary);
-            font-family: var(--font);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            transition: background 0.3s, color 0.3s;
-            -webkit-font-smoothing: antialiased;
-            font-size: 17px;
-            line-height: 1.4;
-        }
-
-        /* ============================================
-           NAVBAR — Floating pill
-           ============================================ */
-        .navbar {
-            position: sticky;
-            top: 12px;
-            z-index: 1000;
-            padding: 0 16px;
-            margin: 12px auto 0;
-            max-width: 1240px;
-            width: 100%;
-        }
-
-        .nav-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            padding: 8px 12px 8px 16px;
-            background: var(--nav-bg);
-            backdrop-filter: saturate(180%) blur(24px);
-            -webkit-backdrop-filter: saturate(180%) blur(24px);
-            border: 0.5px solid var(--separator);
-            border-radius: 24px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 32px rgba(0, 0, 0, 0.08);
-        }
-
-        .logo-wrap {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--label-primary);
-            flex-shrink: 0;
-        }
-
-        .logo-wrap img {
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
-            object-fit: cover;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s var(--spring);
-        }
-
-        .logo-wrap:hover img { transform: scale(1.05) rotate(-4deg); }
-
-        .logo-name {
-            font-weight: 700;
-            font-size: 15px;
-            letter-spacing: -0.3px;
-            color: var(--label-primary);
-            line-height: 1.1;
-        }
-
-        .logo-name small {
-            display: block;
-            font-weight: 500;
-            font-size: 11px;
-            color: var(--label-secondary);
-            margin-top: 2px;
-        }
-
-        .nav-wrap {
-            position: relative;
-            background: var(--fill-tertiary);
-            border-radius: 16px;
-            padding: 4px;
-        }
-
-        .nav-pill {
-            position: absolute;
-            top: 4px;
-            bottom: 4px;
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.03);
-            transition: left 0.45s var(--spring), width 0.45s var(--spring);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2px;
-            list-style: none;
-            position: relative;
-            z-index: 1;
-        }
-
-        .nav-links a {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            padding: 5px 12px 5px 6px;
-            border-radius: 12px;
-            text-decoration: none;
-            color: var(--label-secondary);
-            font-weight: 500;
-            font-size: 13px;
-            white-space: nowrap;
-            transition: color 0.25s ease;
-        }
-
-        .nav-links a:hover { color: var(--label-primary); }
-        .nav-links a.active { color: var(--label-primary); font-weight: 600; }
-
-        .nav-icon {
-            width: 28px;
-            height: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--fill-tertiary);
-            border-radius: 8px;
-            flex-shrink: 0;
-            transition: background 0.3s var(--spring), transform 0.3s var(--spring);
-        }
-
-        .nav-icon img { width: 15px; height: 15px; object-fit: contain; opacity: 0.7; transition: opacity 0.2s; }
-        body.dark-mode .nav-icon img { filter: brightness(0) invert(1); }
-        .nav-links a:hover .nav-icon { background: var(--fill-secondary); transform: scale(1.12) rotate(-5deg); }
-        .nav-links a.active .nav-icon { background: var(--accent); box-shadow: 0 3px 10px rgba(0, 122, 255, 0.35); transform: scale(1.05); }
-        .nav-links a.active .nav-icon img { filter: brightness(0) invert(1) !important; opacity: 1; }
-
-        .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-
-        .lang-globe { position: relative; }
-
-        .globe-trigger {
-            display: flex; align-items: center; gap: 6px;
-            padding: 7px 12px;
-            background: var(--fill-tertiary);
-            border: none;
-            border-radius: 12px;
-            font-family: var(--font);
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--label-primary);
-            cursor: pointer;
-            transition: background 0.2s, transform 0.2s var(--spring), box-shadow 0.2s;
-        }
-
-        .globe-trigger:hover { background: var(--fill-secondary); transform: translateY(-1px); }
-        .globe-trigger:active { transform: scale(0.96); }
-        .globe-trigger > i:first-child { transition: transform 0.4s var(--spring); }
-        .lang-globe.open .globe-trigger > i:first-child { transform: rotate(180deg); }
-        .globe-trigger > i.fa-chevron-down { font-size: 9px; color: var(--label-secondary); transition: transform 0.4s var(--spring); }
-        .lang-globe.open .globe-trigger > i.fa-chevron-down { transform: rotate(180deg); }
-        .lang-globe.open .globe-trigger { background: var(--fill-secondary); box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12); }
-
-        .lang-dropdown {
-            position: absolute;
-            top: calc(100% + 10px);
-            left: 0;
-            min-width: 190px;
-            background: var(--nav-bg);
-            backdrop-filter: saturate(180%) blur(24px);
-            -webkit-backdrop-filter: saturate(180%) blur(24px);
-            border-radius: 16px;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16), 0 0 0 0.5px var(--separator);
-            padding: 6px;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-12px) scale(0.92);
-            transform-origin: top left;
-            transition: opacity 0.25s ease, visibility 0.25s, transform 0.35s var(--spring);
-            z-index: 300;
-        }
-
-        .lang-globe.open .lang-dropdown { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
-
-        .lang-option {
-            display: flex; align-items: center; gap: 10px;
-            padding: 10px 12px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            color: var(--label-primary);
-            opacity: 0;
-            transform: translateX(12px) scale(0.9);
-            transition: opacity 0.25s ease, transform 0.35s var(--spring), background 0.15s;
-        }
-
-        .lang-globe.open .lang-option { opacity: 1; transform: translateX(0) scale(1); }
-        .lang-globe.open .lang-option:nth-child(1) { transition-delay: 0.06s; }
-        .lang-globe.open .lang-option:nth-child(2) { transition-delay: 0.12s; }
-        .lang-globe.open .lang-option:nth-child(3) { transition-delay: 0.18s; }
-
-        .lang-option:hover { background: var(--fill-tertiary); }
-        .lang-option.active { background: rgba(0, 122, 255, 0.08); }
-        body.dark-mode .lang-option.active { background: rgba(10, 132, 255, 0.14); }
-
-        .lang-option .flag {
-            width: 22px; height: 16px;
-            object-fit: cover;
-            border-radius: 3px;
-            box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12);
-            transition: transform 0.3s var(--spring);
-            flex-shrink: 0;
-        }
-        .lang-option:hover .flag { transform: scale(1.25) rotate(-4deg); }
-
-        .lang-option .check {
-            margin-inline-start: auto;
-            font-size: 13px;
-            color: var(--accent);
-            opacity: 0;
-            transform: scale(0) rotate(-90deg);
-            transition: all 0.35s var(--spring);
-        }
-        .lang-option.active .check { opacity: 1; transform: scale(1) rotate(0); }
-
-        .icon-btn {
-            width: 36px; height: 36px;
-            display: flex; align-items: center; justify-content: center;
-            background: var(--fill-tertiary);
-            border: none;
-            border-radius: 12px;
-            color: var(--label-primary);
-            cursor: pointer;
-            font-size: 14px;
-            transition: background 0.2s, transform 0.2s var(--spring);
-        }
-        .icon-btn:hover { background: var(--fill-secondary); transform: translateY(-1px); }
-        .icon-btn:active { transform: scale(0.92); }
-
-        .menu-btn { display: none; }
-        .hamburger { width: 20px; height: 15px; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
-        .hamburger span { display: block; width: 100%; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.4s var(--spring), opacity 0.25s ease; transform-origin: center; }
-        .menu-btn.active .hamburger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-        .menu-btn.active .hamburger span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-        .menu-btn.active .hamburger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-
-        /* ============================================
-           MAIN
-           ============================================ */
-        main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            flex: 1;
-            width: 100%;
-        }
-
-        .hero {
-            padding: 48px 0 32px;
-            text-align: center;
-        }
-
-        .badge {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 5px 12px;
-            background: rgba(0, 122, 255, 0.1);
-            color: var(--ios-blue);
-            font-size: 13px;
-            font-weight: 600;
-            border-radius: 100px;
-            margin-bottom: 20px;
-        }
-        body.dark-mode .badge { background: rgba(10, 132, 255, 0.16); color: var(--ios-blue-dark); }
-
-        .hero-title {
-            font-size: clamp(28px, 5vw, 44px);
-            font-weight: 700;
-            letter-spacing: -1px;
-            line-height: 1.15;
-            margin-bottom: 12px;
-            color: var(--label-primary);
-        }
-
-        .hero-desc {
-            font-size: 17px;
-            line-height: 1.5;
-            color: var(--label-secondary);
-            max-width: 620px;
-            margin: 0 auto;
-            font-weight: 400;
-        }
-
-        /* ============================================
-           GUIDANCE CARD
-           ============================================ */
-        .guidance-box {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 32px 28px;
-            box-shadow: var(--card-shadow);
-            border: 0.5px solid var(--separator);
-            margin: 8px 0 32px;
-            text-align: center;
-        }
-
-        .guidance-text {
-            font-size: 16px;
-            line-height: 1.75;
-            color: var(--label-primary);
-            margin-bottom: 28px;
-        }
-
-        .guidance-text strong {
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        .guidance-text i.quote {
-            color: var(--ios-orange);
-            font-size: 14px;
-            margin: 0 4px;
-            opacity: 0.7;
-        }
-
-        /* CTA buttons — iOS style */
-        .contact-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin: 24px 0;
-        }
-
-        .btn-contact {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 14px 24px;
-            border-radius: 14px;
-            font-family: var(--font);
-            font-size: 15px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
-            color: #fff;
-        }
-
-        .btn-contact:active { transform: scale(0.97); }
-
-        .btn-contact i { font-size: 18px; }
-
-        .btn-contact.whatsapp {
-            background: var(--ios-green);
-            box-shadow: 0 4px 14px rgba(52, 199, 89, 0.35);
-        }
-        .btn-contact.whatsapp:hover { box-shadow: 0 6px 22px rgba(52, 199, 89, 0.5); }
-
-        .btn-contact.instagram {
-            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-            box-shadow: 0 4px 14px rgba(220, 39, 67, 0.35);
-        }
-        .btn-contact.instagram:hover { box-shadow: 0 6px 22px rgba(220, 39, 67, 0.5); }
-
-        /* Note — iOS alert style */
-        .note {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            text-align: right;
-            background: rgba(255, 149, 0, 0.1);
-            border: 0.5px solid rgba(255, 149, 0, 0.3);
-            border-inline-start: 3px solid var(--ios-orange);
-            padding: 14px 16px;
-            border-radius: 12px;
-            margin-top: 24px;
-            color: var(--ios-orange);
-            font-size: 14px;
-            line-height: 1.55;
-            font-weight: 500;
-        }
-        body.dark-mode .note {
-            background: rgba(255, 159, 10, 0.12);
-            color: var(--ios-orange);
-        }
-        .note i { flex-shrink: 0; margin-top: 2px; font-size: 16px; }
-
-        /* ============================================
-           FOOTER (iOS grouped)
-           ============================================ */
-        .footer {
-            background: var(--bg-secondary);
-            border-top: 0.5px solid var(--separator);
-            margin-top: auto;
-            padding: 40px 0 32px;
-        }
-
-        .footer-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-        }
-
-        .footer-group {
-            background: var(--card-bg);
-            border-radius: 14px;
-            overflow: hidden;
-            border: 0.5px solid var(--separator);
-        }
-
-        .footer-group-header {
-            padding: 14px 16px 8px;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--label-secondary);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .footer-group-header i { font-size: 13px; color: var(--accent); }
-
-        .footer-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 11px 16px;
-            font-size: 14px;
-            color: var(--label-primary);
-            text-decoration: none;
-            border-top: 0.5px solid var(--separator);
-            transition: background 0.15s;
-        }
-
-        .footer-item:first-of-type { border-top: none; }
-        .footer-item:hover { background: var(--fill-tertiary); }
-        .footer-item i.fa-solid, .footer-item i.fab { width: 22px; text-align: center; font-size: 14px; color: var(--label-secondary); flex-shrink: 0; }
-        .footer-item.link i.fab { color: var(--accent); }
-
-        .footer-bottom {
-            max-width: 1200px;
-            margin: 24px auto 0;
-            padding: 16px 20px 0;
-            text-align: center;
-            font-size: 12px;
-            color: var(--label-tertiary);
-            border-top: 0.5px solid var(--separator);
-        }
-
-        /* Overlay */
-        .mobile-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.4);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s, visibility 0.3s;
-            z-index: 998;
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-        }
-        .mobile-overlay.show { opacity: 1; visibility: visible; }
-
-        /* ============================================
-           RESPONSIVE
-           ============================================ */
-        @media (max-width: 900px) {
-            .nav-wrap { position: static; background: none; padding: 0; border-radius: 0; }
-            .nav-pill { display: none; }
-            .nav-links { display: none; }
-
-            .nav-links.open {
-                display: flex;
-                position: fixed;
-                top: 84px;
-                left: 12px;
-                right: 12px;
-                flex-direction: column;
-                padding: 10px;
-                gap: 3px;
-                background: var(--nav-bg);
-                backdrop-filter: saturate(180%) blur(24px);
-                -webkit-backdrop-filter: saturate(180%) blur(24px);
-                border-radius: 18px;
-                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18), 0 0 0 0.5px var(--separator);
-                z-index: 999;
-                max-height: calc(100vh - 120px);
-                overflow-y: auto;
-                animation: sheetIn 0.4s var(--spring) both;
-            }
-
-            @keyframes sheetIn {
-                from { opacity: 0; transform: translateY(-16px) scale(0.96); }
-                to { opacity: 1; transform: translateY(0) scale(1); }
-            }
-
-            .nav-links.open li { opacity: 0; animation: itemIn 0.4s var(--spring) forwards; }
-            .nav-links.open li:nth-child(1) { animation-delay: 0.04s; }
-            .nav-links.open li:nth-child(2) { animation-delay: 0.08s; }
-            .nav-links.open li:nth-child(3) { animation-delay: 0.12s; }
-            .nav-links.open li:nth-child(4) { animation-delay: 0.16s; }
-            .nav-links.open li:nth-child(5) { animation-delay: 0.20s; }
-            .nav-links.open li:nth-child(6) { animation-delay: 0.24s; }
-
-            @keyframes itemIn {
-                from { opacity: 0; transform: translateX(16px); }
-                to { opacity: 1; transform: translateX(0); }
-            }
-
-            .nav-links.open a {
-                padding: 8px 12px 8px 8px;
-                font-size: 15px;
-                justify-content: flex-start;
-                gap: 12px;
-                border-radius: 12px;
-            }
-            .nav-links.open a .nav-icon { width: 34px; height: 34px; }
-            .nav-links.open a.active { background: var(--fill-tertiary); }
-
-            .menu-btn { display: flex; }
-            .logo-name small { display: none; }
-
-            .guidance-box { padding: 24px 20px; }
-        }
-
-        @media (max-width: 640px) {
-            .navbar { top: 8px; padding: 0 12px; margin-top: 8px; }
-            .nav-inner { padding: 6px 8px 6px 12px; border-radius: 20px; }
-            .logo-name { font-size: 14px; }
-            .logo-wrap img { width: 34px; height: 34px; border-radius: 10px; }
-            .nav-links.open { top: 76px; left: 8px; right: 8px; }
-
-            .hero { padding: 32px 0 24px; }
-            .hero-desc { font-size: 15px; }
-
-            .guidance-box { padding: 20px 16px; border-radius: 16px; }
-            .guidance-text { font-size: 15px; line-height: 1.7; margin-bottom: 20px; }
-
-            .btn-contact { width: 100%; padding: 13px 20px; font-size: 14px; }
-
-            .note { font-size: 13px; padding: 12px 14px; }
-
-            .footer-inner { grid-template-columns: 1fr; }
-            .footer { padding: 24px 0; }
-        }
-
-        @media (max-width: 400px) {
-            .globe-trigger span { display: none; }
-            .globe-trigger { padding: 8px 10px; }
-        }
-
-        @supports (padding-bottom: env(safe-area-inset-bottom)) {
-            body { padding-bottom: env(safe-area-inset-bottom); }
-        }
-    </style>
-    <link rel="stylesheet" href="/app.css?v=20261228">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/app.css?v=20261229">
 </head>
+<body class="light-mode vgaf-app" data-vgaf-app="1">
+    <div id="appTopControls"></div>
+    <main class="vgaf-main">
+        <a class="vgaf-back-link" href="/more.html"><span class="vgaf-back-icon"></span><span data-i18n="moreTitle"></span></a>
+        <header class="vgaf-page-head">
+            <p class="vgaf-eyebrow" id="guideEyebrow"></p>
+            <h1 class="vgaf-page-title" id="guideTitle"></h1>
+            <p class="vgaf-page-subtitle" id="guideSubtitle"></p>
+        </header>
 
-<body class="light-mode">
-    <nav class="navbar">
-        <div class="nav-inner">
-            <a href="index.html" class="logo-wrap">
-                <img src="images/kha.jpg" alt="logo">
-                <div class="logo-name">VISA GUIDE AF<small>رهنمای ویزا</small></div>
-            </a>
-
-            <div class="nav-wrap">
-                <span class="nav-pill" id="navPill"></span>
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="index.html"><span class="nav-icon"><img src="images/home.png"></span> <span class="nav-label" data-key="home">خانه</span></a></li>
-                    <li><a href="services.html"><span class="nav-icon"><img src="images/customer.png"></span> <span class="nav-label" data-key="services">خدمات</span></a></li>
-                    <li><a href="ai.html"><span class="nav-icon"><img src="images/ai.png"></span> <span class="nav-label" data-key="ai">هوش مصنوعی</span></a></li>
-                    <li><a href="contact.html"><span class="nav-icon"><img src="images/call.png"></span> <span class="nav-label" data-key="contact">تماس</span></a></li>
-                    <li><a href="faq.html"><span class="nav-icon"><img src="images/f&a.png"></span> <span class="nav-label" data-key="faq">سوالات</span></a></li>
-                    <li><a href="news/day-news/day.html"><span class="nav-icon"><img src="images/event.png"></span> <span class="nav-label" data-key="news">اخبار</span></a></li>
-                </ul>
-            </div>
-
-            <div class="nav-actions">
-                <div class="lang-globe" id="langGlobe">
-                    <button class="globe-trigger" id="globeTrigger">
-                        <i class="fas fa-globe"></i>
-                        <span id="currentLangLabel">فارسی</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </button>
-                    <div class="lang-dropdown">
-                        <div class="lang-option active" data-lang="fa">
-                            <img src="https://flagcdn.com/w40/af.png" class="flag" alt="AF">
-                            <span>فارسی</span>
-                            <i class="fas fa-check check"></i>
-                        </div>
-                        <div class="lang-option" data-lang="en">
-                            <img src="https://flagcdn.com/w40/gb.png" class="flag" alt="EN">
-                            <span>English</span>
-                            <i class="fas fa-check check"></i>
-                        </div>
-                        <div class="lang-option" data-lang="ps">
-                            <img src="https://flagcdn.com/w40/af.png" class="flag" alt="PS">
-                            <span>پښتو</span>
-                            <i class="fas fa-check check"></i>
-                        </div>
-                    </div>
+        <section class="vgaf-guide-hero" aria-labelledby="guideHeroTitle">
+            <span class="vgaf-guide-hero-icon" id="guideHeroIcon"></span>
+            <div class="vgaf-guide-hero-copy">
+                <h2 id="guideHeroTitle"></h2>
+                <p id="guideHeroDesc"></p>
+                <div class="vgaf-guide-actions">
+                    <a class="vgaf-guide-btn is-light" id="guideWaBtn" href="https://wa.me/93792665622" target="_blank" rel="noopener"></a>
+                    <a class="vgaf-guide-btn" id="guideContactBtn" href="/contact.html"></a>
+                    <a class="vgaf-guide-btn" id="guideInstaBtn" href="https://www.instagram.com/sarfraz_refugee_service" target="_blank" rel="noopener"></a>
                 </div>
-                <button class="icon-btn" id="themeBtn" aria-label="theme"><i class="fas fa-moon"></i></button>
-                <button class="icon-btn menu-btn" id="menuBtn" aria-label="menu">
-                    <span class="hamburger">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </span>
-                </button>
             </div>
-        </div>
-    </nav>
-
-    <div class="mobile-overlay" id="mobileOverlay"></div>
-
-    <main>
-        <section class="hero">
-            <div class="badge"><i class="fas fa-compass"></i> <span data-key="pageTag">رهنمودهای مهاجرتی</span></div>
-            <h1 class="hero-title" data-key="pageTitle">رهنمودهای مهاجرتی</h1>
-            <p class="hero-desc" data-key="pageDesc">راهنمای گام به گام برای مهاجرت آسان و امن</p>
         </section>
 
-        <div class="guidance-box">
-            <div class="guidance-text" id="guidanceText">
-                <i class="fas fa-quote-right quote"></i>
-                برای دریافت جدیدترین رهنمودهای مهاجرتی، اطلاع از تغییرات ویزاهای بشردوستانه، برنامه‌های اسپانسر و مشاوره تخصصی،
-                <strong>فقط از طریق شبکه‌های اجتماعی ما را دنبال کنید و تماس بگیرید.</strong>
-                <br><br>
-                تیم حرفه‌ای <strong>VISA GUIDE AF</strong> آماده پاسخگویی به سوالات شما در تمام مراحل مهاجرت است.
-                <i class="fas fa-quote-left quote"></i>
-            </div>
+        <section class="vgaf-grid vgaf-guide-grid" id="guideCards" aria-live="polite"></section>
 
-            <div class="contact-buttons">
-                <a href="https://wa.me/message/ZY2KWEKZLQCXF1?src=qr" class="btn-contact whatsapp" target="_blank">
-                    <i class="fab fa-whatsapp"></i>
-                    <span data-key="whatsappBtn">تماس از طریق واتساپ</span>
-                </a>
-                <a href="https://www.instagram.com/sarfraz_refugee_service" class="btn-contact instagram" target="_blank">
-                    <i class="fab fa-instagram"></i>
-                    <span data-key="instagramBtn">دنبال کردن در اینستاگرام</span>
-                </a>
-            </div>
-
-            <div class="note">
-                <i class="fas fa-info-circle"></i>
-                <span data-key="noteText">توجه: تمامی خدمات مشاوره از طریق واتساپ و اینستاگرام ارائه می‌شود. لطفاً جهت دریافت اطلاعات دقیق و به‌روز، با ما در ارتباط باشید.</span>
-            </div>
+        <div class="vgaf-guide-note">
+            <span id="guideNoteIcon"></span>
+            <span id="guideNoteText"></span>
         </div>
     </main>
-
-    
-
+    <script src="/app.js?v=20261229" defer></script>
     <script>
-        const T = {
-            fa: {
-                home: "خانه", services: "خدمات", ai: "هوش مصنوعی", contact: "تماس", faq: "سوالات", news: "اخبار",
-                pageTag: "رهنمودهای مهاجرتی", pageTitle: "رهنمودهای مهاجرتی", pageDesc: "راهنمای گام به گام برای مهاجرت آسان و امن",
-                guidanceText: 'برای دریافت جدیدترین رهنمودهای مهاجرتی، اطلاع از تغییرات ویزاهای بشردوستانه، برنامه‌های اسپانسر و مشاوره تخصصی، <strong>فقط از طریق شبکه‌های اجتماعی ما را دنبال کنید و تماس بگیرید.</strong><br><br>تیم حرفه‌ای <strong>VISA GUIDE AF</strong> آماده پاسخگویی به سوالات شما در تمام مراحل مهاجرت است.',
-                whatsappBtn: "تماس از طریق واتساپ", instagramBtn: "دنبال کردن در اینستاگرام",
-                noteText: "توجه: تمامی خدمات مشاوره از طریق واتساپ و اینستاگرام ارائه می‌شود. لطفاً جهت دریافت اطلاعات دقیق و به‌روز، با ما در ارتباط باشید.",
-                footTitle1: "خدمات مهاجرت", footDesc1: "معتبرترین خدمات در افغانستان", footDesc2: "خدمات مهاجرتی جهانی",
-                footTitle2: "تماس با ما", footAddr: "ایبک، سمنگان، افغانستان", footTitle3: "شبکه‌های اجتماعی",
-                copy: "© 2026 VISA GUIDE AF — همه حقوق محفوظ است"
-            },
-            en: {
-                home: "Home", services: "Services", ai: "AI Assistant", contact: "Contact", faq: "FAQ", news: "News",
-                pageTag: "Immigration Guidelines", pageTitle: "Immigration Guidelines", pageDesc: "Step by step guide for easy and safe immigration",
-                guidanceText: 'To receive the latest immigration guidelines, updates on humanitarian visas, sponsorship programs, and expert consultation, <strong>follow us on social media and contact us.</strong><br><br>The professional team of <strong>VISA GUIDE AF</strong> is ready to answer your questions at every stage of immigration.',
-                whatsappBtn: "Contact via WhatsApp", instagramBtn: "Follow on Instagram",
-                noteText: "Note: All consulting services are provided via WhatsApp and Instagram. Please contact us for accurate and up-to-date information.",
-                footTitle1: "Immigration Services", footDesc1: "Most reliable services in Afghanistan", footDesc2: "Global immigration services",
-                footTitle2: "Contact Us", footAddr: "Aibak, Samangan, Afghanistan", footTitle3: "Social Networks",
-                copy: "© 2026 VISA GUIDE AF — All rights reserved"
-            },
-            ps: {
-                home: "کور", services: "خدمات", ai: "AI", contact: "اړیکه", faq: "پوښتنې", news: "خبرونه",
-                pageTag: "د کډوالۍ لارښوونې", pageTitle: "د کډوالۍ لارښوونې", pageDesc: "د اسانې او خوندي کډوالۍ لپاره ګام په ګام لارښود",
-                guidanceText: 'د کډوالۍ وروستي لارښوونو، بشري ویزو بدلونونو، سپانسر پروګرامونو او تخصصي مشورې ترلاسه کولو لپاره، <strong>یوازې زموږ ټولنیزو شبکو تعقیب کړئ او موږ سره اړیکه ونیسئ.</strong><br><br>د <strong>VISA GUIDE AF</strong> مسلکي ټیم ستاسو د کډوالۍ په ټولو مرحلو کې ستاسو پوښتنو ته د ځواب ویلو لپاره چمتو دی.',
-                whatsappBtn: "د واټس اپ له لارې اړیکه", instagramBtn: "په انسټاګرام کې تعقیب کړئ",
-                noteText: "یادونه: ټول مشورتي خدمتونه د واټس اپ او انسټاګرام له لارې وړاندې کیږي. مهرباني وکړئ د دقیقو او تازه معلوماتو لپاره موږ سره اړیکه ونیسئ.",
-                footTitle1: "د کډوالۍ خدمات", footDesc1: "په افغانستان کې د کډوالۍ ترټولو باوري خدمات", footDesc2: "په ټوله نړۍ کې نړیوال کډوالۍ خدمات",
-                footTitle2: "اړیکه", footAddr: "ایبک, سمنګان، افغانستان", footTitle3: "ټولنیزې شبکې",
-                copy: "© 2026 VISA GUIDE AF — ټول حقونه خوندي دي"
+        document.addEventListener('DOMContentLoaded', function () {
+            var V = window.VGAF;
+            var DATA = {
+                fa: {
+                    eyebrow: 'رهنمودها و راهنما',
+                    title: 'رهنمودهای مهاجرتی',
+                    subtitle: 'راهنمای گام‌به‌گام برای مهاجرت آسان و امن',
+                    heroTitle: 'رهنمودهای به‌روز را از مسیرهای رسمی ما دریافت کنید',
+                    heroDesc: 'برای دریافت جدیدترین رهنمودهای مهاجرتی، اطلاع از تغییرات ویزاهای بشردوستانه، برنامه‌های اسپانسر و مشاوره تخصصی، از طریق واتساپ و شبکه‌های اجتماعی با تیم حرفه‌ای VISA GUIDE AF در تماس باشید.',
+                    waBtn: 'تماس از طریق واتساپ',
+                    contactBtn: 'فورم تماس',
+                    instaBtn: 'اینستاگرام',
+                    waPrefill: 'راهنمای مهاجرت',
+                    note: 'توجه: تمامی خدمات مشاوره از طریق واتساپ و اینستاگرام ارائه می‌شود. لطفاً برای دریافت معلومات دقیق و به‌روز، با ما در ارتباط باشید.',
+                    cards: [
+                        { icon: 'users', title: 'مشاوره مهاجرتی', desc: 'برای دریافت مشوره تخصصی و رهنمود متناسب با وضعیت خود، از طریق واتساپ با تیم ما در تماس شوید.', action: 'گفتگو در واتساپ', href: 'wa' },
+                        { icon: 'plane', title: 'ویزاهای بشردوستانه', desc: 'برنامه‌ها و کشورهای ویزای بشردوستانه را همراه با شرایط، اسناد و فیس ثبت‌نام بررسی کنید.', action: 'مشاهده برنامه‌ها', href: '/humanitarian-visa.html' },
+                        { icon: 'layers', title: 'بخش‌های خدمات', desc: 'به ویزای بشردوستانه، بورسیه‌های تحصیلی، فرصت‌های شغلی و خدمات نرم‌افزاری دسترسی پیدا کنید.', action: 'مشاهده خدمات', href: '/categories.html' },
+                        { icon: 'file-check', title: 'اسناد و مدارک', desc: 'پیش از ارسال درخواست، اسناد مورد نیاز هر برنامه را آماده و از کامل بودن آن‌ها مطمئن شوید.', action: 'مشاهده اسناد', href: '/document.html' },
+                        { icon: 'wallet', title: 'پیگیری درخواست', desc: 'پس از ثبت درخواست، شماره مرجع را نگه دارید و وضعیت درخواست و پرداخت را پیگیری نمایید.', action: 'پیگیری درخواست', href: '/cart.html' },
+                        { icon: 'info', title: 'سوالات متداول', desc: 'پاسخ پرسش‌های رایج درباره خدمات، ثبت‌نام، فیس‌ها و روند درخواست را مطالعه کنید.', action: 'مشاهده سوالات', href: '/faq.html' }
+                    ]
+                },
+                ps: {
+                    eyebrow: 'لارښوونې او لارښود',
+                    title: 'د کډوالۍ لارښوونې',
+                    subtitle: 'د اسانې او خوندي کډوالۍ لپاره ګام په ګام لارښود',
+                    heroTitle: 'خپلې تازه لارښوونې زموږ له رسمي لارو ترلاسه کړئ',
+                    heroDesc: 'د کډوالۍ وروستي لارښوونو، بشري ویزو بدلونونو، سپانسر پروګرامونو او تخصصي مشورې لپاره د VISA GUIDE AF مسلکي ټیم سره د واټساپ او ټولنیزو شبکو له لارې اړیکه ونیسئ.',
+                    waBtn: 'د واټساپ له لارې اړیکه',
+                    contactBtn: 'د اړیکې فورمه',
+                    instaBtn: 'انسټاګرام',
+                    waPrefill: 'د کډوالۍ لارښود',
+                    note: 'یادونه: ټول مشورتي خدمتونه د واټساپ او انسټاګرام له لارې وړاندې کیږي. مهرباني وکړئ د دقیقو او تازه معلوماتو لپاره موږ سره اړیکه ونیسئ.',
+                    cards: [
+                        { icon: 'users', title: 'د کډوالۍ مشوره', desc: 'د خپل حالت سره سمه تخصصي مشوره او لارښوونه ترلاسه کولو لپاره د واټساپ له لارې زموږ له ټیم سره اړیکه ونیسئ.', action: 'په واټساپ کې خبرې', href: 'wa' },
+                        { icon: 'plane', title: 'بشردوستانه ویزې', desc: 'د بشردوستانه ویزې پروګرامونه او هېوادونه د شرایطو، اسنادو او د ثبت فیس سره وګورئ.', action: 'پروګرامونه وګورئ', href: '/humanitarian-visa.html' },
+                        { icon: 'layers', title: 'د خدماتو برخې', desc: 'بشردوستانه ویزې، تحصیلي بورسۍ، کاري فرصتونو او سافټویر خدماتو ته لاسرسی ومومئ.', action: 'خدمات وګورئ', href: '/categories.html' },
+                        { icon: 'file-check', title: 'اسناد او مدرکونه', desc: 'له غوښتنې دمخه د هر پروګرام اړین اسناد چمتو کړئ او له بشپړتیا یې ډاډ ترلاسه کړئ.', action: 'اسناد وګورئ', href: '/document.html' },
+                        { icon: 'wallet', title: 'د غوښتنې تعقیب', desc: 'له ثبت وروسته مرجع شمېره له ځان سره وساتئ او د غوښتنې او تادیې حالت تعقیب کړئ.', action: 'غوښتنه تعقیب کړئ', href: '/cart.html' },
+                        { icon: 'info', title: 'ډېرې پوښتل شوې پوښتنې', desc: 'د خدماتو، ثبت‌نام، فیسونو او د غوښتنې بهیر په اړه عامې پوښتنې او ځوابونه ولولئ.', action: 'پوښتنې وګورئ', href: '/faq.html' }
+                    ]
+                },
+                en: {
+                    eyebrow: 'Guides & Resources',
+                    title: 'Immigration Guidelines',
+                    subtitle: 'A step-by-step guide for easy and safe immigration',
+                    heroTitle: 'Get the latest guidance through our official channels',
+                    heroDesc: 'For the newest immigration guidelines, updates on humanitarian visas, sponsorship programs and expert consultation, contact the VISA GUIDE AF team on WhatsApp and social media.',
+                    waBtn: 'Contact via WhatsApp',
+                    contactBtn: 'Contact form',
+                    instaBtn: 'Instagram',
+                    waPrefill: 'Immigration guidance',
+                    note: 'Note: All consulting services are provided via WhatsApp and Instagram. Please contact us for accurate and up-to-date information.',
+                    cards: [
+                        { icon: 'users', title: 'Immigration Consultation', desc: 'Contact our team on WhatsApp to receive expert guidance tailored to your situation.', action: 'Chat on WhatsApp', href: 'wa' },
+                        { icon: 'plane', title: 'Humanitarian Visas', desc: 'Explore humanitarian visa programs and countries with requirements, documents and registration fees.', action: 'View programs', href: '/humanitarian-visa.html' },
+                        { icon: 'layers', title: 'Service Sections', desc: 'Access humanitarian visas, scholarships, job opportunities and software development services.', action: 'Browse services', href: '/categories.html' },
+                        { icon: 'file-check', title: 'Documents & Requirements', desc: 'Prepare the required documents for each program and make sure everything is complete before applying.', action: 'View documents', href: '/document.html' },
+                        { icon: 'wallet', title: 'Track Your Application', desc: 'Keep your reference number after applying and track your application and payment status.', action: 'Track application', href: '/cart.html' },
+                        { icon: 'info', title: 'Frequently Asked Questions', desc: 'Read answers to common questions about services, registration, fees and the application process.', action: 'View FAQ', href: '/faq.html' }
+                    ]
+                }
+            };
+            var cardsHost = document.getElementById('guideCards');
+            function setText(id, value) { var el = document.getElementById(id); if (el) el.textContent = value || ''; }
+            function paint() {
+                var lang = V.getLang();
+                var t = DATA[lang] || DATA.fa;
+                setText('guideEyebrow', t.eyebrow);
+                setText('guideTitle', t.title);
+                setText('guideSubtitle', t.subtitle);
+                setText('guideHeroTitle', t.heroTitle);
+                setText('guideHeroDesc', t.heroDesc);
+                setText('guideNoteText', t.note);
+                var heroIcon = document.getElementById('guideHeroIcon');
+                if (heroIcon) heroIcon.innerHTML = V.icon('book-open', 25);
+                var noteIcon = document.getElementById('guideNoteIcon');
+                if (noteIcon) noteIcon.innerHTML = V.icon('info', 20);
+                var waBtn = document.getElementById('guideWaBtn');
+                if (waBtn) { waBtn.href = V.waLink(t.waPrefill); waBtn.innerHTML = V.waIcon() + '<span>' + V.esc(t.waBtn) + '</span>'; }
+                var contactBtn = document.getElementById('guideContactBtn');
+                if (contactBtn) contactBtn.innerHTML = V.icon('mail', 17) + '<span>' + V.esc(t.contactBtn) + '</span>';
+                var instaBtn = document.getElementById('guideInstaBtn');
+                if (instaBtn) instaBtn.innerHTML = V.icon('globe', 17) + '<span>' + V.esc(t.instaBtn) + '</span>';
+                if (cardsHost) {
+                    cardsHost.innerHTML = t.cards.map(function (c) {
+                        var href = c.href === 'wa' ? V.waLink(t.waPrefill) : c.href;
+                        var external = /^https?:\/\//i.test(href);
+                        return '<a class="vgaf-card vgaf-guide-card" href="' + V.esc(href) + '"' + (external ? ' target="_blank" rel="noopener"' : '') + '>' +
+                            '<div class="vgaf-card-top"><span class="vgaf-card-icon">' + V.icon(c.icon, 24) + '</span><span class="vgaf-chip">' + V.icon(c.href === 'wa' ? 'phone' : 'arrow-right', 13) + '</span></div>' +
+                            '<h2 class="vgaf-card-title">' + V.esc(c.title) + '</h2>' +
+                            '<p class="vgaf-card-desc">' + V.esc(c.desc) + '</p>' +
+                            '<span class="vgaf-details-hint">' + V.esc(c.action) + V.icon('arrow-right', 14) + '</span>' +
+                        '</a>';
+                    }).join('');
+                }
+                document.title = 'VISA GUIDE AF — ' + t.title;
             }
-        };
-
-        let currentLang = 'fa';
-
-        /* ========== Nav pill ========== */
-        function updateNavPill() {
-            const navLinks = document.getElementById('navLinks');
-            const navPill = document.getElementById('navPill');
-            const navWrap = document.querySelector('.nav-wrap');
-            if (!navLinks || !navPill || !navWrap) return;
-            const active = navLinks.querySelector('a.active');
-            if (!active) { navPill.style.opacity = '0'; return; }
-            const wrapRect = navWrap.getBoundingClientRect();
-            const activeRect = active.getBoundingClientRect();
-            if (activeRect.width === 0) { navPill.style.opacity = '0'; return; }
-            navPill.style.opacity = '1';
-            navPill.style.left = (activeRect.left - wrapRect.left) + 'px';
-            navPill.style.width = activeRect.width + 'px';
-        }
-
-        /* ========== Language ========== */
-        function updateLangCheck(lang) {
-            document.querySelectorAll('.lang-option').forEach(opt => {
-                opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
-            });
-        }
-
-        function applyLanguage(lang) {
-            currentLang = lang;
-            document.querySelectorAll('[data-key]').forEach(el => {
-                const key = el.getAttribute('data-key');
-                if (T[lang][key]) el.innerHTML = T[lang][key];
-            });
-            const guidanceDiv = document.getElementById('guidanceText');
-            if (guidanceDiv) {
-                guidanceDiv.innerHTML = `<i class="fas fa-quote-right quote"></i> ${T[lang].guidanceText} <i class="fas fa-quote-left quote"></i>`;
-            }
-            document.getElementById('currentLangLabel').innerText =
-                ({ fa: "فارسی", en: "English", ps: "پښتو" })[lang];
-            updateLangCheck(lang);
-            setTimeout(updateNavPill, 30);
-        }
-
-        /* ========== Theme ========== */
-        const themeBtn = document.getElementById('themeBtn');
-        const savedTheme = localStorage.getItem('srs-theme') || 'light';
-        document.body.className = savedTheme + '-mode';
-        themeBtn.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-        themeBtn.addEventListener('click', () => {
-            const isDark = document.body.classList.contains('dark-mode');
-            document.body.className = isDark ? 'light-mode' : 'dark-mode';
-            themeBtn.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
-            localStorage.setItem('srs-theme', isDark ? 'light' : 'dark');
+            var backIcon = document.querySelector('.vgaf-back-icon');
+            if (backIcon) backIcon.innerHTML = V.icon('arrow-left', 15);
+            paint();
+            V.ready.then(paint);
+            window.addEventListener('vgaf:langchange', paint);
+            window.addEventListener('vgaf:settings', paint);
         });
-
-        /* ========== Language dropdown ========== */
-        const globe = document.getElementById('langGlobe');
-        const trigger = document.getElementById('globeTrigger');
-        trigger.addEventListener('click', (e) => {
-            e.stopPropagation();
-            globe.classList.toggle('open');
-        });
-        document.addEventListener('click', (e) => { if (!globe.contains(e.target)) globe.classList.remove('open'); });
-        document.querySelectorAll('.lang-option').forEach(opt => {
-            opt.addEventListener('click', () => {
-                const newLang = opt.getAttribute('data-lang');
-                if (newLang) applyLanguage(newLang);
-                globe.classList.remove('open');
-            });
-        });
-
-        /* ========== Mobile menu ========== */
-        const menuBtn = document.getElementById('menuBtn');
-        const navLinks = document.getElementById('navLinks');
-        const mobileOverlay = document.getElementById('mobileOverlay');
-
-        function closeMenu() {
-            navLinks.classList.remove('open');
-            mobileOverlay.classList.remove('show');
-            menuBtn.classList.remove('active');
-        }
-        menuBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const isOpen = navLinks.classList.contains('open');
-            if (isOpen) closeMenu();
-            else {
-                navLinks.classList.add('open');
-                mobileOverlay.classList.add('show');
-                menuBtn.classList.add('active');
-            }
-        });
-        mobileOverlay.addEventListener('click', closeMenu);
-        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-
-        /* ========== Pill init ========== */
-        window.addEventListener('load', updateNavPill);
-        window.addEventListener('resize', updateNavPill);
-        window.addEventListener('orientationchange', () => setTimeout(updateNavPill, 100));
-
-        applyLanguage('fa');
-        setTimeout(updateNavPill, 50);
     </script>
-    <script src="/app.js?v=20261228" defer></script>
 </body>
-
 </html>

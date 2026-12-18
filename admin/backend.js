@@ -680,6 +680,24 @@
             }
             if (method === 'DELETE') return rpc('admin_delete_application', { p_id: applicationId });
         }
+        if (pathname === '/api/admin/contact-messages' && method === 'GET') {
+            return rpc('admin_list_contact_messages', {
+                p_status: query.get('status') || '',
+                p_search: query.get('search') || ''
+            });
+        }
+        if (segments.length === 4 && segments[0] === 'api' && segments[1] === 'admin' && segments[2] === 'contact-messages' && /^\d+$/.test(segments[3])) {
+            var messageId = Number(segments[3]);
+            if (method === 'PUT') {
+                var messagePayload = json || {};
+                return rpc('admin_update_contact_message', {
+                    p_id: messageId,
+                    p_status: messagePayload.status != null ? messagePayload.status : null,
+                    p_admin_note: messagePayload.admin_note != null ? messagePayload.admin_note : null
+                });
+            }
+            if (method === 'DELETE') return rpc('admin_delete_contact_message', { p_id: messageId });
+        }
         if (pathname === '/api/admin/payments' && method === 'GET') return rpc('admin_list_payments', {});
 
         if (pathname === '/api/admin/settings' && method === 'GET') return rpc('admin_get_settings', {});

@@ -1520,3 +1520,223 @@ body.opp-modal-open { overflow: hidden; }
   .opp-modal-head { border-radius: 24px 24px 0 0; }
   .opp-fee-banner { align-items: flex-start; }
 }
+
+/* ==========================================================================
+   Guides page — red cards, white icons and white text
+   ========================================================================== */
+.vgaf-guide-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+  border-radius: 22px;
+  background: linear-gradient(150deg, #C30000 0%, #A40000 58%, #820000 100%);
+  color: #FFFFFF;
+  box-shadow: 0 16px 36px rgba(195, 0, 0, 0.26);
+  position: relative;
+  overflow: hidden;
+}
+.vgaf-guide-hero::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  inset-inline-end: -70px;
+  inset-block-start: -90px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.09);
+  pointer-events: none;
+}
+.vgaf-guide-hero-icon {
+  width: 50px;
+  height: 50px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+.vgaf-guide-hero-icon .vgaf-icon { width: 25px; height: 25px; }
+.vgaf-guide-hero-copy { flex: 1 1 220px; min-width: 0; position: relative; z-index: 1; }
+.vgaf-guide-hero-copy h2 { margin: 0 0 6px; font-size: clamp(17px, 3.4vw, 21px); line-height: 1.45; font-weight: 900; color: #FFFFFF; }
+.vgaf-guide-hero-copy p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.85; color: rgba(255, 255, 255, 0.93); }
+.vgaf-guide-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.vgaf-guide-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF !important;
+  font-size: 12.5px;
+  font-weight: 800;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.vgaf-guide-btn:hover { background: rgba(255, 255, 255, 0.26); color: #FFFFFF !important; transform: translateY(-1px); }
+.vgaf-guide-btn.is-light { background: #FFFFFF; color: #A40000 !important; border-color: #FFFFFF; box-shadow: 0 7px 16px rgba(0, 0, 0, 0.15); }
+.vgaf-guide-btn.is-light:hover { background: #FFF2F2; color: #870000 !important; }
+.vgaf-guide-btn .vgaf-icon, .vgaf-guide-btn i.fa-brands { width: 17px; height: 17px; font-size: 17px; }
+
+.vgaf-guide-grid { align-items: stretch; }
+.vgaf-guide-card {
+  gap: 10px;
+  padding: 17px;
+  background: linear-gradient(155deg, #C30000 0%, #AB0000 55%, #870000 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 28px rgba(195, 0, 0, 0.22);
+  min-height: 176px;
+}
+.vgaf-guide-card:hover { box-shadow: 0 18px 40px rgba(195, 0, 0, 0.32); }
+.vgaf-guide-card .vgaf-card-title { font-size: 16px; color: #FFFFFF; margin: 0; }
+.vgaf-guide-card .vgaf-card-desc { display: block; -webkit-line-clamp: unset; color: rgba(255, 255, 255, 0.93); font-size: 12.8px; line-height: 1.75; margin: 0; }
+.vgaf-guide-card .vgaf-details-hint {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 750;
+  color: rgba(255, 255, 255, 0.86);
+}
+.vgaf-app[dir="rtl"] .vgaf-guide-card .vgaf-details-hint .vgaf-icon { transform: scaleX(-1); }
+.vgaf-guide-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: linear-gradient(150deg, #C30000, #8E0000);
+  color: #FFFFFF;
+  box-shadow: 0 12px 28px rgba(195, 0, 0, 0.22);
+  font-size: 13px;
+  line-height: 1.8;
+  font-weight: 600;
+}
+.vgaf-guide-note .vgaf-icon { width: 20px; height: 20px; margin-top: 2px; color: #FFFFFF; flex-shrink: 0; }
+
+/* ==========================================================================
+   Contact form page — brand red info cards + clean bilingual form
+   ========================================================================== */
+.vgaf-contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 16px;
+  align-items: start;
+}
+.vgaf-contact-form-card {
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--vgaf-surface);
+  border: 1px solid var(--vgaf-border);
+  box-shadow: var(--vgaf-shadow);
+}
+.vgaf-contact-form-head { display: flex; align-items: center; gap: 11px; margin-bottom: 16px; }
+.vgaf-contact-form-icon {
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #C30000, #8E0000);
+  color: #FFFFFF;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(195, 0, 0, 0.24);
+}
+.vgaf-contact-form-icon .vgaf-icon { width: 21px; height: 21px; }
+.vgaf-contact-form-head h2 { margin: 0 0 2px; font-size: 18px; font-weight: 900; color: var(--vgaf-text); }
+.vgaf-contact-form-head p { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--vgaf-muted); }
+.vgaf-contact-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.vgaf-contact-form .vgaf-field { margin-bottom: 12px; }
+.vgaf-contact-form .vgaf-input { min-height: 46px; }
+.vgaf-contact-form select.vgaf-input { appearance: auto; }
+.vgaf-contact-form textarea.vgaf-input { min-height: 128px; resize: vertical; line-height: 1.75; }
+.vgaf-contact-form .vgaf-input[aria-invalid="true"] { border-color: #C30000; box-shadow: 0 0 0 3px rgba(195, 0, 0, 0.1); }
+.vgaf-contact-required { color: #C30000; }
+.vgaf-contact-submit {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 14px;
+  font-size: 14px;
+  margin-top: 2px;
+}
+.vgaf-contact-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 13px;
+  padding: 12px 13px;
+  border-radius: 14px;
+  font-size: 12.8px;
+  line-height: 1.7;
+  font-weight: 600;
+}
+.vgaf-contact-status.is-error { background: #FDECEC; color: #B42318; border: 1px solid #F5C2C0; }
+.vgaf-contact-status.is-success { background: #E7F6EE; color: #0E6B4D; border: 1px solid #B8E5CE; }
+.vgaf-contact-status .vgaf-icon { margin-top: 2px; flex-shrink: 0; }
+.vgaf-contact-status strong { display: block; font-weight: 850; }
+.vgaf-contact-status code { font-family: inherit; font-weight: 900; direction: ltr; unicode-bidi: embed; }
+.vgaf-contact-side { display: grid; gap: 10px; }
+.vgaf-contact-info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(150deg, #C30000 0%, #A40000 58%, #870000 100%);
+  color: #FFFFFF;
+  box-shadow: 0 12px 26px rgba(195, 0, 0, 0.22);
+}
+.vgaf-contact-info-icon {
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+.vgaf-contact-info-icon .vgaf-icon { width: 19px; height: 19px; }
+.vgaf-contact-info-label { display: block; font-size: 11.5px; font-weight: 700; color: rgba(255, 255, 255, 0.82); margin-bottom: 2px; }
+.vgaf-contact-info-value { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.65; color: #FFFFFF; word-break: break-word; }
+a.vgaf-contact-info-card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(195, 0, 0, 0.3); color: #FFFFFF; }
+a.vgaf-contact-info-card { transition: transform 0.16s ease, box-shadow 0.16s ease; }
+.vgaf-contact-social-title { margin: 8px 2px 2px; font-size: 12.5px; font-weight: 800; color: var(--vgaf-text); }
+.vgaf-contact-social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.vgaf-contact-social-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #C30000, #960000);
+  color: #FFFFFF !important;
+  font-size: 12.5px;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(195, 0, 0, 0.18);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.vgaf-contact-social-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(195, 0, 0, 0.28); }
+.vgaf-contact-social-card .vgaf-icon, .vgaf-contact-social-card i.fa-brands { width: 18px; height: 18px; font-size: 18px; color: #FFFFFF; }
+
+@media (max-width: 860px) {
+  .vgaf-contact-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .vgaf-contact-form-grid { grid-template-columns: 1fr; }
+  .vgaf-guide-hero { flex-direction: column; }
+  .vgaf-contact-form-card { padding: 16px; }
+}
+.vgaf-app[dir="rtl"] .vgaf-guide-card .vgaf-chip .vgaf-icon,
+.vgaf-app[dir="rtl"] .vgaf-guide-card .vgaf-details-hint .vgaf-icon { transform: scaleX(-1); }

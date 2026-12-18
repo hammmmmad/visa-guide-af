@@ -1015,16 +1015,12 @@
 
     function moreSheetHtml() {
         var links = [
-            { href: '/humanitarian-visa.html', icon: 'plane', key: 'moreHumanitarian' },
-            { href: '/scholarships.html', icon: 'graduation-cap', key: 'moreScholarships' },
-            { href: '/jobs.html', icon: 'briefcase', key: 'moreJobs' },
             { href: '/software-development.html', icon: 'code', key: 'moreSoftware' },
             { href: '/cart.html', icon: 'shopping-cart', key: 'moreCart' },
+            { href: '/index.html#news', icon: 'file-text', key: 'news' },
             { href: '/contact.html', icon: 'phone', key: 'moreContact' },
             { href: '/faq.html', icon: 'info', key: 'moreFaq' },
-            { href: '/guide.html', icon: 'book-open', key: 'moreGuide' },
-            { href: '/index.html#news', icon: 'file-text', key: 'news' },
-            { href: '/agents.html', icon: 'user', key: 'moreRep' }
+            { href: '/guide.html', icon: 'book-open', key: 'moreGuide' }
         ];
         var settings = currentSettings.website || {};
         var wa = defaultWaLink();
