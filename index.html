@@ -1461,98 +1461,13 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
         </section>
     </main>
 
-    <!-- More sheet (keeps all previous footer/navigation links accessible) -->
-    <div class="more-backdrop" id="moreBackdrop"></div>
-    <section class="more-sheet" id="moreSheet" role="dialog" aria-modal="false" aria-hidden="true"
-        aria-labelledby="moreTitle">
-        <div class="sheet-handle"></div>
-        <div class="sheet-head">
-            <div>
-                <h2 id="moreTitle" data-key="moreTitle">بیشتر</h2>
-                <p data-key="moreSubtitle">دسترسی سریع به همه بخش‌ها</p>
-            </div>
-            <button class="sheet-close" id="moreClose" type="button" aria-label="Close">
-                <i data-lucide="x"></i>
-            </button>
-        </div>
-
-        <div class="more-grid">
-            <a href="news/day-news/day.html" class="more-link">
-                <span class="more-icon"><i data-lucide="newspaper"></i></span>
-                <span data-key="news">اخبار</span>
-            </a>
-            <a href="faq.html" class="more-link">
-                <span class="more-icon"><i data-lucide="circle-help"></i></span>
-                <span data-key="faq">سوالات</span>
-            </a>
-            <a href="document.html" class="more-link">
-                <span class="more-icon"><i data-lucide="file-text"></i></span>
-                <span data-key="documents">مستندات</span>
-            </a>
-            <a href="contact.html" class="more-link">
-                <span class="more-icon"><i data-lucide="phone"></i></span>
-                <span data-key="contact">تماس</span>
-            </a>
-            <a href="guide.html" class="more-link">
-                <span class="more-icon"><i data-lucide="book-open"></i></span>
-                <span data-key="guide">رهنمودهای مهاجرتی</span>
-            </a>
-            <a href="humanitarian-visa.html" class="more-link">
-                <span class="more-icon"><i data-lucide="stamp"></i></span>
-                <span data-key="visa">ویزای بشردوستانه</span>
-            </a>
-            <a href="categories.html" class="more-link">
-                <span class="more-icon"><i data-lucide="layers"></i></span>
-                <span data-key="services">خدمات</span>
-            </a>
-            <a href="agents.html" class="more-link">
-                <span class="more-icon"><i data-lucide="user"></i></span>
-                <span data-key="agents">نماینده گی</span>
-            </a>
-        </div>
-
-        <div class="more-contact">
-            <a href="tel:0792665622">
-                <i data-lucide="phone"></i>
-                <span>0792665622</span>
-            </a>
-            <a href="tel:0766669709">
-                <i data-lucide="phone"></i>
-                <span>0766669709 / 0728111011</span>
-            </a>
-            <a href="mailto:visa.guide.af.123@gmail.com">
-                <i data-lucide="send"></i>
-                <span>visa.guide.af.123@gmail.com</span>
-            </a>
-            <div class="more-social">
-                <a href="https://whatsapp.com/channel/0029Vae7U29AzNbpZIv5T81R" target="_blank" rel="noopener">
-                    <i data-lucide="message-circle"></i>
-                    <span>WhatsApp</span>
-                </a>
-                <a href="https://t.me/visaguidee" target="_blank" rel="noopener">
-                    <i data-lucide="send"></i>
-                    <span>Telegram</span>
-                </a>
-                <a href="https://www.facebook.com/profile.php?id=61589943461514" target="_blank" rel="noopener">
-                    <i data-lucide="facebook"></i>
-                    <span>Facebook</span>
-                </a>
-                <a href="https://www.instagram.com/sarfraz_refugee_service" target="_blank" rel="noopener">
-                    <i data-lucide="instagram"></i>
-                    <span>Instagram</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
     <!-- Bottom Navigation: More · Categories · Home · Agent · Payments -->
     <nav class="bottom-nav-shell" aria-label="Primary navigation">
         <div class="bottom-nav" id="bottomNav">
-            <button class="nav-item" id="moreBtn" type="button" aria-haspopup="dialog" aria-expanded="false"
-                aria-controls="moreSheet">
+            <a href="more.html" class="nav-item">
                 <span class="nav-icon"><i data-lucide="layout-grid"></i></span>
                 <span class="nav-label" data-key="navMore">بیشتر</span>
-            </button>
+            </a>
 
             <a href="categories.html" class="nav-item">
                 <span class="nav-icon"><i data-lucide="layers"></i></span>
@@ -2280,35 +2195,8 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             });
         });
 
-        /* ============================================
-           More sheet (bottom navigation "More")
-           ============================================ */
-        const moreBtn = $('moreBtn');
-        const moreSheet = $('moreSheet');
-        const moreBackdrop = $('moreBackdrop');
-        const moreClose = $('moreClose');
-
-        function setMoreOpen(open) {
-            moreSheet.classList.toggle('open', open);
-            moreBackdrop.classList.toggle('show', open);
-            moreBtn.setAttribute('aria-expanded', String(open));
-            moreSheet.setAttribute('aria-hidden', String(!open));
-            document.body.style.overflow = open ? 'hidden' : '';
-            if (open) moreSheet.scrollTop = 0;
-        }
-
-        moreBtn.addEventListener('click', () => {
-            setMoreOpen(!moreSheet.classList.contains('open'));
-        });
-        moreClose.addEventListener('click', () => setMoreOpen(false));
-        moreBackdrop.addEventListener('click', () => setMoreOpen(false));
-        moreSheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMoreOpen(false)));
-
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                setMoreOpen(false);
-                setLangMenu(false);
-            }
+            if (e.key === 'Escape') setLangMenu(false);
         });
 
         /* ============================================

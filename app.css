@@ -980,3 +980,8 @@ body.vgaf-has-bottom-nav { padding-bottom: calc(100px + env(safe-area-inset-bott
 .vgaf-card-desc.is-full { display: block; -webkit-line-clamp: unset; overflow: visible; }
 .vgaf-back-icon { display: inline-flex; align-items: center; }
 .vgaf-app[dir="rtl"] .vgaf-nav-home .vgaf-home-orb { left: 50%; }
+
+/* Standalone More page */
+.vgaf-more-page-card { min-height: 122px; justify-content: flex-start; }
+.vgaf-more-page-card .vgaf-card-title { font-size: 15.5px; }
+.vgaf-more-page-card .vgaf-card-icon .vgaf-icon { width: 23px; height: 23px; }

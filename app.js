@@ -50,7 +50,7 @@
             priceOnRequest: 'قیمت بعداً اعلام می‌شود', expired: 'منقضی شده', deadline: 'آخرین مهلت', registrationFee: 'فیس ثبت‌نام',
             currencyAfn: 'افغانی', currencyLabel: 'واحد پول', back: 'بازگشت', home: 'خانه',
             moreHumanitarian: 'ویزای بشردوستانه', moreScholarships: 'بورسیه‌ها', moreJobs: 'فرصت‌های شغلی', moreSoftware: 'توسعه نرم‌افزار',
-            moreCart: 'سبد و درخواست‌ها', moreContact: 'تماس', moreFaq: 'سوالات', moreGuide: 'رهنمودها', moreRep: 'نمایندگی',
+            moreCart: 'سبد و درخواست‌ها', moreNews: 'اخبار', moreContact: 'تماس', moreFaq: 'سوالات', moreGuide: 'رهنمودها', moreRep: 'نمایندگی',
             catTitle: 'دسته‌بندی خدمات', catSubtitle: 'خدمات مورد نیاز خود را انتخاب کنید و به‌صورت آنلاین درخواست ثبت نمایید.',
             catVisa: 'ویزای بشردوستانه', catVisaDesc: 'برنامه‌ها و کشورهای ویزای بشردوستانه همراه با شرایط، اسناد و فیس ثبت‌نام.',
             catScholarships: 'بورسیه‌های تحصیلی', catScholarshipsDesc: 'فرصت‌های بورسیه برای فارغان صنف دوازدهم، لیسانس، ماستری و دوکتورا.',
@@ -121,7 +121,7 @@
             priceOnRequest: 'بیه به وروسته وویل شي', expired: 'پای ته رسېدلی', deadline: 'وروستۍ نېټه', registrationFee: 'د ثبت فیس',
             currencyAfn: 'افغانۍ', currencyLabel: 'پیسې', back: 'بېرته', home: 'کور',
             moreHumanitarian: 'بشردوستانه ویزه', moreScholarships: 'بورسۍ', moreJobs: 'کاري فرصتونه', moreSoftware: 'سافټویر جوړول',
-            moreCart: 'سبد او غوښتنې', moreContact: 'اړیکه', moreFaq: 'پوښتنې', moreGuide: 'لارښوونې', moreRep: 'استازیتوب',
+            moreCart: 'سبد او غوښتنې', moreNews: 'خبرونه', moreContact: 'اړیکه', moreFaq: 'پوښتنې', moreGuide: 'لارښوونې', moreRep: 'استازیتوب',
             catTitle: 'د خدماتو کټګورۍ', catSubtitle: 'خپل اړین خدمت وټاکئ او آنلاین غوښتنه ثبت کړئ.',
             catVisa: 'بشردوستانه ویزه', catVisaDesc: 'د بشردوستانه ویزې پروګرامونه او هېوادونه د شرایطو، اسنادو او فیس سره.',
             catScholarships: 'د زده کړې بورسۍ', catScholarshipsDesc: 'د دولسم ټولګي فارغانو، لېسانس، ماسټرۍ او دوکتورا لپاره بورس فرصتونه.',
@@ -192,7 +192,7 @@
             priceOnRequest: 'Price on request', expired: 'Expired', deadline: 'Deadline', registrationFee: 'Registration fee',
             currencyAfn: 'AFN', currencyLabel: 'Currency', back: 'Back', home: 'Home',
             moreHumanitarian: 'Humanitarian Visa', moreScholarships: 'Scholarships', moreJobs: 'Job Opportunities', moreSoftware: 'Software Development',
-            moreCart: 'Cart & Applications', moreContact: 'Contact', moreFaq: 'FAQ', moreGuide: 'Guides', moreRep: 'Agent',
+            moreCart: 'Cart & Applications', moreNews: 'News', moreContact: 'Contact', moreFaq: 'FAQ', moreGuide: 'Guides', moreRep: 'Agent',
             catTitle: 'Service Categories', catSubtitle: 'Choose the service you need and submit your application online.',
             catVisa: 'Humanitarian Visa', catVisaDesc: 'Humanitarian visa programs and countries with requirements, documents and registration fees.',
             catScholarships: 'Scholarships & Education', catScholarshipsDesc: 'Scholarships for Grade 12 graduates, Bachelor, Master and PhD students.',
@@ -704,9 +704,9 @@
             more: t('navMore'), categories: t('navCategories'), home: t('navHome'), rep: t('navRep'), payments: t('navPayments')
         };
         return (
-            '<button type="button" class="vgaf-nav-item" data-vgaf-more-open aria-haspopup="dialog" aria-expanded="false" aria-controls="vgafMoreSheet">' +
+            '<a class="vgaf-nav-item' + (activeFor('/more.html') ? ' active' : '') + '" href="/more.html">' +
                 '<span class="vgaf-nav-icon">' + icon('layout-grid', 21) + '</span><span class="vgaf-nav-label">' + esc(labels.more) + '</span>' +
-            '</button>' +
+            '</a>' +
             '<a class="vgaf-nav-item' + (activeFor('/categories.html') ? ' active' : '') + '" href="/categories.html">' +
                 '<span class="vgaf-nav-icon">' + icon('layers', 21) + '</span><span class="vgaf-nav-label">' + esc(labels.categories) + '</span>' +
             '</a>' +
@@ -769,40 +769,6 @@
             shell.innerHTML = '<div class="vgaf-bottom-nav" id="vgafBottomNav">' + navItemsHtml(getLang()) + '</div>';
             document.body.appendChild(shell);
             document.body.classList.add('vgaf-has-bottom-nav');
-        }
-        var sheetHost = document.getElementById('vgafMoreSheet');
-        var backdrop = document.getElementById('vgafMoreBackdrop');
-        if (!sheetHost) {
-            backdrop = document.createElement('div');
-            backdrop.id = 'vgafMoreBackdrop';
-            backdrop.className = 'vgaf-more-backdrop';
-            sheetHost = document.createElement('section');
-            sheetHost.id = 'vgafMoreSheet';
-            sheetHost.className = 'vgaf-more-sheet';
-            sheetHost.setAttribute('role', 'dialog');
-            sheetHost.setAttribute('aria-modal', 'false');
-            sheetHost.setAttribute('aria-hidden', 'true');
-            document.body.appendChild(backdrop);
-            document.body.appendChild(sheetHost);
-            backdrop.addEventListener('click', closeMoreSheet);
-            document.addEventListener('keydown', function (event) {
-                if (event.key === 'Escape') closeMoreSheet();
-            });
-        }
-        sheetHost.innerHTML = moreSheetHtml();
-        if (!navBound) {
-            navBound = true;
-            document.addEventListener('click', function (event) {
-                var openBtn = event.target.closest('[data-vgaf-more-open]');
-                if (openBtn) {
-                    event.preventDefault();
-                    toggleMoreSheet();
-                    return;
-                }
-                if (event.target.closest('[data-vgaf-more-close]')) {
-                    closeMoreSheet();
-                }
-            });
         }
         updateCartBadge();
     }

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="vgaf-supabase-url" content="https://kupggbtpgpggeqziajkh.supabase.co">
+    <meta name="vgaf-supabase-key" content="sb_publishable_DF6KISDi7ttCVVaD9tIrSA_qkBJXbH3">
+    <title>VISA GUIDE AF — More</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/app.css?v=20261227">
+</head>
+<body class="light-mode vgaf-app" data-vgaf-app="1">
+    <div id="appTopControls"></div>
+    <main class="vgaf-main">
+        <header class="vgaf-page-head">
+            <p class="vgaf-eyebrow" data-i18n="home">Home</p>
+            <h1 class="vgaf-page-title" data-i18n="moreTitle">More</h1>
+            <p class="vgaf-page-subtitle" data-i18n="moreSubtitle">Quick access to all sections</p>
+        </header>
+
+        <section class="vgaf-grid" id="moreGrid" aria-live="polite"></section>
+
+        <section class="vgaf-panel" style="margin-top:18px">
+            <h2 class="vgaf-section-title" data-i18n="moreContact" style="margin-bottom:12px">Contact</h2>
+            <div class="vgaf-actions-row">
+                <a class="vgaf-btn" id="moreWhatsApp" href="https://wa.me/93792665622" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    <span data-i18n="contactWhatsApp">Contact on WhatsApp</span>
+                </a>
+                <a class="vgaf-btn vgaf-btn-outline" href="mailto:visa.guide.af.123@gmail.com">
+                    <span data-more-icon="mail" data-icon-size="17"></span>
+                    <span>visa.guide.af.123@gmail.com</span>
+                </a>
+            </div>
+        </section>
+    </main>
+    <script src="/app.js?v=20261227" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var V = window.VGAF;
+            var grid = document.getElementById('moreGrid');
+            var links = [
+                { href: '/humanitarian-visa.html', icon: 'plane', key: 'moreHumanitarian' },
+                { href: '/scholarships.html', icon: 'graduation-cap', key: 'moreScholarships' },
+                { href: '/jobs.html', icon: 'briefcase', key: 'moreJobs' },
+                { href: '/software-development.html', icon: 'code', key: 'moreSoftware' },
+                { href: '/cart.html', icon: 'shopping-cart', key: 'moreCart' },
+                { href: '/index.html#news', icon: 'file-text', key: 'moreNews' },
+                { href: '/contact.html', icon: 'phone', key: 'moreContact' },
+                { href: '/faq.html', icon: 'info', key: 'moreFaq' },
+                { href: '/guide.html', icon: 'book-open', key: 'moreGuide' },
+                { href: '/agents.html', icon: 'user', key: 'moreRep' }
+            ];
+            function paint() {
+                grid.innerHTML = links.map(function (l) {
+                    return '<a class="vgaf-card vgaf-more-page-card" href="' + l.href + '">' +
+                        '<div class="vgaf-card-top"><span class="vgaf-card-icon">' + V.icon(l.icon, 24) + '</span>' +
+                        '<span class="vgaf-chip">' + V.icon('arrow-right', 13) + '</span></div>' +
+                        '<h2 class="vgaf-card-title">' + V.esc(V.t(l.key)) + '</h2>' +
+                        '</a>';
+                }).join('');
+                document.querySelectorAll('[data-more-icon]').forEach(function (el) {
+                    el.innerHTML = V.icon(el.getAttribute('data-more-icon'), Number(el.getAttribute('data-icon-size')) || 17);
+                });
+                V.applyI18n();
+                var wa = document.getElementById('moreWhatsApp');
+                if (wa) wa.href = V.waLink();
+                document.title = 'VISA GUIDE AF — ' + V.t('moreTitle');
+            }
+            paint();
+            V.ready.then(paint);
+            window.addEventListener('vgaf:langchange', paint);
+            window.addEventListener('vgaf:settings', paint);
+        });
+    </script>
+</body>
+</html>
