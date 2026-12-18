@@ -693,19 +693,10 @@ textarea.vgaf-input { min-height: 92px; resize: vertical; }
   background: var(--bottom-nav-bg, #C30000);
   color: #FFFFFF;
   background: #C30000 !important;
-  box-shadow: 0 -8px 24px rgba(195, 0, 0, 0.22);
+  box-shadow: none;
   overflow: visible;
 }
-.vgaf-bottom-nav::before {
-  content: "";
-  position: absolute;
-  inset: -14px 18px auto;
-  height: 24px;
-  border-radius: 24px 24px 0 0;
-  background: #C30000;
-  opacity: 0.4;
-  z-index: -1;
-}
+.vgaf-bottom-nav::before { display: none; content: none; }
 .vgaf-nav-item {
   display: flex;
   flex-direction: column;
@@ -753,11 +744,11 @@ textarea.vgaf-input { min-height: 92px; resize: vertical; }
   background: #FFFFFF;
   color: #C30000;
   border: 5px solid #C30000;
-  box-shadow: 0 4px 14px rgba(195, 0, 0, 0.26), 0 0 0 5px rgba(255, 255, 255, 0.22);
+  box-shadow: none;
 }
 .vgaf-nav-home .vgaf-home-orb .vgaf-icon { width: 24px; height: 24px; }
 .vgaf-nav-home .vgaf-nav-label { margin-top: 34px; font-weight: 800; color: #FFFFFF; }
-.vgaf-nav-home.active .vgaf-home-orb { background: #FFFFFF; color: #C30000; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.34), 0 4px 16px rgba(195, 0, 0, 0.24); }
+.vgaf-nav-home.active .vgaf-home-orb { background: #FFFFFF; color: #C30000; box-shadow: none; }
 .vgaf-nav-badge {
   position: absolute;
   top: 4px;
@@ -773,7 +764,7 @@ textarea.vgaf-input { min-height: 92px; resize: vertical; }
   font-size: 10px;
   font-weight: 900;
   line-height: 1;
-  box-shadow: 0 2px 6px rgba(195, 0, 0, 0.2);
+  box-shadow: none;
 }
 body.vgaf-has-bottom-nav { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 
