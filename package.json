@@ -1,0 +1,15 @@
+{
+  "name": "visa-guide-af",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Visa Guide AF website with a complete News Management System and Admin Panel.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "create-admin": "node scripts/create-admin.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

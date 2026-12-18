@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#C30000">
+    <title>Visa Guide AF — Admin Panel</title>
+    <link rel="icon" type="image/png" href="/images/news.png">
+    <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+    <div id="bootScreen" class="boot-screen" role="status" aria-live="polite">
+        <div class="boot-logo" data-icon="passport" data-icon-size="30"></div>
+        <div class="spinner spinner-brand" aria-hidden="true"></div>
+        <p>Loading admin panel…</p>
+    </div>
+
+    <!-- ============================== LOGIN ============================== -->
+    <section id="loginView" class="login-view" hidden aria-labelledby="loginTitle">
+        <div class="login-card">
+            <div class="login-brand">
+                <div class="login-brand-top">
+                    <div class="brand-mark brand-mark-light" data-icon="passport" data-icon-size="26"></div>
+                    <div>
+                        <p class="brand-name">VISA GUIDE AF</p>
+                        <p class="brand-sub">News Management System</p>
+                    </div>
+                </div>
+                <div class="login-brand-copy">
+                    <p class="eyebrow">ADMIN PANEL</p>
+                    <h2>Trusted immigration news, managed in one place.</h2>
+                    <p>Write, review and publish updates for Afghan nationals in Dari, Pashto and English.</p>
+                </div>
+                <ul class="login-points">
+                    <li><span class="point-icon" data-icon="check" data-icon-size="14"></span> Multilingual publishing in three languages</li>
+                    <li><span class="point-icon" data-icon="check" data-icon-size="14"></span> Draft, preview and publish workflow</li>
+                    <li><span class="point-icon" data-icon="check" data-icon-size="14"></span> Secure sessions and protected media library</li>
+                </ul>
+            </div>
+            <div class="login-form-panel">
+                <div class="login-form-head">
+                    <div class="brand-mark login-mobile-mark" data-icon="passport" data-icon-size="24"></div>
+                    <h1 id="loginTitle">Administrator sign in</h1>
+                    <p>Enter your credentials to open the dashboard.</p>
+                </div>
+                <form id="loginForm" class="login-form" novalidate>
+                    <div class="field">
+                        <label class="field-label" for="loginUsername">Username</label>
+                        <div class="input-wrap">
+                            <span class="input-icon" data-icon="user" data-icon-size="18"></span>
+                            <input id="loginUsername" class="input input-has-icon" name="username" type="text"
+                                autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32"
+                                placeholder="Your admin username" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="loginPassword">Password</label>
+                        <div class="input-wrap">
+                            <span class="input-icon" data-icon="lock" data-icon-size="18"></span>
+                            <input id="loginPassword" class="input input-has-icon input-has-action" name="password"
+                                type="password" autocomplete="current-password" maxlength="128"
+                                placeholder="Your password" required>
+                            <button id="togglePassword" class="input-action" type="button" data-action="toggle-password"
+                                aria-label="Show password">
+                                <span data-icon="eye" data-icon-size="18"></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="loginError" class="form-alert" role="alert" hidden></div>
+                    <button id="loginSubmit" class="btn btn-primary btn-lg btn-block" type="submit">
+                        <span data-icon="lock" data-icon-size="17"></span>
+                        <span class="btn-label">Sign in securely</span>
+                    </button>
+                </form>
+                <div class="login-footer">
+                    <p><span data-icon="shield" data-icon-size="14"></span> Protected area — authorized administrators only.</p>
+                    <a href="/" target="_blank" rel="noopener">Back to website <span data-icon="external" data-icon-size="13"></span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== ADMIN SHELL ============================== -->
+    <div id="adminShell" class="admin-shell" hidden>
+        <div id="sidebarBackdrop" class="sidebar-backdrop" data-action="close-sidebar"></div>
+        <aside id="sidebar" class="sidebar" aria-label="Admin navigation">
+            <div class="sidebar-head">
+                <div class="brand-mark" data-icon="passport" data-icon-size="22"></div>
+                <div class="sidebar-brand">
+                    <div class="sidebar-brand-name">Visa Guide AF</div>
+                    <div class="sidebar-brand-sub">Content Studio</div>
+                </div>
+                <button type="button" class="icon-btn sidebar-close-btn" data-action="close-sidebar" aria-label="Close navigation">
+                    <span data-icon="x" data-icon-size="18"></span>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Main sections">
+                <p class="nav-section-label">Workspace</p>
+                <a class="nav-link" href="#/dashboard" data-nav="dashboard">
+                    <span data-icon="dashboard" data-icon-size="19"></span>
+                    <span>Dashboard</span>
+                </a>
+                <a class="nav-link" href="#/news" data-nav="news">
+                    <span data-icon="newspaper" data-icon-size="19"></span>
+                    <span>News Management</span>
+                </a>
+                <a class="nav-link" href="#/categories" data-nav="categories">
+                    <span data-icon="folder" data-icon-size="19"></span>
+                    <span>Categories</span>
+                </a>
+                <a class="nav-link" href="#/images" data-nav="images">
+                    <span data-icon="image" data-icon-size="19"></span>
+                    <span>Media Library</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div id="sidebarAvatar" class="avatar">A</div>
+                    <div class="sidebar-user-info">
+                        <div id="sidebarUserName" class="sidebar-user-name">Administrator</div>
+                        <div id="sidebarUserRole" class="sidebar-user-role">Admin</div>
+                    </div>
+                </div>
+                <div class="sidebar-footer-actions">
+                    <a class="sidebar-mini-link" href="/" target="_blank" rel="noopener">
+                        <span data-icon="external" data-icon-size="15"></span> View website
+                    </a>
+                    <button type="button" class="sidebar-mini-link sidebar-logout" data-action="logout">
+                        <span data-icon="logout" data-icon-size="15"></span> Sign out
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="topbar">
+                <button type="button" class="icon-btn topbar-menu-btn" data-action="toggle-sidebar" aria-label="Open navigation">
+                    <span data-icon="menu" data-icon-size="20"></span>
+                </button>
+                <div id="topbarTitle" class="topbar-title">Dashboard</div>
+                <div class="topbar-actions">
+                    <span id="topbarRole" class="role-chip">Admin</span>
+                    <a class="btn btn-outline btn-sm topbar-view-site" href="/" target="_blank" rel="noopener">
+                        <span data-icon="external" data-icon-size="15"></span>
+                        <span class="topbar-view-site-label">View website</span>
+                    </a>
+                </div>
+            </header>
+            <main id="pageContent" class="page-content" tabindex="-1"></main>
+            <footer class="admin-footer">
+                <span>Visa Guide AF — News Management System</span>
+                <span class="admin-footer-dot">•</span>
+                <span>Authorized administrators only</span>
+            </footer>
+        </div>
+    </div>
+
+    <div id="modalRoot"></div>
+    <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+    <input id="globalImageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+
+    <script src="/admin/admin.js" defer></script>
+</body>
+</html>

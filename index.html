@@ -287,8 +287,8 @@ main {
     align-items: center;
     gap: 6px;
     padding: 5px 12px;
-    background: rgba(0, 122, 255, 0.1);
-    color: var(--ios-blue);
+    background: rgba(195, 0, 0, 0.08);
+    color: #C30000;
     font-size: 13px;
     font-weight: 600;
     border-radius: 100px;
@@ -296,8 +296,8 @@ main {
 }
 
 body.dark-mode .badge {
-    background: rgba(10, 132, 255, 0.16);
-    color: var(--ios-blue-dark);
+    background: rgba(195, 0, 0, 0.22);
+    color: #FFFFFF;
 }
 
 .hero-logo {
@@ -357,12 +357,12 @@ body.dark-mode .badge {
 .btn-ios:active { transform: scale(0.97); opacity: 0.85; }
 
 .btn-ios.primary {
-    background: var(--accent);
+    background: #C30000;
     color: #FFFFFF;
-    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+    box-shadow: 0 4px 14px rgba(195, 0, 0, 0.3);
 }
 
-.btn-ios.primary:hover { box-shadow: 0 6px 18px rgba(0, 122, 255, 0.4); }
+.btn-ios.primary:hover { box-shadow: 0 6px 20px rgba(195, 0, 0, 0.4); }
 
 .btn-ios.secondary {
     background: var(--fill-tertiary);
@@ -378,21 +378,22 @@ body.dark-mode .badge {
 }
 
 .stat-card {
-    background: var(--card-bg);
+    background: #C30000;
+    color: #FFFFFF;
     border-radius: 18px;
     padding: 22px 16px;
     text-align: center;
-    box-shadow: var(--card-shadow);
-    border: 0.5px solid var(--separator);
-    transition: transform 0.2s;
+    box-shadow: 0 8px 22px rgba(195, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.stat-card:hover { transform: translateY(-2px); }
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(195, 0, 0, 0.3); }
 
 .stat-number {
     font-size: 32px;
     font-weight: 700;
     letter-spacing: -1px;
-    color: var(--accent);
+    color: #FFFFFF;
     line-height: 1.1;
     margin-bottom: 4px;
 }
@@ -400,7 +401,7 @@ body.dark-mode .badge {
 .stat-label {
     font-size: 13px;
     font-weight: 500;
-    color: var(--label-secondary);
+    color: rgba(255, 255, 255, 0.88);
 }
 
 .section { margin-bottom: 56px; }
@@ -465,7 +466,7 @@ body.dark-mode .news-count { background: rgba(255, 255, 255, 0.1); color: #FFFFF
     border: 1px solid var(--separator);
     background: var(--card-bg);
     color: var(--label-secondary);
-    padding: 7px 14px;
+    padding: 8px 15px;
     border-radius: 999px;
     font-family: var(--font);
     font-size: 12.5px;
@@ -493,11 +494,13 @@ body.dark-mode .news-count { background: rgba(255, 255, 255, 0.1); color: #FFFFF
 }
 
 .news-card {
-    background: var(--card-bg);
-    border-radius: 20px;
+    position: relative;
+    background: #C30000;
+    color: #FFFFFF;
+    border-radius: 22px;
     overflow: hidden;
-    box-shadow: var(--card-shadow);
-    border: 1px solid var(--separator);
+    box-shadow: 0 10px 26px rgba(195, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     display: flex;
     flex-direction: column;
@@ -505,13 +508,23 @@ body.dark-mode .news-count { background: rgba(255, 255, 255, 0.1); color: #FFFFF
 }
 
 .news-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 14px 34px rgba(0, 0, 0, 0.09);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 38px rgba(195, 0, 0, 0.28), 0 4px 10px rgba(0, 0, 0, 0.08);
 }
 
 .news-card.open {
-    border-color: rgba(195, 0, 0, 0.35);
-    box-shadow: 0 2px 8px rgba(195, 0, 0, 0.08), 0 16px 40px rgba(0, 0, 0, 0.1);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 18px 44px rgba(195, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.1);
+    cursor: default;
+}
+
+body.dark-mode .news-card {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(195, 0, 0, 0.2);
+}
+
+body.dark-mode .news-card:hover,
+body.dark-mode .news-card.open {
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(195, 0, 0, 0.24);
 }
 
 .news-media {
@@ -520,7 +533,7 @@ body.dark-mode .news-count { background: rgba(255, 255, 255, 0.1); color: #FFFFF
     width: 100%;
     padding: 0;
     border: 0;
-    background: var(--fill-tertiary);
+    background: #A80000;
     overflow: hidden;
     cursor: pointer;
 }
@@ -529,7 +542,7 @@ body.dark-mode .news-count { background: rgba(255, 255, 255, 0.1); color: #FFFFF
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, transparent 48%, rgba(0, 0, 0, 0.52));
+    background: linear-gradient(180deg, transparent 46%, rgba(70, 0, 0, 0.58));
     opacity: 0.7;
     transition: opacity 0.3s ease;
     pointer-events: none;
@@ -540,11 +553,17 @@ body.dark-mode .news-count { background: rgba(255, 255, 255, 0.1); color: #FFFFF
 
 .news-img {
     width: 100%;
-    height: 190px;
+    height: 200px;
     object-fit: cover;
     display: block;
-    background: var(--fill-tertiary);
-    transition: transform 0.5s ease;
+    background: #A80000;
+    transition: transform 0.55s ease;
+}
+
+.news-img.news-img-fallback {
+    object-fit: contain;
+    padding: 34px;
+    background: #A80000;
 }
 
 .news-card:hover .news-img { transform: scale(1.035); }
@@ -557,9 +576,9 @@ body.dark-mode .news-count { background: rgba(255, 255, 255, 0.1); color: #FFFFF
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 6px 10px;
+    padding: 6px 11px;
     border-radius: 999px;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.52);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     color: #FFFFFF;
@@ -570,13 +589,14 @@ body.dark-mode .news-count { background: rgba(255, 255, 255, 0.1); color: #FFFFF
     transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
+.news-card.open .news-open-hint { background: rgba(0, 0, 0, 0.68); }
 .news-open-hint svg { width: 13px; height: 13px; }
 
 .news-card:hover .news-open-hint,
 .news-card.open .news-open-hint { opacity: 1; transform: translateY(0); }
 
 .news-body {
-    padding: 16px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -597,20 +617,21 @@ body.dark-mode .news-count { background: rgba(255, 255, 255, 0.1); color: #FFFFF
     gap: 5px;
     padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(195, 0, 0, 0.08);
-    color: #C30000;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.2px;
 }
 
-body.dark-mode .news-category { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
+body.dark-mode .news-category { background: rgba(255, 255, 255, 0.18); color: #FFFFFF; }
 
 .news-date {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    color: var(--label-tertiary);
+    color: rgba(255, 255, 255, 0.86);
     font-size: 11.5px;
     font-weight: 500;
 }
@@ -620,15 +641,15 @@ body.dark-mode .news-category { background: rgba(255, 255, 255, 0.1); color: #FF
 .news-title {
     font-size: 17px;
     font-weight: 700;
-    line-height: 1.4;
-    color: var(--label-primary);
+    line-height: 1.45;
+    color: #FFFFFF;
     margin-bottom: 8px;
 }
 
 .news-excerpt {
     font-size: 13.5px;
-    line-height: 1.6;
-    color: var(--label-secondary);
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.9);
     margin-bottom: 2px;
 }
 
@@ -636,7 +657,7 @@ body.dark-mode .news-category { background: rgba(255, 255, 255, 0.1); color: #FF
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
-    transition: grid-template-rows 0.4s var(--ease-out), opacity 0.3s ease,
+    transition: grid-template-rows 0.42s var(--ease-out), opacity 0.3s ease,
         margin-top 0.3s ease;
 }
 
@@ -649,43 +670,45 @@ body.dark-mode .news-category { background: rgba(255, 255, 255, 0.1); color: #FF
 .news-detail-inner { overflow: hidden; }
 
 .news-detail-content {
-    padding-top: 14px;
-    border-top: 1px solid var(--separator);
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.24);
 }
 
-.news-content { display: grid; gap: 10px; }
+.news-content { display: grid; gap: 12px; }
 
 .news-content p {
-    font-size: 14px;
-    line-height: 1.75;
-    color: var(--label-primary);
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: #FFFFFF;
 }
 
 .news-source {
     margin-top: 14px;
-    font-size: 12px;
-    color: var(--label-tertiary);
-}
-
-.news-source a {
-    color: var(--brand);
-    font-weight: 600;
-    text-decoration: none;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.82);
     overflow-wrap: anywhere;
 }
 
-.news-source a:hover { text-decoration: underline; }
+.news-source a {
+    color: #FFFFFF;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    overflow-wrap: anywhere;
+}
+
+.news-source a:hover { opacity: 0.85; }
 
 .news-close {
     display: inline-flex;
     align-items: center;
     gap: 5px;
     margin-top: 16px;
-    padding: 9px 14px;
-    border: 1px solid var(--separator);
+    padding: 9px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
     border-radius: 999px;
-    background: var(--fill-tertiary);
-    color: var(--label-primary);
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
     font-family: var(--font);
     font-size: 12.5px;
     font-weight: 600;
@@ -693,50 +716,178 @@ body.dark-mode .news-category { background: rgba(255, 255, 255, 0.1); color: #FF
     transition: background 0.2s ease, transform 0.2s var(--spring);
 }
 
-.news-close:hover { background: var(--fill-secondary); }
+.news-close:hover { background: rgba(255, 255, 255, 0.24); }
 .news-close:active { transform: scale(0.95); }
 .news-close svg { width: 14px; height: 14px; }
 
-.news-empty {
+.news-empty,
+.news-error {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
     padding: 48px 24px;
-    background: var(--card-bg);
-    border: 1px dashed var(--separator);
+    background: #C30000;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 22px;
-    box-shadow: var(--card-shadow);
+    box-shadow: 0 10px 26px rgba(195, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.06);
 }
 
-.news-empty-icon {
+body.dark-mode .news-empty,
+body.dark-mode .news-error {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(195, 0, 0, 0.2);
+}
+
+.news-empty-icon,
+.news-error-icon {
     width: 64px;
     height: 64px;
     display: grid;
     place-items: center;
     border-radius: 20px;
-    background: rgba(195, 0, 0, 0.08);
-    color: #C30000;
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
     margin-bottom: 16px;
 }
 
-body.dark-mode .news-empty-icon { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
+body.dark-mode .news-empty-icon,
+body.dark-mode .news-error-icon { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
 
-.news-empty-icon svg { width: 28px; height: 28px; }
+.news-empty-icon svg,
+.news-error-icon svg { width: 28px; height: 28px; }
 
-.news-empty h3 {
+.news-empty h3,
+.news-error h3 {
     font-size: 17px;
     font-weight: 700;
-    color: var(--label-primary);
+    color: #FFFFFF;
     margin-bottom: 6px;
 }
 
-.news-empty p {
+.news-empty p,
+.news-error p {
     max-width: 380px;
     font-size: 13.5px;
-    line-height: 1.6;
-    color: var(--label-secondary);
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.news-error p { margin-bottom: 18px; }
+
+.news-retry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: #FFFFFF;
+    color: #C30000;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s var(--spring), background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.news-retry:hover { background: #FFF2F2; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16); }
+.news-retry:active { transform: scale(0.96); }
+.news-retry svg { width: 15px; height: 15px; }
+
+.news-skeleton { pointer-events: none; cursor: default; }
+.news-skeleton:hover { transform: none; box-shadow: 0 10px 26px rgba(195, 0, 0, 0.22); }
+
+.news-skeleton-media {
+    height: 200px;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0.1) 30%, rgba(255, 255, 255, 0.24) 50%, rgba(255, 255, 255, 0.1) 70%);
+    background-size: 200% 100%;
+    animation: newsShimmer 1.5s ease-in-out infinite;
+}
+
+.news-skeleton-body {
+    padding: 18px;
+    display: grid;
+    gap: 11px;
+}
+
+.news-skeleton-line {
+    position: relative;
+    height: 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+}
+
+.news-skeleton-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+    transform: translateX(-100%);
+    animation: newsShimmerSlide 1.5s ease-in-out infinite;
+}
+
+.news-skeleton-line.sm { width: 38%; height: 10px; }
+.news-skeleton-line.lg { width: 84%; height: 18px; }
+.news-skeleton-line.md { width: 94%; }
+.news-skeleton-line.short { width: 62%; }
+
+@keyframes newsShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+@keyframes newsShimmerSlide {
+    100% { transform: translateX(100%); }
+}
+
+.news-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    margin-top: 22px;
+}
+
+.news-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 999px;
+    background: #C30000;
+    color: #FFFFFF;
+    font-family: var(--font);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(195, 0, 0, 0.24);
+    transition: transform 0.2s var(--spring), background 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.news-more:hover { background: #A80000; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(195, 0, 0, 0.32); }
+.news-more:active { transform: scale(0.96); }
+.news-more:disabled { opacity: 0.65; cursor: wait; transform: none; }
+.news-more svg { width: 16px; height: 16px; }
+
+.news-end {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--label-tertiary);
+    margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .news-card, .news-img, .news-detail, .news-more, .news-retry,
+    .news-skeleton-media, .news-skeleton-line::after, .stat-card {
+        transition: none !important;
+        animation: none !important;
+    }
 }
 
 /* ============================================
@@ -1087,11 +1238,12 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
     .news-subtitle { font-size: 13px; }
     .news-count { align-self: flex-start; }
     .news-grid { grid-template-columns: 1fr; }
-    .news-img { height: 170px; }
-    .news-body { padding: 14px; }
+    .news-img, .news-skeleton-media { height: 170px; }
+    .news-body, .news-skeleton-body { padding: 14px; }
     .news-title { font-size: 16px; }
     .news-open-hint { opacity: 1; transform: none; }
-    .news-empty { padding: 40px 18px; border-radius: 18px; }
+    .news-empty, .news-error { padding: 40px 18px; border-radius: 18px; }
+    .news-categories { padding-inline: 0; }
 
     .bottom-nav-shell { padding: 0 8px calc(8px + env(safe-area-inset-bottom, 0px)); }
     .bottom-nav { height: 68px; }
@@ -1246,12 +1398,28 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 </div>
                 <span class="news-count" id="newsCount" hidden></span>
             </div>
-            <div class="news-categories" id="newsCategories" hidden></div>
-            <div class="news-grid" id="newsGrid" aria-live="polite"></div>
-            <div class="news-empty" id="newsEmpty">
+            <div class="news-categories" id="newsCategories" role="group" aria-label="فیلتر دسته‌بندی اخبار" hidden></div>
+            <div class="news-grid" id="newsGrid" aria-live="polite" aria-busy="false"></div>
+            <div class="news-error" id="newsError" role="alert" hidden>
+                <span class="news-error-icon"><i data-lucide="wifi-off"></i></span>
+                <h3 data-key="newsErrorTitle">بارگذاری اخبار ناموفق شد</h3>
+                <p data-key="newsErrorText">لطفاً اتصال انترنت خود را بررسی کرده و دوباره تلاش کنید.</p>
+                <button class="news-retry" id="newsRetryBtn" type="button">
+                    <i data-lucide="refresh-cw"></i>
+                    <span data-key="retry">تلاش مجدد</span>
+                </button>
+            </div>
+            <div class="news-empty" id="newsEmpty" hidden>
                 <span class="news-empty-icon"><i data-lucide="newspaper"></i></span>
                 <h3 data-key="newsEmptyTitle">هنوز خبری منتشر نشده است</h3>
                 <p data-key="newsEmptyText">به‌زودی اخبار و به‌روزرسانی‌های جدید از طریق پنل مدیریت در اینجا نمایش داده می‌شود.</p>
+            </div>
+            <div class="news-footer" id="newsFooter" hidden>
+                <button class="news-more" id="newsMoreBtn" type="button">
+                    <i data-lucide="plus"></i>
+                    <span id="newsMoreLabel" data-key="loadMore">بارگذاری اخبار بیشتر</span>
+                </button>
+                <p class="news-end" id="newsEnd" data-key="allCaughtUp" hidden>همه اخبار نمایش داده شد</p>
             </div>
         </section>
     </main>
@@ -1402,6 +1570,14 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 sourceLabel: "منبع",
                 allCategories: "همه",
                 newsCountLabel: "خبر",
+                newsErrorTitle: "بارگذاری اخبار ناموفق شد",
+                newsErrorText: "لطفاً اتصال انترنت خود را بررسی کرده و دوباره تلاش کنید.",
+                retry: "تلاش مجدد",
+                loadMore: "بارگذاری اخبار بیشتر",
+                loadingMore: "در حال بارگذاری...",
+                allCaughtUp: "همه اخبار نمایش داده شد",
+                hideDetails: "بستن جزئیات",
+                newsFilterLabel: "فیلتر دسته‌بندی اخبار",
                 downloadApp: "دانلود اپلیکیشن",
                 readMore: "بیشتر بخوانید", breaking: "فوری"
             },
@@ -1427,6 +1603,14 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 sourceLabel: "سرچینه",
                 allCategories: "ټول",
                 newsCountLabel: "خبرونه",
+                newsErrorTitle: "د خبرونو بارول ناکام شول",
+                newsErrorText: "مهرباني وکړئ خپل انټرنیټ اتصال وګورئ او بیا هڅه وکړئ.",
+                retry: "بیا هڅه",
+                loadMore: "نور خبرونه بارول",
+                loadingMore: "بارېږي...",
+                allCaughtUp: "ټول خبرونه وښودل شول",
+                hideDetails: "تفصیلات پټول",
+                newsFilterLabel: "د خبرونو کټګوري فلټر",
                 downloadApp: "اپلیکیشن ډاونلوډ",
                 readMore: "نور ولولئ", breaking: "بیړنی"
             },
@@ -1452,6 +1636,14 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 sourceLabel: "Source",
                 allCategories: "All",
                 newsCountLabel: "news",
+                newsErrorTitle: "Unable to load news",
+                newsErrorText: "Please check your internet connection and try again.",
+                retry: "Try again",
+                loadMore: "Load more news",
+                loadingMore: "Loading...",
+                allCaughtUp: "You're all caught up",
+                hideDetails: "Hide details",
+                newsFilterLabel: "Filter news by category",
                 downloadApp: "Download App",
                 readMore: "Read More", breaking: "Breaking"
             }
@@ -1464,34 +1656,14 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
         };
 
         /* ============================================================
-           NEWS DATA — centralized source for the homepage news feed
+           NEWS & UPDATES — dynamic feed from the backend API
            ------------------------------------------------------------
-           The homepage is intentionally empty until the Admin Panel is
-           connected. Publish or replace items with:
-
-             window.VisaGuideNews.setItems(items);
-             window.VisaGuideNews.addItem(item);
-             window.VisaGuideNews.updateItem(id, patch);
-             window.VisaGuideNews.removeItem(id);
-             window.VisaGuideNews.refresh('https://api.example.com/news');
-
-           Item schema:
-           {
-             id: "unique-id",
-             title: { fa: "...", ps: "...", en: "..." },
-             coverImage: "news/pic/example.webp",
-             excerpt: { fa: "...", ps: "...", en: "..." },
-             content: { fa: ["paragraph 1", "paragraph 2"], ps: [...], en: [...] },
-             category: { fa: "...", ps: "...", en: "..." },
-             categoryKey: "immigration", // optional, stable filter key
-             publishedAt: "2026-12-18T10:00:00Z",
-             language: "fa", // primary language
-             sourceName: "", // optional
-             sourceUrl: ""   // optional
-           }
+           Published articles are loaded from GET /api/news with
+           language, pagination and category filtering. Drafts are
+           never returned by the public API, and no article data is
+           hardcoded into this page.
            ============================================================ */
-        const NEWS_DATA = [];
-
+        const NEWS_API_BASE = '/api';
         let currentLang = 'fa';
         const labelMap = { fa: "دری", en: "English", ps: "پښتو" };
         const newsDateLocales = { fa: "fa-AF", ps: "ps-AF", en: "en-GB" };
@@ -1502,28 +1674,36 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         }[char]));
 
-        function localizedValue(item, field) {
-            const value = item[field];
-            if (value == null) return '';
-            if (typeof value === 'string' || Array.isArray(value)) return value;
-            return value[currentLang] ?? value[item.language] ?? value.fa ?? value.en ?? value.ps ?? '';
+        const newsState = {
+            items: [],
+            categories: [],
+            activeCategory: '',
+            page: 1,
+            limit: 6,
+            total: 0,
+            hasMore: false,
+            loading: false,
+            loaded: false,
+            error: false,
+            loadMoreError: false,
+            lastFetchedAt: 0,
+            requestId: 0,
+            controller: null
+        };
+        let openNewsId = null;
+
+        function safeNewsUrl(value) {
+            if (!value) return '';
+            try {
+                const url = new URL(String(value), window.location.href);
+                return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : '';
+            } catch (e) {
+                return '';
+            }
         }
 
-        function contentParagraphs(item) {
-            const content = localizedValue(item, 'content');
-            if (Array.isArray(content)) return content.filter(Boolean);
-            return String(content || '').split(/\n{2,}/).map((part) => part.trim()).filter(Boolean);
-        }
-
-        function categoryKeyFor(item) {
-            if (item.categoryKey) return String(item.categoryKey);
-            const category = item.category;
-            if (typeof category === 'string') return category;
-            return category?.en || category?.fa || category?.ps || 'general';
-        }
-
-        function categoryLabelFor(item) {
-            return localizedValue(item, 'category') || categoryKeyFor(item);
+        function safeNewsImageUrl(value) {
+            return safeNewsUrl(value) || new URL('images/news.png', window.location.href).href;
         }
 
         function formatNewsDate(value) {
@@ -1538,120 +1718,85 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             }
         }
 
-        function safeNewsUrl(value) {
+        function formatNewsCount(value) {
             try {
-                const url = new URL(String(value), window.location.href);
-                return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : '';
+                return new Intl.NumberFormat(newsDateLocales[currentLang] || 'en-GB').format(value);
             } catch (e) {
-                return '';
+                return String(value);
             }
         }
 
-        function normalizeNewsItem(item) {
-            const source = item && typeof item === 'object' ? item : {};
+        function normalizeApiItem(item) {
+            if (!item || item.id == null) return null;
+            const content = Array.isArray(item.content)
+                ? item.content.map((paragraph) => String(paragraph || '').trim()).filter(Boolean)
+                : String(item.content || '').split(/\n{2,}/).map((paragraph) => paragraph.trim()).filter(Boolean);
             return {
-                id: String(source.id || `news-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`),
-                title: source.title || '',
-                coverImage: source.coverImage || source.image || source.cover || 'images/na.png',
-                excerpt: source.excerpt || source.shortDescription || '',
-                content: source.content || source.fullContent || '',
-                category: source.category || '',
-                categoryKey: source.categoryKey || '',
-                publishedAt: source.publishedAt || source.date || new Date().toISOString(),
-                language: source.language || 'fa',
-                sourceName: source.sourceName || '',
-                sourceUrl: source.sourceUrl || ''
+                id: String(item.id),
+                slug: String(item.slug || ''),
+                title: String(item.title || ''),
+                excerpt: String(item.excerpt || ''),
+                content,
+                coverImage: safeNewsImageUrl(item.coverImage),
+                category: item.category && item.category.name ? String(item.category.name) : '',
+                categorySlug: item.category && item.category.slug ? String(item.category.slug) : '',
+                publishedAt: String(item.publishedAt || ''),
+                language: String(item.language || currentLang),
+                sourceName: String(item.sourceName || ''),
+                sourceUrl: safeNewsUrl(item.sourceUrl)
             };
         }
 
-        function sortNews(items) {
-            return items.slice().sort((a, b) => {
-                const aTime = new Date(a.publishedAt).getTime() || 0;
-                const bTime = new Date(b.publishedAt).getTime() || 0;
-                return bTime - aTime;
-            });
+        function renderNewsSkeleton() {
+            return Array.from({ length: 3 }, () => `
+                <div class="news-card news-skeleton" aria-hidden="true">
+                    <div class="news-skeleton-media"></div>
+                    <div class="news-skeleton-body">
+                        <div class="news-skeleton-line sm"></div>
+                        <div class="news-skeleton-line lg"></div>
+                        <div class="news-skeleton-line md"></div>
+                        <div class="news-skeleton-line short"></div>
+                    </div>
+                </div>`).join('');
         }
 
-        let openNewsId = null;
-        let activeNewsCategory = 'all';
-
-        const NewsStore = {
-            items: [],
-            getItems() { return this.items.slice(); },
-            setItems(items) {
-                this.items = (Array.isArray(items) ? items : []).map(normalizeNewsItem);
-                this.notify();
-                return this.getItems();
-            },
-            addItem(item) {
-                this.items = [normalizeNewsItem(item), ...this.items];
-                this.notify();
-                return this.getItems();
-            },
-            updateItem(id, patch) {
-                this.items = this.items.map((item) => item.id === id
-                    ? normalizeNewsItem({ ...item, ...patch, id })
-                    : item);
-                this.notify();
-                return this.getItems();
-            },
-            removeItem(id) {
-                this.items = this.items.filter((item) => item.id !== id);
-                if (openNewsId === id) openNewsId = null;
-                this.notify();
-                return this.getItems();
-            },
-            async refresh(url) {
-                const endpoint = url || window.VGAF_NEWS_API_URL || '';
-                if (!endpoint) return this.getItems();
-                const response = await fetch(endpoint, { headers: { Accept: 'application/json' } });
-                if (!response.ok) throw new Error(`News API error: ${response.status}`);
-                const payload = await response.json();
-                const items = Array.isArray(payload) ? payload : payload.items || payload.data || [];
-                this.setItems(items);
-                return this.getItems();
-            },
-            notify() {
-                renderNews();
-                document.dispatchEvent(new CustomEvent('vgaf:news-updated', { detail: { items: this.getItems() } }));
-            }
-        };
-
-        window.VisaGuideNews = NewsStore;
-
-        /* ============================================
-           News rendering — independent from the data source
-           ============================================ */
-        function renderNewsCard(item) {
-            const title = escapeHTML(localizedValue(item, 'title'));
-            const excerpt = escapeHTML(localizedValue(item, 'excerpt'));
-            const category = escapeHTML(categoryLabelFor(item));
+        function renderNewsCard(item, isOpen) {
+            const title = escapeHTML(item.title);
+            const excerpt = escapeHTML(item.excerpt);
+            const category = escapeHTML(item.category);
             const date = escapeHTML(formatNewsDate(item.publishedAt));
-            const paragraphs = contentParagraphs(item)
+            const paragraphs = item.content
                 .map((paragraph) => `<p>${escapeHTML(paragraph)}</p>`)
                 .join('');
             const safeId = String(item.id).replace(/[^a-zA-Z0-9_-]/g, '-');
             const detailId = `news-detail-${safeId}`;
-            const sourceUrl = safeNewsUrl(item.sourceUrl);
-            const sourceName = escapeHTML(item.sourceName || item.sourceUrl || '');
-            const sourceHTML = sourceUrl
-                ? `<div class="news-source">${escapeHTML(T[currentLang].sourceLabel)}: <a href="${escapeHTML(sourceUrl)}" target="_blank" rel="noopener noreferrer">${sourceName || escapeHTML(sourceUrl)}</a></div>`
-                : '';
+            const categoryHTML = category ? `<span class="news-category">${category}</span>` : '';
+            let sourceHTML = '';
+            if (item.sourceUrl) {
+                const label = escapeHTML(T[currentLang].sourceLabel);
+                sourceHTML = `<div class="news-source">${label}: <a href="${escapeHTML(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.sourceName || item.sourceUrl)}</a></div>`;
+            } else if (item.sourceName) {
+                const label = escapeHTML(T[currentLang].sourceLabel);
+                sourceHTML = `<div class="news-source">${label}: ${escapeHTML(item.sourceName)}</div>`;
+            }
+            const hintText = isOpen ? T[currentLang].hideDetails : T[currentLang].readDetails;
+            const openClass = isOpen ? ' open' : '';
 
             return `
-                <article class="news-card" data-news-id="${escapeHTML(item.id)}">
-                    <button class="news-media" type="button" aria-expanded="false" aria-controls="${detailId}">
+                <article class="news-card${openClass}" data-news-id="${escapeHTML(item.id)}">
+                    <button class="news-media" type="button" aria-expanded="${isOpen ? 'true' : 'false'}"
+                        aria-controls="${detailId}" aria-label="${escapeHTML(T[currentLang].readDetails + ': ' + item.title)}">
                         <img src="${escapeHTML(item.coverImage)}" class="news-img" alt="${title}" loading="lazy">
-                        <span class="news-open-hint"><i data-lucide="maximize-2"></i> ${escapeHTML(T[currentLang].readDetails)}</span>
+                        <span class="news-open-hint"><i data-lucide="${isOpen ? 'minimize-2' : 'maximize-2'}"></i> <span class="news-open-hint-text">${escapeHTML(hintText)}</span></span>
                     </button>
                     <div class="news-body">
                         <div class="news-meta">
-                            <span class="news-category">${category}</span>
+                            ${categoryHTML}
                             <span class="news-date"><i data-lucide="calendar"></i> ${date}</span>
                         </div>
                         <h3 class="news-title">${title}</h3>
                         <p class="news-excerpt">${excerpt}</p>
-                        <div class="news-detail" id="${detailId}" aria-hidden="true">
+                        <div class="news-detail" id="${detailId}" aria-hidden="${isOpen ? 'false' : 'true'}">
                             <div class="news-detail-inner">
                                 <div class="news-detail-content">
                                     <div class="news-content">${paragraphs || `<p>${escapeHTML(T[currentLang].newsEmptyText)}</p>`}</div>
@@ -1664,25 +1809,24 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 </article>`;
         }
 
-        function renderNewsCategories(items) {
+        function renderNewsCategories() {
             const container = $('newsCategories');
             if (!container) return;
-            const categories = new Map();
-            items.forEach((item) => {
-                const key = categoryKeyFor(item);
-                if (!categories.has(key)) categories.set(key, categoryLabelFor(item));
-            });
-            if (categories.size < 2) {
-                container.hidden = true;
+            const categories = newsState.categories.filter((category) => category.slug && category.count > 0);
+            const shouldShow = categories.length > 1 || Boolean(newsState.activeCategory);
+            container.hidden = !shouldShow;
+            if (!shouldShow) {
                 container.innerHTML = '';
                 return;
             }
-            container.hidden = false;
+            container.setAttribute('aria-label', T[currentLang].newsFilterLabel || '');
+            const allActive = !newsState.activeCategory;
             const buttons = [
-                `<button type="button" class="news-filter ${activeNewsCategory === 'all' ? 'active' : ''}" data-news-category="all" aria-pressed="${activeNewsCategory === 'all'}">${escapeHTML(T[currentLang].allCategories)}</button>`,
-                ...Array.from(categories.entries()).map(([key, label]) =>
-                    `<button type="button" class="news-filter ${activeNewsCategory === key ? 'active' : ''}" data-news-category="${escapeHTML(key)}" aria-pressed="${activeNewsCategory === key}">${escapeHTML(label)}</button>`
-                )
+                `<button type="button" class="news-filter${allActive ? ' active' : ''}" data-news-category="" aria-pressed="${allActive}">${escapeHTML(T[currentLang].allCategories)}</button>`,
+                ...categories.map((category) => {
+                    const active = newsState.activeCategory === category.slug;
+                    return `<button type="button" class="news-filter${active ? ' active' : ''}" data-news-category="${escapeHTML(category.slug)}" aria-pressed="${active}">${escapeHTML(category.name)}</button>`;
+                })
             ];
             container.innerHTML = buttons.join('');
         }
@@ -1690,80 +1834,263 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
         function renderNews() {
             const grid = $('newsGrid');
             const empty = $('newsEmpty');
+            const errorBox = $('newsError');
             const count = $('newsCount');
-            if (!grid || !empty || !count) return;
+            const footer = $('newsFooter');
+            const moreBtn = $('newsMoreBtn');
+            const moreLabel = $('newsMoreLabel');
+            const endNote = $('newsEnd');
+            if (!grid || !empty || !errorBox || !count || !footer || !moreBtn || !moreLabel || !endNote) return;
 
-            const items = sortNews(NewsStore.getItems());
-            renderNewsCategories(items);
+            renderNewsCategories();
+            grid.setAttribute('aria-busy', newsState.loading ? 'true' : 'false');
 
-            if (activeNewsCategory !== 'all' && !items.some((item) => categoryKeyFor(item) === activeNewsCategory)) {
-                activeNewsCategory = 'all';
-                renderNewsCategories(items);
+            const hasItems = newsState.items.length > 0;
+            const showInitialLoading = newsState.loading && !newsState.loaded && !hasItems && !newsState.error;
+            const showError = newsState.error && !newsState.loading && !hasItems;
+            const showEmpty = newsState.loaded && !newsState.error && !hasItems;
+
+            if (showInitialLoading) {
+                empty.hidden = true;
+                errorBox.hidden = true;
+                footer.hidden = true;
+                count.hidden = true;
+                grid.hidden = false;
+                grid.innerHTML = renderNewsSkeleton();
+                return;
             }
 
-            const visibleItems = activeNewsCategory === 'all'
-                ? items
-                : items.filter((item) => categoryKeyFor(item) === activeNewsCategory);
-
-            const isEmpty = items.length === 0;
-            empty.hidden = !isEmpty;
-            grid.hidden = isEmpty;
-            count.hidden = isEmpty;
-
-            let countText = String(items.length);
-            try {
-                countText = new Intl.NumberFormat(newsDateLocales[currentLang] || 'en-GB').format(items.length);
-            } catch (e) {}
-            count.textContent = isEmpty ? '' : `${countText} ${T[currentLang].newsCountLabel}`;
-
-            if (isEmpty) {
+            if (showError) {
+                grid.hidden = true;
                 grid.innerHTML = '';
-                openNewsId = null;
+                empty.hidden = true;
+                footer.hidden = true;
+                count.hidden = true;
+                errorBox.hidden = false;
                 if (window.lucide) lucide.createIcons();
                 return;
             }
 
-            grid.innerHTML = visibleItems.map(renderNewsCard).join('');
+            if (showEmpty) {
+                grid.hidden = true;
+                grid.innerHTML = '';
+                errorBox.hidden = true;
+                footer.hidden = true;
+                count.hidden = true;
+                empty.hidden = false;
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
 
-            if (openNewsId) {
-                const openCard = Array.from(grid.querySelectorAll('.news-card'))
-                    .find((card) => card.dataset.newsId === openNewsId);
-                if (openCard) {
-                    openCard.classList.add('open');
-                    const media = openCard.querySelector('.news-media');
-                    const detail = openCard.querySelector('.news-detail');
-                    if (media) media.setAttribute('aria-expanded', 'true');
-                    if (detail) detail.setAttribute('aria-hidden', 'false');
+            errorBox.hidden = true;
+            empty.hidden = true;
+            grid.hidden = false;
+            count.hidden = false;
+            count.textContent = `${formatNewsCount(newsState.total)} ${T[currentLang].newsCountLabel}`;
+
+            if (openNewsId && !newsState.items.some((item) => item.id === openNewsId)) {
+                openNewsId = null;
+            }
+            grid.innerHTML = newsState.items
+                .map((item) => renderNewsCard(item, item.id === openNewsId))
+                .join('');
+
+            const showFooter = newsState.hasMore || newsState.loadMoreError || newsState.items.length > newsState.limit;
+            footer.hidden = !showFooter;
+            if (showFooter) {
+                if (newsState.hasMore || newsState.loadMoreError) {
+                    moreBtn.hidden = false;
+                    moreBtn.disabled = newsState.loading;
+                    moreLabel.textContent = newsState.loading
+                        ? T[currentLang].loadingMore
+                        : (newsState.loadMoreError ? T[currentLang].retry : T[currentLang].loadMore);
+                    endNote.hidden = true;
                 } else {
-                    openNewsId = null;
+                    moreBtn.hidden = true;
+                    moreLabel.textContent = T[currentLang].loadMore;
+                    endNote.hidden = false;
+                    endNote.textContent = T[currentLang].allCaughtUp;
                 }
             }
 
             if (window.lucide) lucide.createIcons();
+
+            grid.querySelectorAll('img.news-img').forEach((img) => {
+                img.addEventListener('error', () => {
+                    if (img.dataset.fallbackApplied) return;
+                    img.dataset.fallbackApplied = '1';
+                    img.classList.add('news-img-fallback');
+                    img.src = new URL('images/news.png', window.location.href).href;
+                }, { once: true });
+            });
+        }
+
+        async function loadNews({ reset = false, background = false } = {}) {
+            if (newsState.loading && !reset) return;
+            if (newsState.controller) {
+                try { newsState.controller.abort(); } catch (e) {}
+            }
+            const controller = new AbortController();
+            const requestId = ++newsState.requestId;
+            const isBackground = Boolean(background && reset && newsState.items.length);
+
+            if (reset) {
+                newsState.page = 1;
+                newsState.hasMore = false;
+                newsState.loadMoreError = false;
+                newsState.error = false;
+                if (!isBackground) {
+                    newsState.items = [];
+                    newsState.loaded = false;
+                    openNewsId = null;
+                }
+            }
+
+            const requestedPage = reset ? 1 : newsState.page + 1;
+            newsState.loading = true;
+            newsState.controller = controller;
+            if (!isBackground) renderNews();
+
+            const params = new URLSearchParams({
+                lang: currentLang,
+                page: String(requestedPage),
+                limit: String(newsState.limit)
+            });
+            if (newsState.activeCategory) params.set('category', newsState.activeCategory);
+
+            try {
+                const response = await fetch(`${NEWS_API_BASE}/news?${params.toString()}`, {
+                    headers: { Accept: 'application/json' },
+                    signal: controller.signal,
+                    cache: 'no-store'
+                });
+                if (!response.ok) throw new Error(`News API responded with ${response.status}`);
+                const payload = await response.json();
+                if (requestId !== newsState.requestId) return;
+
+                const items = (Array.isArray(payload.items) ? payload.items : [])
+                    .map(normalizeApiItem)
+                    .filter(Boolean);
+                if (reset) {
+                    newsState.items = items;
+                } else {
+                    const existing = new Set(newsState.items.map((item) => item.id));
+                    newsState.items = newsState.items.concat(items.filter((item) => !existing.has(item.id)));
+                }
+                if (openNewsId && !newsState.items.some((item) => item.id === openNewsId)) openNewsId = null;
+
+                const pagination = payload.pagination && typeof payload.pagination === 'object' ? payload.pagination : {};
+                newsState.total = Number.isFinite(Number(pagination.total)) ? Number(pagination.total) : newsState.items.length;
+                newsState.hasMore = Boolean(pagination.hasMore);
+                newsState.page = Number.isFinite(Number(pagination.page)) && Number(pagination.page) > 0
+                    ? Number(pagination.page)
+                    : requestedPage;
+                newsState.categories = (Array.isArray(payload.categories) ? payload.categories : [])
+                    .map((category) => ({
+                        slug: String(category.slug || ''),
+                        name: String(category.name || ''),
+                        count: Number(category.count) || 0
+                    }))
+                    .filter((category) => category.slug);
+
+                newsState.loaded = true;
+                newsState.error = false;
+                newsState.loadMoreError = false;
+                newsState.lastFetchedAt = Date.now();
+                newsState.loading = false;
+                newsState.controller = null;
+                renderNews();
+            } catch (error) {
+                if (error && error.name === 'AbortError') return;
+                if (requestId !== newsState.requestId) return;
+                newsState.loading = false;
+                newsState.controller = null;
+                newsState.lastFetchedAt = Date.now();
+                if (isBackground) {
+                    // Keep the current published articles visible if a silent refresh fails.
+                } else if (reset) {
+                    newsState.items = [];
+                    newsState.loaded = false;
+                    newsState.error = true;
+                } else {
+                    newsState.loadMoreError = true;
+                }
+                renderNews();
+            }
         }
 
         function toggleNewsCard(id) {
-            const cards = Array.from(document.querySelectorAll('.news-card'));
+            const targetId = String(id);
+            const cards = Array.from(document.querySelectorAll('.news-card[data-news-id]'));
             let shouldOpen = true;
             cards.forEach((card) => {
-                const isTarget = card.dataset.newsId === id;
+                const isTarget = card.dataset.newsId === targetId;
                 const isOpen = card.classList.contains('open');
                 const open = isTarget ? !isOpen : false;
                 if (isTarget) shouldOpen = open;
                 card.classList.toggle('open', open);
                 const media = card.querySelector('.news-media');
                 const detail = card.querySelector('.news-detail');
+                const hintText = card.querySelector('.news-open-hint-text');
                 if (media) media.setAttribute('aria-expanded', String(open));
                 if (detail) detail.setAttribute('aria-hidden', String(!open));
+                if (hintText) hintText.textContent = open ? T[currentLang].hideDetails : T[currentLang].readDetails;
             });
-            openNewsId = shouldOpen ? id : null;
+            openNewsId = shouldOpen ? targetId : null;
             if (shouldOpen) {
-                const target = cards.find((card) => card.dataset.newsId === id);
+                const target = cards.find((card) => card.dataset.newsId === targetId);
                 if (target) {
-                    requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+                    requestAnimationFrame(() => {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    });
                 }
             }
         }
+
+        $('newsGrid').addEventListener('click', (e) => {
+            const card = e.target.closest('.news-card[data-news-id]');
+            if (!card) return;
+            if (e.target.closest('[data-news-close]')) {
+                e.stopPropagation();
+                toggleNewsCard(card.dataset.newsId);
+                return;
+            }
+            if (e.target.closest('a')) return;
+            if (e.target.closest('.news-detail')) return;
+            toggleNewsCard(card.dataset.newsId);
+        });
+
+        $('newsCategories').addEventListener('click', (e) => {
+            const button = e.target.closest('[data-news-category]');
+            if (!button) return;
+            const nextCategory = button.dataset.newsCategory || '';
+            if (nextCategory === newsState.activeCategory && newsState.loaded && !newsState.error) return;
+            newsState.activeCategory = nextCategory;
+            openNewsId = null;
+            loadNews({ reset: true });
+        });
+
+        $('newsRetryBtn').addEventListener('click', () => {
+            loadNews({ reset: true });
+        });
+
+        $('newsMoreBtn').addEventListener('click', () => {
+            if (newsState.loading) return;
+            if (newsState.hasMore || newsState.loadMoreError) loadNews({ reset: false });
+        });
+
+        // Refresh the feed silently when the visitor returns to an open tab.
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState !== 'visible') return;
+            if (!newsState.loaded || newsState.loading || newsState.error) return;
+            if (newsState.items.length > newsState.limit) return;
+            if (Date.now() - newsState.lastFetchedAt < 30000) return;
+            loadNews({ reset: true, background: true });
+        });
+
+        window.addEventListener('online', () => {
+            if (newsState.error) loadNews({ reset: true });
+        });
 
         function updateStatsNumbers(lang) {
             const vals = statValues[lang];
@@ -1801,7 +2128,7 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             $('heroDesc').innerHTML = T[lang].heroDesc;
             updateStatsNumbers(lang);
             updateLangCheck(lang);
-            renderNews();
+            loadNews({ reset: true });
 
             $('currentLangLabel').innerText = labelMap[lang];
             $('langBtn').setAttribute('aria-label', T[lang].selectLang);
@@ -1907,43 +2234,11 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
         });
 
         /* ============================================
-           News interactions — inline expand/collapse
-           ============================================ */
-        $('newsGrid').addEventListener('click', (e) => {
-            const card = e.target.closest('.news-card');
-            if (!card) return;
-
-            if (e.target.closest('[data-news-close]')) {
-                e.stopPropagation();
-                toggleNewsCard(card.dataset.newsId);
-                return;
-            }
-            if (e.target.closest('a')) return;
-            if (e.target.closest('.news-detail')) return;
-
-            toggleNewsCard(card.dataset.newsId);
-        });
-
-        $('newsCategories').addEventListener('click', (e) => {
-            const button = e.target.closest('[data-news-category]');
-            if (!button) return;
-            activeNewsCategory = button.dataset.newsCategory;
-            openNewsId = null;
-            renderNews();
-        });
-
-        /* ============================================
            Init
            ============================================ */
-        NewsStore.setItems(NEWS_DATA);
-
         let savedLang = 'fa';
         try { savedLang = localStorage.getItem('vgaf-lang') || 'fa'; } catch (e) {}
         applyLanguage(T[savedLang] ? savedLang : 'fa');
-
-        if (window.VGAF_NEWS_API_URL) {
-            NewsStore.refresh().catch((error) => console.warn('News API is unavailable:', error));
-        }
 
         if (window.lucide) lucide.createIcons();
 
