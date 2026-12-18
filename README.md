@@ -120,6 +120,74 @@ The project is seeded with the four navigation categories (in display order):
 
 ---
 
+## 3.1 Complete Services Web App (Static Pages + Supabase)
+
+New public pages powered directly by Supabase RPCs and the shared `app.css` / `app.js` shell:
+
+| Page | Purpose |
+| --- | --- |
+| `categories.html` | Four main service sections: Humanitarian Visa, Scholarships, Job Opportunities, Software Development |
+| `humanitarian-visa.html` + `visa-program.html?id=` | Country/program cards with flag, short description, fee badge, cart + WhatsApp icons, and full program detail page |
+| `scholarships.html` + `scholarship.html?id=` | Education-level tabs (Grade 12, Bachelor, Master, PhD, Other), scholarship cards, and full scholarship detail page with deadline, requirements, documents, funding, fee and payment options |
+| `jobs.html` + `job.html?id=` | Job announcement cards with organization, location, type, deadline, expired marking, cart icon only when a paid registration fee is configured, WhatsApp icon, and full details page |
+| `software-development.html` + `software-service.html?id=` | Software service category tabs, service cards, price/delivery time, and full service detail page with Request a Service + WhatsApp |
+| `cart.html` | Unified shopping cart, registration form, application submission, HesabPay placeholder section, application reference and tracking by reference + phone |
+
+Key behaviour:
+
+- Fixed bottom navigation on all public pages (order: **More · Categories · Home · Representative · Payments**), Home elevated in the centre; old footers were removed from every HTML page.
+- Top controls: red language selector (Dari / Pashto / English, RTL/LTR, saved in `vgaf-lang`) and dark mode toggle (saved in `srs-theme`).
+- Red service cards (`#C30000`) with white icons/text; each applicable card has white shopping-cart and WhatsApp action icons. WhatsApp uses `https://wa.me/93792665622` (`0792665622`) with a prefilled service message.
+- Dynamic data comes from `public_items(p_kind)` and `public_settings()`; nothing is hardcoded in HTML.
+- Registration fee presets (stored in Website Settings and editable per program in the dashboard):
+  - Humanitarian Visa: Individual **2,000 AFN**, Family **2,500 AFN**
+  - Scholarship registration per country: **3,000 AFN**
+  - Job opportunity registration: **1,500 AFN**
+  - Software services: price per service
+- Public applications are submitted through `public_submit_application`, which recalculates all prices from the database (never trusts client prices) and stores `status = pending`, `payment_status = pending`. Submission returns a reference number (e.g. `VGAF-261218-ABC123`).
+- Application tracking: `public_track_application(reference, phone)` verifies both values and returns status, payment status, total and items.
+
+### Extended Admin Dashboard sections
+
+Sidebar sections in `/admin/`:
+
+1. Dashboard Overview — news, visa, scholarship, job, software, application and payment statistics
+2. News Management (existing)
+3. Humanitarian Visa Management — per-program country, trilingual fields, flag/cover uploads, individual/family fee selection, publish/unpublish/archive/delete
+4. Scholarship Management — levels, deadlines, trilingual fields, images, fee (3,000 AFN preset)
+5. Job Management — organization, location, type, deadline, salary, application link, optional fee (1,500 AFN preset, 0 = no paid service), images/logo, archive
+6. Software Development Management — 8 categories, prices, delivery time, trilingual details
+7. News Categories Management (existing)
+8. Media Library (existing news media)
+9. Applications & Orders (admin) — search, filters, view items, update application/payment status, admin note, delete
+10. Payment Management (admin) — payment stats, order payment statuses, transactions/audit records
+11. HesabPay Settings (admin) — non-secret display settings, integration status, required server env placeholders; online enabling is blocked until official API integration is configured
+12. Website Settings (admin) — site name, WhatsApp number/link, contact email/phone, default language/currency, default registration fee presets
+13. Administrator Management (admin) — create/edit/delete admin and editor accounts (Supabase Auth via security-definer RPC), protected against deleting yourself or the last administrator
+
+Database additions in `supabase/migrations/20261218020000_services_app.sql`:
+
+- `service_items` (kind: `visa`/`scholarship`/`job`/`software`, status: `draft`/`published`/`archived`, `data jsonb`)
+- `applications`, `application_items`, `payment_transactions`
+- `site_settings` (`website`, `hesabpay`)
+- Public RPCs: `public_items`, `public_settings`, `public_submit_application`, `public_track_application`
+- Admin RPCs for items, applications, payments, settings, staff; extended `admin_dashboard`
+- Storage bucket `site-media` (public read, editor insert/update/delete) for flags, covers, logos and service images
+- RLS: public can only read published `service_items`; applications/payments/settings/staff are not publicly readable; writes go through role-checked RPCs
+
+### HesabPay payment integration status
+
+Official HesabPay API/APL credentials and documentation have **not** been provided yet. Prepared architecture:
+
+- `supabase/functions/hesabpay/index.ts` — secure server-side Edge Function scaffold (returns `503` until secrets are set and `501` for `/create`, `/verify`, `/callback` until implemented from official docs; no invented endpoints, no fake success).
+- Required server-side env/secrets placeholders: `HESABPAY_API_BASE_URL`, `HESABPAY_MERCHANT_ID`, `HESABPAY_API_KEY`, `HESABPAY_WEBHOOK_SECRET`.
+- Secrets are never stored in frontend code, HTML, browser storage, public API responses or Git.
+- Orders are **never** automatically marked Paid. Admin manual payment-status changes create an audit row in `payment_transactions` and should only be used for externally verified payments.
+
+**Remaining requirement before real HesabPay payments can go live:** official API/APL documentation and credentials, implement provider calls inside the Edge Function, deploy it with Supabase secrets, configure the provider callback URL, and test in sandbox before enabling online payment.
+
+---
+
 ## 4. Admin panel guide
 
 Open `/admin/`:
@@ -208,6 +276,7 @@ Auth users live in Supabase `auth.users`; staff role and username are stored in 
 - **CSRF:** authentication uses `Authorization: Bearer` headers, not cookies, so cross-site cookie CSRF does not apply. The only cookie written by frontend code is the non-sensitive `vgaf_admin_lang` language preference (`SameSite=Strict`, `Path=/admin`).
 - **Validation:** all article/category validation (required translations, lengths, hex/hyphen slugs, URL schemes, publication date, category/media existence, slug conflicts) runs in Postgres RPC functions; errors are returned as structured field errors.
 - **Uploads:** images are checked by magic bytes in the browser before upload; the Storage bucket enforces a 5 MB limit and PNG/JPEG/WebP/GIF MIME allow-list; Storage policies require an authenticated editor/admin session.
+- **Extended tables (20261218020000):** RLS hides drafts/archived items from public; applications, payment transactions, settings and staff data are only accessible through role-checked RPCs (`admin` for applications/payments/settings/staff; editors can manage service content except deletion). Public application submission recalculates fees from database rows and cannot set payment status to paid.
 - **Secrets:** the Supabase secret key and Management API token are only stored in the local git-ignored `.env` for setup/migrations. Frontend files contain only the public publishable key. Never commit `.env` or put `sb_secret_...` / `sbp_...` in `index.html`, `admin/*`, `localStorage` or Git.
 - **Content rendering:** article/category text is rendered with HTML escaping in both the homepage and admin panel; source URLs are restricted to `http(s)`.
 
@@ -217,15 +286,28 @@ Auth users live in Supabase `auth.users`; staff role and username are stored in 
 
 ```text
 index.html                  Public homepage (news feed via Supabase RPC)
+app.css / app.js            Shared public Web App shell (language, dark mode, bottom nav, cart, RPC, icons)
+categories.html             Main service categories page
+humanitarian-visa.html      Humanitarian Visa programs list
+visa-program.html           Humanitarian Visa program details
+scholarships.html           Scholarships list with education-level tabs
+scholarship.html            Scholarship details
+jobs.html                   Job Opportunities list
+job.html                    Job details
+software-development.html   Software Development services list
+software-service.html       Software service details
+cart.html                   Unified cart, application submission and tracking
 admin/
   index.html                Admin SPA shell + public Supabase config meta tags
   admin.css                 Admin panel styles
-  admin.js                  Admin panel application (routing, views, UI)
+  admin.js                  Admin panel application (routing, views, UI, extended management sections)
   backend.js                Supabase Auth/RPC/Storage adapter (no secret key)
   i18n.js                   Admin translations (English · دری · پښتو) + switcher
 supabase/
   migrations/
-    20261218000000_init.sql Tables, helpers, RPCs, RLS, Storage bucket/policies
+    20261218000000_init.sql Tables, helpers, RPCs, RLS, Storage bucket/policies (news)
+    20261218020000_services_app.sql Services, applications, payments, settings, staff RPCs/RLS
+  functions/hesabpay/       HesabPay secure Edge Function scaffold (no provider endpoints invented)
 seed/
   sample-news-cover.png     Sample article cover (1200x750)
 server.js / server/         Legacy optional local Node.js + SQLite preview server

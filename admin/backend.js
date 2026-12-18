@@ -19,6 +19,7 @@
     var SUPABASE_KEY = metaKey && metaKey.content ? metaKey.content : '';
     var SESSION_STORAGE_KEY = 'vgaf_supabase_session';
     var STORAGE_BUCKET = 'news-covers';
+    var SITE_BUCKET = 'site-media';
     var MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
     var ALLOWED_MIMES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
     var SESSION_REFRESH_MARGIN_SECONDS = 45;
@@ -435,9 +436,10 @@
         return { bytes: bytes, size: bytes.length, info: info };
     }
 
-    async function uploadObject(filename, bytes, mime, token) {
+    async function uploadObject(filename, bytes, mime, token, bucket) {
+        var targetBucket = bucket || STORAGE_BUCKET;
         var response = await safeFetch(
-            SUPABASE_URL + '/storage/v1/object/' + STORAGE_BUCKET + '/' + encodeURIComponent(filename),
+            SUPABASE_URL + '/storage/v1/object/' + targetBucket + '/' + encodeURIComponent(filename),
             {
                 method: 'POST',
                 headers: authHeaders(token, {
@@ -451,11 +453,12 @@
         if (!response.ok) throw responseError(response, payload, 'The image could not be uploaded.');
     }
 
-    async function removeObject(path, token) {
+    async function removeObject(path, token, bucket) {
         if (!path) return;
+        var targetBucket = bucket || STORAGE_BUCKET;
         try {
             await safeFetch(
-                SUPABASE_URL + '/storage/v1/object/' + STORAGE_BUCKET + '/' + encodeURIComponent(path),
+                SUPABASE_URL + '/storage/v1/object/' + targetBucket + '/' + encodeURIComponent(path),
                 { method: 'DELETE', headers: authHeaders(token) }
             );
         } catch (error) { /* orphaned object is harmless */ }
@@ -519,6 +522,16 @@
         var objectPath = result && result.path ? result.path : filename;
         await removeObject(objectPath, token);
         return result;
+    }
+
+    async function handleSiteImageUpload(formData) {
+        assertConfigured();
+        var token = await ensureFreshToken(false);
+        if (!token) throw new BackendError(401, 'Authentication required. Please sign in again.');
+        var prepared = await prepareUpload(formData);
+        var filename = generateFilename(prepared.info.ext);
+        await uploadObject(filename, prepared.bytes, prepared.info.mime, token, SITE_BUCKET);
+        return { url: SUPABASE_URL + '/storage/v1/object/public/' + SITE_BUCKET + '/' + filename, filename: filename };
     }
 
     /* ----------------------------------------------------------------------
@@ -598,6 +611,97 @@
         if (segments.length === 5 && segments[0] === 'api' && segments[1] === 'admin' && segments[2] === 'images'
             && segments[4] === 'replace' && method === 'POST') {
             return handleImageReplace(segments[3], options && options.formData);
+        }
+
+        if (pathname === '/api/admin/site-images' && method === 'POST') {
+            return handleSiteImageUpload(options && options.formData);
+        }
+
+        if (pathname === '/api/admin/items') {
+            if (method === 'GET') {
+                return rpc('admin_list_items', {
+                    p_kind: query.get('kind') || '',
+                    p_status: query.get('status') || '',
+                    p_search: query.get('search') || ''
+                });
+            }
+            if (method === 'POST') {
+                var payloadIn = json || {};
+                return rpc('admin_save_item', {
+                    p_id: null,
+                    p_kind: payloadIn.kind || '',
+                    p_payload: {
+                        status: payloadIn.status || 'draft',
+                        sort_order: payloadIn.sort_order != null ? payloadIn.sort_order : 0,
+                        data: payloadIn.data || {}
+                    }
+                });
+            }
+        }
+        if (segments.length === 4 && segments[0] === 'api' && segments[1] === 'admin' && segments[2] === 'items' && /^\d+$/.test(segments[3])) {
+            var itemId = Number(segments[3]);
+            if (method === 'GET') return rpc('admin_get_item', { p_id: itemId });
+            if (method === 'DELETE') return rpc('admin_delete_item', { p_id: itemId });
+            if (method === 'PUT') {
+                var payloadUpdate = json || {};
+                return rpc('admin_save_item', {
+                    p_id: itemId,
+                    p_kind: payloadUpdate.kind || '',
+                    p_payload: {
+                        status: payloadUpdate.status,
+                        sort_order: payloadUpdate.sort_order != null ? payloadUpdate.sort_order : 0,
+                        data: payloadUpdate.data || {}
+                    }
+                });
+            }
+        }
+        if (segments.length === 5 && segments[0] === 'api' && segments[1] === 'admin' && segments[2] === 'items'
+            && /^\d+$/.test(segments[3]) && segments[4] === 'status' && method === 'POST') {
+            return rpc('admin_set_item_status', { p_id: Number(segments[3]), p_status: (json && json.status) || 'draft' });
+        }
+
+        if (pathname === '/api/admin/applications' && method === 'GET') {
+            return rpc('admin_list_applications', {
+                p_status: query.get('status') || '',
+                p_payment_status: query.get('payment_status') || '',
+                p_search: query.get('search') || ''
+            });
+        }
+        if (segments.length === 4 && segments[0] === 'api' && segments[1] === 'admin' && segments[2] === 'applications' && /^\d+$/.test(segments[3])) {
+            var applicationId = Number(segments[3]);
+            if (method === 'PUT') {
+                var appPayload = json || {};
+                return rpc('admin_update_application', {
+                    p_id: applicationId,
+                    p_status: appPayload.status != null ? appPayload.status : null,
+                    p_payment_status: appPayload.payment_status != null ? appPayload.payment_status : null,
+                    p_admin_note: appPayload.admin_note != null ? appPayload.admin_note : null
+                });
+            }
+            if (method === 'DELETE') return rpc('admin_delete_application', { p_id: applicationId });
+        }
+        if (pathname === '/api/admin/payments' && method === 'GET') return rpc('admin_list_payments', {});
+
+        if (pathname === '/api/admin/settings' && method === 'GET') return rpc('admin_get_settings', {});
+        if (pathname === '/api/admin/settings' && method === 'POST') {
+            var settingsPayload = json || {};
+            return rpc('admin_save_settings', { p_key: settingsPayload.key || 'website', p_value: settingsPayload.value || {} });
+        }
+
+        if (pathname === '/api/admin/staff') {
+            if (method === 'GET') return rpc('admin_list_staff', {});
+            if (method === 'POST') {
+                var staffPayload = json || {};
+                return rpc('admin_save_staff', {
+                    p_id: staffPayload.id || null,
+                    p_username: staffPayload.username || '',
+                    p_password: staffPayload.password || '',
+                    p_role: staffPayload.role || 'editor'
+                });
+            }
+        }
+        if (segments.length === 4 && segments[0] === 'api' && segments[1] === 'admin' && segments[2] === 'staff' && method === 'DELETE') {
+            return rpc('admin_delete_staff', { p_id: segments[3] });
         }
 
         throw new BackendError(404, 'API endpoint not found.');

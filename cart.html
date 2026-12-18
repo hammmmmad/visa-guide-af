@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="vgaf-supabase-url" content="https://kupggbtpgpggeqziajkh.supabase.co">
+    <meta name="vgaf-supabase-key" content="sb_publishable_DF6KISDi7ttCVVaD9tIrSA_qkBJXbH3">
+    <title>VISA GUIDE AF — Cart & Applications</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body class="light-mode vgaf-app" data-vgaf-app="1">
+    <div id="appTopControls"></div>
+    <main class="vgaf-main">
+        <header class="vgaf-page-head">
+            <p class="vgaf-eyebrow" data-i18n="navPayments"></p>
+            <h1 class="vgaf-page-title" data-i18n="cartTitle"></h1>
+            <p class="vgaf-page-subtitle" data-i18n="cartSubtitle"></p>
+        </header>
+
+        <div id="submittedWrap" hidden></div>
+
+        <div class="vgaf-two-col" id="cartLayout">
+            <section>
+                <div id="cartItemsWrap"></div>
+                <section class="vgaf-panel" id="registrationPanel" style="margin-top:16px">
+                    <h2 class="vgaf-section-title" data-i18n="registrationDetails"></h2>
+                    <div class="vgaf-form-error" id="formError" hidden></div>
+                    <form id="applicationForm" novalidate autocomplete="off" style="margin-top:12px">
+                        <div class="vgaf-field">
+                            <label class="vgaf-label" for="regName" data-i18n="fullName"></label>
+                            <input class="vgaf-input" id="regName" name="full_name" type="text" maxlength="120" required>
+                        </div>
+                        <div class="vgaf-field">
+                            <label class="vgaf-label" for="regPhone" data-i18n="phone"></label>
+                            <input class="vgaf-input" id="regPhone" name="phone" type="tel" maxlength="30" inputmode="tel" required>
+                        </div>
+                        <div class="vgaf-field">
+                            <label class="vgaf-label" for="regEmail" data-i18n="email"></label>
+                            <input class="vgaf-input" id="regEmail" name="email" type="email" maxlength="120" inputmode="email" autocomplete="email">
+                        </div>
+                        <div class="vgaf-field">
+                            <label class="vgaf-label" for="regNotes" data-i18n="notes"></label>
+                            <textarea class="vgaf-input" id="regNotes" name="notes" maxlength="1500"></textarea>
+                        </div>
+                        <button type="submit" class="vgaf-btn vgaf-btn-block" id="submitApplicationBtn">
+                            <span id="submitLabel" data-i18n="submitApplication"></span>
+                        </button>
+                    </form>
+                </section>
+
+                <section class="vgaf-panel" id="trackPanel" style="margin-top:16px">
+                    <h2 class="vgaf-section-title" data-i18n="trackTitle"></h2>
+                    <p class="vgaf-page-subtitle" data-i18n="trackSubtitle" style="margin-bottom:12px"></p>
+                    <form id="trackForm" novalidate autocomplete="off" style="display:grid;gap:10px">
+                        <input class="vgaf-input" id="trackRef" type="text" maxlength="40" placeholder="VGAF-261218-ABC123" data-i18n-placeholder="trackPlaceholderRef">
+                        <input class="vgaf-input" id="trackPhone" type="tel" maxlength="30" inputmode="tel" data-i18n-placeholder="trackPlaceholderPhone">
+                        <button type="submit" class="vgaf-btn vgaf-btn-outline" data-i18n="trackButton"></button>
+                    </form>
+                    <div id="trackResult" style="margin-top:12px"></div>
+                    <div id="recentAppsWrap" style="margin-top:12px"></div>
+                </section>
+            </section>
+
+            <aside class="vgaf-panel vgaf-summary">
+                <h2 class="vgaf-section-title" data-i18n="orderSummary"></h2>
+                <div style="margin-top:12px">
+                    <div class="vgaf-summary-row"><span data-i18n="items"></span><span id="summaryItems">0</span></div>
+                    <div class="vgaf-summary-row vgaf-summary-total"><span data-i18n="total"></span><span id="summaryTotal">0</span></div>
+                </div>
+                <div class="vgaf-payment-box">
+                    <div class="vgaf-payment-box-head">
+                        <img class="vgaf-hesabpay-logo" src="/images/hesabpay.png" alt="HesabPay">
+                        <span data-i18n="hesabpayTitle"></span>
+                    </div>
+                    <p style="margin:0 0 10px" data-i18n="hesabpayNote"></p>
+                    <button type="button" class="vgaf-btn vgaf-btn-soft vgaf-btn-block" id="payBtn" data-i18n="payWithHesabPay"></button>
+                    <div id="payInfo" class="vgaf-notice" style="margin:10px 0 0" hidden></div>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <script src="/app.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var V = window.VGAF;
+            var layout = document.getElementById('cartLayout');
+            var itemsWrap = document.getElementById('cartItemsWrap');
+            var summaryItems = document.getElementById('summaryItems');
+            var summaryTotal = document.getElementById('summaryTotal');
+            var regPanel = document.getElementById('registrationPanel');
+            var form = document.getElementById('applicationForm');
+            var formError = document.getElementById('formError');
+            var submitBtn = document.getElementById('submitApplicationBtn');
+            var submitLabel = document.getElementById('submitLabel');
+            var submittedWrap = document.getElementById('submittedWrap');
+            var payBtn = document.getElementById('payBtn');
+            var payInfo = document.getElementById('payInfo');
+            var trackForm = document.getElementById('trackForm');
+            var trackResult = document.getElementById('trackResult');
+            var recentWrap = document.getElementById('recentAppsWrap');
+            var busy = false;
+
+            function statusKey(type, value) {
+                if (type === 'payment') {
+                    return ({ pending: 'paymentPending', paid: 'paymentPaid', failed: 'paymentFailed', refunded: 'paymentRefunded' })[value] || value;
+                }
+                return ({ pending: 'statusPending', under_review: 'statusUnderReview', approved: 'statusApproved', rejected: 'statusRejected', completed: 'statusCompleted' })[value] || value;
+            }
+            function badgeClass(type, value) {
+                if (value === 'paid' || value === 'approved' || value === 'completed') return ' is-success';
+                if (value === 'failed' || value === 'rejected') return ' is-danger';
+                if (value === 'pending' || value === 'under_review') return ' is-warning';
+                return ' is-muted';
+            }
+            function itemTitle(item) {
+                return V.pickLang(item.title, V.getLang()) || V.t('service');
+            }
+            function renderItems() {
+                var items = V.cart.read();
+                var lang = V.getLang();
+                if (!items.length) {
+                    itemsWrap.innerHTML = '<div class="vgaf-state"><div class="vgaf-state-icon">' + V.icon('shopping-cart', 26) + '</div><h3>' + V.esc(V.t('cartEmpty')) + '</h3><p>' + V.esc(V.t('cartEmptyHint')) + '</p><a class="vgaf-btn" href="/categories.html">' + V.esc(V.t('continueShopping')) + '</a></div>';
+                    regPanel.hidden = true;
+                    payBtn.disabled = true;
+                } else {
+                    itemsWrap.innerHTML = '<div class="vgaf-cart-list">' + items.map(function (it) {
+                        var title = itemTitle(it);
+                        var qty = Number(it.quantity) || 1;
+                        var lineTotal = (Number(it.price) || 0) * qty;
+                        var metaBits = [];
+                        if (it.service_type === 'visa' && it.meta && it.meta.fee_type) metaBits.push(V.t(it.meta.fee_type === 'family' ? 'visaFamily' : 'visaIndividual'));
+                        if (it.meta && it.meta.level) metaBits.push(V.levelLabel(it.meta.level));
+                        if (it.meta && it.meta.category) metaBits.push(V.softwareCategoryLabel(it.meta.category));
+                        return '<article class="vgaf-cart-item" data-key="' + V.esc(it.key) + '">' +
+                            '<div class="vgaf-cart-item-main"><h3 class="vgaf-cart-item-title">' + V.esc(title) + '</h3>' +
+                            '<p class="vgaf-cart-item-meta">' + V.esc(metaBits.join(' · ') || V.t(it.service_type || 'service')) + '</p>' +
+                            '<div class="vgaf-qty">' +
+                                '<button type="button" class="vgaf-qty-btn" data-qty-minus aria-label="-" ' + (qty <= 1 ? 'disabled' : '') + '>' + V.icon('minus', 15) + '</button>' +
+                                '<span class="vgaf-qty-value">' + qty + '</span>' +
+                                '<button type="button" class="vgaf-qty-btn" data-qty-plus aria-label="+" ' + (qty >= 99 ? 'disabled' : '') + '>' + V.icon('plus', 15) + '</button>' +
+                            '</div></div>' +
+                            '<div class="vgaf-cart-item-side"><span class="vgaf-cart-line-total">' + V.esc(V.formatMoney(lineTotal, it.currency)) + '</span>' +
+                            '<span class="vgaf-cart-item-meta">' + V.esc(V.t('unitPrice')) + ': ' + V.esc(V.formatMoney(it.price, it.currency)) + '</span>' +
+                            '<button type="button" class="vgaf-btn vgaf-btn-outline vgaf-btn-sm" data-remove>' + V.icon('trash', 14) + V.esc(V.t('remove')) + '</button></div>' +
+                            '</article>';
+                    }).join('') + '</div>';
+                    regPanel.hidden = false;
+                    payBtn.disabled = false;
+                }
+                summaryItems.textContent = String(V.cart.count());
+                summaryTotal.textContent = V.formatMoney(V.cart.total(), V.settings.website.default_currency || 'AFN');
+            }
+            function paintTexts() {
+                V.applyI18n();
+                renderItems();
+                if (submittedWrap && !submittedWrap.hidden) {
+                    // keep receipt translated by re-rendering from stored object
+                    if (window.__lastApplication) paintReceipt(window.__lastApplication);
+                }
+                renderRecentApps();
+            }
+            itemsWrap.addEventListener('click', function (event) {
+                var row = event.target.closest('.vgaf-cart-item');
+                if (!row) return;
+                var key = row.getAttribute('data-key');
+                var items = V.cart.read();
+                var item = items.find(function (i) { return i.key === key; });
+                if (!item) return;
+                if (event.target.closest('[data-qty-plus]')) V.cart.setQuantity(key, (Number(item.quantity) || 1) + 1);
+                else if (event.target.closest('[data-qty-minus]')) V.cart.setQuantity(key, (Number(item.quantity) || 1) - 1);
+                else if (event.target.closest('[data-remove]')) V.cart.remove(key);
+            });
+            window.addEventListener('vgaf:cartchange', renderItems);
+            window.addEventListener('vgaf:langchange', paintTexts);
+            window.addEventListener('vgaf:settings', paintTexts);
+
+            function showError(message) {
+                formError.textContent = message;
+                formError.hidden = !message;
+            }
+            function paintReceipt(app) {
+                window.__lastApplication = app;
+                var lang = V.getLang();
+                var itemsHtml = (app.items || []).map(function (it) {
+                    return '<div class="vgaf-receipt-row"><span>' + V.esc(V.pickLang(it.title, lang) || V.t('service')) + ' × ' + (it.quantity || 1) + '</span><span>' + V.esc(V.formatMoney(it.line_total, app.currency)) + '</span></div>';
+                }).join('');
+                submittedWrap.innerHTML = '<section class="vgaf-panel" style="border-color: var(--vgaf-red)">' +
+                    '<div class="vgaf-notice is-success">' + V.icon('check-circle', 18) + '<span>' + V.esc(V.t('applicationSubmitted')) + ' — ' + V.esc(V.t('appFollowing')) + '</span></div>' +
+                    '<div class="vgaf-fee-panel" style="margin-bottom:12px"><div><div class="vgaf-fee-label">' + V.esc(V.t('applicationRef')) + '</div><div class="vgaf-fee-amount" id="refNumber">' + V.esc(app.reference) + '</div></div>' +
+                    '<button type="button" class="vgaf-btn vgaf-btn-sm" id="copyRefBtn">' + V.icon('file-text', 15) + V.esc(V.t('copyReference')) + '</button></div>' +
+                    '<div class="vgaf-receipt">' +
+                        '<div class="vgaf-receipt-row"><span>' + V.esc(V.t('applicationStatus')) + '</span><span class="vgaf-badge ' + badgeClass('app', app.status) + '">' + V.esc(V.t(statusKey('app', app.status))) + '</span></div>' +
+                        '<div class="vgaf-receipt-row"><span>' + V.esc(V.t('paymentStatus')) + '</span><span class="vgaf-badge ' + badgeClass('payment', app.payment_status) + '">' + V.esc(V.t(statusKey('payment', app.payment_status))) + '</span></div>' +
+                        '<div class="vgaf-receipt-row"><span>' + V.esc(V.t('total')) + '</span><span>' + V.esc(V.formatMoney(app.total_amount, app.currency)) + '</span></div>' +
+                    '</div>' +
+                    '<div style="margin-top:10px">' + itemsHtml + '</div>' +
+                    '<div class="vgaf-payment-box">' +
+                        '<div class="vgaf-payment-box-head"><img class="vgaf-hesabpay-logo" src="/images/hesabpay.png" alt="HesabPay"><span>' + V.esc(V.t('hesabpayTitle')) + '</span></div>' +
+                        '<p style="margin:0 0 10px">' + V.esc(V.t('hesabpayNote')) + '</p>' +
+                        '<button type="button" class="vgaf-btn vgaf-btn-outline" id="receiptPayBtn">' + V.esc(V.t('payWithHesabPay')) + '</button>' +
+                        '<div id="receiptPayInfo" class="vgaf-notice" style="margin:10px 0 0" hidden></div>' +
+                    '</div>' +
+                    '<div class="vgaf-actions-row" style="margin-top:12px">' +
+                        '<a class="vgaf-btn" href="/categories.html">' + V.esc(V.t('continueShopping')) + '</a>' +
+                        '<a class="vgaf-btn vgaf-btn-outline" href="' + V.esc(V.waLink()) + '" target="_blank" rel="noopener">' + V.waIcon() + V.esc(V.t('contactWhatsApp')) + '</a>' +
+                    '</div></section>';
+                submittedWrap.hidden = false;
+                var copyBtn = document.getElementById('copyRefBtn');
+                if (copyBtn) copyBtn.addEventListener('click', function () {
+                    try {
+                        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(app.reference);
+                    } catch (e) {}
+                    V.toast(V.t('copied'), 'success');
+                });
+                var receiptPay = document.getElementById('receiptPayBtn');
+                if (receiptPay) receiptPay.addEventListener('click', showPaymentNotConfigured);
+            }
+            function showPaymentNotConfigured() {
+                var text = V.t('paymentNotConfigured') + ': ' + V.t('paymentNotConfiguredText');
+                var box = document.getElementById('receiptPayInfo') || payInfo;
+                if (box) {
+                    box.innerHTML = V.icon('info', 18) + '<span>' + V.esc(text) + '</span>';
+                    box.hidden = false;
+                }
+                V.toast(V.t('paymentNotConfigured'), 'error');
+            }
+            payBtn.addEventListener('click', function () {
+                payInfo.innerHTML = V.icon('info', 18) + '<span>' + V.esc(V.t('paymentNotConfigured') + ': ' + V.t('paymentNotConfiguredText')) + '</span>';
+                payInfo.hidden = false;
+                V.toast(V.t('paymentNotConfigured'), 'error');
+                if (!V.cart.read().length) V.toast(V.t('cartEmpty'), 'error');
+            });
+
+            form.addEventListener('submit', async function (event) {
+                event.preventDefault();
+                if (busy) return;
+                var items = V.cart.read();
+                if (!items.length) { V.toast(V.t('cartEmpty'), 'error'); return; }
+                var name = document.getElementById('regName').value.trim();
+                var phone = document.getElementById('regPhone').value.trim();
+                var email = document.getElementById('regEmail').value.trim();
+                var notes = document.getElementById('regNotes').value.trim();
+                if (name.length < 2 || !phone) { showError(V.t('errRequired')); return; }
+                if (!/^[0-9+()\-\s]{5,30}$/.test(phone)) { showError(V.t('errPhone')); return; }
+                if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showError(V.t('errEmail')); return; }
+                showError('');
+                busy = true;
+                submitBtn.disabled = true;
+                submitLabel.textContent = V.t('submitting');
+                try {
+                    var payload = {
+                        full_name: name,
+                        phone: phone,
+                        email: email,
+                        notes: notes,
+                        language: V.getLang(),
+                        items: items.map(function (it) { return { service_type: it.service_type, service_id: it.service_id, quantity: Number(it.quantity) || 1 }; })
+                    };
+                    var res = await V.rpc('public_submit_application', { p_payload: payload });
+                    var app = res && res.application;
+                    if (!app) throw new Error(V.t('errSubmit'));
+                    V.myApps.remember(app.reference, phone);
+                    V.cart.clear();
+                    form.reset();
+                    paintReceipt(app);
+                    submittedWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // prefill tracking fields
+                    document.getElementById('trackRef').value = app.reference;
+                    document.getElementById('trackPhone').value = phone;
+                    renderRecentApps();
+                } catch (error) {
+                    showError((error && error.message) || V.t('errSubmit'));
+                    V.toast((error && error.message) || V.t('errSubmit'), 'error');
+                } finally {
+                    busy = false;
+                    submitBtn.disabled = false;
+                    submitLabel.textContent = V.t('submitApplication');
+                }
+            });
+
+            function renderTrackedApplication(app) {
+                var lang = V.getLang();
+                var itemsHtml = (app.items || []).map(function (it) {
+                    return '<div class="vgaf-receipt-row"><span>' + V.esc(V.pickLang(it.title, lang) || V.t('service')) + ' × ' + (it.quantity || 1) + '</span><span>' + V.esc(V.formatMoney(it.line_total, app.currency)) + '</span></div>';
+                }).join('');
+                return '<div class="vgaf-panel" style="padding:14px">' +
+                    '<div class="vgaf-receipt-row"><strong>' + V.esc(app.reference) + '</strong><span>' + V.esc(V.formatDate(app.created_at)) + '</span></div>' +
+                    '<div class="vgaf-receipt" style="margin-top:10px">' +
+                    '<div class="vgaf-receipt-row"><span>' + V.esc(V.t('applicationStatus')) + '</span><span class="vgaf-badge ' + badgeClass('app', app.status) + '">' + V.esc(V.t(statusKey('app', app.status))) + '</span></div>' +
+                    '<div class="vgaf-receipt-row"><span>' + V.esc(V.t('paymentStatus')) + '</span><span class="vgaf-badge ' + badgeClass('payment', app.payment_status) + '">' + V.esc(V.t(statusKey('payment', app.payment_status))) + '</span></div>' +
+                    '<div class="vgaf-receipt-row"><span>' + V.esc(V.t('total')) + '</span><span>' + V.esc(V.formatMoney(app.total_amount, app.currency)) + '</span></div>' +
+                    itemsHtml + '</div></div>';
+            }
+            async function lookupApplication(ref, phone) {
+                if (!ref || !phone) { V.toast(V.t('errRequired'), 'error'); return; }
+                trackResult.innerHTML = '<div class="vgaf-state"><div class="vgaf-spinner"></div>' + V.esc(V.t('loading')) + '</div>';
+                try {
+                    var res = await V.rpc('public_track_application', { p_reference: ref, p_phone: phone });
+                    if (res && res.application) trackResult.innerHTML = renderTrackedApplication(res.application);
+                    else trackResult.innerHTML = '<div class="vgaf-notice"><span>' + V.icon('alert-circle', 18) + '</span><span>' + V.esc(V.t('trackNotFound')) + '</span></div>';
+                } catch (error) {
+                    trackResult.innerHTML = '<div class="vgaf-notice"><span>' + V.icon('alert-circle', 18) + '</span><span>' + V.esc(V.t('trackNotFound')) + '</span></div>';
+                }
+            }
+            trackForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+                lookupApplication(document.getElementById('trackRef').value.trim(), document.getElementById('trackPhone').value.trim());
+            });
+            function renderRecentApps() {
+                var list = V.myApps.read();
+                if (!list.length) {
+                    recentWrap.innerHTML = '<p class="vgaf-page-subtitle">' + V.esc(V.t('noRecentApplications')) + '</p>';
+                    return;
+                }
+                recentWrap.innerHTML = '<h3 class="vgaf-label" style="margin-bottom:6px">' + V.esc(V.t('recentApplications')) + '</h3><div style="display:flex;flex-wrap:wrap;gap:8px">' +
+                    list.map(function (a, idx) {
+                        return '<button type="button" class="vgaf-btn vgaf-btn-soft vgaf-btn-sm" data-recent-idx="' + idx + '">' + V.esc(a.reference) + '</button>';
+                    }).join('') + '</div>';
+            }
+            recentWrap.addEventListener('click', function (event) {
+                var btn = event.target.closest('[data-recent-idx]');
+                if (!btn) return;
+                var entry = V.myApps.read()[Number(btn.getAttribute('data-recent-idx'))];
+                if (!entry) return;
+                document.getElementById('trackRef').value = entry.reference;
+                document.getElementById('trackPhone').value = entry.phone || '';
+                lookupApplication(entry.reference, entry.phone || '');
+            });
+
+            V.ready.then(function () {
+                paintTexts();
+                renderRecentApps();
+                if (V.myApps.read().length) {
+                    var last = V.myApps.read()[0];
+                    document.getElementById('trackRef').value = last.reference;
+                    document.getElementById('trackPhone').value = last.phone || '';
+                }
+            });
+            window.addEventListener('vgaf:langchange', function () { paintTexts(); });
+            window.addEventListener('vgaf:settings', function () { renderItems(); });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="vgaf-supabase-url" content="https://kupggbtpgpggeqziajkh.supabase.co">
+    <meta name="vgaf-supabase-key" content="sb_publishable_DF6KISDi7ttCVVaD9tIrSA_qkBJXbH3">
+    <title>VISA GUIDE AF — Categories</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body class="light-mode vgaf-app" data-vgaf-app="1">
+    <div id="appTopControls"></div>
+    <main class="vgaf-main">
+        <header class="vgaf-page-head">
+            <p class="vgaf-eyebrow" data-i18n="navCategories"></p>
+            <h1 class="vgaf-page-title" data-i18n="catTitle"></h1>
+            <p class="vgaf-page-subtitle" data-i18n="catSubtitle"></p>
+        </header>
+        <section class="vgaf-grid" id="categoriesGrid" aria-live="polite"></section>
+    </main>
+    <script src="/app.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var grid = document.getElementById('categoriesGrid');
+            var cards = [
+                { href: '/humanitarian-visa.html', icon: 'plane', title: 'catVisa', desc: 'catVisaDesc', kind: 'visa' },
+                { href: '/scholarships.html', icon: 'graduation-cap', title: 'catScholarships', desc: 'catScholarshipsDesc', kind: 'scholarship' },
+                { href: '/jobs.html', icon: 'briefcase', title: 'catJobs', desc: 'catJobsDesc', kind: 'job' },
+                { href: '/software-development.html', icon: 'code', title: 'catSoftware', desc: 'catSoftwareDesc', kind: 'software' }
+            ];
+            function render() {
+                var V = window.VGAF;
+                grid.innerHTML = cards.map(function (c) {
+                    return '<a class="vgaf-card vgaf-cat-card" href="' + c.href + '">' +
+                        '<div class="vgaf-card-top"><span class="vgaf-card-icon">' + V.icon(c.icon, 24) + '</span>' +
+                        '<span class="vgaf-chip">' + V.icon('arrow-right', 13) + '</span></div>' +
+                        '<h2 class="vgaf-card-title">' + V.esc(V.t(c.title)) + '</h2>' +
+                        '<p class="vgaf-card-desc">' + V.esc(V.t(c.desc)) + '</p>' +
+                        '<div class="vgaf-card-actions"><span class="vgaf-details-hint">' + V.esc(V.t('openSection')) + V.icon('arrow-right', 14) + '</span></div>' +
+                        '</a>';
+                }).join('');
+            }
+            window.VGAF.ready.then(render);
+            window.addEventListener('vgaf:langchange', render);
+            window.addEventListener('vgaf:settings', render);
+        });
+    </script>
+</body>
+</html>

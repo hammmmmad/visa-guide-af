@@ -85,6 +85,15 @@
         link: '<path d="M10 13a5 5 0 0 0 7.1.1l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1-.1l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/>',
         'wifi-off': '<path d="m2 2 20 20M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5-2.7M19 12.9a10 10 0 0 0-4-2.5M2 8.8a15 15 0 0 1 4.5-2.8M22 8.8a15 15 0 0 0-11-3.7"/><path d="M12 20h.01"/>',
         maximize: '<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>',
+        plane: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.4-.1.8.3 1L9 12l-3 3-2.5-.5c-.4-.1-.8.1-1 .5l-.2.4c-.1.4 0 .8.4 1L6 18l1.6 3.3c.2.4.6.5 1 .4l.4-.2c.4-.2.6-.6.5-1L9 18l3-3 4.3 5.3c.2.3.6.5 1 .3l.5-.3c.4-.2.6-.6.5-1.1Z"/>',
+        'graduation-cap': '<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/>',
+        briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/>',
+        code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+        'shopping-bag': '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+        'credit-card': '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+        settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>',
+        users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+        wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
     };
 
     const ROLE_LABELS = { admin: 'Administrator', editor: 'Editor' };
@@ -183,7 +192,7 @@
     function safeImageUrl(value) {
         const text = String(value || '');
         if (/^\/uploads\/[A-Za-z0-9][A-Za-z0-9._-]{0,150}$/.test(text)) return text;
-        if (/^https:\/\/kupggbtpgpggeqziajkh\.supabase\.co\/storage\/v1\/object\/public\/news-covers\/[A-Za-z0-9][A-Za-z0-9._-]{0,150}$/.test(text)) return text;
+        if (/^https:\/\/kupggbtpgpggeqziajkh\.supabase\.co\/storage\/v1\/object\/public\/(news-covers|site-media)\/[A-Za-z0-9][A-Za-z0-9._-]{0,150}$/.test(text)) return text;
         return '/images/news.png';
     }
 
@@ -621,6 +630,8 @@
             chip.textContent = roleLabel(state.user.role);
             chip.classList.toggle('role-editor', state.user.role !== 'admin');
         }
+        const admin = state.user.role === 'admin';
+        $$('[data-admin-only]').forEach((el) => { el.hidden = !admin; });
     }
 
     function resetSessionState() {
@@ -818,6 +829,12 @@
         }
         if (parts.length === 1 && parts[0] === 'categories') return { name: 'categories', id: null };
         if (parts.length === 1 && parts[0] === 'images') return { name: 'images', id: null };
+        if (parts.length === 2 && parts[0] === 'items' && ['visa', 'scholarship', 'job', 'software'].includes(parts[1])) {
+            return { name: 'items', kind: parts[1], id: null, nav: 'items-' + parts[1] };
+        }
+        if (parts.length === 1 && ['applications', 'payments', 'hesabpay', 'settings', 'staff'].includes(parts[0])) {
+            return { name: parts[0], id: null, adminOnly: true };
+        }
         return { name: 'dashboard', id: null, unknown: true };
     }
 
@@ -825,14 +842,19 @@
         dashboard: 'Dashboard',
         news: 'News Management',
         'news-editor': 'Article Editor',
-        categories: 'Categories',
+        categories: 'News Categories',
         images: 'Media Library',
+        applications: 'Applications & Orders',
+        payments: 'Payment Management',
+        hesabpay: 'HesabPay Settings',
+        settings: 'Website Settings',
+        staff: 'Administrator Management',
     };
 
     const NAV_ALIASES = { 'news-editor': 'news' };
 
     function updateNav(route) {
-        const active = NAV_ALIASES[route.name] || route.name;
+        const active = NAV_ALIASES[route.name] || route.nav || route.name;
         $$('.nav-link[data-nav]').forEach((link) => {
             const on = link.dataset.nav === active;
             link.classList.toggle('is-active', on);
@@ -843,10 +865,14 @@
 
     function renderRoute() {
         if (!state.user) return;
-        const route = parseRoute();
+        let route = parseRoute();
         if (route.unknown) {
             route.unknown = false;
             route.name = 'dashboard';
+            try { history.replaceState(null, '', '#/dashboard'); } catch (error) { /* ignore */ }
+        }
+        if (route.adminOnly && !isAdmin()) {
+            route = { name: 'dashboard', id: null };
             try { history.replaceState(null, '', '#/dashboard'); } catch (error) { /* ignore */ }
         }
         state.route = route;
@@ -862,6 +888,7 @@
         const title = $('#topbarTitle');
         if (title) {
             if (route.name === 'news-editor') title.textContent = route.id ? `Edit Article #${route.id}` : 'New Article';
+            else if (route.name === 'items') title.textContent = (ITEM_KIND_META[route.kind] && ITEM_KIND_META[route.kind].navTitle) || 'Content Management';
             else title.textContent = ROUTE_TITLES[route.name] || 'Dashboard';
         }
         try { window.scrollTo(0, 0); } catch (error) { /* ignore */ }
@@ -870,6 +897,12 @@
         else if (route.name === 'news-editor') renderNewsEditor(token, route.id);
         else if (route.name === 'categories') renderCategories(token);
         else if (route.name === 'images') renderImages(token);
+        else if (route.name === 'items') renderItemsView(token, route.kind);
+        else if (route.name === 'applications') renderApplicationsView(token);
+        else if (route.name === 'payments') renderPaymentsView(token);
+        else if (route.name === 'hesabpay') renderHesabpaySettings(token);
+        else if (route.name === 'settings') renderWebsiteSettings(token);
+        else if (route.name === 'staff') renderStaffView(token);
     }
 
     function pageHead(options) {
@@ -971,9 +1004,16 @@
 
             const quickActions = [
                 { href: '#/news/new', iconName: 'plus', title: 'Write a new article', text: 'Create a draft in Dari, Pashto and English' },
+                { href: '#/items/visa', iconName: 'plane', title: 'Humanitarian Visa', text: 'Add countries and visa programs' },
+                { href: '#/items/scholarship', iconName: 'graduation-cap', title: 'Scholarships', text: 'Manage scholarship opportunities' },
+                { href: '#/items/job', iconName: 'briefcase', title: 'Job Opportunities', text: 'Publish and archive job announcements' },
+                { href: '#/items/software', iconName: 'code', title: 'Software Services', text: 'Manage software development services' },
                 { href: '#/images', iconName: 'image', title: 'Open media library', text: 'Upload, replace and manage cover images' },
                 { href: '#/categories', iconName: 'folder', title: admin ? 'Manage categories' : 'View categories', text: admin ? 'Add, edit or remove news categories' : 'See the categories used for news filtering' },
             ];
+            if (admin) {
+                quickActions.splice(1, 0, { href: '#/applications', iconName: 'shopping-bag', title: 'Applications & Orders', text: 'Review and update submitted applications' });
+            }
 
             content.innerHTML = `
                 ${pageHead({
@@ -986,11 +1026,21 @@
                               <a class="btn btn-outline" href="#/news">${icon('newspaper', 16)} All news</a>`,
                 })}
 
-                <section class="stat-grid" aria-label="News overview">
+                <section class="stat-grid" aria-label="Dashboard overview">
                     ${statCardHtml({ label: 'Published articles', value: stats.published || 0, iconName: 'check-circle', href: '#/news', primary: true })}
                     ${statCardHtml({ label: 'Draft articles', value: stats.drafts || 0, iconName: 'file-text', href: '#/news' })}
+                    ${statCardHtml({ label: 'Total news articles', value: stats.total || 0, iconName: 'newspaper', href: '#/news' })}
+                    ${statCardHtml({ label: 'Visa programs', value: stats.visaPrograms || 0, iconName: 'plane', href: '#/items/visa' })}
+                    ${statCardHtml({ label: 'Scholarships', value: stats.scholarships || 0, iconName: 'graduation-cap', href: '#/items/scholarship' })}
+                    ${statCardHtml({ label: 'Job announcements', value: stats.jobs || 0, iconName: 'briefcase', href: '#/items/job' })}
+                    ${statCardHtml({ label: 'Software services', value: stats.softwareServices || 0, iconName: 'code', href: '#/items/software' })}
                     ${statCardHtml({ label: 'Categories', value: stats.categories || 0, iconName: 'folder', href: '#/categories' })}
                     ${statCardHtml({ label: 'Images in library', value: stats.images || 0, iconName: 'image', href: '#/images' })}
+                    ${admin ? statCardHtml({ label: 'Applications', value: stats.applications || 0, iconName: 'shopping-bag', href: '#/applications' }) : ''}
+                    ${admin ? statCardHtml({ label: 'Pending applications', value: stats.pendingApplications || 0, iconName: 'clock', href: '#/applications' }) : ''}
+                    ${admin ? statCardHtml({ label: 'Completed applications', value: stats.completedApplications || 0, iconName: 'check-circle', href: '#/applications' }) : ''}
+                    ${admin ? statCardHtml({ label: 'Paid orders', value: stats.paidOrders || 0, iconName: 'credit-card', href: '#/payments' }) : ''}
+                    ${admin ? statCardHtml({ label: 'Pending payments', value: stats.pendingPayments || 0, iconName: 'wallet', href: '#/payments' }) : ''}
                 </section>
 
                 <div class="dashboard-grid">
@@ -2721,6 +2771,1227 @@
     }
 
     /* ======================================================================
+       Extended services, applications, payments, settings & staff
+       ====================================================================== */
+
+    const ITEM_KIND_META = {
+        visa: {
+            navTitle: 'Humanitarian Visa Management',
+            title: 'Humanitarian Visa Management',
+            singular: 'Visa Program',
+            eyebrow: 'Services',
+            subtitle: 'Manage destination countries and humanitarian visa programs. Published programs appear automatically on the Humanitarian Visa page.',
+            emptyTitle: 'No visa programs yet',
+            emptyText: 'Click "Add New" to create the first humanitarian visa program.',
+            icon: 'plane',
+        },
+        scholarship: {
+            navTitle: 'Scholarship Management',
+            title: 'Scholarship Management',
+            singular: 'Scholarship',
+            eyebrow: 'Services',
+            subtitle: 'Manage education levels, deadlines, requirements and registration fees. Published scholarships appear automatically on the Scholarships page.',
+            emptyTitle: 'No scholarships yet',
+            emptyText: 'Click "Add New" to create the first scholarship opportunity.',
+            icon: 'graduation-cap',
+        },
+        job: {
+            navTitle: 'Job Management',
+            title: 'Job Announcement Management',
+            singular: 'Job Announcement',
+            eyebrow: 'Services',
+            subtitle: 'Manage job announcements, deadlines, requirements and optional paid registration services. Published jobs appear automatically on the Job Opportunities page.',
+            emptyTitle: 'No job announcements yet',
+            emptyText: 'Click "Add New" to publish the first job announcement.',
+            icon: 'briefcase',
+        },
+        software: {
+            navTitle: 'Software Development Management',
+            title: 'Software Development Management',
+            singular: 'Software Service',
+            eyebrow: 'Services',
+            subtitle: 'Manage software development categories, prices, delivery times and details. Published services appear automatically on the Software Development page.',
+            emptyTitle: 'No software services yet',
+            emptyText: 'Click "Add New" to create the first software service.',
+            icon: 'code',
+        },
+    };
+
+    const SW_CATEGORY_OPTIONS = [
+        ['website', 'Website Development'],
+        ['android', 'Android App Development'],
+        ['ios', 'iOS App Development'],
+        ['webapp', 'Web Applications'],
+        ['uiux', 'UI/UX Design'],
+        ['custom', 'Custom Software'],
+        ['backend', 'Database & Backend Development'],
+        ['consultation', 'Technical Consultation'],
+    ];
+
+    const EDUCATION_LEVEL_OPTIONS = [
+        ['high_school', 'High School Graduates (Grade 12)'],
+        ['bachelor', "Bachelor's Degree"],
+        ['master', "Master's Degree"],
+        ['phd', 'PhD'],
+        ['other', 'Other Opportunities'],
+    ];
+
+    const DEFAULT_FEE_PRESETS = { individual: 2000, family: 2500, scholarship: 3000, job: 1500 };
+
+    const ITEM_FIELDS = {
+        visa: [
+            { section: 'Basic information' },
+            { key: 'country_name', label: 'Country name', type: 'i18n-text', required: true },
+            { key: 'country_code', label: 'Country code (e.g. de)', type: 'text', placeholder: 'de' },
+            { key: 'title', label: 'Program title', type: 'i18n-text' },
+            { key: 'flag_url', label: 'Country flag image', type: 'image' },
+            { key: 'cover_image_url', label: 'Cover image', type: 'image' },
+            { key: 'fee_type', label: 'Registration fee type', type: 'select', options: [['individual', 'Individual'], ['family', 'Family']], feeLinked: true },
+            { key: 'fee', label: 'Registration fee', type: 'number' },
+            { key: 'currency', label: 'Currency', type: 'text', placeholder: 'AFN' },
+            { key: 'short_description', label: 'Short description', type: 'i18n-textarea' },
+            { section: 'Program details' },
+            { key: 'description', label: 'Program information', type: 'i18n-textarea' },
+            { key: 'eligibility', label: 'Eligibility requirements', type: 'i18n-textarea' },
+            { key: 'conditions', label: 'Application conditions', type: 'i18n-textarea' },
+            { key: 'documents', label: 'Required documents', type: 'i18n-textarea' },
+            { key: 'instructions', label: 'Application instructions', type: 'i18n-textarea' },
+        ],
+        scholarship: [
+            { section: 'Basic information' },
+            { key: 'title', label: 'Scholarship title', type: 'i18n-text', required: true },
+            { key: 'country_name', label: 'Destination country', type: 'i18n-text' },
+            { key: 'country_code', label: 'Country code (e.g. tr)', type: 'text', placeholder: 'tr' },
+            { key: 'flag_url', label: 'Country flag image', type: 'image' },
+            { key: 'image_url', label: 'Cover image', type: 'image' },
+            { key: 'level', label: 'Education level', type: 'select', options: EDUCATION_LEVEL_OPTIONS },
+            { key: 'deadline', label: 'Application deadline', type: 'date' },
+            { key: 'fee', label: 'Visa Guide registration fee', type: 'number' },
+            { key: 'currency', label: 'Currency', type: 'text', placeholder: 'AFN' },
+            { key: 'short_description', label: 'Short description', type: 'i18n-textarea' },
+            { section: 'Scholarship details' },
+            { key: 'description', label: 'Description', type: 'i18n-textarea' },
+            { key: 'eligibility', label: 'Eligibility requirements', type: 'i18n-textarea' },
+            { key: 'documents', label: 'Required documents', type: 'i18n-textarea' },
+            { key: 'benefits', label: 'Benefits and funding', type: 'i18n-textarea' },
+            { key: 'instructions', label: 'Application instructions', type: 'i18n-textarea' },
+        ],
+        job: [
+            { section: 'Basic information' },
+            { key: 'title', label: 'Job title', type: 'i18n-text', required: true },
+            { key: 'organization', label: 'Organization / Company', type: 'text' },
+            { key: 'logo_url', label: 'Company logo', type: 'image' },
+            { key: 'image_url', label: 'Cover image', type: 'image' },
+            { key: 'country', label: 'Country', type: 'text' },
+            { key: 'country_code', label: 'Country code (e.g. de)', type: 'text', placeholder: 'de' },
+            { key: 'location', label: 'Location', type: 'text' },
+            { key: 'employment_type', label: 'Employment type', type: 'text', placeholder: 'Full-time' },
+            { key: 'category', label: 'Job category', type: 'text' },
+            { key: 'deadline', label: 'Application deadline', type: 'date' },
+            { key: 'fee', label: 'Visa Guide registration fee (0 = no paid service)', type: 'number' },
+            { key: 'currency', label: 'Currency', type: 'text', placeholder: 'AFN' },
+            { key: 'salary', label: 'Salary', type: 'text' },
+            { key: 'contact', label: 'Contact information', type: 'text' },
+            { key: 'application_url', label: 'Application link', type: 'url', placeholder: 'https://…' },
+            { key: 'short_description', label: 'Short description', type: 'i18n-textarea' },
+            { section: 'Job details' },
+            { key: 'description', label: 'Job description', type: 'i18n-textarea' },
+            { key: 'responsibilities', label: 'Responsibilities', type: 'i18n-textarea' },
+            { key: 'qualifications', label: 'Qualifications and requirements', type: 'i18n-textarea' },
+            { key: 'documents', label: 'Required documents', type: 'i18n-textarea' },
+            { key: 'instructions', label: 'Application procedure', type: 'i18n-textarea' },
+        ],
+        software: [
+            { section: 'Basic information' },
+            { key: 'title', label: 'Service title', type: 'i18n-text', required: true },
+            { key: 'category', label: 'Service category', type: 'select', options: SW_CATEGORY_OPTIONS },
+            { key: 'image_url', label: 'Service image', type: 'image' },
+            { key: 'price', label: 'Price', type: 'number' },
+            { key: 'currency', label: 'Currency', type: 'text', placeholder: 'AFN' },
+            { key: 'delivery_time', label: 'Estimated delivery time', type: 'text', placeholder: '2 weeks' },
+            { key: 'short_description', label: 'Short description', type: 'i18n-textarea' },
+            { section: 'Service details' },
+            { key: 'description', label: 'Service description', type: 'i18n-textarea' },
+            { key: 'features', label: 'Available features', type: 'i18n-textarea' },
+            { key: 'process', label: 'Project process', type: 'i18n-textarea' },
+        ],
+    };
+
+    const APP_STATUS_LABELS = {
+        pending: 'Pending', under_review: 'Under Review', approved: 'Approved', rejected: 'Rejected', completed: 'Completed',
+    };
+    const PAYMENT_STATUS_LABELS = {
+        pending: 'Pending', paid: 'Paid', failed: 'Failed', refunded: 'Refunded',
+    };
+    const I18N_LANGS = [['fa', 'Dari'], ['ps', 'Pashto'], ['en', 'English']];
+
+    function i18nAny(value) {
+        if (value == null) return '';
+        if (typeof value === 'string') return value;
+        if (typeof value !== 'object') return '';
+        const order = ['en', 'fa', 'ps'];
+        for (const lang of order) {
+            if (typeof value[lang] === 'string' && value[lang].trim()) return value[lang].trim();
+        }
+        for (const key of Object.keys(value)) {
+            if (typeof value[key] === 'string' && value[key].trim()) return value[key].trim();
+        }
+        return '';
+    }
+
+    function itemDisplayTitle(item) {
+        const d = item.data || {};
+        if (item.kind === 'visa') {
+            const country = i18nAny(d.country_name);
+            const title = i18nAny(d.title);
+            if (country && title && title !== country) return `${country} — ${title}`;
+            return country || title || 'Untitled';
+        }
+        return i18nAny(d.title) || 'Untitled';
+    }
+
+    async function loadFeesPresets() {
+        if (!isAdmin()) return DEFAULT_FEE_PRESETS;
+        try {
+            const data = await api('/api/admin/settings');
+            state.settingsCache = data;
+            const fees = data && data.website && data.website.fees ? data.website.fees : {};
+            return {
+                individual: Number.isFinite(Number(fees.visa_individual)) ? Number(fees.visa_individual) : DEFAULT_FEE_PRESETS.individual,
+                family: Number.isFinite(Number(fees.visa_family)) ? Number(fees.visa_family) : DEFAULT_FEE_PRESETS.family,
+                scholarship: Number.isFinite(Number(fees.scholarship)) ? Number(fees.scholarship) : DEFAULT_FEE_PRESETS.scholarship,
+                job: Number.isFinite(Number(fees.job)) ? Number(fees.job) : DEFAULT_FEE_PRESETS.job,
+            };
+        } catch (error) {
+            const fees = state.settingsCache && state.settingsCache.website && state.settingsCache.website.fees ? state.settingsCache.website.fees : {};
+            return {
+                individual: Number.isFinite(Number(fees.visa_individual)) ? Number(fees.visa_individual) : DEFAULT_FEE_PRESETS.individual,
+                family: Number.isFinite(Number(fees.visa_family)) ? Number(fees.visa_family) : DEFAULT_FEE_PRESETS.family,
+                scholarship: Number.isFinite(Number(fees.scholarship)) ? Number(fees.scholarship) : DEFAULT_FEE_PRESETS.scholarship,
+                job: Number.isFinite(Number(fees.job)) ? Number(fees.job) : DEFAULT_FEE_PRESETS.job,
+            };
+        }
+    }
+
+    function itemMetaLine(item) {
+        const d = item.data || {};
+        const bits = [];
+        if (item.kind === 'visa') {
+            bits.push(d.fee_type === 'family' ? 'Family' : 'Individual');
+            if (d.fee != null) bits.push(`${Number(d.fee).toLocaleString('en-US')} ${d.currency || 'AFN'}`);
+        } else if (item.kind === 'scholarship') {
+            const lvl = EDUCATION_LEVEL_OPTIONS.find((o) => o[0] === d.level);
+            if (lvl) bits.push(lvl[1]);
+            if (d.country_name) bits.push(i18nAny(d.country_name));
+            if (d.fee != null) bits.push(`${Number(d.fee).toLocaleString('en-US')} ${d.currency || 'AFN'}`);
+        } else if (item.kind === 'job') {
+            if (d.organization) bits.push(String(d.organization));
+            if (d.location) bits.push(String(d.location));
+            if (d.deadline) bits.push(`Deadline: ${d.deadline}`);
+            if (Number(d.fee) > 0) bits.push(`${Number(d.fee).toLocaleString('en-US')} ${d.currency || 'AFN'}`);
+            else bits.push('No fee');
+        } else if (item.kind === 'software') {
+            const cat = SW_CATEGORY_OPTIONS.find((o) => o[0] === d.category);
+            if (cat) bits.push(cat[1]);
+            if (d.price != null && d.price !== '') bits.push(`${Number(d.price).toLocaleString('en-US')} ${d.currency || 'AFN'}`);
+            else bits.push('Price on request');
+        }
+        return bits.filter(Boolean).join(' · ');
+    }
+
+    function itemStatusBadge(status) {
+        if (status === 'published') return `<span class="status-badge status-published">${icon('check-circle', 13)} Published</span>`;
+        if (status === 'archived') return `<span class="status-badge status-archived">${icon('file-text', 13)} Archived</span>`;
+        return `<span class="status-badge status-draft">${icon('clock', 13)} Draft</span>`;
+    }
+
+    async function renderItemsView(token, kind) {
+        const meta = ITEM_KIND_META[kind];
+        const content = $('#pageContent');
+        if (!meta) { content.innerHTML = errorPanelHtml('Unknown content type', 'The requested management section does not exist.'); return; }
+        content.innerHTML = loadingPanel(`Loading ${meta.title}…`);
+        try {
+            const data = await api(`/api/admin/items?kind=${encodeURIComponent(kind)}`);
+            if (token !== state.viewToken) return;
+            state.itemsView = {
+                kind,
+                items: Array.isArray(data.items) ? data.items : [],
+                search: '',
+                status: '',
+            };
+            paintItemsView();
+        } catch (error) {
+            if (token !== state.viewToken) return;
+            content.innerHTML = errorPanelHtml('Content could not be loaded', error.message);
+        }
+    }
+
+    function paintItemsView() {
+        const view = state.itemsView;
+        if (!view) return;
+        const meta = ITEM_KIND_META[view.kind];
+        const content = $('#pageContent');
+        content.innerHTML = `
+            ${pageHead({
+                eyebrow: meta.eyebrow,
+                title: meta.title,
+                subtitle: meta.subtitle,
+                actions: `<button type="button" class="btn btn-primary" data-action="new-item" data-kind="${esc(view.kind)}">${icon('plus', 17)} Add New</button>`,
+            })}
+            <section class="panel panel-table">
+                <div class="toolbar" role="search">
+                    <div class="search-box">
+                        <span class="search-box-icon">${icon('search', 17)}</span>
+                        <input id="itemsSearch" class="input search-input" type="search" placeholder="Search items…" maxlength="100" aria-label="Search items" autocomplete="off" value="${esc(view.search)}">
+                    </div>
+                    <div class="toolbar-selects">
+                        <label class="select-wrap">
+                            <span class="sr-only">Filter by status</span>
+                            <select id="itemsStatusFilter" class="input select">
+                                <option value="">All statuses</option>
+                                <option value="published"${view.status === 'published' ? ' selected' : ''}>Published</option>
+                                <option value="draft"${view.status === 'draft' ? ' selected' : ''}>Draft</option>
+                                <option value="archived"${view.status === 'archived' ? ' selected' : ''}>Archived</option>
+                            </select>
+                        </label>
+                        <button type="button" class="btn btn-outline btn-sm toolbar-refresh" data-action="refresh-items" title="Refresh list" aria-label="Refresh list">${icon('refresh', 15)}<span>Refresh</span></button>
+                    </div>
+                </div>
+                <div id="itemsTableWrap" class="table-wrap"></div>
+            </section>`;
+        hydrateIcons(content);
+        const searchInput = $('#itemsSearch');
+        const statusFilter = $('#itemsStatusFilter');
+        const tableWrap = $('#itemsTableWrap');
+        const drawTable = () => {
+            const search = (view.search || '').toLowerCase();
+            const status = view.status || '';
+            const items = view.items.filter((item) => {
+                if (status && item.status !== status) return false;
+                if (search && !(`${item.kind} ${itemDisplayTitle(item)} ${JSON.stringify(item.data || {})}`.toLowerCase().includes(search))) return false;
+                return true;
+            });
+            if (!items.length) {
+                tableWrap.innerHTML = `
+                    <div class="empty-state">
+                        <span class="empty-state-icon">${icon(meta.icon, 24)}</span>
+                        <h3 class="empty-state-title">${view.items.length ? 'No items match these filters' : esc(meta.emptyTitle)}</h3>
+                        <p class="empty-state-text">${view.items.length ? 'Try a different keyword or status.' : esc(meta.emptyText)}</p>
+                        <div class="empty-state-actions">
+                            ${view.items.length
+                                ? `<button type="button" class="btn btn-outline" data-action="clear-item-filters">${icon('refresh', 15)} Clear filters</button>`
+                                : `<button type="button" class="btn btn-primary" data-action="new-item" data-kind="${esc(view.kind)}">${icon('plus', 16)} Add New</button>`}
+                        </div>
+                    </div>`;
+                hydrateIcons(tableWrap);
+                return;
+            }
+            tableWrap.innerHTML = `
+                <table class="data-table">
+                    <thead><tr>
+                        <th scope="col">${esc(meta.singular)}</th>
+                        <th scope="col">Details</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Updated</th>
+                        <th scope="col" class="th-actions">Actions</th>
+                    </tr></thead>
+                    <tbody>${items.map((item) => `
+                        <tr data-item-row="${esc(item.id)}">
+                            <td>
+                                <div class="item-title-cell">
+                                    <strong>${esc(itemDisplayTitle(item))}</strong>
+                                    <span>${esc(meta.singular)} #${esc(item.id)}</span>
+                                </div>
+                            </td>
+                            <td>${esc(itemMetaLine(item) || '—')}</td>
+                            <td>${itemStatusBadge(item.status)}</td>
+                            <td class="cell-date">${esc(formatDate(item.updated_at || item.created_at))}</td>
+                            <td class="cell-actions">
+                                <div class="row-actions">
+                                    <button type="button" class="icon-btn" data-item-action="edit" data-id="${esc(item.id)}" title="Edit ${esc(meta.singular)}" aria-label="Edit ${esc(itemDisplayTitle(item))}">${icon('pencil', 15)}</button>
+                                    ${item.status === 'published'
+                                        ? `<button type="button" class="icon-btn icon-btn-warn" data-item-action="unpublish" data-id="${esc(item.id)}" title="Unpublish" aria-label="Unpublish ${esc(itemDisplayTitle(item))}">${icon('file-text', 15)}</button>`
+                                        : `<button type="button" class="icon-btn icon-btn-success" data-item-action="publish" data-id="${esc(item.id)}" title="Publish" aria-label="Publish ${esc(itemDisplayTitle(item))}">${icon('send', 15)}</button>`}
+                                    ${view.kind === 'job' && item.status !== 'archived'
+                                        ? `<button type="button" class="icon-btn" data-item-action="archive" data-id="${esc(item.id)}" title="Archive" aria-label="Archive ${esc(itemDisplayTitle(item))}">${icon('folder', 15)}</button>`
+                                        : ''}
+                                    ${isAdmin()
+                                        ? `<button type="button" class="icon-btn icon-btn-danger" data-item-action="delete" data-id="${esc(item.id)}" title="Delete" aria-label="Delete ${esc(itemDisplayTitle(item))}">${icon('trash', 15)}</button>`
+                                        : ''}
+                                </div>
+                            </td>
+                        </tr>`).join('')}
+                    </tbody>
+                </table>`;
+            hydrateIcons(tableWrap);
+        };
+        drawTable();
+        searchInput.addEventListener('input', () => {
+            view.search = searchInput.value.trim();
+            drawTable();
+        });
+        statusFilter.addEventListener('change', () => {
+            view.status = statusFilter.value;
+            drawTable();
+        });
+    }
+
+    function renderItemField(field, data, presets) {
+        if (field.section) return `<div class="item-form-section"><h3 class="item-form-section-title">${esc(field.section)}</h3></div>`;
+        const key = field.key;
+        const label = esc(field.label);
+        if (field.type === 'i18n-text' || field.type === 'i18n-textarea') {
+            const obj = data[key] && typeof data[key] === 'object' ? data[key] : {};
+            return `<div class="i18n-field">
+                <div class="i18n-field-head"><label class="field-label">${label}${field.required ? ' <span class="req" aria-hidden="true">*</span>' : ''}</label></div>
+                <div class="i18n-grid">
+                    ${I18N_LANGS.map(([lang, langLabel]) => `
+                        <div>
+                            <span class="i18n-lang-tag">${esc(langLabel)}</span>
+                            ${field.type === 'i18n-textarea'
+                                ? `<textarea class="input textarea" rows="3" data-i18n-field="${esc(key)}" data-lang="${lang}" maxlength="20000">${esc(obj[lang] || '')}</textarea>`
+                                : `<input class="input" type="text" data-i18n-field="${esc(key)}" data-lang="${lang}" maxlength="240" value="${esc(obj[lang] || '')}">`}
+                        </div>`).join('')}
+                </div>
+            </div>`;
+        }
+        if (field.type === 'image') {
+            const value = data[key] || '';
+            const previewSrc = safeImageUrl(value);
+            return `<div class="field">
+                <label class="field-label" for="item_${esc(key)}">${label}</label>
+                <div class="image-field-row">
+                    <img class="image-field-preview" data-image-preview="${esc(key)}" src="${esc(previewSrc)}" alt=""${value ? '' : ' hidden'}>
+                    <input class="input" id="item_${esc(key)}" type="text" data-plain-field="${esc(key)}" maxlength="500" placeholder="https://…" value="${esc(value)}">
+                    <input class="image-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-image-file="${esc(key)}" aria-label="Upload ${label}">
+                </div>
+            </div>`;
+        }
+        if (field.type === 'select') {
+            const value = data[key] != null ? String(data[key]) : '';
+            const options = field.options || [];
+            return `<div class="field">
+                <label class="field-label" for="item_${esc(key)}">${label}</label>
+                <select class="input select" id="item_${esc(key)}" data-plain-field="${esc(key)}"${field.feeLinked ? ' data-fee-type-select="1"' : ''}>
+                    ${options.map(([val, text]) => `<option value="${esc(val)}"${val === value ? ' selected' : ''}>${esc(text)}</option>`).join('')}
+                </select>
+            </div>`;
+        }
+        const value = data[key] != null ? data[key] : '';
+        const type = field.type === 'number' ? 'number' : field.type === 'date' ? 'date' : field.type === 'url' ? 'url' : 'text';
+        return `<div class="field">
+            <label class="field-label" for="item_${esc(key)}">${label}</label>
+            <input class="input" id="item_${esc(key)}" type="${type}" data-plain-field="${esc(key)}" value="${esc(value)}" placeholder="${esc(field.placeholder || '')}"${type === 'number' ? ' step="any" min="0"' : ''}>
+        </div>`;
+    }
+
+    async function openItemModal(kind, item) {
+        const meta = ITEM_KIND_META[kind];
+        if (!meta) return;
+        const presets = await loadFeesPresets();
+        const data = item && item.data && typeof item.data === 'object' ? JSON.parse(JSON.stringify(item.data)) : {};
+        if (!data.currency) data.currency = 'AFN';
+        if (!item) {
+            if (kind === 'visa') {
+                if (!data.fee_type) data.fee_type = 'individual';
+                if (data.fee == null) data.fee = presets.individual;
+            } else if (kind === 'scholarship') {
+                if (!data.level) data.level = 'high_school';
+                if (data.fee == null) data.fee = presets.scholarship;
+            } else if (kind === 'job') {
+                if (!data.employment_type) data.employment_type = '';
+                if (data.fee == null) data.fee = presets.job;
+            } else if (kind === 'software') {
+                if (!data.category) data.category = 'website';
+            }
+        }
+        if (kind === 'visa' && !data.fee_type) data.fee_type = 'individual';
+        if (kind === 'scholarship' && !data.level) data.level = 'high_school';
+        if (kind === 'software' && !data.category) data.category = 'website';
+
+        const fields = ITEM_FIELDS[kind] || [];
+        const currentStatus = item ? item.status : 'draft';
+        const currentSort = item ? item.sort_order : 0;
+        let fieldsHtml = '';
+        let openSection = false;
+        for (const field of fields) {
+            if (field.section) {
+                if (openSection) fieldsHtml += '</div>';
+                fieldsHtml += `<div class="item-form-section"><h3 class="item-form-section-title">${esc(field.section)}</h3>`;
+                openSection = true;
+            } else {
+                if (!openSection) {
+                    fieldsHtml += '<div class="item-form-section">';
+                    openSection = true;
+                }
+                fieldsHtml += renderItemField(field, data, presets);
+            }
+        }
+        if (openSection) fieldsHtml += '</div>';
+
+        const modal = openModal(`
+            <div class="modal-head">
+                <div>
+                    <p class="modal-eyebrow">${icon(meta.icon, 14)} ${esc(meta.title)}</p>
+                    <h2 id="itemModalTitle">${item ? `Edit ${esc(meta.singular)} #${esc(item.id)}` : `Add New ${esc(meta.singular)}`}</h2>
+                </div>
+                <button type="button" class="icon-btn" data-modal-close aria-label="Close dialog">${icon('x', 18)}</button>
+            </div>
+            <form id="itemForm" class="modal-form" novalidate autocomplete="off">
+                <div class="modal-body-scroll">
+                    <div class="form-section-error" id="itemFormError" role="alert" hidden></div>
+                    ${kind === 'visa' ? `<div class="help-box" style="margin-bottom:14px">${icon('info', 15)} Standard registration fees: Individual <strong>${esc(String(presets.individual))} AFN</strong> · Family <strong>${esc(String(presets.family))} AFN</strong>. Choose the fee type for this program; the fee is added to the customer cart.</div>` : ''}
+                    ${kind === 'scholarship' ? `<div class="help-box" style="margin-bottom:14px">${icon('info', 15)} Default registration fee per country: <strong>${esc(String(presets.scholarship))} AFN</strong> (editable per scholarship).</div>` : ''}
+                    ${kind === 'job' ? `<div class="help-box" style="margin-bottom:14px">${icon('info', 15)} Default registration fee: <strong>${esc(String(presets.job))} AFN</strong>. Set fee to 0 to disable the paid registration icon for this job.</div>` : ''}
+                    ${fieldsHtml}
+                    <div class="item-form-section">
+                        <h3 class="item-form-section-title">Publishing</h3>
+                        <div class="form-grid-2">
+                            <div class="field">
+                                <label class="field-label" for="itemStatus">Status</label>
+                                <select class="input select" id="itemStatus" name="status">
+                                    <option value="draft"${currentStatus === 'draft' ? ' selected' : ''}>Draft</option>
+                                    <option value="published"${currentStatus === 'published' ? ' selected' : ''}>Published</option>
+                                    <option value="archived"${currentStatus === 'archived' ? ' selected' : ''}>Archived</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label class="field-label" for="itemSortOrder">Sort order</label>
+                                <input class="input" id="itemSortOrder" name="sort_order" type="number" step="1" value="${esc(currentSort)}">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-foot">
+                    <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="itemSaveBtn">${icon('save', 16)} ${item ? 'Save changes' : 'Create'}</button>
+                </div>
+            </form>`, {
+            className: 'modal modal-xl',
+            labelledBy: 'itemModalTitle',
+        });
+        if (!modal) return;
+        const form = modal.querySelector('#itemForm');
+        const errorBox = modal.querySelector('#itemFormError');
+        const feeTypeSelect = modal.querySelector('[data-fee-type-select]');
+        if (feeTypeSelect) {
+            feeTypeSelect.addEventListener('change', () => {
+                const feeInput = modal.querySelector('[data-plain-field="fee"]');
+                if (!feeInput) return;
+                if (kind === 'visa') feeInput.value = feeTypeSelect.value === 'family' ? presets.family : presets.individual;
+            });
+        }
+        modal.querySelectorAll('[data-image-file]').forEach((input) => {
+            input.addEventListener('change', async () => {
+                const file = input.files && input.files[0];
+                if (!file) return;
+                const key = input.getAttribute('data-image-file');
+                const problem = validateImageFile(file);
+                if (problem) { toast(problem, 'error'); input.value = ''; return; }
+                input.disabled = true;
+                try {
+                    const formData = new FormData();
+                    formData.append('image', file, file.name || 'image.png');
+                    const res = await api('/api/admin/site-images', { method: 'POST', formData });
+                    const url = res && res.url;
+                    if (!url) throw new ApiError(500, 'The server did not return the uploaded image.');
+                    const textInput = modal.querySelector(`[data-plain-field="${key}"]`);
+                    const preview = modal.querySelector(`[data-image-preview="${key}"]`);
+                    if (textInput) textInput.value = url;
+                    if (preview) { preview.src = url; preview.hidden = false; }
+                    toast('Image uploaded. Remember to save.', 'success');
+                } catch (err) {
+                    if (err.status !== 401) toast(err.message || 'The image could not be uploaded.', 'error');
+                } finally {
+                    input.disabled = false;
+                    input.value = '';
+                }
+            });
+        });
+        modal.querySelectorAll('[data-plain-field]').forEach((input) => {
+            if (input.getAttribute('data-plain-field') && input.closest('.image-field-row')) {
+                input.addEventListener('input', () => {
+                    const preview = modal.querySelector(`[data-image-preview="${input.getAttribute('data-plain-field')}"]`);
+                    if (!preview) return;
+                    const url = input.value.trim();
+                    if (url) { preview.src = safeImageUrl(url); preview.hidden = false; }
+                    else preview.hidden = true;
+                });
+            }
+        });
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            errorBox.hidden = true;
+            const out = {};
+            let badNumber = null;
+            for (const field of fields) {
+                if (field.section) continue;
+                const key = field.key;
+                if (field.type === 'i18n-text' || field.type === 'i18n-textarea') {
+                    const obj = {};
+                    I18N_LANGS.forEach(([lang]) => {
+                        const input = modal.querySelector(`[data-i18n-field="${key}"][data-lang="${lang}"]`);
+                        obj[lang] = input ? input.value.trim() : '';
+                    });
+                    out[key] = obj;
+                } else if (field.type === 'number') {
+                    const input = modal.querySelector(`[data-plain-field="${key}"]`);
+                    const raw = input ? input.value.trim() : '';
+                    if (raw === '') out[key] = null;
+                    else {
+                        const num = Number(raw);
+                        if (!Number.isFinite(num)) { badNumber = field.label; break; }
+                        out[key] = num;
+                    }
+                } else {
+                    const input = modal.querySelector(`[data-plain-field="${key}"]`);
+                    out[key] = input ? input.value.trim() : '';
+                }
+            }
+            if (badNumber) { errorBox.textContent = `${badNumber} must be a valid number.`; errorBox.hidden = false; return; }
+            const status = modal.querySelector('#itemStatus').value;
+            const sortOrder = Number(modal.querySelector('#itemSortOrder').value) || 0;
+            const payload = { kind, status, sort_order: sortOrder, data: out };
+            const saveBtn = modal.querySelector('#itemSaveBtn');
+            saveBtn.disabled = true;
+            try {
+                if (item) await api(`/api/admin/items/${item.id}`, { method: 'PUT', json: payload });
+                else await api('/api/admin/items', { method: 'POST', json: payload });
+                closeModal();
+                toast(item ? 'Item updated.' : 'Item created.', 'success');
+                renderRoute();
+            } catch (error) {
+                if (error.status === 401) return;
+                const detail = error.details && typeof error.details === 'object' ? Object.values(error.details).filter(Boolean)[0] : '';
+                errorBox.textContent = detail ? `${error.message} ${detail}` : (error.message || 'The item could not be saved.');
+                errorBox.hidden = false;
+                toast(error.message || 'The item could not be saved.', 'error');
+            } finally {
+                if (saveBtn.isConnected) saveBtn.disabled = false;
+            }
+        });
+        hydrateIcons(modal);
+    }
+
+    function findLoadedItem(id) {
+        const view = state.itemsView;
+        if (!view) return null;
+        return view.items.find((item) => Number(item.id) === Number(id)) || null;
+    }
+
+    /* ------------------------- Applications & Orders --------------------- */
+
+    function applicationStatusBadge(status) {
+        const label = APP_STATUS_LABELS[status] || status;
+        return `<span class="status-badge status-${esc(status)}">${icon(status === 'completed' || status === 'approved' ? 'check-circle' : status === 'rejected' ? 'x-circle' : status === 'under_review' ? 'clock' : 'file-text', 13)} ${esc(label)}</span>`;
+    }
+    function paymentStatusBadge(status) {
+        const label = PAYMENT_STATUS_LABELS[status] || status;
+        return `<span class="status-badge status-${esc(status)}">${icon(status === 'paid' ? 'check-circle' : status === 'failed' ? 'x-circle' : status === 'refunded' ? 'refresh' : 'clock', 13)} ${esc(label)}</span>`;
+    }
+
+    async function renderApplicationsView(token) {
+        const content = $('#pageContent');
+        content.innerHTML = loadingPanel('Loading applications…');
+        try {
+            const data = await api('/api/admin/applications');
+            if (token !== state.viewToken) return;
+            state.appsView = { items: Array.isArray(data.items) ? data.items : [], stats: data.stats || {}, search: '', status: '', payment: '' };
+            paintApplicationsView();
+        } catch (error) {
+            if (token !== state.viewToken) return;
+            content.innerHTML = errorPanelHtml('Applications could not be loaded', error.message);
+        }
+    }
+
+    function paintApplicationsView() {
+        const view = state.appsView;
+        if (!view) return;
+        const content = $('#pageContent');
+        const s = view.stats || {};
+        content.innerHTML = `
+            ${pageHead({
+                eyebrow: 'Requests & Payments',
+                title: 'Applications & Orders',
+                subtitle: 'Review submitted applications, inspect selected services and update application and payment statuses.',
+                actions: `<a class="btn btn-outline" href="#/payments">${icon('credit-card', 16)} Payment Management</a>`,
+            })}
+            <section class="stat-grid" aria-label="Applications overview">
+                ${statCardHtml({ label: 'Total applications', value: s.total || 0, iconName: 'shopping-bag', primary: true })}
+                ${statCardHtml({ label: 'Pending', value: s.pending || 0, iconName: 'clock' })}
+                ${statCardHtml({ label: 'Under Review', value: s.under_review || 0, iconName: 'file-text' })}
+                ${statCardHtml({ label: 'Completed', value: s.completed || 0, iconName: 'check-circle' })}
+                ${statCardHtml({ label: 'Pending payments', value: s.payment_pending || 0, iconName: 'wallet' })}
+                ${statCardHtml({ label: 'Paid orders', value: s.paid || 0, iconName: 'credit-card' })}
+            </section>
+            <section class="panel panel-table">
+                <div class="toolbar" role="search">
+                    <div class="search-box">
+                        <span class="search-box-icon">${icon('search', 17)}</span>
+                        <input id="appsSearch" class="input search-input" type="search" placeholder="Search reference, name, phone or email…" maxlength="100" aria-label="Search applications" autocomplete="off">
+                    </div>
+                    <div class="toolbar-selects">
+                        <label class="select-wrap"><span class="sr-only">Filter by application status</span>
+                            <select id="appsStatusFilter" class="input select">
+                                <option value="">All application statuses</option>
+                                ${Object.keys(APP_STATUS_LABELS).map((k) => `<option value="${k}">${APP_STATUS_LABELS[k]}</option>`).join('')}
+                            </select>
+                        </label>
+                        <label class="select-wrap"><span class="sr-only">Filter by payment status</span>
+                            <select id="appsPaymentFilter" class="input select">
+                                <option value="">All payment statuses</option>
+                                ${Object.keys(PAYMENT_STATUS_LABELS).map((k) => `<option value="${k}">${PAYMENT_STATUS_LABELS[k]}</option>`).join('')}
+                            </select>
+                        </label>
+                        <button type="button" class="btn btn-outline btn-sm toolbar-refresh" data-action="refresh-applications" title="Refresh list" aria-label="Refresh list">${icon('refresh', 15)}<span>Refresh</span></button>
+                    </div>
+                </div>
+                <div id="appsTableWrap" class="table-wrap"></div>
+            </section>`;
+        hydrateIcons(content);
+        const searchInput = $('#appsSearch');
+        const statusFilter = $('#appsStatusFilter');
+        const paymentFilter = $('#appsPaymentFilter');
+        const wrap = $('#appsTableWrap');
+        const draw = () => {
+            const search = view.search.toLowerCase();
+            const list = view.items.filter((app) => {
+                if (view.status && app.status !== view.status) return false;
+                if (view.payment && app.payment_status !== view.payment) return false;
+                if (search && !(`${app.reference} ${app.full_name} ${app.phone} ${app.email}`.toLowerCase().includes(search))) return false;
+                return true;
+            });
+            if (!list.length) {
+                wrap.innerHTML = `<div class="empty-state"><span class="empty-state-icon">${icon('shopping-bag', 24)}</span><h3 class="empty-state-title">${view.items.length ? 'No applications match these filters' : 'No applications yet'}</h3><p class="empty-state-text">${view.items.length ? 'Try a different keyword or status.' : 'Submitted applications from the website will appear here automatically.'}</p></div>`;
+                hydrateIcons(wrap);
+                return;
+            }
+            wrap.innerHTML = `<table class="data-table">
+                <thead><tr>
+                    <th scope="col">Reference</th><th scope="col">Applicant</th><th scope="col">Items</th><th scope="col">Total</th>
+                    <th scope="col">Application status</th><th scope="col">Payment</th><th scope="col">Created</th><th scope="col" class="th-actions">Actions</th>
+                </tr></thead>
+                <tbody>${list.map((app) => `
+                    <tr data-application-row="${esc(app.id)}">
+                        <td><strong>${esc(app.reference)}</strong><span class="table-sub">#${esc(app.id)}</span></td>
+                        <td>${esc(app.full_name)}<span class="table-sub">${esc(app.phone)}${app.email ? ' · ' + esc(app.email) : ''}</span></td>
+                        <td>${(app.items || []).length}</td>
+                        <td>${esc(Number(app.total_amount).toLocaleString('en-US'))} ${esc(app.currency || 'AFN')}</td>
+                        <td>${applicationStatusBadge(app.status)}</td>
+                        <td>${paymentStatusBadge(app.payment_status)}</td>
+                        <td class="cell-date">${esc(formatDate(app.created_at))}</td>
+                        <td class="cell-actions"><div class="row-actions">
+                            <button type="button" class="icon-btn" data-app-action="view" data-id="${esc(app.id)}" title="View application" aria-label="View application ${esc(app.reference)}">${icon('eye', 16)}</button>
+                            <button type="button" class="icon-btn icon-btn-danger" data-app-action="delete" data-id="${esc(app.id)}" title="Delete application" aria-label="Delete application ${esc(app.reference)}">${icon('trash', 15)}</button>
+                        </div></td>
+                    </tr>`).join('')}
+                </tbody></table>`;
+            hydrateIcons(wrap);
+        };
+        draw();
+        searchInput.addEventListener('input', () => { view.search = searchInput.value.trim(); draw(); });
+        statusFilter.addEventListener('change', () => { view.status = statusFilter.value; draw(); });
+        paymentFilter.addEventListener('change', () => { view.payment = paymentFilter.value; draw(); });
+    }
+
+    function findLoadedApplication(id) {
+        const view = state.appsView;
+        if (!view) return null;
+        return view.items.find((a) => Number(a.id) === Number(id)) || null;
+    }
+
+    function openApplicationModal(app) {
+        if (!app) return;
+        const itemsHtml = (app.items || []).map((it) => `
+            <li><span>${esc(i18nAny(it.title) || it.service_type)} × ${esc(it.quantity || 1)}</span><span>${esc(Number(it.line_total || 0).toLocaleString('en-US'))} ${esc(app.currency || 'AFN')}</span></li>`).join('');
+        const modal = openModal(`
+            <div class="modal-head">
+                <div>
+                    <p class="modal-eyebrow">${icon('shopping-bag', 14)} Application</p>
+                    <h2 id="appModalTitle">${esc(app.reference)}</h2>
+                </div>
+                <button type="button" class="icon-btn" data-modal-close aria-label="Close dialog">${icon('x', 18)}</button>
+            </div>
+            <form id="applicationEditForm" class="modal-form" novalidate>
+                <div class="modal-body-scroll">
+                    <div class="form-section-error" id="appFormError" role="alert" hidden></div>
+                    <div class="help-box" style="margin-bottom:14px">
+                        <strong>Applicant:</strong> ${esc(app.full_name)} · ${esc(app.phone)}${app.email ? ' · ' + esc(app.email) : ''}<br>
+                        <strong>Submitted:</strong> ${esc(formatDate(app.created_at))} · <strong>Notes:</strong> ${esc(app.notes || '—')}
+                    </div>
+                    <div class="status-inline-form" style="margin-bottom:14px">
+                        ${applicationStatusBadge(app.status)} ${paymentStatusBadge(app.payment_status)}
+                        <span><strong>${esc(Number(app.total_amount).toLocaleString('en-US'))} ${esc(app.currency || 'AFN')}</strong></span>
+                    </div>
+                    <div class="field">
+                        <label class="field-label">Selected services</label>
+                        <ul class="application-items-list">${itemsHtml || '<li><span>No items</span></li>'}</ul>
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="field">
+                            <label class="field-label" for="appStatusSelect">Application status</label>
+                            <select class="input select" id="appStatusSelect">
+                                ${Object.keys(APP_STATUS_LABELS).map((k) => `<option value="${k}"${k === app.status ? ' selected' : ''}>${APP_STATUS_LABELS[k]}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="appPaymentSelect">Payment status</label>
+                            <select class="input select" id="appPaymentSelect">
+                                ${Object.keys(PAYMENT_STATUS_LABELS).map((k) => `<option value="${k}"${k === app.payment_status ? ' selected' : ''}>${PAYMENT_STATUS_LABELS[k]}</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="appAdminNote">Admin note</label>
+                        <textarea class="input textarea" id="appAdminNote" rows="3" maxlength="1500">${esc(app.admin_note || '')}</textarea>
+                    </div>
+                    <div class="help-box">Changing the payment status here is a manual administrative action and creates an audit record. Real HesabPay payments must only be marked Paid after verified payment-provider confirmation.</div>
+                </div>
+                <div class="modal-foot">
+                    <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="appSaveBtn">${icon('save', 16)} Save changes</button>
+                </div>
+            </form>`, { className: 'modal modal-lg', labelledBy: 'appModalTitle' });
+        if (!modal) return;
+        const form = modal.querySelector('#applicationEditForm');
+        const errorBox = modal.querySelector('#appFormError');
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            errorBox.hidden = true;
+            const btn = modal.querySelector('#appSaveBtn');
+            btn.disabled = true;
+            try {
+                await api(`/api/admin/applications/${app.id}`, {
+                    method: 'PUT',
+                    json: {
+                        status: modal.querySelector('#appStatusSelect').value,
+                        payment_status: modal.querySelector('#appPaymentSelect').value,
+                        admin_note: modal.querySelector('#appAdminNote').value.trim(),
+                    },
+                });
+                closeModal();
+                toast('Application updated.', 'success');
+                renderRoute();
+            } catch (error) {
+                if (error.status === 401) return;
+                errorBox.textContent = error.message || 'The application could not be updated.';
+                errorBox.hidden = false;
+                toast(error.message || 'The application could not be updated.', 'error');
+            } finally {
+                if (btn.isConnected) btn.disabled = false;
+            }
+        });
+        hydrateIcons(modal);
+    }
+
+    /* ------------------------- Payment Management ------------------------ */
+
+    async function renderPaymentsView(token) {
+        const content = $('#pageContent');
+        content.innerHTML = loadingPanel('Loading payments…');
+        try {
+            const [payments, apps] = await Promise.all([
+                api('/api/admin/payments'),
+                api('/api/admin/applications?payment_status='),
+            ]);
+            if (token !== state.viewToken) return;
+            state.paymentsView = {
+                transactions: Array.isArray(payments.transactions) ? payments.transactions : [],
+                stats: payments.stats || {},
+            };
+            state.appsView = { items: Array.isArray(apps.items) ? apps.items : [], stats: apps.stats || {}, search: '', status: '', payment: '' };
+            const s = state.paymentsView.stats || {};
+            content.innerHTML = `
+                ${pageHead({
+                    eyebrow: 'Requests & Payments',
+                    title: 'Payment Management',
+                    subtitle: 'Track payment statuses of orders and payment transaction records. HesabPay online payment is not enabled until official API credentials are configured.',
+                    actions: `<a class="btn btn-outline" href="#/hesabpay">${icon('wallet', 16)} HesabPay Settings</a>`,
+                })}
+                <section class="stat-grid" aria-label="Payment overview">
+                    ${statCardHtml({ label: 'Pending payments', value: s.payment_pending || 0, iconName: 'clock', primary: true })}
+                    ${statCardHtml({ label: 'Paid orders', value: s.paid || 0, iconName: 'check-circle' })}
+                    ${statCardHtml({ label: 'Failed payments', value: s.payment_failed || 0, iconName: 'x-circle' })}
+                    ${statCardHtml({ label: 'Refunded', value: s.payment_refunded || 0, iconName: 'refresh' })}
+                    ${statCardHtml({ label: 'Paid amount', value: `${Number(s.paid_amount || 0).toLocaleString('en-US')} AFN`, iconName: 'credit-card' })}
+                    ${statCardHtml({ label: 'Pending amount', value: `${Number(s.pending_amount || 0).toLocaleString('en-US')} AFN`, iconName: 'wallet' })}
+                </section>
+                <div class="dashboard-grid">
+                    <section class="panel panel-table">
+                        <div class="panel-head panel-head-compact"><div><h2 class="panel-title">Orders and payment status</h2><p class="panel-subtitle">Open an application to update its payment status or review details.</p></div></div>
+                        <div class="table-wrap">${state.appsView.items.length ? `<table class="data-table">
+                            <thead><tr><th scope="col">Reference</th><th scope="col">Applicant</th><th scope="col">Total</th><th scope="col">Payment</th><th scope="col">Application</th><th scope="col" class="th-actions">Actions</th></tr></thead>
+                            <tbody>${state.appsView.items.map((app) => `<tr>
+                                <td><strong>${esc(app.reference)}</strong></td>
+                                <td>${esc(app.full_name)}<span class="table-sub">${esc(app.phone)}</span></td>
+                                <td>${esc(Number(app.total_amount).toLocaleString('en-US'))} ${esc(app.currency || 'AFN')}</td>
+                                <td>${paymentStatusBadge(app.payment_status)}</td>
+                                <td>${applicationStatusBadge(app.status)}</td>
+                                <td class="cell-actions"><div class="row-actions"><button type="button" class="icon-btn" data-app-action="view" data-id="${esc(app.id)}" title="View application" aria-label="View application ${esc(app.reference)}">${icon('eye', 16)}</button></div></td>
+                            </tr>`).join('')}</tbody></table>` : '<div class="empty-state"><span class="empty-state-icon">' + icon('shopping-bag', 24) + '</span><h3 class="empty-state-title">No orders yet</h3><p class="empty-state-text">Submitted applications will appear here.</p></div>'}</div>
+                    </section>
+                    <section class="panel panel-table">
+                        <div class="panel-head panel-head-compact"><div><h2 class="panel-title">Payment transactions</h2><p class="panel-subtitle">Provider records and manual audit entries.</p></div></div>
+                        <div class="table-wrap">${state.paymentsView.transactions.length ? `<table class="data-table">
+                            <thead><tr><th scope="col">Reference</th><th scope="col">Provider</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Date</th></tr></thead>
+                            <tbody>${state.paymentsView.transactions.map((tx) => `<tr>
+                                <td><strong>${esc(tx.reference || '—')}</strong><span class="table-sub">${esc(tx.provider_reference || '')}</span></td>
+                                <td>${esc(tx.provider || '')}</td>
+                                <td>${esc(Number(tx.amount || 0).toLocaleString('en-US'))} ${esc(tx.currency || 'AFN')}</td>
+                                <td>${paymentStatusBadge(tx.status)}</td>
+                                <td class="cell-date">${esc(formatDate(tx.created_at))}</td>
+                            </tr>`).join('')}</tbody></table>` : '<div class="empty-state"><span class="empty-state-icon">' + icon('credit-card', 24) + '</span><h3 class="empty-state-title">No payment transactions yet</h3><p class="empty-state-text">Verified HesabPay transactions will appear here after integration.</p></div>'}</div>
+                    </section>
+                </div>`;
+            hydrateIcons(content);
+        } catch (error) {
+            if (token !== state.viewToken) return;
+            content.innerHTML = errorPanelHtml('Payments could not be loaded', error.message);
+        }
+    }
+
+    /* ------------------------- HesabPay Settings ------------------------- */
+
+    async function renderHesabpaySettings(token) {
+        const content = $('#pageContent');
+        content.innerHTML = loadingPanel('Loading HesabPay settings…');
+        try {
+            const data = await api('/api/admin/settings');
+            if (token !== state.viewToken) return;
+            state.settingsCache = data;
+            const pay = (data && data.hesabpay) || {};
+            const envVars = Array.isArray(pay.required_env_vars) ? pay.required_env_vars : [];
+            content.innerHTML = `
+                ${pageHead({
+                    eyebrow: 'System',
+                    title: 'HesabPay Settings',
+                    subtitle: 'Payment integration architecture and secure configuration placeholders. Official HesabPay API details have not been provided yet.',
+                })}
+                <section class="panel settings-panel">
+                    <div class="settings-logo-row">
+                        <img src="/images/hesabpay.png" alt="HesabPay" class="settings-logo">
+                        <div>${itemStatusBadge('draft').replace('Draft', 'Not configured')}</div>
+                    </div>
+                    <div class="help-box" style="margin-bottom:18px">
+                        <strong>Integration status: not configured.</strong> No fake payment endpoint or simulated success is used. Applications are saved with payment status <strong>Pending</strong> and are never marked Paid automatically.
+                        Real payment creation, verification and callback handling will be implemented inside a secure server-side Supabase Edge Function (<code>supabase/functions/hesabpay</code>) once official HesabPay API/APL documentation and credentials are provided.
+                    </div>
+                    <form id="hesabpaySettingsForm" class="settings-form" novalidate>
+                        <div class="form-section-error" id="settingsError" role="alert" hidden></div>
+                        <div class="settings-section">
+                            <h2>Non-secret display settings</h2>
+                            <p>Safe to manage from the dashboard. These values are stored in the database; secrets are never stored or returned here.</p>
+                            <div class="form-grid-2">
+                                <div class="field">
+                                    <label class="field-label" for="hpLabel">Provider label</label>
+                                    <input class="input" id="hpLabel" type="text" maxlength="40" value="${esc(pay.provider_label || 'HesabPay')}">
+                                </div>
+                                <div class="field">
+                                    <label class="field-label" for="hpCurrency">Currency</label>
+                                    <input class="input" id="hpCurrency" type="text" maxlength="8" value="${esc(pay.currency || 'AFN')}">
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label class="field-label" for="hpNotes">Payment instructions for applicants</label>
+                                <textarea class="input textarea" id="hpNotes" rows="3" maxlength="2000">${esc(pay.notes || '')}</textarea>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <h2>Activation</h2>
+                            <p>Online payment stays disabled until the backend integration is fully configured and verified.</p>
+                            <label class="checkbox-row"><input type="checkbox" id="hpEnabled" disabled><span>Enable HesabPay online payment (disabled until official API credentials are configured)</span></label>
+                        </div>
+                        <div class="settings-section">
+                            <h2>Required server-side environment variables (placeholders)</h2>
+                            <p>Store real values only as secure Supabase Edge Function secrets or server environment variables — never in HTML, frontend JavaScript, browser storage, public APIs or Git.</p>
+                            <div class="help-box">
+                                ${envVars.map((name) => `<code>${esc(name)}</code>`).join(' ')}
+                                <br><br>
+                                <strong>Callback path placeholder:</strong> <code>${esc(pay.callback_path_placeholder || '/functions/v1/hesabpay/callback')}</code>
+                                <br>
+                                <strong>Server module:</strong> <code>supabase/functions/hesabpay/index.ts</code> (scaffold only; no provider endpoints invented).
+                            </div>
+                        </div>
+                        <div class="modal-foot" style="border:0;padding:0;margin:0;background:transparent">
+                            <button type="submit" class="btn btn-primary" id="hpSaveBtn">${icon('save', 16)} Save settings</button>
+                        </div>
+                    </form>
+                </section>`;
+            hydrateIcons(content);
+            const form = content.querySelector('#hesabpaySettingsForm');
+            let saving = false;
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                if (saving) return;
+                const errorBox = content.querySelector('#settingsError');
+                errorBox.hidden = true;
+                saving = true;
+                const btn = content.querySelector('#hpSaveBtn');
+                btn.disabled = true;
+                try {
+                    const res = await api('/api/admin/settings', {
+                        method: 'POST',
+                        json: { key: 'hesabpay', value: { provider_label: content.querySelector('#hpLabel').value.trim(), currency: content.querySelector('#hpCurrency').value.trim(), notes: content.querySelector('#hpNotes').value.trim() } },
+                    });
+                    state.settingsCache = res;
+                    toast('HesabPay settings saved.', 'success');
+                    renderRoute();
+                } catch (error) {
+                    if (error.status === 401) return;
+                    errorBox.textContent = error.message || 'Settings could not be saved.';
+                    errorBox.hidden = false;
+                    toast(error.message || 'Settings could not be saved.', 'error');
+                } finally {
+                    saving = false;
+                    if (btn.isConnected) btn.disabled = false;
+                }
+            });
+        } catch (error) {
+            if (token !== state.viewToken) return;
+            content.innerHTML = errorPanelHtml('HesabPay settings could not be loaded', error.message);
+        }
+    }
+
+    /* --------------------------- Website Settings ------------------------ */
+
+    async function renderWebsiteSettings(token) {
+        const content = $('#pageContent');
+        content.innerHTML = loadingPanel('Loading website settings…');
+        try {
+            const data = await api('/api/admin/settings');
+            if (token !== state.viewToken) return;
+            state.settingsCache = data;
+            const w = (data && data.website) || {};
+            const sn = w.site_name && typeof w.site_name === 'object' ? w.site_name : {};
+            const fees = w.fees && typeof w.fees === 'object' ? w.fees : {};
+            content.innerHTML = `
+                ${pageHead({
+                    eyebrow: 'System',
+                    title: 'Website Settings',
+                    subtitle: 'Site identity, contact/WhatsApp details and default registration fee presets. Changes appear automatically on the public website.',
+                })}
+                <section class="panel settings-panel">
+                    <form id="websiteSettingsForm" class="settings-form" novalidate>
+                        <div class="form-section-error" id="websiteSettingsError" role="alert" hidden></div>
+                        <div class="settings-section">
+                            <h2>Site identity</h2>
+                            <p>Shown in page titles, the navigation sheet and public service pages.</p>
+                            <div class="i18n-field">
+                                <div class="i18n-field-head"><label class="field-label">Site name</label></div>
+                                <div class="i18n-grid">
+                                    ${I18N_LANGS.map(([lang, langLabel]) => `<div><span class="i18n-lang-tag">${esc(langLabel)}</span><input class="input" type="text" data-site-name="${lang}" maxlength="120" value="${esc(sn[lang] || '')}"></div>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <h2>Contact &amp; WhatsApp</h2>
+                            <p>Used by the WhatsApp action on every service card and the contact links on public pages.</p>
+                            <div class="form-grid-2">
+                                <div class="field"><label class="field-label" for="wsWhatsappNumber">WhatsApp number (display)</label><input class="input" id="wsWhatsappNumber" type="text" maxlength="40" value="${esc(w.whatsapp_number || '0792665622')}"></div>
+                                <div class="field"><label class="field-label" for="wsWhatsappLink">WhatsApp link</label><input class="input" id="wsWhatsappLink" type="url" maxlength="500" value="${esc(w.whatsapp_link || 'https://wa.me/93792665622')}"></div>
+                                <div class="field"><label class="field-label" for="wsContactEmail">Contact email</label><input class="input" id="wsContactEmail" type="email" maxlength="120" value="${esc(w.contact_email || '')}"></div>
+                                <div class="field"><label class="field-label" for="wsContactPhone">Contact phone</label><input class="input" id="wsContactPhone" type="text" maxlength="40" value="${esc(w.contact_phone || '')}"></div>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <h2>Localization</h2>
+                            <div class="form-grid-2">
+                                <div class="field"><label class="field-label" for="wsDefaultCurrency">Default currency</label><input class="input" id="wsDefaultCurrency" type="text" maxlength="8" value="${esc(w.default_currency || 'AFN')}"></div>
+                                <div class="field"><label class="field-label" for="wsDefaultLanguage">Default language</label>
+                                    <select class="input select" id="wsDefaultLanguage">
+                                        ${[['fa', 'Dari'], ['ps', 'Pashto'], ['en', 'English']].map(([v, l]) => `<option value="${v}"${(w.default_language || 'fa') === v ? ' selected' : ''}>${l}</option>`).join('')}
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <h2>Default registration fees (AFN)</h2>
+                            <p>These presets are used when creating new programs. Each visa/scholarship/job can still be configured individually in its management section.</p>
+                            <div class="form-grid-2">
+                                <div class="field"><label class="field-label" for="wsFeeVisaIndividual">Humanitarian visa — Individual</label><input class="input" id="wsFeeVisaIndividual" type="number" min="0" step="any" value="${esc(fees.visa_individual != null ? fees.visa_individual : 2000)}"></div>
+                                <div class="field"><label class="field-label" for="wsFeeVisaFamily">Humanitarian visa — Family</label><input class="input" id="wsFeeVisaFamily" type="number" min="0" step="any" value="${esc(fees.visa_family != null ? fees.visa_family : 2500)}"></div>
+                                <div class="field"><label class="field-label" for="wsFeeScholarship">Scholarship registration (per country)</label><input class="input" id="wsFeeScholarship" type="number" min="0" step="any" value="${esc(fees.scholarship != null ? fees.scholarship : 3000)}"></div>
+                                <div class="field"><label class="field-label" for="wsFeeJob">Job opportunity registration</label><input class="input" id="wsFeeJob" type="number" min="0" step="any" value="${esc(fees.job != null ? fees.job : 1500)}"></div>
+                            </div>
+                        </div>
+                        <div class="modal-foot" style="border:0;padding:0;margin:0;background:transparent">
+                            <button type="submit" class="btn btn-primary" id="wsSaveBtn">${icon('save', 16)} Save settings</button>
+                        </div>
+                    </form>
+                </section>`;
+            hydrateIcons(content);
+            const form = content.querySelector('#websiteSettingsForm');
+            let saving = false;
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                if (saving) return;
+                const errorBox = content.querySelector('#websiteSettingsError');
+                errorBox.hidden = true;
+                const numOrZero = (sel) => { const v = Number(content.querySelector(sel).value); return Number.isFinite(v) && v >= 0 ? v : 0; };
+                const value = {
+                    site_name: {
+                        fa: content.querySelector('[data-site-name="fa"]').value.trim(),
+                        ps: content.querySelector('[data-site-name="ps"]').value.trim(),
+                        en: content.querySelector('[data-site-name="en"]').value.trim(),
+                    },
+                    whatsapp_number: content.querySelector('#wsWhatsappNumber').value.trim(),
+                    whatsapp_link: content.querySelector('#wsWhatsappLink').value.trim(),
+                    contact_email: content.querySelector('#wsContactEmail').value.trim(),
+                    contact_phone: content.querySelector('#wsContactPhone').value.trim(),
+                    default_currency: content.querySelector('#wsDefaultCurrency').value.trim(),
+                    default_language: content.querySelector('#wsDefaultLanguage').value,
+                    fees: {
+                        visa_individual: numOrZero('#wsFeeVisaIndividual'),
+                        visa_family: numOrZero('#wsFeeVisaFamily'),
+                        scholarship: numOrZero('#wsFeeScholarship'),
+                        job: numOrZero('#wsFeeJob'),
+                    },
+                };
+                saving = true;
+                const btn = content.querySelector('#wsSaveBtn');
+                btn.disabled = true;
+                try {
+                    const res = await api('/api/admin/settings', { method: 'POST', json: { key: 'website', value } });
+                    state.settingsCache = res;
+                    toast('Website settings saved.', 'success');
+                    renderRoute();
+                } catch (error) {
+                    if (error.status === 401) return;
+                    errorBox.textContent = error.message || 'Settings could not be saved.';
+                    errorBox.hidden = false;
+                    toast(error.message || 'Settings could not be saved.', 'error');
+                } finally {
+                    saving = false;
+                    if (btn.isConnected) btn.disabled = false;
+                }
+            });
+        } catch (error) {
+            if (token !== state.viewToken) return;
+            content.innerHTML = errorPanelHtml('Website settings could not be loaded', error.message);
+        }
+    }
+
+    /* ----------------------- Administrator Management -------------------- */
+
+    async function renderStaffView(token) {
+        const content = $('#pageContent');
+        content.innerHTML = loadingPanel('Loading administrators…');
+        try {
+            const data = await api('/api/admin/staff');
+            if (token !== state.viewToken) return;
+            state.staffView = { items: Array.isArray(data.staff) ? data.staff : [] };
+            paintStaffView();
+        } catch (error) {
+            if (token !== state.viewToken) return;
+            content.innerHTML = errorPanelHtml('Administrators could not be loaded', error.message);
+        }
+    }
+
+    function paintStaffView() {
+        const view = state.staffView;
+        if (!view) return;
+        const content = $('#pageContent');
+        content.innerHTML = `
+            ${pageHead({
+                eyebrow: 'System',
+                title: 'Administrator Management',
+                subtitle: 'Create and manage administrator and editor accounts. New accounts can sign in with their username and password immediately.',
+                actions: `<button type="button" class="btn btn-primary" data-action="new-staff">${icon('plus', 17)} Add Administrator</button>`,
+            })}
+            <section class="panel panel-table">
+                ${view.items.length ? `<div class="table-wrap"><table class="data-table">
+                    <thead><tr><th scope="col">Username</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Created</th><th scope="col">Last sign in</th><th scope="col" class="th-actions">Actions</th></tr></thead>
+                    <tbody>${view.items.map((u) => `<tr data-staff-row="${esc(u.id)}">
+                        <td><strong>${esc(u.username)}</strong></td>
+                        <td>${esc(u.email)}</td>
+                        <td><span class="role-chip${u.role === 'editor' ? ' role-editor' : ''}">${esc(u.role === 'admin' ? 'Administrator' : 'Editor')}</span></td>
+                        <td class="cell-date">${esc(formatDate(u.created_at))}</td>
+                        <td class="cell-date">${u.last_sign_in_at ? esc(formatDate(u.last_sign_in_at)) : '—'}</td>
+                        <td class="cell-actions"><div class="row-actions">
+                            <button type="button" class="icon-btn" data-staff-action="edit" data-id="${esc(u.id)}" title="Edit administrator" aria-label="Edit ${esc(u.username)}">${icon('pencil', 15)}</button>
+                            ${state.user && state.user.id === u.id ? '' : `<button type="button" class="icon-btn icon-btn-danger" data-staff-action="delete" data-id="${esc(u.id)}" title="Delete administrator" aria-label="Delete ${esc(u.username)}">${icon('trash', 15)}</button>`}
+                        </div></td>
+                    </tr>`).join('')}</tbody></table></div>` : `<div class="empty-state"><span class="empty-state-icon">${icon('users', 24)}</span><h3 class="empty-state-title">No administrators found</h3></div>`}
+            </section>`;
+        hydrateIcons(content);
+    }
+
+    function findStaff(id) {
+        const view = state.staffView;
+        if (!view) return null;
+        return view.items.find((u) => String(u.id) === String(id)) || null;
+    }
+
+    function openStaffModal(staff) {
+        const isEdit = Boolean(staff);
+        const modal = openModal(`
+            <div class="modal-head">
+                <div>
+                    <p class="modal-eyebrow">${icon('users', 14)} Administrator Management</p>
+                    <h2 id="staffModalTitle">${isEdit ? 'Edit Administrator' : 'Add Administrator'}</h2>
+                </div>
+                <button type="button" class="icon-btn" data-modal-close aria-label="Close dialog">${icon('x', 18)}</button>
+            </div>
+            <form id="staffForm" class="modal-form" novalidate autocomplete="off">
+                <div class="form-section-error" id="staffFormError" role="alert" hidden></div>
+                <div class="field">
+                    <label class="field-label" for="staffUsername">Username</label>
+                    <input class="input" id="staffUsername" type="text" maxlength="32" autocapitalize="none" spellcheck="false" value="${esc(staff ? staff.username : '')}" placeholder="letters, numbers, dots, dashes or underscores">
+                    <p class="field-hint">Sign-in username. The account email becomes &lt;username&gt;@vgaf.local.</p>
+                </div>
+                <div class="field">
+                    <label class="field-label" for="staffPassword">${isEdit ? 'New password (leave blank to keep current)' : 'Password'}</label>
+                    <input class="input" id="staffPassword" type="password" maxlength="128" autocomplete="new-password" placeholder="${isEdit ? 'Leave blank to keep the current password' : 'At least 8 characters'}">
+                </div>
+                <div class="field">
+                    <label class="field-label" for="staffRole">Role</label>
+                    <select class="input select" id="staffRole">
+                        <option value="admin"${staff && staff.role === 'admin' ? ' selected' : ''}>Administrator (full access)</option>
+                        <option value="editor"${!staff || staff.role === 'editor' ? ' selected' : ''}>Editor (content only)</option>
+                    </select>
+                </div>
+                <div class="modal-foot">
+                    <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="staffSaveBtn">${icon('save', 16)} ${isEdit ? 'Save changes' : 'Create account'}</button>
+                </div>
+            </form>`, { className: 'modal', labelledBy: 'staffModalTitle' });
+        if (!modal) return;
+        const form = modal.querySelector('#staffForm');
+        const errorBox = modal.querySelector('#staffFormError');
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            errorBox.hidden = true;
+            const username = modal.querySelector('#staffUsername').value.trim();
+            const password = modal.querySelector('#staffPassword').value;
+            const role = modal.querySelector('#staffRole').value;
+            if (!isEdit && password.length < 8) {
+                errorBox.textContent = 'Password must be at least 8 characters.';
+                errorBox.hidden = false;
+                return;
+            }
+            const btn = modal.querySelector('#staffSaveBtn');
+            btn.disabled = true;
+            try {
+                await api('/api/admin/staff', {
+                    method: 'POST',
+                    json: { id: isEdit ? staff.id : null, username, password, role },
+                });
+                closeModal();
+                toast(isEdit ? 'Administrator updated.' : 'Administrator created.', 'success');
+                renderRoute();
+            } catch (error) {
+                if (error.status === 401) return;
+                errorBox.textContent = error.message || 'The administrator could not be saved.';
+                errorBox.hidden = false;
+                toast(error.message || 'The administrator could not be saved.', 'error');
+            } finally {
+                if (btn.isConnected) btn.disabled = false;
+            }
+        });
+        hydrateIcons(modal);
+    }
+
+    /* ======================================================================
        Global events and initialisation
        ====================================================================== */
 
@@ -2765,6 +4036,16 @@
             if (action === 'news-clear-filters') { clearNewsFilters(); return; }
             if (action === 'new-category') { openCategoryModal(null); return; }
             if (action === 'upload-image') { handleLibraryUpload(actionEl); return; }
+            if (action === 'new-item') {
+                openItemModal(actionEl.dataset.kind, null).catch((error) => toast((error && error.message) || 'The item form could not be opened.', 'error'));
+                return;
+            }
+            if (action === 'refresh-items' || action === 'refresh-applications') { renderRoute(); return; }
+            if (action === 'clear-item-filters') {
+                if (state.itemsView) { state.itemsView.search = ''; state.itemsView.status = ''; paintItemsView(); }
+                return;
+            }
+            if (action === 'new-staff') { openStaffModal(null); return; }
         }
 
         const newsActionEl = target.closest('[data-news-action]');
@@ -2813,6 +4094,101 @@
             else if (action === 'delete') {
                 handleLibraryDelete(filename).catch((error) => toast((error && error.message) || 'The image could not be deleted.', 'error'));
             }
+            return;
+        }
+
+        const itemActionEl = target.closest('[data-item-action]');
+        if (itemActionEl) {
+            const id = Number(itemActionEl.dataset.id);
+            const item = findLoadedItem(id);
+            const action = itemActionEl.dataset.itemAction;
+            if (!item) return;
+            if (action === 'edit') {
+                openItemModal(item.kind, item).catch((error) => toast((error && error.message) || 'The item form could not be opened.', 'error'));
+            } else if (action === 'publish' || action === 'unpublish' || action === 'archive') {
+                const next = action === 'publish' ? 'published' : action === 'unpublish' ? 'draft' : 'archived';
+                api(`/api/admin/items/${item.id}/status`, { method: 'POST', json: { status: next } })
+                    .then(() => { toast(action === 'publish' ? 'Item published.' : action === 'unpublish' ? 'Item moved to draft.' : 'Item archived.', 'success'); renderRoute(); })
+                    .catch((error) => { if (error.status !== 401) toast(error.message || 'The status could not be updated.', 'error'); });
+            } else if (action === 'delete') {
+                if (!isAdmin()) { toast('Only administrators can delete items.', 'error'); return; }
+                const meta = ITEM_KIND_META[item.kind];
+                confirmDialog({
+                    title: `Delete ${meta ? meta.singular : 'item'}?`,
+                    message: `“${itemDisplayTitle(item)}” will be removed permanently. This cannot be undone.`,
+                    confirmLabel: 'Delete',
+                    cancelLabel: 'Cancel',
+                    danger: true,
+                    icon: 'trash',
+                }).then(async (ok) => {
+                    if (!ok) return;
+                    try {
+                        await api(`/api/admin/items/${item.id}`, { method: 'DELETE' });
+                        toast('Item deleted.', 'success');
+                        renderRoute();
+                    } catch (error) {
+                        if (error.status !== 401) toast(error.message || 'The item could not be deleted.', 'error');
+                    }
+                });
+            }
+            return;
+        }
+
+        const appActionEl = target.closest('[data-app-action]');
+        if (appActionEl) {
+            const id = Number(appActionEl.dataset.id);
+            const app = findLoadedApplication(id);
+            if (!app) return;
+            if (appActionEl.dataset.appAction === 'view') {
+                openApplicationModal(app);
+            } else if (appActionEl.dataset.appAction === 'delete') {
+                confirmDialog({
+                    title: 'Delete this application?',
+                    message: `Application ${app.reference} from ${app.full_name} will be removed permanently. This cannot be undone.`,
+                    confirmLabel: 'Delete application',
+                    cancelLabel: 'Cancel',
+                    danger: true,
+                    icon: 'trash',
+                }).then(async (ok) => {
+                    if (!ok) return;
+                    try {
+                        await api(`/api/admin/applications/${app.id}`, { method: 'DELETE' });
+                        toast('Application deleted.', 'success');
+                        renderRoute();
+                    } catch (error) {
+                        if (error.status !== 401) toast(error.message || 'The application could not be deleted.', 'error');
+                    }
+                });
+            }
+            return;
+        }
+
+        const staffActionEl = target.closest('[data-staff-action]');
+        if (staffActionEl) {
+            const staff = findStaff(staffActionEl.dataset.id);
+            if (!staff) return;
+            if (staffActionEl.dataset.staffAction === 'edit') {
+                openStaffModal(staff);
+            } else if (staffActionEl.dataset.staffAction === 'delete') {
+                confirmDialog({
+                    title: 'Delete this administrator?',
+                    message: `“${staff.username}” will no longer be able to sign in to the admin panel. This cannot be undone.`,
+                    confirmLabel: 'Delete administrator',
+                    cancelLabel: 'Cancel',
+                    danger: true,
+                    icon: 'trash',
+                }).then(async (ok) => {
+                    if (!ok) return;
+                    try {
+                        await api(`/api/admin/staff/${encodeURIComponent(staff.id)}`, { method: 'DELETE' });
+                        toast('Administrator deleted.', 'success');
+                        renderRoute();
+                    } catch (error) {
+                        if (error.status !== 401) toast(error.message || 'The administrator could not be deleted.', 'error');
+                    }
+                });
+            }
+            return;
         }
     }
 

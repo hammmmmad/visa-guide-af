@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="vgaf-supabase-url" content="https://kupggbtpgpggeqziajkh.supabase.co">
+    <meta name="vgaf-supabase-key" content="sb_publishable_DF6KISDi7ttCVVaD9tIrSA_qkBJXbH3">
+    <title>VISA GUIDE AF — Software Development</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body class="light-mode vgaf-app" data-vgaf-app="1">
+    <div id="appTopControls"></div>
+    <main class="vgaf-main">
+        <a class="vgaf-back-link" href="/categories.html"><span class="vgaf-back-icon"></span><span data-i18n="back"></span></a>
+        <header class="vgaf-page-head">
+            <p class="vgaf-eyebrow" data-i18n="navCategories"></p>
+            <h1 class="vgaf-page-title" data-i18n="softwareTitle"></h1>
+            <p class="vgaf-page-subtitle" data-i18n="softwareSubtitle"></p>
+        </header>
+        <div class="vgaf-tabs" id="softwareTabs" role="tablist"></div>
+        <div id="softwareResults" aria-live="polite"></div>
+    </main>
+    <script src="/app.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var V = window.VGAF;
+            var tabs = document.getElementById('softwareTabs');
+            var results = document.getElementById('softwareResults');
+            var items = [];
+            var loaded = false;
+            var active = 'all';
+            var categories = ['all', 'website', 'android', 'ios', 'webapp', 'uiux', 'custom', 'backend', 'consultation'];
+            var icons = { website: 'globe', android: 'code', ios: 'sparkles', webapp: 'layers', uiux: 'sparkles', custom: 'code', backend: 'layers', consultation: 'users' };
+            function catLabel(cat) { return cat === 'all' ? V.t('allCategories') : V.softwareCategoryLabel(cat); }
+            function paintTabs() {
+                tabs.innerHTML = categories.map(function (cat) {
+                    return '<button type="button" role="tab" class="vgaf-tab' + (cat === active ? ' active' : '') + '" data-cat="' + cat + '" aria-selected="' + (cat === active ? 'true' : 'false') + '">' + (cat === 'all' ? '' : V.icon(icons[cat] || 'code', 15)) + V.esc(catLabel(cat)) + '</button>';
+                }).join('');
+            }
+            function paint() {
+                paintTabs();
+                if (!loaded) { results.innerHTML = '<div class="vgaf-state"><div class="vgaf-spinner"></div>' + V.esc(V.t('loading')) + '</div>'; return; }
+                var list = items.filter(function (it) { return active === 'all' || (it.data && it.data.category === active); });
+                if (!list.length) {
+                    results.innerHTML = '<div class="vgaf-state"><div class="vgaf-state-icon">' + V.icon('code', 26) + '</div><h3>' + V.esc(V.t('softwareEmpty')) + '</h3><p>' + V.esc(V.t('visaEmptyHint')) + '</p></div>';
+                    return;
+                }
+                var lang = V.getLang();
+                results.innerHTML = '<section class="vgaf-grid">' + list.map(function (item) {
+                    var d = item.data || {};
+                    var title = V.pickLang(d.title, lang) || V.t('software');
+                    var shortDesc = V.pickLang(d.short_description, lang) || '';
+                    var cat = String(d.category || '');
+                    var price = Number(d.price != null ? d.price : (d.fee != null ? d.fee : 0));
+                    var hasPrice = Number.isFinite(price) && price > 0;
+                    var shareName = title;
+                    return '<article class="vgaf-card" data-id="' + item.id + '" data-href="/software-service.html?id=' + encodeURIComponent(item.id) + '">' +
+                        '<div class="vgaf-card-top"><span class="vgaf-card-icon">' + V.icon(d.icon || icons[cat] || 'code', 24) + '</span>' +
+                            (cat ? '<span class="vgaf-chip">' + V.esc(V.softwareCategoryLabel(cat)) + '</span>' : '') + '</div>' +
+                        '<div><h2 class="vgaf-card-title">' + V.esc(title) + '</h2></div>' +
+                        (shortDesc ? '<p class="vgaf-card-desc">' + V.esc(shortDesc) + '</p>' : '') +
+                        '<div class="vgaf-card-meta">' +
+                            (hasPrice ? '<span class="vgaf-chip">' + V.icon('banknote', 13) + V.esc(V.formatMoney(price, d.currency)) + '</span>' : '<span class="vgaf-chip">' + V.icon('banknote', 13) + V.esc(V.t('priceOnRequest')) + '</span>') +
+                            (d.delivery_time ? '<span class="vgaf-chip">' + V.icon('clock', 13) + V.esc(d.delivery_time) + '</span>' : '') +
+                        '</div>' +
+                        '<div class="vgaf-card-actions">' +
+                            '<button type="button" class="vgaf-icon-btn" data-cart-add title="' + V.esc(V.t('requestService')) + '" aria-label="' + V.esc(V.t('requestService')) + '">' + V.icon('shopping-cart', 21) + '</button>' +
+                            '<a class="vgaf-icon-btn" href="' + V.esc(V.waLink(shareName)) + '" target="_blank" rel="noopener" title="' + V.esc(V.t('whatsapp')) + '" aria-label="' + V.esc(V.t('whatsapp')) + '">' + V.waIcon() + '</a>' +
+                            '<span class="vgaf-details-hint">' + V.esc(V.t('viewDetails')) + V.icon('arrow-right', 14) + '</span>' +
+                        '</div></article>';
+                }).join('') + '</section>';
+            }
+            function findItem(id) { return items.find(function (x) { return Number(x.id) === Number(id); }); }
+            tabs.addEventListener('click', function (event) {
+                var btn = event.target.closest('[data-cat]');
+                if (!btn) return;
+                active = btn.getAttribute('data-cat');
+                paint();
+            });
+            results.addEventListener('click', function (event) {
+                var card = event.target.closest('.vgaf-card');
+                if (!card) return;
+                if (event.target.closest('.vgaf-icon-btn[href]')) return;
+                var item = findItem(card.getAttribute('data-id'));
+                if (event.target.closest('[data-cart-add]')) {
+                    event.preventDefault(); event.stopPropagation();
+                    if (item) V.cart.add(item);
+                    return;
+                }
+                window.location.href = card.getAttribute('data-href');
+            });
+            function textStrings() {
+                document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = V.t(el.getAttribute('data-i18n')); });
+                var backIcon = document.querySelector('.vgaf-back-icon'); if (backIcon) backIcon.innerHTML = V.icon('arrow-left', 15);
+            }
+            textStrings(); paint();
+            V.ready.then(function () { textStrings(); return V.rpc('public_items', { p_kind: 'software' }); }).then(function (data) {
+                items = (data && data.items) || [];
+                loaded = true; paint();
+            }).catch(function () { loaded = true; items = []; paint(); });
+            window.addEventListener('vgaf:langchange', function () { textStrings(); paint(); });
+            window.addEventListener('vgaf:settings', function () { paint(); });
+        });
+    </script>
+</body>
+</html>

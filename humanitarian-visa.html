@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="vgaf-supabase-url" content="https://kupggbtpgpggeqziajkh.supabase.co">
+    <meta name="vgaf-supabase-key" content="sb_publishable_DF6KISDi7ttCVVaD9tIrSA_qkBJXbH3">
+    <title>VISA GUIDE AF — Humanitarian Visa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body class="light-mode vgaf-app" data-vgaf-app="1">
+    <div id="appTopControls"></div>
+    <main class="vgaf-main">
+        <a class="vgaf-back-link" href="/categories.html"><span class="vgaf-back-icon"></span><span data-i18n="back"></span></a>
+        <header class="vgaf-page-head">
+            <p class="vgaf-eyebrow" data-i18n="navCategories"></p>
+            <h1 class="vgaf-page-title" data-i18n="visaTitle"></h1>
+            <p class="vgaf-page-subtitle" data-i18n="visaSubtitle"></p>
+        </header>
+        <div id="visaResults" aria-live="polite"></div>
+    </main>
+    <script src="/app.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var V = window.VGAF;
+            var results = document.getElementById('visaResults');
+            var items = [];
+            var loaded = false;
+            function msgBox(text, iconName) {
+                return '<div class="vgaf-state"><div class="vgaf-state-icon">' + V.icon(iconName || 'plane', 26) + '</div><p>' + V.esc(text) + '</p></div>';
+            }
+            function flagHtml(data) {
+                var code = String(data.country_code || '').toLowerCase();
+                var src = data.flag_url || (code ? 'https://flagcdn.com/w80/' + encodeURIComponent(code) + '.png' : '');
+                if (src) return '<img class="vgaf-flag" src="' + V.esc(src) + '" alt="" loading="lazy">';
+                return '<span class="vgaf-card-icon">' + V.icon('flag', 24) + '</span>';
+            }
+            function feeChip(data) {
+                var fee = Number(data.fee != null ? data.fee : 0);
+                if (!Number.isFinite(fee) || fee <= 0) return '';
+                var type = data.fee_type === 'family' ? V.t('visaFamily') : (data.fee_type === 'individual' ? V.t('visaIndividual') : '');
+                return '<span class="vgaf-chip">' + V.icon('banknote', 13) + V.esc(type ? type + ' · ' : '') + V.esc(V.formatMoney(fee, data.currency)) + '</span>';
+            }
+            function render() {
+                if (!loaded) { results.innerHTML = '<div class="vgaf-state"><div class="vgaf-spinner"></div>' + V.esc(V.t('loading')) + '</div>'; return; }
+                if (!items.length) {
+                    results.innerHTML = '<div class="vgaf-state"><div class="vgaf-state-icon">' + V.icon('plane', 26) + '</div><h3>' + V.esc(V.t('visaEmpty')) + '</h3><p>' + V.esc(V.t('visaEmptyHint')) + '</p></div>';
+                    return;
+                }
+                var lang = V.getLang();
+                results.innerHTML = '<section class="vgaf-grid">' + items.map(function (item) {
+                    var d = item.data || {};
+                    var country = V.pickLang(d.country_name, lang) || V.t('country');
+                    var title = V.pickLang(d.title, lang) || country;
+                    var shortDesc = V.pickLang(d.short_description, lang) || '';
+                    var shareName = country + ' — ' + title;
+                    return '<article class="vgaf-card" data-href="/visa-program.html?id=' + encodeURIComponent(item.id) + '">' +
+                        '<div class="vgaf-card-top">' + flagHtml(d) + feeChip(d) + '</div>' +
+                        '<div><h2 class="vgaf-card-title">' + V.esc(country) + '</h2>' +
+                        (title && title !== country ? '<p class="vgaf-card-sub">' + V.esc(title) + '</p>' : '') + '</div>' +
+                        (shortDesc ? '<p class="vgaf-card-desc">' + V.esc(shortDesc) + '</p>' : '') +
+                        '<div class="vgaf-card-actions">' +
+                            '<button type="button" class="vgaf-icon-btn" data-cart-add title="' + V.esc(V.t('addToCart')) + '" aria-label="' + V.esc(V.t('addToCart')) + '">' + V.icon('shopping-cart', 21) + '</button>' +
+                            '<a class="vgaf-icon-btn" href="' + V.esc(V.waLink(shareName)) + '" target="_blank" rel="noopener" data-stop title="' + V.esc(V.t('whatsapp')) + '" aria-label="' + V.esc(V.t('whatsapp')) + '">' + V.waIcon() + '</a>' +
+                            '<span class="vgaf-details-hint">' + V.esc(V.t('viewDetails')) + V.icon('arrow-right', 14) + '</span>' +
+                        '</div></article>';
+                }).join('') + '</section>';
+            }
+            function cardClick(event) {
+                var card = event.target.closest('.vgaf-card');
+                if (!card) return;
+                if (event.target.closest('[data-stop]')) return;
+                var cartBtn = event.target.closest('[data-cart-add]');
+                if (cartBtn) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    var idx = Number(cartBtn.closest('.vgaf-card').getAttribute('data-index'));
+                    if (items[idx]) V.cart.add(items[idx]);
+                    return;
+                }
+                window.location.href = card.getAttribute('data-href');
+            }
+            function onClick(event) {
+                var card = event.target.closest('.vgaf-card');
+                if (!card) return;
+                if (event.target.closest('.vgaf-icon-btn[href]')) return;
+                var cartBtn = event.target.closest('[data-cart-add]');
+                var idx = Number(card.getAttribute('data-index'));
+                if (cartBtn) { event.preventDefault(); event.stopPropagation(); if (items[idx]) V.cart.add(items[idx]); return; }
+                window.location.href = card.getAttribute('data-href');
+            }
+            function paint() {
+                var lang = V.getLang();
+                results.innerHTML = '';
+                // re-render with data-index attributes
+                if (!loaded) { results.innerHTML = '<div class="vgaf-state"><div class="vgaf-spinner"></div>' + V.esc(V.t('loading')) + '</div>'; return; }
+                if (!items.length) { render(); return; }
+                results.innerHTML = '<section class="vgaf-grid">' + items.map(function (item, idx) {
+                    var d = item.data || {};
+                    var country = V.pickLang(d.country_name, lang) || V.t('country');
+                    var title = V.pickLang(d.title, lang) || country;
+                    var shortDesc = V.pickLang(d.short_description, lang) || '';
+                    var shareName = country + ' — ' + title;
+                    return '<article class="vgaf-card" data-index="' + idx + '" data-href="/visa-program.html?id=' + encodeURIComponent(item.id) + '">' +
+                        '<div class="vgaf-card-top">' + flagHtml(d) + feeChip(d) + '</div>' +
+                        '<div><h2 class="vgaf-card-title">' + V.esc(country) + '</h2>' +
+                        (title && title !== country ? '<p class="vgaf-card-sub">' + V.esc(title) + '</p>' : '') + '</div>' +
+                        (shortDesc ? '<p class="vgaf-card-desc">' + V.esc(shortDesc) + '</p>' : '') +
+                        '<div class="vgaf-card-actions">' +
+                            '<button type="button" class="vgaf-icon-btn" data-cart-add title="' + V.esc(V.t('addToCart')) + '" aria-label="' + V.esc(V.t('addToCart')) + '">' + V.icon('shopping-cart', 21) + '</button>' +
+                            '<a class="vgaf-icon-btn" href="' + V.esc(V.waLink(shareName)) + '" target="_blank" rel="noopener" title="' + V.esc(V.t('whatsapp')) + '" aria-label="' + V.esc(V.t('whatsapp')) + '">' + V.waIcon() + '</a>' +
+                            '<span class="vgaf-details-hint">' + V.esc(V.t('viewDetails')) + V.icon('arrow-right', 14) + '</span>' +
+                        '</div></article>';
+                }).join('') + '</section>';
+            }
+            results.addEventListener('click', onClick);
+            function refreshText() {
+                document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = V.t(el.getAttribute('data-i18n')); });
+                var backIcon = document.querySelector('.vgaf-back-icon');
+                if (backIcon) backIcon.innerHTML = V.icon('arrow-left', 15);
+            }
+            refreshText();
+            paint();
+            V.ready.then(function () {
+                refreshText();
+                return V.rpc('public_items', { p_kind: 'visa' });
+            }).then(function (data) {
+                items = (data && data.items) || [];
+                loaded = true;
+                paint();
+            }).catch(function () {
+                loaded = true; items = [];
+                results.innerHTML = '<div class="vgaf-state"><div class="vgaf-state-icon">' + V.icon('alert-circle', 26) + '</div><h3>' + V.esc(V.t('loadError')) + '</h3><p>' + V.esc(V.t('errNetwork')) + '</p></div>';
+            });
+            window.addEventListener('vgaf:langchange', function () { refreshText(); paint(); });
+            window.addEventListener('vgaf:settings', function () { paint(); });
+        });
+    </script>
+</body>
+</html>

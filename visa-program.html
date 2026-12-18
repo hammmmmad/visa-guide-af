@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="vgaf-supabase-url" content="https://kupggbtpgpggeqziajkh.supabase.co">
+    <meta name="vgaf-supabase-key" content="sb_publishable_DF6KISDi7ttCVVaD9tIrSA_qkBJXbH3">
+    <title>VISA GUIDE AF — Humanitarian Visa Program</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body class="light-mode vgaf-app" data-vgaf-app="1">
+    <div id="appTopControls"></div>
+    <main class="vgaf-main">
+        <a class="vgaf-back-link" href="/humanitarian-visa.html"><span class="vgaf-back-icon"></span><span data-i18n="visaTitle"></span></a>
+        <div id="programDetail" aria-live="polite"></div>
+    </main>
+    <script src="/app.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var V = window.VGAF;
+            var host = document.getElementById('programDetail');
+            var items = [];
+            var current = null;
+            var loaded = false;
+            var params = new URLSearchParams(window.location.search);
+            var id = Number(params.get('id') || 0);
+            function flagHtml(d, large) {
+                var code = String(d.country_code || '').toLowerCase();
+                var src = d.flag_url || (code ? 'https://flagcdn.com/w160/' + encodeURIComponent(code) + '.png' : '');
+                if (src) return '<img class="vgaf-flag' + (large ? ' vgaf-flag-lg' : '') + '" src="' + V.esc(src) + '" alt="">';
+                return '<span class="vgaf-card-icon">' + V.icon('flag', 24) + '</span>';
+            }
+            function infoBlock(titleKey, field, iconName) {
+                var d = current.data || {};
+                return '<section class="vgaf-info-block"><h2>' + V.icon(iconName || 'info', 18) + V.esc(V.t(titleKey)) + '</h2>' + V.richText(d[field], V.getLang()) + '</section>';
+            }
+            function paint() {
+                if (!loaded) { host.innerHTML = '<div class="vgaf-state"><div class="vgaf-spinner"></div>' + V.esc(V.t('loading')) + '</div>'; return; }
+                if (!current) {
+                    host.innerHTML = '<div class="vgaf-state"><div class="vgaf-state-icon">' + V.icon('alert-circle', 26) + '</div><h3>' + V.esc(V.t('noResults')) + '</h3><p>' + V.esc(V.t('visaEmptyHint')) + '</p><a class="vgaf-btn" href="/humanitarian-visa.html">' + V.esc(V.t('visaTitle')) + '</a></div>';
+                    return;
+                }
+                var lang = V.getLang();
+                var d = current.data || {};
+                var country = V.pickLang(d.country_name, lang) || V.t('country');
+                var title = V.pickLang(d.title, lang) || country;
+                var fee = Number(d.fee != null ? d.fee : 0);
+                var hasFee = Number.isFinite(fee) && fee > 0;
+                var typeLabel = d.fee_type === 'family' ? V.t('visaFamily') : (d.fee_type === 'individual' ? V.t('visaIndividual') : '');
+                var feeLabel = (d.fee_type === 'family' ? V.t('visaFeeFamily') : (d.fee_type === 'individual' ? V.t('visaFeeIndividual') : V.t('registrationFee')));
+                var cover = d.cover_image_url ? '<img class="vgaf-detail-cover" src="' + V.esc(d.cover_image_url) + '" alt="">' : '';
+                host.innerHTML = '<div class="vgaf-detail">' +
+                    '<section class="vgaf-panel"><div class="vgaf-detail-hero">' + flagHtml(d, true) +
+                        '<div class="vgaf-detail-hero-main"><p class="vgaf-eyebrow">' + V.esc(V.t('visaProgram')) + '</p>' +
+                        '<h1 class="vgaf-detail-title">' + V.esc(country) + '</h1>' +
+                        (title && title !== country ? '<p class="vgaf-detail-sub">' + V.esc(title) + '</p>' : '') +
+                        '<div class="vgaf-meta-list">' +
+                        (typeLabel ? '<span class="vgaf-badge">' + V.icon('users', 13) + V.esc(typeLabel) + '</span>' : '') +
+                        (hasFee ? '<span class="vgaf-badge">' + V.icon('banknote', 13) + V.esc(V.formatMoney(fee, d.currency)) + '</span>' : '') +
+                        '</div></div></div>' +
+                        (V.pickLang(d.short_description, lang) ? '<p class="vgaf-page-subtitle" style="margin-top:14px">' + V.esc(V.pickLang(d.short_description, lang)) + '</p>' : '') +
+                        cover +
+                    '</section>' +
+                    '<div class="vgaf-fee-panel"><div><div class="vgaf-fee-label">' + V.esc(feeLabel) + '</div>' +
+                        '<div class="vgaf-fee-amount">' + (hasFee ? V.esc(V.formatMoney(fee, d.currency)) : V.esc(V.t('noFeeConfigured'))) + '</div></div>' +
+                        (typeLabel ? '<span class="vgaf-chip">' + V.icon('users', 13) + V.esc(typeLabel) + '</span>' : '') +
+                    '</div>' +
+                    '<div class="vgaf-detail-actions">' +
+                        '<button type="button" class="vgaf-btn" id="addProgramBtn">' + V.icon('shopping-cart', 18) + V.esc(V.t('addToApplication')) + '</button>' +
+                        '<a class="vgaf-btn vgaf-btn-outline" href="' + V.esc(V.waLink(country + ' — ' + title)) + '" target="_blank" rel="noopener">' + V.waIcon() + V.esc(V.t('contactWhatsApp')) + '</a>' +
+                    '</div>' +
+                    '<div class="vgaf-detail-grid">' +
+                        infoBlock('programInfo', 'description', 'file-text') +
+                        infoBlock('eligibility', 'eligibility', 'badge-check') +
+                        infoBlock('conditions', 'conditions', 'shield') +
+                        infoBlock('documents', 'documents', 'file-check') +
+                        infoBlock('instructions', 'instructions', 'book-open') +
+                    '</div></div>';
+                var btn = document.getElementById('addProgramBtn');
+                if (btn) btn.addEventListener('click', function () { if (V.cart.add(current)) window.location.href = '/cart.html'; });
+            }
+            function textStrings() {
+                document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = V.t(el.getAttribute('data-i18n')); });
+                var backIcon = document.querySelector('.vgaf-back-icon'); if (backIcon) backIcon.innerHTML = V.icon('arrow-left', 15);
+            }
+            textStrings(); paint();
+            V.ready.then(function () { textStrings(); return V.rpc('public_items', { p_kind: 'visa' }); }).then(function (data) {
+                items = (data && data.items) || [];
+                current = items.find(function (x) { return Number(x.id) === id; }) || null;
+                loaded = true; paint();
+            }).catch(function () { loaded = true; current = null; paint(); });
+            window.addEventListener('vgaf:langchange', function () { textStrings(); paint(); });
+            window.addEventListener('vgaf:settings', function () { paint(); });
+        });
+    </script>
+</body>
+</html>

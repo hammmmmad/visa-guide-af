@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="vgaf-supabase-url" content="https://kupggbtpgpggeqziajkh.supabase.co">
+    <meta name="vgaf-supabase-key" content="sb_publishable_DF6KISDi7ttCVVaD9tIrSA_qkBJXbH3">
+    <title>VISA GUIDE AF — Software Service</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body class="light-mode vgaf-app" data-vgaf-app="1">
+    <div id="appTopControls"></div>
+    <main class="vgaf-main">
+        <a class="vgaf-back-link" href="/software-development.html"><span class="vgaf-back-icon"></span><span data-i18n="softwareTitle"></span></a>
+        <div id="softwareDetail" aria-live="polite"></div>
+    </main>
+    <script src="/app.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var V = window.VGAF;
+            var host = document.getElementById('softwareDetail');
+            var current = null;
+            var loaded = false;
+            var id = Number(new URLSearchParams(window.location.search).get('id') || 0);
+            var icons = { website: 'globe', android: 'code', ios: 'sparkles', webapp: 'layers', uiux: 'sparkles', custom: 'code', backend: 'layers', consultation: 'users' };
+            function block(titleKey, field, iconName) {
+                var d = current.data || {};
+                return '<section class="vgaf-info-block"><h2>' + V.icon(iconName || 'info', 18) + V.esc(V.t(titleKey)) + '</h2>' + V.richText(d[field], V.getLang()) + '</section>';
+            }
+            function paint() {
+                if (!loaded) { host.innerHTML = '<div class="vgaf-state"><div class="vgaf-spinner"></div>' + V.esc(V.t('loading')) + '</div>'; return; }
+                if (!current) {
+                    host.innerHTML = '<div class="vgaf-state"><div class="vgaf-state-icon">' + V.icon('alert-circle', 26) + '</div><h3>' + V.esc(V.t('noResults')) + '</h3><a class="vgaf-btn" href="/software-development.html">' + V.esc(V.t('softwareTitle')) + '</a></div>';
+                    return;
+                }
+                var lang = V.getLang();
+                var d = current.data || {};
+                var title = V.pickLang(d.title, lang) || V.t('software');
+                var cat = String(d.category || '');
+                var price = Number(d.price != null ? d.price : (d.fee != null ? d.fee : 0));
+                var hasPrice = Number.isFinite(price) && price > 0;
+                var cover = d.image_url ? '<img class="vgaf-detail-cover" src="' + V.esc(d.image_url) + '" alt="">' : '';
+                host.innerHTML = '<div class="vgaf-detail">' +
+                    '<section class="vgaf-panel"><div class="vgaf-detail-hero">' +
+                        '<span class="vgaf-card-icon" style="background:var(--vgaf-red);width:60px;height:60px;border-radius:18px">' + V.icon(d.icon || icons[cat] || 'code', 28) + '</span>' +
+                        '<div class="vgaf-detail-hero-main"><p class="vgaf-eyebrow">' + V.esc(V.softwareCategoryLabel(cat)) + '</p>' +
+                        '<h1 class="vgaf-detail-title">' + V.esc(title) + '</h1>' +
+                        '<div class="vgaf-meta-list">' +
+                            (hasPrice ? '<span class="vgaf-badge">' + V.icon('banknote', 13) + V.esc(V.formatMoney(price, d.currency)) + '</span>' : '<span class="vgaf-badge is-muted">' + V.icon('banknote', 13) + V.esc(V.t('priceOnRequest')) + '</span>') +
+                            (d.delivery_time ? '<span class="vgaf-badge is-muted">' + V.icon('clock', 13) + V.esc(d.delivery_time) + '</span>' : '') +
+                        '</div></div></div>' +
+                        (V.pickLang(d.short_description, lang) ? '<p class="vgaf-page-subtitle" style="margin-top:14px">' + V.esc(V.pickLang(d.short_description, lang)) + '</p>' : '') +
+                        cover +
+                    '</section>' +
+                    '<div class="vgaf-fee-panel"><div><div class="vgaf-fee-label">' + V.esc(V.t('startingPrice')) + '</div><div class="vgaf-fee-amount">' + (hasPrice ? V.esc(V.formatMoney(price, d.currency)) : V.esc(V.t('priceOnRequest'))) + '</div></div>' +
+                        (d.delivery_time ? '<span class="vgaf-chip">' + V.icon('clock', 13) + V.esc(d.delivery_time) + '</span>' : '') +
+                    '</div>' +
+                    '<div class="vgaf-detail-actions">' +
+                        '<button type="button" class="vgaf-btn" id="requestServiceBtn">' + V.icon('shopping-cart', 18) + V.esc(V.t('requestService')) + '</button>' +
+                        '<a class="vgaf-btn vgaf-btn-outline" href="' + V.esc(V.waLink(title)) + '" target="_blank" rel="noopener">' + V.waIcon() + V.esc(V.t('contactWhatsApp')) + '</a>' +
+                    '</div>' +
+                    '<div class="vgaf-detail-grid">' +
+                        block('serviceDescription', 'description', 'file-text') +
+                        block('features', 'features', 'sparkles') +
+                        block('projectProcess', 'process', 'layers') +
+                        (d.delivery_time ? '<section class="vgaf-info-block"><h2>' + V.icon('clock', 18) + V.esc(V.t('deliveryTime')) + '</h2><p>' + V.esc(d.delivery_time) + '</p></section>' : '') +
+                    '</div></div>';
+                var btn = document.getElementById('requestServiceBtn');
+                if (btn) btn.addEventListener('click', function () { if (V.cart.add(current)) window.location.href = '/cart.html'; });
+            }
+            function textStrings() {
+                document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = V.t(el.getAttribute('data-i18n')); });
+                var backIcon = document.querySelector('.vgaf-back-icon'); if (backIcon) backIcon.innerHTML = V.icon('arrow-left', 15);
+            }
+            textStrings(); paint();
+            V.ready.then(function () { textStrings(); return V.rpc('public_items', { p_kind: 'software' }); }).then(function (data) {
+                var items = (data && data.items) || [];
+                current = items.find(function (x) { return Number(x.id) === id; }) || null;
+                loaded = true; paint();
+            }).catch(function () { loaded = true; current = null; paint(); });
+            window.addEventListener('vgaf:langchange', function () { textStrings(); paint(); });
+            window.addEventListener('vgaf:settings', function () { paint(); });
+        });
+    </script>
+</body>
+</html>

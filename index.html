@@ -1299,6 +1299,27 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
     }
 }
 
+
+        /* Home service category quick cards */
+        .home-services { margin-bottom: 48px; }
+        .home-services-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+        .home-services-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .home-service-card {
+            position: relative; display: flex; flex-direction: column; gap: 8px; padding: 16px;
+            border-radius: 20px; background: linear-gradient(150deg, #C30000, #9E0000); color: #FFFFFF;
+            box-shadow: 0 12px 28px rgba(195, 0, 0, 0.22); overflow: hidden; text-decoration: none;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .home-service-card::after {
+            content: ""; position: absolute; width: 130px; height: 130px; border-radius: 50%;
+            top: -55px; inset-inline-end: -45px; background: rgba(255, 255, 255, 0.09); pointer-events: none;
+        }
+        .home-service-card:hover, .home-service-card:active { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(195, 0, 0, 0.3); }
+        .home-service-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.24); position: relative; z-index: 1; }
+        .home-service-icon svg { width: 21px; height: 21px; color: #FFFFFF; }
+        .home-service-title { font-size: 14.5px; font-weight: 800; line-height: 1.35; position: relative; z-index: 1; }
+        .home-service-desc { font-size: 11.8px; line-height: 1.55; color: rgba(255, 255, 255, 0.88); position: relative; z-index: 1; }
+        @media (max-width: 420px) { .home-services-grid { gap: 10px; } .home-service-card { padding: 14px; } .home-service-title { font-size: 13.5px; } }
     </style>
     <!-- PWA -->
     <link rel="manifest" href="/manifest.json">
@@ -1372,7 +1393,7 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             <h1 class="hero-title" data-key="heroTitle">خدمات مهاجرت برای افغان‌ها</h1>
             <div class="hero-desc" id="heroDesc"><strong>VISA GUIDE AF</strong> بزرگترین مرجع مشاوره مهاجرت و ثبت‌نام ویزای بشردوستانه برای <strong>افغان‌ها</strong> — همراه مطمئن شما تا امنیت و آرامش.</div>
             <div class="hero-actions">
-                <a href="services.html" class="btn-ios primary"><i class="fas fa-passport"></i> <span data-key="seeServices">مشاهده خدمات</span></a>
+                <a href="categories.html" class="btn-ios primary"><i class="fas fa-passport"></i> <span data-key="seeServices">مشاهده خدمات</span></a>
                 <a href="contact.html" class="btn-ios secondary"><i class="fas fa-headset"></i> <span data-key="getHelp">دریافت مشاوره</span></a>
             </div>
         </section>
@@ -1395,6 +1416,16 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 <div class="stat-label" data-key="stat4">سال تجربه</div>
             </div>
         </div>
+
+        <section class="section home-services" id="homeServices" aria-labelledby="homeServicesHeading">
+            <div class="home-services-head">
+                <div>
+                    <h2 class="section-title" id="homeServicesHeading" data-key="homeServicesTitle">خدمات اصلی</h2>
+                    <p class="news-subtitle" data-key="homeServicesSubtitle">دسته مورد نیاز خود را انتخاب کنید</p>
+                </div>
+            </div>
+            <div class="home-services-grid" id="homeServicesGrid"></div>
+        </section>
 
         <section class="section news-section" id="news" aria-labelledby="newsHeading">
             <div class="section-header news-section-head">
@@ -1466,11 +1497,11 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 <span class="more-icon"><i data-lucide="book-open"></i></span>
                 <span data-key="guide">رهنمودهای مهاجرتی</span>
             </a>
-            <a href="visa/visa.html" class="more-link">
+            <a href="humanitarian-visa.html" class="more-link">
                 <span class="more-icon"><i data-lucide="stamp"></i></span>
                 <span data-key="visa">ویزای بشردوستانه</span>
             </a>
-            <a href="services.html" class="more-link">
+            <a href="categories.html" class="more-link">
                 <span class="more-icon"><i data-lucide="layers"></i></span>
                 <span data-key="services">خدمات</span>
             </a>
@@ -1511,11 +1542,6 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                     <span>Instagram</span>
                 </a>
             </div>
-            <a href="https://github.com/hammmmmad/visa-guide-af/releases/download/v1.0.0/app-release.apk"
-                target="_blank" rel="noopener">
-                <i data-lucide="download"></i>
-                <span data-key="downloadApp">دانلود اپلیکیشن</span>
-            </a>
         </div>
     </section>
 
@@ -1528,7 +1554,7 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 <span class="nav-label" data-key="navMore">بیشتر</span>
             </button>
 
-            <a href="services.html" class="nav-item">
+            <a href="categories.html" class="nav-item">
                 <span class="nav-icon"><i data-lucide="layers"></i></span>
                 <span class="nav-label" data-key="navCategories">دسته‌بندی‌ها</span>
             </a>
@@ -1543,7 +1569,7 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 <span class="nav-label" data-key="navRep">نماینده</span>
             </a>
 
-            <a href="contact.html" class="nav-item">
+            <a href="cart.html" class="nav-item">
                 <span class="nav-icon"><i data-lucide="wallet"></i></span>
                 <span class="nav-label" data-key="navPayments">پرداخت‌ها</span>
             </a>
@@ -1584,6 +1610,12 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 allCaughtUp: "همه اخبار نمایش داده شد",
                 hideDetails: "بستن جزئیات",
                 newsFilterLabel: "فیلتر دسته‌بندی اخبار",
+                homeServicesTitle: "خدمات اصلی", homeServicesSubtitle: "دسته‌بندی مورد نیاز خود را انتخاب کنید",
+                homeVisa: "ویزای بشردوستانه", homeVisaDesc: "کشورها، شرایط و فیس ثبت‌نام",
+                homeScholarships: "بورسیه‌های تحصیلی", homeScholarshipsDesc: "فرصت‌های تحصیلی برای هر سطح",
+                homeJobs: "فرصت‌های شغلی", homeJobsDesc: "اعلان‌های کاریابی از سازمان‌ها",
+                homeSoftware: "توسعه نرم‌افزار", homeSoftwareDesc: "وب‌سایت، اپلیکیشن و سیستم‌های وب",
+
                 downloadApp: "دانلود اپلیکیشن",
                 readMore: "بیشتر بخوانید", breaking: "فوری"
             },
@@ -1617,6 +1649,12 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 allCaughtUp: "ټول خبرونه وښودل شول",
                 hideDetails: "تفصیلات پټول",
                 newsFilterLabel: "د خبرونو کټګوري فلټر",
+                homeServicesTitle: "اصلي خدمتونه", homeServicesSubtitle: "خپله اړینه کټګوري وټاکئ",
+                homeVisa: "بشردوستانه ویزه", homeVisaDesc: "هېوادونه، شرایط او د ثبت فیس",
+                homeScholarships: "د زده کړې بورسۍ", homeScholarshipsDesc: "د هرې کچې لپاره زده کړې فرصتونه",
+                homeJobs: "کاري فرصتونه", homeJobsDesc: "د ادارو کاري اعلانونه",
+                homeSoftware: "سافټویر جوړول", homeSoftwareDesc: "وېبسایټ، اپلیکیشن او وېب سیستمونه",
+
                 downloadApp: "اپلیکیشن ډاونلوډ",
                 readMore: "نور ولولئ", breaking: "بیړنی"
             },
@@ -1650,6 +1688,12 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 allCaughtUp: "You're all caught up",
                 hideDetails: "Hide details",
                 newsFilterLabel: "Filter news by category",
+                homeServicesTitle: "Main Services", homeServicesSubtitle: "Choose the category you need",
+                homeVisa: "Humanitarian Visa", homeVisaDesc: "Countries, requirements and registration fees",
+                homeScholarships: "Scholarships", homeScholarshipsDesc: "Education opportunities for every level",
+                homeJobs: "Job Opportunities", homeJobsDesc: "Job announcements from organizations",
+                homeSoftware: "Software Development", homeSoftwareDesc: "Websites, apps and web systems",
+
                 downloadApp: "Download App",
                 readMore: "Read More", breaking: "Breaking"
             }
@@ -2128,6 +2172,24 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
         /* ============================================
            Language — Dari (fa), Pashto (ps), English (en)
            ============================================ */
+        function renderHomeServices() {
+            const grid = document.getElementById('homeServicesGrid');
+            if (!grid) return;
+            const items = [
+                { href: 'humanitarian-visa.html', icon: 'plane', title: T[currentLang].homeVisa, desc: T[currentLang].homeVisaDesc },
+                { href: 'scholarships.html', icon: 'graduation-cap', title: T[currentLang].homeScholarships, desc: T[currentLang].homeScholarshipsDesc },
+                { href: 'jobs.html', icon: 'briefcase', title: T[currentLang].homeJobs, desc: T[currentLang].homeJobsDesc },
+                { href: 'software-development.html', icon: 'code-2', title: T[currentLang].homeSoftware, desc: T[currentLang].homeSoftwareDesc }
+            ];
+            grid.innerHTML = items.map(item => `
+                <a class="home-service-card" href="${item.href}">
+                    <span class="home-service-icon"><i data-lucide="${item.icon}"></i></span>
+                    <span class="home-service-title">${escapeHTML(item.title)}</span>
+                    <span class="home-service-desc">${escapeHTML(item.desc)}</span>
+                </a>`).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
         function applyLanguage(lang) {
             if (!T[lang]) lang = 'fa';
             currentLang = lang;
@@ -2143,6 +2205,7 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             $('heroDesc').innerHTML = T[lang].heroDesc;
             updateStatsNumbers(lang);
             updateLangCheck(lang);
+            renderHomeServices();
             loadNews({ reset: true });
 
             $('currentLangLabel').innerText = labelMap[lang];

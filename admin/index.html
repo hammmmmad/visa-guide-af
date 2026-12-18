@@ -9,7 +9,7 @@
     <meta name="vgaf-supabase-key" content="sb_publishable_DF6KISDi7ttCVVaD9tIrSA_qkBJXbH3">
     <title>Visa Guide AF — Admin Panel</title>
     <link rel="icon" type="image/png" href="/images/news.png">
-    <link rel="stylesheet" href="/admin/admin.css?v=20261218c">
+    <link rel="stylesheet" href="/admin/admin.css?v=20261218f">
 </head>
 <body>
     <div id="bootScreen" class="boot-screen" role="status" aria-live="polite">
@@ -109,13 +109,53 @@
                     <span data-icon="newspaper" data-icon-size="19"></span>
                     <span>News Management</span>
                 </a>
+                <a class="nav-link" href="#/items/visa" data-nav="items-visa">
+                    <span data-icon="plane" data-icon-size="19"></span>
+                    <span>Humanitarian Visa</span>
+                </a>
+                <a class="nav-link" href="#/items/scholarship" data-nav="items-scholarship">
+                    <span data-icon="graduation-cap" data-icon-size="19"></span>
+                    <span>Scholarships</span>
+                </a>
+                <a class="nav-link" href="#/items/job" data-nav="items-job">
+                    <span data-icon="briefcase" data-icon-size="19"></span>
+                    <span>Job Management</span>
+                </a>
+                <a class="nav-link" href="#/items/software" data-nav="items-software">
+                    <span data-icon="code" data-icon-size="19"></span>
+                    <span>Software Development</span>
+                </a>
                 <a class="nav-link" href="#/categories" data-nav="categories">
                     <span data-icon="folder" data-icon-size="19"></span>
-                    <span>Categories</span>
+                    <span>News Categories</span>
                 </a>
                 <a class="nav-link" href="#/images" data-nav="images">
                     <span data-icon="image" data-icon-size="19"></span>
                     <span>Media Library</span>
+                </a>
+
+                <p class="nav-section-label" data-admin-only>Requests &amp; Payments</p>
+                <a class="nav-link" href="#/applications" data-nav="applications" data-admin-only>
+                    <span data-icon="shopping-bag" data-icon-size="19"></span>
+                    <span>Applications &amp; Orders</span>
+                </a>
+                <a class="nav-link" href="#/payments" data-nav="payments" data-admin-only>
+                    <span data-icon="credit-card" data-icon-size="19"></span>
+                    <span>Payment Management</span>
+                </a>
+                <a class="nav-link" href="#/hesabpay" data-nav="hesabpay" data-admin-only>
+                    <span data-icon="wallet" data-icon-size="19"></span>
+                    <span>HesabPay Settings</span>
+                </a>
+
+                <p class="nav-section-label" data-admin-only>System</p>
+                <a class="nav-link" href="#/settings" data-nav="settings" data-admin-only>
+                    <span data-icon="settings" data-icon-size="19"></span>
+                    <span>Website Settings</span>
+                </a>
+                <a class="nav-link" href="#/staff" data-nav="staff" data-admin-only>
+                    <span data-icon="users" data-icon-size="19"></span>
+                    <span>Administrator Management</span>
                 </a>
             </nav>
 
@@ -153,11 +193,7 @@
                 </div>
             </header>
             <main id="pageContent" class="page-content" tabindex="-1"></main>
-            <footer class="admin-footer">
-                <span>Visa Guide AF — News Management System</span>
-                <span class="admin-footer-dot">•</span>
-                <span>Authorized administrators only</span>
-            </footer>
+            
         </div>
     </div>
 
@@ -165,8 +201,8 @@
     <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="false"></div>
     <input id="globalImageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
 
-    <script src="/admin/backend.js?v=20261218c" defer></script>
-    <script src="/admin/i18n.js?v=20261218c" defer></script>
-    <script src="/admin/admin.js?v=20261218c" defer></script>
+    <script src="/admin/backend.js?v=20261218f" defer></script>
+    <script src="/admin/i18n.js?v=20261218f" defer></script>
+    <script src="/admin/admin.js?v=20261218f" defer></script>
 </body>
 </html>
