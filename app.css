@@ -5,6 +5,7 @@
    ========================================================================== */
 
 .vgaf-app {
+  overflow-x: hidden;
   --vgaf-red: #C30000;
   --vgaf-red-dark: #9E0000;
   --vgaf-red-soft: #FDECEC;
@@ -62,6 +63,25 @@
 .vgaf-app img { max-width: 100%; }
 .vgaf-app [hidden] { display: none !important; }
 .vgaf-icon { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+/* Prevent wide rich text / URLs from expanding the mobile layout viewport */
+@supports (overflow: clip) {
+  html, .vgaf-app { overflow-x: clip; }
+}
+.vgaf-app img, .vgaf-app svg, .vgaf-app video { max-width: 100%; }
+.opp-rich, .opp-rich p, .opp-rich li, .opp-rich a,
+.vgaf-faq-a-inner, .vgaf-faq-a-inner p,
+.vgaf-card-desc, .vgaf-notice, .vgaf-state p {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.opp-hero-title, .opp-hero-sub, .opp-hero-badge, .opp-kv-value, .opp-info-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.opp-hero-badge { max-width: 100%; white-space: normal; }
+.opp-sections > * { min-width: 0; }
 .vgaf-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 /* Top controls: language + dark mode (red pills, white icons/text) */
@@ -1344,7 +1364,7 @@ body.opp-modal-open { overflow: hidden; }
 .opp-modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 200;
+  z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1484,7 +1504,7 @@ body.opp-modal-open { overflow: hidden; }
 .opp-lightbox {
   position: fixed;
   inset: 0;
-  z-index: 300;
+  z-index: 1010;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2027,7 +2047,7 @@ a.vgaf-contact-info-card { transition: transform 0.16s ease, box-shadow 0.16s ea
 .vgaf-doc-notice-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 220;
+  z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2388,4 +2408,113 @@ a.vgaf-contact-info-card { transition: transform 0.16s ease, box-shadow 0.16s ea
   .vgaf-pay-account { flex-wrap: wrap; }
   .vgaf-pay-copy { margin-inline-start: 43px; }
   .vgaf-pay-qr-wrap { justify-content: center; text-align: center; }
+}
+
+/* Payment accounts — organized card with AfPay card + HesabPay/ATOMA wallet rows */
+.vgaf-manual-pay {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 13px;
+  border-radius: 18px;
+  background: linear-gradient(150deg, #C30000 0%, #A40000 58%, #820000 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  box-shadow: 0 12px 28px rgba(120, 0, 0, 0.24);
+}
+.vgaf-manual-pay-head { display: flex; align-items: center; gap: 9px; }
+.vgaf-manual-pay-icon {
+  width: 36px; height: 36px; display: inline-grid; place-items: center; border-radius: 11px;
+  background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF; flex-shrink: 0;
+}
+.vgaf-manual-pay-icon .vgaf-icon { width: 18px; height: 18px; }
+.vgaf-manual-pay-head h3 { margin: 0; font-size: 14.5px; font-weight: 850; color: #FFFFFF; }
+.vgaf-manual-pay-note { margin: 0; font-size: 12.2px; line-height: 1.75; color: rgba(255, 255, 255, 0.9); }
+.vgaf-pay-cards { display: grid; gap: 9px; }
+.vgaf-pay-card {
+  position: relative; overflow: hidden; display: grid; gap: 6px;
+  padding: 14px; border-radius: 17px;
+  background: linear-gradient(135deg, #5C0000 0%, #3A0000 55%, #240000 100%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #FFFFFF;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+}
+.vgaf-pay-card::after {
+  content: ""; position: absolute; width: 150px; height: 150px; inset-inline-end: -55px; inset-block-start: -70px;
+  border-radius: 50%; background: rgba(255, 255, 255, 0.08); pointer-events: none;
+}
+.vgaf-pay-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: relative; z-index: 1; }
+.vgaf-pay-card-brand { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 900; letter-spacing: 0.02em; color: #FFFFFF; }
+.vgaf-pay-card-chip {
+  width: 30px; height: 22px; border-radius: 6px; display: inline-block;
+  background: linear-gradient(135deg, #F7E3B0, #D7B56A 55%, #B89345);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  position: relative;
+}
+.vgaf-pay-card-chip::before {
+  content: ""; position: absolute; inset: 5px 7px; border-radius: 2px;
+  border: 1px solid rgba(90, 60, 10, 0.35);
+}
+.vgaf-pay-card-type {
+  padding: 4px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24); font-size: 10.5px; font-weight: 750; color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+}
+.vgaf-pay-card-label { font-size: 11px; font-weight: 650; color: rgba(255, 255, 255, 0.82); line-height: 1.6; position: relative; z-index: 1; }
+.vgaf-pay-card-number {
+  display: block; font-size: clamp(17px, 4.2vw, 21px); font-weight: 900; letter-spacing: 0.09em;
+  color: #FFFFFF; line-height: 1.5; font-variant-numeric: tabular-nums; word-break: break-all;
+  position: relative; z-index: 1;
+}
+.vgaf-pay-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; position: relative; z-index: 1; }
+.vgaf-pay-card-note { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 650; color: rgba(255, 255, 255, 0.84); }
+.vgaf-pay-card-note .vgaf-icon { width: 13px; height: 13px; }
+
+.vgaf-pay-wallet {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 11px; border-radius: 15px;
+  background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+.vgaf-pay-wallet-logo {
+  width: 72px; height: 48px; flex-shrink: 0; display: grid; place-items: center;
+  border-radius: 12px; background: #FFFFFF; padding: 4px;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18); overflow: hidden;
+}
+.vgaf-pay-wallet-logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+.vgaf-pay-wallet.is-hesabpay .vgaf-pay-wallet-logo img { height: 100%; width: 100%; object-fit: contain; }
+.vgaf-pay-wallet-info { flex: 1 1 150px; min-width: 150px; display: grid; gap: 2px; }
+.vgaf-pay-wallet-label { display: block; font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, 0.84); line-height: 1.55; }
+.vgaf-pay-wallet-number { display: block; font-size: 16px; font-weight: 900; letter-spacing: 0.05em; color: #FFFFFF; line-height: 1.45; font-variant-numeric: tabular-nums; word-break: normal; white-space: nowrap; }
+.vgaf-manual-pay .vgaf-pay-copy {
+  flex-shrink: 0; min-height: 34px; padding: 6px 11px; border-radius: 10px;
+  border: 1px solid transparent; background: #FFFFFF; color: #9E0000;
+  font-family: inherit; font-size: 11.5px; font-weight: 850; cursor: pointer;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.16);
+  transition: background 0.16s ease, transform 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.vgaf-manual-pay .vgaf-pay-copy:hover { background: #FFF2F2; color: #7A0000; transform: translateY(-1px); }
+.vgaf-manual-pay .vgaf-pay-copy:active { transform: scale(0.95); }
+.vgaf-manual-pay .vgaf-pay-qr-wrap {
+  background: rgba(255, 255, 255, 0.13); border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 15px; padding: 10px;
+}
+.vgaf-manual-pay .vgaf-pay-qr { border-color: rgba(255, 255, 255, 0.35); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18); }
+.vgaf-pay-qr-copy { flex: 1; min-width: 130px; }
+.vgaf-manual-pay .vgaf-pay-qr-copy strong { display: block; font-size: 12.5px; font-weight: 850; color: #FFFFFF; margin-bottom: 3px; }
+.vgaf-manual-pay .vgaf-pay-qr-copy span { display: block; font-size: 11.5px; line-height: 1.7; color: rgba(255, 255, 255, 0.86); }
+.vgaf-manual-pay .vgaf-manual-pay-extra {
+  background: rgba(0, 0, 0, 0.16); border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.9); border-radius: 12px; padding: 9px 10px;
+}
+.vgaf-manual-pay .vgaf-manual-pay-extra .vgaf-icon { color: #FFFFFF; }
+@media (max-width: 480px) {
+  .vgaf-manual-pay { padding: 11px; }
+  .vgaf-pay-wallet { flex-wrap: wrap; }
+  .vgaf-pay-wallet-info { min-width: 140px; }
+  .vgaf-pay-wallet .vgaf-pay-copy { margin-inline-start: 82px; }
+  .vgaf-pay-wallet-number { font-size: 15px; }
+  .vgaf-pay-card-number { font-size: 17px; letter-spacing: 0.06em; }
 }

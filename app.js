@@ -794,23 +794,31 @@
         var hb = (currentSettings && currentSettings.hesabpay) || {};
         if (hb.enabled !== true) return '';
         var acc = hb.accounts && typeof hb.accounts === 'object' ? hb.accounts : {};
-        var rows = [];
-        function row(iconName, label, value, logoHtml) {
+        var cards = [];
+        if (acc.afpay_account) {
+            cards.push('<div class="vgaf-pay-card">' +
+                '<div class="vgaf-pay-card-top"><span class="vgaf-pay-card-brand"><span class="vgaf-pay-card-chip" aria-hidden="true"></span><span>AfPay</span></span><span class="vgaf-pay-card-type">' + esc(getLang() !== 'en' ? 'کارت بانکی' : 'Bank Card') + '</span></div>' +
+                '<span class="vgaf-pay-card-label">' + esc(t('manualPayMethodAfpay')) + '</span>' +
+                '<strong class="vgaf-pay-card-number" dir="ltr">' + esc(acc.afpay_account) + '</strong>' +
+                '<div class="vgaf-pay-card-bottom"><span class="vgaf-pay-card-note">' + icon('check-circle', 13) + '<span>' + esc(getLang() !== 'en' ? 'قابل دریافت حواله بانکی' : 'Accepts bank transfers') + '</span></span>' +
+                    '<button type="button" class="vgaf-pay-copy is-on-red" data-pay-copy="' + esc(acc.afpay_account) + '">' + esc(t('manualPayCopy')) + '</button></div>' +
+            '</div>');
+        }
+        function walletCard(logo, logoAlt, label, value, extraClass) {
             if (!value) return '';
-            return '<div class="vgaf-pay-account">' +
-                '<span class="vgaf-pay-account-icon">' + icon(iconName, 17) + '</span>' +
-                '<div class="vgaf-pay-account-info"><span class="vgaf-pay-account-label">' + (logoHtml || '') + '<span>' + esc(label) + '</span></span><strong dir="ltr" class="vgaf-pay-account-number">' + esc(value) + '</strong></div>' +
+            return '<div class="vgaf-pay-wallet' + (extraClass ? ' ' + extraClass : '') + '">' +
+                '<span class="vgaf-pay-wallet-logo"><img src="' + esc(logo) + '" alt="' + esc(logoAlt) + '"></span>' +
+                '<div class="vgaf-pay-wallet-info"><span class="vgaf-pay-wallet-label">' + esc(label) + '</span><strong class="vgaf-pay-wallet-number" dir="ltr">' + esc(value) + '</strong></div>' +
                 '<button type="button" class="vgaf-pay-copy" data-pay-copy="' + esc(value) + '">' + esc(t('manualPayCopy')) + '</button>' +
             '</div>';
         }
-        rows.push(row('credit-card', t('manualPayMethodAfpay'), acc.afpay_account));
-        rows.push(row('wallet', t('manualPayMethodHesabpay'), acc.hesabpay_number));
-        rows.push(row('phone', t('manualPayMethodAtoma'), acc.atoma_account, '<img class="vgaf-pay-brand-logo" src="/images/atoma-logo.png" alt="ATOMA">'));
-        var qr = acc.qr_image_url ? '<div class="vgaf-pay-qr-wrap"><a class="vgaf-pay-qr" href="' + esc(acc.qr_image_url) + '" target="_blank" rel="noopener" title="' + esc(t('manualPayQrTitle')) + '"><img src="' + esc(acc.qr_image_url) + '" alt="' + esc(t('manualPayQrTitle')) + '" loading="lazy"></a><div><strong>' + esc(t('manualPayQrTitle')) + '</strong><span>' + esc(t('manualPayQrHint')) + '</span></div></div>' : '';
+        if (acc.hesabpay_number) cards.push(walletCard('/images/hesabpay.png', 'HesabPay', t('manualPayMethodHesabpay'), acc.hesabpay_number, 'is-hesabpay'));
+        if (acc.atoma_account) cards.push(walletCard('/images/atoma-logo.png', 'ATOMA', t('manualPayMethodAtoma'), acc.atoma_account, 'is-atoma'));
+        var qr = acc.qr_image_url ? '<div class="vgaf-pay-qr-wrap"><a class="vgaf-pay-qr" href="' + esc(acc.qr_image_url) + '" target="_blank" rel="noopener" title="' + esc(t('manualPayQrTitle')) + '"><img src="' + esc(acc.qr_image_url) + '" alt="' + esc(t('manualPayQrTitle')) + '" loading="lazy"></a><div class="vgaf-pay-qr-copy"><strong>' + esc(t('manualPayQrTitle')) + '</strong><span>' + esc(t('manualPayQrHint')) + '</span></div></div>' : '';
         return '<div class="vgaf-manual-pay">' +
             '<div class="vgaf-manual-pay-head"><span class="vgaf-manual-pay-icon">' + icon('wallet', 19) + '</span><h3>' + esc(t('manualPayTitle')) + '</h3></div>' +
             '<p class="vgaf-manual-pay-note">' + esc(t('manualPayNote')) + '</p>' +
-            '<div class="vgaf-pay-accounts">' + rows.filter(Boolean).join('') + '</div>' +
+            '<div class="vgaf-pay-cards">' + cards.filter(Boolean).join('') + '</div>' +
             qr +
             (hb.instructions && String(hb.instructions).trim() ? '<div class="vgaf-manual-pay-extra">' + icon('info', 15) + '<span>' + esc(hb.instructions) + '</span></div>' : '') +
         '</div>';
