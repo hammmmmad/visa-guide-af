@@ -937,7 +937,23 @@
         'Delete message': { fa: 'حذف پیام' },
         'Contact message deleted.': { fa: 'پیام تماس حذف شد.' },
         'The message could not be deleted.': { fa: 'پیام حذف نشد.' },
-        'Loading contact messages…': { fa: 'در حال بارگذاری پیام‌های تماس…' }
+        'Loading contact messages…': { fa: 'در حال بارگذاری پیام‌های تماس…' },
+        'Official HesabPay hosted checkout integration: payment sessions, verified webhooks, transaction reconciliation and application payment statuses.': { fa: 'اتصال رسمی پرداخت میزبانی‌شده HesabPay: ایجاد نشست پرداخت، تأیید وبهوک‌ها، تطبیق تراکنش‌ها و وضعیت پرداخت درخواست‌ها.' },
+        'Configured': { fa: 'تنظیم‌شده' },
+        'Live configuration': { fa: 'تنظیمات فعال' },
+        'Values reported by the Edge Function': { fa: 'مقادیر گزارش‌شده توسط Edge Function' },
+        'Environment:': { fa: 'محیط:' },
+        'Provider API:': { fa: 'API ارائه‌دهنده:' },
+        'Public site URL:': { fa: 'لینک عمومی سایت:' },
+        'Webhook receiver URL:': { fa: 'لینک دریافت وبهوک:' },
+        'Webhook events:': { fa: 'رویدادهای وبهوک:' },
+        'Success redirect:': { fa: 'هدایت پس از موفقیت:' },
+        'Failure redirect:': { fa: 'هدایت پس از ناکامی:' },
+        'Merchant account reconciliation:': { fa: 'تطبیق حساب فروشنده:' },
+        'Required server-side secrets and setup': { fa: 'اسرار سمت سرور و تنظیمات لازم' },
+        'HesabPay Developer Portal setup:': { fa: 'تنظیمات پورتال توسعه‌دهنده HesabPay:' },
+        'Activation': { fa: 'فعال‌سازی' },
+        'Enable HesabPay online payment on the website': { fa: 'فعال‌سازی پرداخت آنلاین HesabPay در وب‌سایت' }
     };
 
     /* ----------------------------------------------------------------------

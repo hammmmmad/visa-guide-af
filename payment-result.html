@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="vgaf-supabase-url" content="https://kupggbtpgpggeqziajkh.supabase.co">
+    <meta name="vgaf-supabase-key" content="sb_publishable_DF6KISDi7ttCVVaD9tIrSA_qkBJXbH3">
+    <title>VISA GUIDE AF — وضعیت پرداخت</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/app.css?v=20261235">
+    <meta name="theme-color" content="#C30000">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Visa Guide AF">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+    <link rel="stylesheet" href="/pwa.css?v=1">
+</head>
+<body class="light-mode vgaf-app" data-vgaf-app="1">
+    <div id="appTopControls"></div>
+    <main class="vgaf-main">
+        <header class="vgaf-page-head">
+            <p class="vgaf-eyebrow" id="prEyebrow"></p>
+            <h1 class="vgaf-page-title" id="prTitle"></h1>
+            <p class="vgaf-page-subtitle" id="prSubtitle"></p>
+        </header>
+        <div id="paymentResult" aria-live="polite"></div>
+    </main>
+    <script src="/app.js?v=20261235" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var V = window.VGAF;
+            var TXT = {
+                fa: {
+                    eyebrow: 'نتیجه پرداخت', title: 'وضعیت پرداخت HesabPay', subtitle: 'نتیجه پرداخت شما پس از تأیید رسمی HesabPay به‌صورت خودکار ثبت می‌شود.',
+                    loadingTitle: 'در حال بررسی وضعیت پرداخت…', loadingText: 'لطفاً چند لحظه صبر کنید.',
+                    paidTitle: 'پرداخت با موفقیت تأیید شد', paidText: 'پرداخت شما توسط HesabPay تأیید شد و وضعیت درخواست به «پرداخت‌شده» به‌روزرسانی گردید.',
+                    pendingTitle: 'پرداخت در حال تأیید است', pendingText: 'نتیجه نهایی هنوز از سوی HesabPay تأیید نشده است. اگر مبلغ کسر شده باشد، وضعیت به‌زودی به‌روزرسانی می‌شود. لطفاً چند لحظه بعد دوباره بررسی کنید یا در بخش پرداخت‌ها پیگیری نمایید.',
+                    failedTitle: 'پرداخت ناموفق بود', failedText: 'پرداخت تکمیل نشد یا توسط HesabPay رد شد. می‌توانید دوباره از بخش پرداخت‌ها تلاش کنید یا با پشتیبانی در تماس باشید.',
+                    cancelledTitle: 'پرداخت لغو شد', cancelledText: 'روند پرداخت پیش از تکمیل لغو شد. می‌توانید از بخش پرداخت‌ها دوباره تلاش کنید.',
+                    unknownTitle: 'پیگیری پرداخت', unknownText: 'برای بررسی وضعیت پرداخت، شماره مرجع و شماره تماس ثبت‌شده را در بخش پرداخت‌ها وارد کنید.',
+                    reference: 'شماره مرجع درخواست', transaction: 'شماره تراکنش HesabPay', amount: 'مبلغ قابل پرداخت',
+                    retry: 'بررسی دوباره وضعیت', track: 'پیگیری در پرداخت‌ها', home: 'بازگشت به خانه',
+                    insecureNote: 'توجه: بازگشت مرورگر به تنهایی اثبات پرداخت نیست؛ وضعیت نهایی از سرور و تأیید رسمی HesabPay دریافت می‌شود.'
+                },
+                ps: {
+                    eyebrow: 'د تادیې نتیجه', title: 'د HesabPay تادیې حالت', subtitle: 'ستاسو د تادیې نتیجه به د HesabPay له رسمي تصدیق وروسته په اتوماتیک ډول ثبت شي.',
+                    loadingTitle: 'د تادیې حالت څیړل کیږي…', loadingText: 'مهرباني وکړئ یو څه انتظار وکړئ.',
+                    paidTitle: 'تادیه په بریالیتوب سره تصدیق شوه', paidText: 'ستاسو تادیه د HesabPay لخوا تصدیق شوه او د غوښتنې حالت «تادیه شوې» ته تازه شو.',
+                    pendingTitle: 'تادیه د تصدیق په حال کې ده', pendingText: 'نهایي نتیجه لا تر اوسه د HesabPay لخوا تصدیق نه ده شوې. که پیسې کړې شوې وي، حالت به ژر تازه شي. مهرباني وکړئ وروسته بیا وګورئ یا په تادیاتو برخه کې تعقیب کړئ.',
+                    failedTitle: 'تادیه ناکامه شوه', failedText: 'تادیه بشپړه نه شوه یا د HesabPay لخوا رد شوه. تاسو کولی شئ له تادیاتو برخې څخه بیا هڅه وکړئ یا له ملاتړ سره اړیکه ونیسئ.',
+                    cancelledTitle: 'تادیه لغوه شوه', cancelledText: 'د تادیې بهیر له بشپړېدو دمخه لغوه شو. تاسو کولی شئ له تادیاتو برخې څخه بیا هڅه وکړئ.',
+                    unknownTitle: 'د تادیې تعقیب', unknownText: 'د تادیې حالت کتلو لپاره، مرجع شمېره او ثبت شوې تلیفون شمېره په تادیاتو برخه کې ولیکئ.',
+                    reference: 'د غوښتنې مرجع شمېره', transaction: 'د HesabPay معاملې شمېره', amount: 'د تادیې وړ مبلغ',
+                    retry: 'حالت بیا وګورئ', track: 'په تادیاتو کې تعقیب', home: 'اصلي پاڼې ته بېرته',
+                    insecureNote: 'یادونه: یوازې مرورگر ته بېرته راتلل د تادیې ثبوت نه دی؛ نهایي حالت له سرور او د HesabPay رسمي تصدیق څخه ترلاسه کیږي.'
+                },
+                en: {
+                    eyebrow: 'Payment Result', title: 'HesabPay Payment Status', subtitle: 'Your payment result is recorded automatically after official HesabPay verification.',
+                    loadingTitle: 'Checking payment status…', loadingText: 'Please wait a moment.',
+                    paidTitle: 'Payment verified successfully', paidText: 'Your payment was verified by HesabPay and the application payment status was updated to Paid.',
+                    pendingTitle: 'Payment is being confirmed', pendingText: 'The final result has not been confirmed by HesabPay yet. If an amount was deducted, the status will update shortly. Please check again or track it in Payments.',
+                    failedTitle: 'Payment failed', failedText: 'The payment was not completed or was declined by HesabPay. You can try again from the Payments section or contact support.',
+                    cancelledTitle: 'Payment cancelled', cancelledText: 'The checkout was cancelled before completion. You can try again from the Payments section.',
+                    unknownTitle: 'Track payment', unknownText: 'To check your payment status, enter your reference number and registered phone in the Payments section.',
+                    reference: 'Application reference', transaction: 'HesabPay transaction ID', amount: 'Payable amount',
+                    retry: 'Check status again', track: 'Track in Payments', home: 'Back to home',
+                    insecureNote: 'Note: the browser return alone is not proof of payment; the final status comes from the server and official HesabPay verification.'
+                }
+            };
+            var host = document.getElementById('paymentResult');
+            var params = new URLSearchParams(window.location.search);
+            var rawData = params.get('data');
+            var returnData = null;
+            if (rawData && rawData.length <= 8192) {
+                try {
+                    var parsed = JSON.parse(rawData);
+                    if (parsed && typeof parsed === 'object') returnData = parsed;
+                } catch (e) { /* ignore */ }
+            }
+            var recent = V.myApps ? V.myApps.read() : [];
+            var refHint = String(params.get('ref') || params.get('user_id') || (returnData && returnData.user_id) || '').trim().toUpperCase();
+            var recentEntry = null;
+            if (refHint) recentEntry = recent.find(function (x) { return String(x.reference || '').toUpperCase() === refHint; }) || null;
+            if (!recentEntry && recent.length) recentEntry = recent[0];
+            var reference = refHint || (recentEntry && recentEntry.reference) || '';
+            var phone = (recentEntry && recentEntry.phone) || '';
+            var state = { kind: 'loading' };
+
+            function t() { return TXT[V.getLang()] || TXT.fa; }
+
+            function paint() {
+                var tr = t();
+                document.getElementById('prEyebrow').textContent = tr.eyebrow;
+                document.getElementById('prTitle').textContent = tr.title;
+                document.getElementById('prSubtitle').textContent = tr.subtitle;
+                document.title = 'VISA GUIDE AF — ' + tr.title;
+                if (state.kind === 'loading') {
+                    host.innerHTML = '<div class="vgaf-state"><div class="vgaf-spinner"></div><h3>' + V.esc(tr.loadingTitle) + '</h3><p>' + V.esc(tr.loadingText) + '</p></div>';
+                    return;
+                }
+                var map = {
+                    paid: { icon: 'check-circle', title: tr.paidTitle, text: tr.paidText, cls: 'is-paid' },
+                    pending: { icon: 'clock', title: tr.pendingTitle, text: tr.pendingText, cls: 'is-pending' },
+                    failed: { icon: 'alert-circle', title: tr.failedTitle, text: tr.failedText, cls: 'is-failed' },
+                    cancelled: { icon: 'alert-circle', title: tr.cancelledTitle, text: tr.cancelledText, cls: 'is-failed' },
+                    unknown: { icon: 'info', title: tr.unknownTitle, text: tr.unknownText, cls: 'is-unknown' }
+                };
+                var info = map[state.kind] || map.unknown;
+                var rows = '';
+                if (state.reference) rows += '<div class="vgaf-pr-row"><span>' + V.esc(tr.reference) + '</span><strong dir="ltr">' + V.esc(state.reference) + '</strong></div>';
+                if (state.transactionId) rows += '<div class="vgaf-pr-row"><span>' + V.esc(tr.transaction) + '</span><strong dir="ltr">' + V.esc(state.transactionId) + '</strong></div>';
+                if (state.amount != null && state.amount !== '') rows += '<div class="vgaf-pr-row"><span>' + V.esc(tr.amount) + '</span><strong>' + V.esc(V.formatMoney(state.amount, state.currency || 'AFN')) + '</strong></div>';
+                host.innerHTML = '<section class="vgaf-pr-card ' + info.cls + '">' +
+                    '<span class="vgaf-pr-icon">' + V.icon(info.icon, 34) + '</span>' +
+                    '<h2>' + V.esc(info.title) + '</h2>' +
+                    '<p>' + V.esc(info.text) + '</p>' +
+                    (state.message ? '<div class="vgaf-pr-provider">' + V.icon('info', 15) + '<span>' + V.esc(state.message) + '</span></div>' : '') +
+                    (rows ? '<div class="vgaf-pr-rows">' + rows + '</div>' : '') +
+                    '<div class="vgaf-pr-actions">' +
+                        ((state.canRetry) ? '<button type="button" class="vgaf-btn" id="prRetryBtn">' + V.icon('refresh', 17) + '<span>' + V.esc(tr.retry) + '</span></button>' : '') +
+                        '<a class="vgaf-btn vgaf-btn-outline" href="/cart.html">' + V.icon('wallet', 17) + '<span>' + V.esc(tr.track) + '</span></a>' +
+                        '<a class="vgaf-btn vgaf-btn-ghost-dark" href="/index.html">' + V.icon('house', 17) + '<span>' + V.esc(tr.home) + '</span></a>' +
+                    '</div>' +
+                    '<p class="vgaf-pr-note">' + V.icon('shield', 14) + '<span>' + V.esc(tr.insecureNote) + '</span></p>' +
+                '</section>';
+                var retry = document.getElementById('prRetryBtn');
+                if (retry) retry.addEventListener('click', function () { verifyNow(); });
+            }
+
+            function fromReturnData() {
+                if (!returnData || returnData.success !== false) return null;
+                var status = String(returnData.status || '').toLowerCase();
+                return {
+                    kind: status === 'failed' ? 'failed' : status === 'pending' ? 'pending' : 'cancelled',
+                    message: String(returnData.message || returnData.reason || ''),
+                    reference: reference || String(returnData.user_id || ''),
+                    canRetry: true
+                };
+            }
+
+            async function verifyNow() {
+                var local = fromReturnData();
+                if (!reference || !phone) {
+                    state = local || { kind: 'unknown', reference: reference || '' };
+                    if (local) local.canRetry = false;
+                    paint();
+                    return;
+                }
+                state = { kind: 'loading' };
+                paint();
+                try {
+                    var res = await V.hesabpay.verify(reference, phone);
+                    if (res && res.paid === true) {
+                        state = {
+                            kind: 'paid', reference: res.reference || reference, transactionId: res.transaction_id || '',
+                            amount: res.total_amount, currency: res.currency, canRetry: false
+                        };
+                    } else if (local && local.kind !== 'pending') {
+                        state = local;
+                        state.reference = res && res.reference || reference;
+                        state.transactionId = (res && res.transaction_id) || '';
+                        state.canRetry = true;
+                    } else if (res && res.payment_status === 'failed') {
+                        state = { kind: 'failed', reference: res.reference || reference, transactionId: res.transaction_id || '', message: res.failure_reason || '', amount: res.total_amount, currency: res.currency, canRetry: true };
+                    } else {
+                        state = { kind: 'pending', reference: (res && res.reference) || reference, transactionId: (res && res.transaction_id) || '', amount: res && res.total_amount, currency: res && res.currency, canRetry: true };
+                    }
+                } catch (error) {
+                    if (local) { state = local; state.canRetry = false; }
+                    else state = { kind: 'pending', reference: reference, canRetry: true, message: (error && error.message) || '' };
+                }
+                paint();
+            }
+
+            paint();
+            V.ready.then(function () { verifyNow(); });
+            window.addEventListener('vgaf:langchange', paint);
+        });
+    </script>
+    <script src="/pwa.js?v=1" defer></script>
+</body>
+</html>

@@ -4221,7 +4221,7 @@
                 ${pageHead({
                     eyebrow: 'Requests & Payments',
                     title: 'Payment Management',
-                    subtitle: 'Track payment statuses of orders and payment transaction records. HesabPay online payment is not enabled until official API credentials are configured.',
+                    subtitle: 'Track order payment statuses and HesabPay transaction records. Online payments are enabled from HesabPay Settings once the secure Edge Function is configured.',
                     actions: `<a class="btn btn-outline" href="#/hesabpay">${icon('wallet', 16)} HesabPay Settings</a>`,
                 })}
                 <section class="stat-grid" aria-label="Payment overview">
@@ -4251,7 +4251,7 @@
                         <div class="table-wrap">${state.paymentsView.transactions.length ? `<table class="data-table">
                             <thead><tr><th scope="col">Reference</th><th scope="col">Provider</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Date</th></tr></thead>
                             <tbody>${state.paymentsView.transactions.map((tx) => `<tr>
-                                <td><strong>${esc(tx.reference || '—')}</strong><span class="table-sub">${esc(tx.provider_reference || '')}</span></td>
+                                <td><strong>${esc(tx.reference || '—')}</strong><span class="table-sub">${esc(tx.provider_reference || tx.session_id || '')}${tx.failure_reason ? ' · ' + esc(tx.failure_reason) : ''}</span></td>
                                 <td>${esc(tx.provider || '')}</td>
                                 <td>${esc(Number(tx.amount || 0).toLocaleString('en-US'))} ${esc(tx.currency || 'AFN')}</td>
                                 <td>${paymentStatusBadge(tx.status)}</td>
@@ -4272,28 +4272,62 @@
         const content = $('#pageContent');
         content.innerHTML = loadingPanel('Loading HesabPay settings…');
         try {
-            const data = await api('/api/admin/settings');
+            const results = await Promise.all([
+                api('/api/admin/settings'),
+                api('/api/admin/hesabpay-status').catch((error) => ({ ok: false, configured: false, error: error.message || 'Status unavailable', missing_env: [] })),
+            ]);
             if (token !== state.viewToken) return;
+            const data = results[0];
+            const status = results[1] || {};
             state.settingsCache = data;
             const pay = (data && data.hesabpay) || {};
-            const envVars = Array.isArray(pay.required_env_vars) ? pay.required_env_vars : [];
+            const ready = status.configured === true;
+            const envName = String(status.environment || pay.environment || 'sandbox');
+            const webhookUrl = status.webhook_url || '/functions/v1/hesabpay/webhook';
+            const siteUrl = status.site_url || pay.site_url || 'https://visaguide.abrdns.com';
+            const missing = Array.isArray(status.missing_env) ? status.missing_env : [];
+            const secrets = [
+                ['HESABPAY_API_KEY', 'Required — API key from HesabPay Developer Portal (server-side secret only).'],
+                ['HESABPAY_ENV', 'Required — sandbox or production (sandbox is used unless production is explicitly set).'],
+                ['HESABPAY_MERCHANT_ACCOUNT', 'Optional — receiver wallet number for conservative Check Transaction reconciliation.'],
+                ['VGAF_SITE_URL', 'Optional — public site URL for redirects (default https://visaguide.abrdns.com).'],
+            ];
             content.innerHTML = `
                 ${pageHead({
                     eyebrow: 'System',
                     title: 'HesabPay Settings',
-                    subtitle: 'Payment integration architecture and secure configuration placeholders. Official HesabPay API details have not been provided yet.',
+                    subtitle: 'Official HesabPay hosted checkout integration: payment sessions, verified webhooks, transaction reconciliation and application payment statuses.',
                 })}
                 <section class="panel settings-panel">
                     <div class="settings-logo-row">
                         <img src="/images/hesabpay.png" alt="HesabPay" class="settings-logo">
-                        <div>${itemStatusBadge('draft').replace('Draft', 'Not configured')}</div>
+                        <div>${ready
+                            ? `<span class="status-badge status-published">${icon('check-circle', 13)} Configured · ${esc(envName)}</span>`
+                            : `<span class="status-badge status-expired">${icon('alert-circle', 13)} Not configured</span>`}</div>
                     </div>
                     <div class="help-box" style="margin-bottom:18px">
-                        <strong>Integration status: not configured.</strong> No fake payment endpoint or simulated success is used. Applications are saved with payment status <strong>Pending</strong> and are never marked Paid automatically.
-                        Real payment creation, verification and callback handling will be implemented inside a secure server-side Supabase Edge Function (<code>supabase/functions/hesabpay</code>) once official HesabPay API/APL documentation and credentials are provided.
+                        ${ready
+                            ? `<strong>Integration status: configured (${esc(envName)}).</strong> Hosted checkout session creation, webhook signature verification and idempotent payment processing are active in the secure Edge Function.`
+                            : `<strong>Integration status: not configured.</strong> The secure Edge Function is deployed but cannot create payments until the required server-side secrets are set in Supabase Edge Function secrets.`}
+                        ${missing.length ? `<br><strong>Missing server secrets:</strong> ${missing.map((x) => `<code>${esc(x)}</code>`).join(' ')}` : ''}
+                        <br>Amounts are always read from the database, browser redirects are never trusted as payment proof, and applications are marked Paid only after a verified HesabPay webhook (or verified Check Transaction reconciliation when the merchant account is configured).
+                        <br><a href="https://docs.hesab.com/" target="_blank" rel="noopener"><strong>Official HesabPay API documentation</strong></a>
                     </div>
                     <form id="hesabpaySettingsForm" class="settings-form" novalidate>
                         <div class="form-section-error" id="settingsError" role="alert" hidden></div>
+                        <div class="settings-section">
+                            <h2>Live configuration</h2>
+                            <p>Values reported by the Edge Function <code>GET /functions/v1/hesabpay/status</code> (no secret is ever returned to the dashboard).</p>
+                            <div class="help-box">
+                                <strong>Environment:</strong> <code>${esc(envName)}</code> · <strong>Provider API:</strong> <code>${esc(status.api_base_url || (envName === 'production' ? 'https://api.hesab.com' : 'https://api-sandbox.hesab.com'))}</code>
+                                <br><strong>Public site URL:</strong> <code>${esc(siteUrl)}</code>
+                                <br><strong>Webhook receiver URL:</strong> <code>${esc(webhookUrl)}</code>
+                                <br><strong>Webhook events:</strong> <code>payment_success</code> <code>payment_failure</code>
+                                <br><strong>Success redirect:</strong> <code>${esc(siteUrl)}/payment-result.html?status=success</code>
+                                <br><strong>Failure redirect:</strong> <code>${esc(siteUrl)}/payment-result.html?status=failure</code>
+                                <br><strong>Merchant account reconciliation:</strong> ${status.merchant_account_configured ? 'configured' : 'not configured (webhook is the primary source of truth)'}
+                            </div>
+                        </div>
                         <div class="settings-section">
                             <h2>Non-secret display settings</h2>
                             <p>Safe to manage from the dashboard. These values are stored in the database; secrets are never stored or returned here.</p>
@@ -4314,18 +4348,20 @@
                         </div>
                         <div class="settings-section">
                             <h2>Activation</h2>
-                            <p>Online payment stays disabled until the backend integration is fully configured and verified.</p>
-                            <label class="checkbox-row"><input type="checkbox" id="hpEnabled" disabled><span>Enable HesabPay online payment (disabled until official API credentials are configured)</span></label>
+                            <p>Online payment can only be enabled from here after the Edge Function reports <strong>Configured</strong> (API key secret present).</p>
+                            <label class="checkbox-row"><input type="checkbox" id="hpEnabled"${pay.enabled === true ? ' checked' : ''}${ready ? '' : ' disabled'}><span>Enable HesabPay online payment on the website${ready ? '' : ' (disabled until official API credentials are configured)'}</span></label>
                         </div>
                         <div class="settings-section">
-                            <h2>Required server-side environment variables (placeholders)</h2>
-                            <p>Store real values only as secure Supabase Edge Function secrets or server environment variables — never in HTML, frontend JavaScript, browser storage, public APIs or Git.</p>
+                            <h2>Required server-side secrets and setup</h2>
+                            <p>Store real values only as Supabase Edge Function secrets — never in HTML, frontend JavaScript, browser storage, public APIs or Git.</p>
                             <div class="help-box">
-                                ${envVars.map((name) => `<code>${esc(name)}</code>`).join(' ')}
-                                <br><br>
-                                <strong>Callback path placeholder:</strong> <code>${esc(pay.callback_path_placeholder || '/functions/v1/hesabpay/callback')}</code>
-                                <br>
-                                <strong>Server module:</strong> <code>supabase/functions/hesabpay/index.ts</code> (scaffold only; no provider endpoints invented).
+                                ${secrets.map(([name, desc]) => `<div style="margin-bottom:6px"><code>${esc(name)}</code> — ${esc(desc)}</div>`).join('')}
+                                <br><strong>HesabPay Developer Portal setup:</strong>
+                                <br>1. Verify the domain <code>visaguide.abrdns.com</code> in Developer profile → Registered domains using the DNS TXT record shown by HesabPay.
+                                <br>2. Register the webhook receiver URL above in Developer profile → Webhooks and subscribe to <code>payment_success</code> and <code>payment_failure</code>.
+                                <br>3. Set the Edge Function secrets with <code>supabase secrets set HESABPAY_API_KEY=... HESABPAY_ENV=production</code> and deploy the <code>hesabpay</code> function (<code>verify_jwt = false</code>).
+                                <br>4. Confirm status is <strong>Configured</strong> here, enable online payment and make a real test payment before announcing it.
+                                <br><strong>Server module:</strong> <code>supabase/functions/hesabpay/index.ts</code> — official API routes only, no invented endpoints or simulated success.
                             </div>
                         </div>
                         <div class="modal-foot" style="border:0;padding:0;margin:0;background:transparent">
@@ -4345,9 +4381,21 @@
                 const btn = content.querySelector('#hpSaveBtn');
                 btn.disabled = true;
                 try {
+                    const enabledBox = content.querySelector('#hpEnabled');
                     const res = await api('/api/admin/settings', {
                         method: 'POST',
-                        json: { key: 'hesabpay', value: { provider_label: content.querySelector('#hpLabel').value.trim(), currency: content.querySelector('#hpCurrency').value.trim(), notes: content.querySelector('#hpNotes').value.trim() } },
+                        json: {
+                            key: 'hesabpay',
+                            value: {
+                                provider_label: content.querySelector('#hpLabel').value.trim(),
+                                currency: content.querySelector('#hpCurrency').value.trim(),
+                                notes: content.querySelector('#hpNotes').value.trim(),
+                                enabled: Boolean(ready && enabledBox && enabledBox.checked),
+                                environment: envName,
+                                integration_ready: Boolean(ready),
+                                site_url: siteUrl,
+                            },
+                        },
                     });
                     state.settingsCache = res;
                     toast('HesabPay settings saved.', 'success');

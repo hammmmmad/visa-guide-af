@@ -490,6 +490,35 @@
         "officialSourceNote": "Refer to the official source for full details."
 });
 
+
+    Object.assign(STR.fa, {
+        hesabpayNoteReady: 'پس از ثبت درخواست، می‌توانید فیس خدمات را به‌صورت آنلاین از طریق HesabPay پرداخت کنید. پرداخت شما فقط پس از تأیید رسمی HesabPay نهایی می‌شود.',
+        payStarting: 'در حال اتصال به HesabPay…',
+        payRedirectNote: 'در حال انتقال به درگاه امن HesabPay…',
+        payStartError: 'اتصال به درگاه HesabPay ناموفق بود. لطفاً بعداً دوباره تلاش کنید.',
+        paySubmitFirst: 'ابتدا فرم ثبت‌نام را تکمیل و درخواست را ارسال کنید.',
+        payAlreadyPaid: 'این درخواست قبلاً پرداخت شده است.',
+        payPendingConfirm: 'پرداخت در حال تأیید است. پس از تأیید رسمی HesabPay وضعیت به‌روزرسانی می‌شود.'
+    });
+    Object.assign(STR.ps, {
+        hesabpayNoteReady: 'له غوښتنې ثبت وروسته، تاسو کولی شئ د خدماتو فیس د HesabPay له لارې آنلاین تادیه کړئ. ستاسو تادیه یوازې د HesabPay له رسمي تصدیق وروسته نهایي کیږي.',
+        payStarting: 'HesabPay سره نښلول کیږي…',
+        payRedirectNote: 'HesabPay خوندي دروازې ته لارښوونه کیږي…',
+        payStartError: 'HesabPay دروازې سره نښلول ناکام شو. مهرباني وکړئ وروسته بیا هڅه وکړئ.',
+        paySubmitFirst: 'لومړی د ثبت فورمه ډکه کړئ او غوښتنه واستوئ.',
+        payAlreadyPaid: 'دا غوښتنه مخکې تادیه شوې ده.',
+        payPendingConfirm: 'تادیه د تأیید په حال کې ده. د HesabPay له رسمي تصدیق وروسته به حالت تازه شي.'
+    });
+    Object.assign(STR.en, {
+        hesabpayNoteReady: 'After submitting your application, you can pay the service fee online through HesabPay. Payment is confirmed only after official HesabPay verification.',
+        payStarting: 'Connecting to HesabPay…',
+        payRedirectNote: 'Redirecting to the secure HesabPay checkout…',
+        payStartError: 'Could not connect to HesabPay. Please try again later.',
+        paySubmitFirst: 'Please complete and submit the registration form first.',
+        payAlreadyPaid: 'This application has already been paid.',
+        payPendingConfirm: 'Payment is being confirmed. The status will update after official HesabPay verification.'
+    });
+
     function safeStorageGet(key) {
         try { return window.localStorage.getItem(key); } catch (e) { return null; }
     }
@@ -637,6 +666,48 @@
         return payload || {};
     }
 
+    async function edgeFunction(name, body, method) {
+        if (!SUPABASE_URL || !SUPABASE_KEY) throw new Error(t('errNetwork'));
+        var opts = {
+            method: method || 'POST',
+            headers: {
+                apikey: SUPABASE_KEY,
+                Authorization: 'Bearer ' + SUPABASE_KEY,
+                Accept: 'application/json'
+            }
+        };
+        if (body != null) {
+            opts.headers['Content-Type'] = 'application/json';
+            opts.body = JSON.stringify(body);
+        }
+        var response;
+        try { response = await fetch(SUPABASE_URL + '/functions/v1/' + name, opts); }
+        catch (e) { var netErr = new Error(t('errNetwork')); netErr.status = 0; throw netErr; }
+        var text = await response.text().catch(function () { return ''; });
+        var payload = null;
+        if (text) { try { payload = JSON.parse(text); } catch (e) { payload = null; } }
+        if (!response.ok || (payload && payload.ok === false)) {
+            var err = new Error((payload && (payload.error || payload.message)) || t('errGeneric'));
+            err.status = response.status;
+            err.details = payload || null;
+            throw err;
+        }
+        return payload || {};
+    }
+    function hesabpayStatus() {
+        return edgeFunction('hesabpay/status', null, 'GET');
+    }
+    function hesabpayStart(application, phone) {
+        return edgeFunction('hesabpay/create', {
+            application_id: Number(application && application.id),
+            reference: String(application && application.reference || ''),
+            phone: String(phone || '')
+        });
+    }
+    function hesabpayVerify(reference, phone) {
+        return edgeFunction('hesabpay/verify', { reference: String(reference || ''), phone: String(phone || '') });
+    }
+
     function mergeSettings(raw) {
         var base = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
         if (!raw || typeof raw !== 'object') return base;
@@ -650,8 +721,8 @@
         });
         var p = raw.hesabpay && typeof raw.hesabpay === 'object' ? raw.hesabpay : {};
         Object.keys(p).forEach(function (k) { if (p[k] != null) base.hesabpay[k] = p[k]; });
-        base.hesabpay.enabled = false;
-        base.hesabpay.integration_ready = false;
+        base.hesabpay.enabled = p.enabled === true || p.enabled === 'true';
+        base.hesabpay.integration_ready = p.integration_ready === true || p.integration_ready === 'true';
         return base;
     }
 
@@ -1157,6 +1228,7 @@
             total: cartTotal
         },
         myApps: { read: readMyApps, remember: rememberApplication },
+        hesabpay: { status: hesabpayStatus, start: hesabpayStart, verify: hesabpayVerify },
         applyI18n: applyI18n
     };
 })();

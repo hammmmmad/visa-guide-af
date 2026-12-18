@@ -1,0 +1,4 @@
+project_id = "kupggbtpgpggeqziajkh"
+
+[functions.hesabpay]
+verify_jwt = false

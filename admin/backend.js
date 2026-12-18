@@ -524,6 +524,18 @@
         return result;
     }
 
+    async function handleHesabpayStatus() {
+        assertConfigured();
+        var response = await safeFetch(SUPABASE_URL + '/functions/v1/hesabpay/status', {
+            headers: { apikey: SUPABASE_KEY, Accept: 'application/json' }
+        });
+        var payload = await readJson(response);
+        if (!response.ok || !payload) {
+            throw new BackendError(response.status || 502, (payload && payload.error) || 'Could not load HesabPay status.');
+        }
+        return payload;
+    }
+
     async function handleSiteImageUpload(formData) {
         assertConfigured();
         var token = await ensureFreshToken(false);
@@ -699,6 +711,8 @@
             if (method === 'DELETE') return rpc('admin_delete_contact_message', { p_id: messageId });
         }
         if (pathname === '/api/admin/payments' && method === 'GET') return rpc('admin_list_payments', {});
+
+        if (pathname === '/api/admin/hesabpay-status' && method === 'GET') return handleHesabpayStatus();
 
         if (pathname === '/api/admin/settings' && method === 'GET') return rpc('admin_get_settings', {});
         if (pathname === '/api/admin/settings' && method === 'POST') {

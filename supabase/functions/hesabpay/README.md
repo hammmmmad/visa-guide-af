@@ -1,32 +1,49 @@
-# HesabPay integration scaffold
+# HesabPay hosted checkout integration
 
-Official HesabPay API/APL credentials and API documentation have **not** been provided yet, so real payment creation, verification and callback processing are intentionally **not** implemented and no payment is simulated.
+Implemented from the official HesabPay API v1 documentation (`https://docs.hesab.com/`).
 
-## Current behavior
+## Routes (Supabase Edge Function `hesabpay`)
 
-- `supabase/functions/hesabpay/index.ts` returns `503` if required secrets are missing and `501` for `/create`, `/verify`, `/callback` until the provider implementation is added from official documentation.
-- The public cart saves applications with:
-  - `status = pending`
-  - `payment_status = pending`
-- The Admin Dashboard **HesabPay Settings** section only stores non-secret display settings (`provider_label`, `currency`, `notes`). Enabling online payment from the dashboard is intentionally blocked until the backend integration is verified.
-- Admin **Payment Management** shows order payment statuses and `payment_transactions` (provider records and manual audit entries). Manual status changes create an audit record and are not automatic payment confirmations.
+| Route | Method | Purpose |
+| --- | --- | --- |
+| `/functions/v1/hesabpay/status` | GET | Non-secret configuration status (never returns the API key) |
+| `/functions/v1/hesabpay/create` | POST | Create a hosted checkout session for a submitted application (`application_id`, `reference`, `phone`) |
+| `/functions/v1/hesabpay/verify` | POST | Check local payment status (optionally reconcile via official Check Transaction when `HESABPAY_MERCHANT_ACCOUNT` is configured) |
+| `/functions/v1/hesabpay/webhook` | POST | Verify `signature` + `timestamp` with HesabPay, then process `payment_success` / `payment_failure` idempotently |
 
-## Required server-side secrets (placeholders)
+## Official provider endpoints used
 
-Set these as Supabase Edge Function secrets (never in HTML, frontend JS, browser storage, public APIs or Git):
+- `POST https://api.hesab.com/api/v1/payment/create-session` (sandbox: `https://api-sandbox.hesab.com`)
+- `POST /api/v1/hesab/webhooks/verify-signature`
+- `GET /api/v1/hesab/get/transaction-detail/{transaction_id}`
 
-- `HESABPAY_API_BASE_URL`
-- `HESABPAY_MERCHANT_ID`
-- `HESABPAY_API_KEY`
-- `HESABPAY_WEBHOOK_SECRET`
+Authentication header: `Authorization: API-KEY <HESABPAY_API_KEY>` (server-side only).
 
-## What is needed to activate real payments
+## Required Edge Function secrets
 
-1. Official HesabPay API/APL documentation (endpoint paths, request/response schema, signature/verification algorithm, callback format).
-2. Live or sandbox credentials stored as Supabase Edge Function secrets.
-3. Implement `/create`, `/verify`, `/callback` in `index.ts` strictly according to the provider documentation:
-   - create payment for an `applications` row and return provider checkout info;
-   - verify payment with the provider before updating;
-   - validate callback signature, update `payment_transactions`, and set `applications.payment_status = paid` only on verified confirmation;
-   - keep `applications.status` workflow (`pending`, `under_review`, `approved`, `rejected`, `completed`) managed in the admin dashboard.
-4. Configure the provider callback URL to point to the deployed callback route and test in sandbox before enabling online payment in Admin → HesabPay Settings.
+Set these in Supabase Dashboard → Edge Functions → Secrets (or `supabase secrets set`):
+
+- `HESABPAY_API_KEY` — API key from HesabPay Developer Portal (required)
+- `HESABPAY_ENV` — `sandbox` or `production` (defaults to `sandbox`)
+- `HESABPAY_MERCHANT_ACCOUNT` — optional receiver wallet number used for conservative lookup reconciliation
+- `VGAF_SITE_URL` — public site URL used for success/failure redirects (default `https://visaguide.abrdns.com`)
+
+`SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are provided automatically by Supabase Edge Functions.
+
+## HesabPay Developer Portal setup
+
+1. Create an API key in HesabPay Developer Portal.
+2. In **Developer profile → Registered domains**, add and verify `visaguide.abrdns.com` with the DNS TXT record shown by the portal (production host).
+3. In **Developer profile → Webhooks**, register:
+   `https://kupggbtpgpggeqziajkh.supabase.co/functions/v1/hesabpay/webhook`
+   with events `payment_success` and `payment_failure`.
+4. Set the Edge Function secrets above and deploy `hesabpay` (`verify_jwt = false`, see `supabase/config.toml`).
+5. Open Admin → HesabPay Settings, confirm status is **Configured**, then enable online payment.
+
+## Safety guarantees
+
+- Amounts come from the database application total, never from browser input.
+- Redirects are never trusted as payment proof.
+- Webhook signatures are verified through HesabPay before any update.
+- Successful webhook processing is idempotent by `transaction_id`; failure events never downgrade a paid order.
+- No payment is ever simulated or marked paid without verification.
