@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="vgaf-supabase-url" content="https://kupggbtpgpggeqziajkh.supabase.co">
+    <meta name="vgaf-supabase-key" content="sb_publishable_DF6KISDi7ttCVVaD9tIrSA_qkBJXbH3">
+    <title>VISA GUIDE AF — درباره ما</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/app.css?v=20261230">
+</head>
+<body class="light-mode vgaf-app" data-vgaf-app="1">
+    <div id="appTopControls"></div>
+    <main class="vgaf-main">
+        <a class="vgaf-back-link" href="/more.html"><span class="vgaf-back-icon"></span><span data-i18n="moreTitle"></span></a>
+        <header class="vgaf-page-head">
+            <p class="vgaf-eyebrow" id="aboutEyebrow"></p>
+            <h1 class="vgaf-page-title" id="aboutTitle"></h1>
+            <p class="vgaf-page-subtitle" id="aboutSubtitle"></p>
+        </header>
+
+        <section class="vgaf-about-hero" aria-labelledby="aboutHeroTitle">
+            <img class="vgaf-about-logo" src="/images/logo.png" alt="Visa Guide Af">
+            <div class="vgaf-about-hero-main">
+                <h2 class="vgaf-about-hero-title" id="aboutHeroTitle"></h2>
+                <p class="vgaf-about-hero-sub" id="aboutHeroSub"></p>
+                <p class="vgaf-about-hero-text" id="aboutHeroText"></p>
+            </div>
+        </section>
+
+        <section class="vgaf-about-grid" id="aboutCards" aria-live="polite"></section>
+
+        <section class="vgaf-about-card is-wide" style="margin-top:14px" aria-labelledby="aboutDetailsTitle">
+            <div class="vgaf-about-card-head">
+                <span class="vgaf-about-icon" id="aboutDetailsIcon"></span>
+                <h2 id="aboutDetailsTitle"></h2>
+            </div>
+            <div class="vgaf-about-info-grid" id="aboutInfoGrid"></div>
+        </section>
+
+        <section class="vgaf-about-cta" aria-labelledby="aboutCtaTitle">
+            <div>
+                <h2 id="aboutCtaTitle"></h2>
+                <p id="aboutCtaText"></p>
+            </div>
+            <div class="vgaf-about-cta-actions">
+                <a class="vgaf-about-btn is-light" id="aboutWaBtn" href="https://wa.me/93792665622" target="_blank" rel="noopener"></a>
+                <a class="vgaf-about-btn" id="aboutContactBtn" href="/contact.html"></a>
+            </div>
+        </section>
+    </main>
+    <script src="/app.js?v=20261230" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var V = window.VGAF;
+            var DATA = {
+                fa: {
+                    eyebrow: 'درباره ما',
+                    title: 'Visa Guide Af — راهنمای ویزا',
+                    subtitle: 'معرفی شرکت و خدمات Visa Guide Af (راهنمای ویزا)',
+                    heroTitle: 'بیش از یک دهه تجربه در کنار شما',
+                    heroSub: 'شرکت Visa Guide Af (راهنمای ویزا) — از سال ۲۰۱۶ میلادی تا ۲۰۲۷',
+                    heroText: 'شرکت Visa Guide Af (راهنمای ویزا) با بیش از یک دهه تجربه و فعالیت تخصصی در عرصه راهنمایی، مشاوره و خدمات مهاجرتی، از سال ۲۰۱۶ میلادی الی ۲۰۲۷ به‌عنوان یکی از مجموعه‌های فعال در زمینه ارائه اطلاعات، راهکارها و خدمات مرتبط با مهاجرت و فرصت‌های بین‌المللی فعالیت می‌نماید.',
+                    cards: [
+                        {
+                            icon: 'layers',
+                            title: 'خدمات و فعالیت‌های Visa Guide Af',
+                            paragraphs: [
+                                'این شرکت با تمرکز بر ارائه خدمات تخصصی و آگاهی‌رسانی در حوزه مهاجرت، تلاش دارد زمینه دسترسی متقاضیان را به اطلاعات معتبر، فرصت‌های قانونی و برنامه‌های بین‌المللی فراهم سازد. فعالیت‌های Visa Guide Af شامل ارائه مشاوره و راهنمایی حقوقی در مسائل مهاجرتی، بررسی و پیگیری پرونده‌ها، ثبت‌نام و راهنمایی متقاضیان در برنامه‌های ویزای بشردوستانه، ثبت‌نام بورسیه‌های تحصیلی بین‌المللی، معرفی و ثبت‌نام فرصت‌های شغلی و کاری در کشورهای مختلف، ارائه اطلاعات درباره مسیرهای قانونی مهاجرت و نشر اخبار، گزارش‌ها و تازه‌ترین تحولات مربوط به سیاست‌ها و برنامه‌های مهاجرتی کشورها می‌باشد.'
+                            ],
+                            tags: ['مشاوره مهاجرتی', 'ویزای بشردوستانه', 'بورسیه تحصیلی', 'فرصت‌های شغلی', 'اخبار مهاجرت']
+                        },
+                        {
+                            icon: 'globe',
+                            title: 'دسترسی آنلاین و اهداف ما',
+                            paragraphs: [
+                                'Visa Guide Af همچنین از طریق پلتفرم آنلاین و خدمات ارتباطی خود، تلاش می‌کند خدمات و اطلاعات مهاجرتی را در دسترس متقاضیان در سراسر افغانستان و سایر کشورها قرار دهد. هدف اساسی این مجموعه، افزایش آگاهی عمومی، تسهیل دسترسی به فرصت‌های تحصیلی، شغلی و بشردوستانه، ارائه راهنمایی مسئولانه و کمک به متقاضیان برای انتخاب آگاهانه مسیرهای مهاجرتی است.'
+                            ]
+                        },
+                        {
+                            icon: 'shield',
+                            title: 'تعهد و رویکرد حرفه‌ای',
+                            paragraphs: [
+                                'این شرکت با تکیه بر تجربه، توسعه خدمات دیجیتال و پیگیری مستمر فرصت‌های بین‌المللی، فعالیت خود را در راستای ارائه خدمات حرفه‌ای، شفاف و مشتری‌محور ادامه می‌دهد.'
+                            ]
+                        }
+                    ],
+                    detailsTitle: 'مشخصات ثبت و فعالیت شرکت',
+                    details: [
+                        { icon: 'briefcase', label: 'نام تجاری', value: 'Visa Guide Af – راهنمای ویزا' },
+                        { icon: 'calendar', label: 'آغاز فعالیت', value: '۲۰۱۶ میلادی' },
+                        { icon: 'clock', label: 'سابقه فعالیت', value: 'بیش از ۱۰ سال' },
+                        { icon: 'sparkles', label: 'سال معرفی', value: '۲۰۲۷ میلادی' },
+                        { icon: 'file-check', label: 'شماره جواز فعالیت', value: '۵۵۵۹۸۰' },
+                        { icon: 'layers', label: 'حوزه فعالیت', value: 'مشاوره، راهنمایی و خدمات مهاجرتی، تحصیلی، شغلی و اطلاعات بین‌المللی' },
+                        { icon: 'map-pin', label: 'محدوده ارائه خدمات', value: 'افغانستان و متقاضیان در سطح بین‌المللی' }
+                    ],
+                    ctaTitle: 'به راهنمایی یا مشوره نیاز دارید؟',
+                    ctaText: 'تیم Visa Guide Af از طریق واتساپ و فورم تماس آماده پاسخگویی به شماست.',
+                    waBtn: 'گفتگو در واتساپ',
+                    contactBtn: 'فورم تماس',
+                    waPrefill: 'درباره Visa Guide Af'
+                },
+                ps: {
+                    eyebrow: 'زموږ په اړه',
+                    title: 'Visa Guide Af — د ویزې لارښود',
+                    subtitle: 'د Visa Guide Af (د ویزې لارښود) شرکت او خدماتو معرفي',
+                    heroTitle: 'له یوې لسیزې څخه ډېره تجربه ستاسو تر څنګ',
+                    heroSub: 'د Visa Guide Af (د ویزې لارښود) شرکت — له ۲۰۱۶ میلادي څخه تر ۲۰۲۷ کال',
+                    heroText: 'د Visa Guide Af (د ویزې لارښود) شرکت چې په کډوالۍ برخه کې له یوې لسیزې څخه ډېر تجربه او تخصصي فعالیت لري، له ۲۰۱۶ میلادي څخه تر ۲۰۲۷ کال پورې د کډوالۍ او نړیوالو فرصتونو په اړه د معلوماتو، حل لارو او خدماتو وړاندې کولو په برخه کې د فعالو ادارو له ډلې څخه فعالیت کوي.',
+                    cards: [
+                        {
+                            icon: 'layers',
+                            title: 'د Visa Guide Af خدمات او فعالیتونه',
+                            paragraphs: [
+                                'دا شرکت د کډوالۍ په برخه کې د تخصصي خدماتو او پوهاوي لوړولو په تمرکز سره هڅه کوي چې غوښتونکو ته باوري معلوماتو، قانوني فرصتونو او نړیوالو پروګرامونو ته لاسرسی برابر کړي. د Visa Guide Af فعالیتونه په کډوالۍ اړوندو مسایلو کې حقوقي مشوره او لارښوونه، د دوسیو بیاکتنه او تعقیب، د بشردوستانه ویزو پروګرامونو کې د غوښتونکو ثبت‌نام او لارښوونه، د نړیوالو تحصیلي بورسیو ثبت‌نام، په بېلابېلو هېوادونو کې کاري فرصتونو معرفي او ثبت‌نام، د قانوني کډوالۍ لارو په اړه معلومات او د هېوادونو د کډوالۍ پالیسیو او پروګرامونو په اړه خبرونه، راپورونه او تازه تحولات خپرول شامل دي.'
+                            ],
+                            tags: ['د کډوالۍ مشوره', 'بشردوستانه ویزه', 'تحصیلي بورسۍ', 'کاري فرصتونه', 'د کډوالۍ خبرونه']
+                        },
+                        {
+                            icon: 'globe',
+                            title: 'آنلاین لاسرسی او زموږ اهداف',
+                            paragraphs: [
+                                'Visa Guide Af همدارنګه د خپلې آنلاین پلیټفورمې او ارتباطي خدماتو له لارې هڅه کوي چې د کډوالۍ خدمات او معلومات په ټوله افغانستان او نورو هېوادونو کې غوښتونکو ته د لاسرسي وړ کړي. د دې ادارې اساسي هدف عامه پوهاوي لوړول، تحصیلي، کاري او بشردوستانه فرصتونو ته د لاسرسي اسانه کول، مسؤلیت‌من لارښوونه او د غوښتونکو سره د کډوالۍ لارو په آګاهانه ټاکلو کې مرسته کول دي.'
+                            ]
+                        },
+                        {
+                            icon: 'shield',
+                            title: 'تعهد او مسلکي چلند',
+                            paragraphs: [
+                                'دا شرکت په تجربې، د ډیجیټل خدماتو پراختیا او د نړیوالو فرصتونو په دوامداره تعقیب تکیه کولو سره خپل فعالیت د مسلکي، شفاف او مراجعینو ته ژمنو خدماتو په لور دوام ورکوي.'
+                            ]
+                        }
+                    ],
+                    detailsTitle: 'د شرکت د ثبت او فعالیت مشخصات',
+                    details: [
+                        { icon: 'briefcase', label: 'سوداګریز نوم', value: 'Visa Guide Af – د ویزې لارښود' },
+                        { icon: 'calendar', label: 'د فعالیت پیل', value: '۲۰۱۶ میلادي' },
+                        { icon: 'clock', label: 'د فعالیت سابقه', value: 'له ۱۰ کلونو څخه ډېره' },
+                        { icon: 'sparkles', label: 'د معرفي کال', value: '۲۰۲۷ میلادي' },
+                        { icon: 'file-check', label: 'د جواز شمېره', value: '۵۵۵۹۸۰' },
+                        { icon: 'layers', label: 'د فعالیت حوزه', value: 'کډوالۍ، تحصیلي او کاري مشوره، لارښوونه او خدمات او نړیوال معلومات' },
+                        { icon: 'map-pin', label: 'د خدماتو محدوده', value: 'افغانستان او په نړیواله کچه غوښتونکي' }
+                    ],
+                    ctaTitle: 'لارښوونې یا مشورې ته اړتیا لرئ؟',
+                    ctaText: 'د Visa Guide Af ټیم د واټساپ او د اړیکې فورمې له لارې ستاسو د ځواب ویلو لپاره چمتو دی.',
+                    waBtn: 'په واټساپ کې خبرې',
+                    contactBtn: 'د اړیکې فورمه',
+                    waPrefill: 'د Visa Guide Af په اړه'
+                },
+                en: {
+                    eyebrow: 'About Us',
+                    title: 'Visa Guide Af — Your Visa Guide',
+                    subtitle: 'Company profile and services of Visa Guide Af',
+                    heroTitle: 'More than a decade of experience by your side',
+                    heroSub: 'Visa Guide Af — from 2016 to 2027',
+                    heroText: 'Visa Guide Af, with more than a decade of experience and specialised activity in guidance, consultancy and immigration services, has been active from 2016 to 2027 as one of the organisations providing information, solutions and services related to immigration and international opportunities.',
+                    cards: [
+                        {
+                            icon: 'layers',
+                            title: 'Services and Activities of Visa Guide Af',
+                            paragraphs: [
+                                'Focusing on specialised services and awareness-raising in immigration, the company strives to give applicants access to reliable information, legal opportunities and international programmes. Visa Guide Af’s activities include legal advice and guidance on immigration matters, reviewing and following up cases, registration and guidance of applicants in humanitarian visa programmes, registration for international scholarships, introducing and registering job opportunities in different countries, providing information on legal immigration pathways, and publishing news, reports and the latest developments in countries’ immigration policies and programmes.'
+                            ],
+                            tags: ['Immigration Consultation', 'Humanitarian Visa', 'Scholarships', 'Job Opportunities', 'Immigration News']
+                        },
+                        {
+                            icon: 'globe',
+                            title: 'Online Access and Our Goals',
+                            paragraphs: [
+                                'Through its online platform and communication services, Visa Guide Af also strives to make immigration services and information available to applicants across Afghanistan and in other countries. The organisation’s main goal is to raise public awareness, facilitate access to educational, employment and humanitarian opportunities, provide responsible guidance and help applicants choose their immigration pathways consciously.'
+                            ]
+                        },
+                        {
+                            icon: 'shield',
+                            title: 'Our Commitment and Professional Approach',
+                            paragraphs: [
+                                'Relying on experience, the development of digital services and continuous follow-up of international opportunities, the company continues its work to provide professional, transparent and customer-focused services.'
+                            ]
+                        }
+                    ],
+                    detailsTitle: 'Company Registration and Activity Details',
+                    details: [
+                        { icon: 'briefcase', label: 'Brand name', value: 'Visa Guide Af' },
+                        { icon: 'calendar', label: 'Started', value: '2016' },
+                        { icon: 'clock', label: 'Experience', value: 'More than 10 years' },
+                        { icon: 'sparkles', label: 'Introduced in', value: '2027' },
+                        { icon: 'file-check', label: 'License number', value: '555980' },
+                        { icon: 'layers', label: 'Field of activity', value: 'Consultation, guidance and immigration, education, employment and international information services' },
+                        { icon: 'map-pin', label: 'Service coverage', value: 'Afghanistan and applicants worldwide' }
+                    ],
+                    ctaTitle: 'Need guidance or have a question?',
+                    ctaText: 'The Visa Guide Af team is ready to help you via WhatsApp and the contact form.',
+                    waBtn: 'Chat on WhatsApp',
+                    contactBtn: 'Contact form',
+                    waPrefill: 'About Visa Guide Af'
+                }
+            };
+            function setText(id, value) { var el = document.getElementById(id); if (el) el.textContent = value || ''; }
+            function paint() {
+                var lang = V.getLang();
+                var t = DATA[lang] || DATA.fa;
+                setText('aboutEyebrow', t.eyebrow);
+                setText('aboutTitle', t.title);
+                setText('aboutSubtitle', t.subtitle);
+                setText('aboutHeroTitle', t.heroTitle);
+                setText('aboutHeroSub', t.heroSub);
+                setText('aboutHeroText', t.heroText);
+                setText('aboutDetailsTitle', t.detailsTitle);
+                setText('aboutCtaTitle', t.ctaTitle);
+                setText('aboutCtaText', t.ctaText);
+                var detailsIcon = document.getElementById('aboutDetailsIcon');
+                if (detailsIcon) detailsIcon.innerHTML = V.icon('file-text', 22);
+                var cards = document.getElementById('aboutCards');
+                if (cards) {
+                    cards.innerHTML = t.cards.map(function (card, idx) {
+                        return '<article class="vgaf-about-card' + (idx === 0 ? ' is-wide' : '') + '">' +
+                            '<div class="vgaf-about-card-head"><span class="vgaf-about-icon">' + V.icon(card.icon, 22) + '</span><h2>' + V.esc(card.title) + '</h2></div>' +
+                            card.paragraphs.map(function (p) { return '<p>' + V.esc(p) + '</p>'; }).join('') +
+                            (card.tags ? '<div class="vgaf-about-tags">' + card.tags.map(function (tag) { return '<span class="vgaf-about-tag">' + V.icon('check', 13) + V.esc(tag) + '</span>'; }).join('') + '</div>' : '') +
+                        '</article>';
+                    }).join('');
+                }
+                var info = document.getElementById('aboutInfoGrid');
+                if (info) {
+                    info.innerHTML = t.details.map(function (d) {
+                        return '<div class="vgaf-about-info-item">' + V.icon(d.icon, 17) + '<span><span class="vgaf-about-info-label">' + V.esc(d.label) + '</span><span class="vgaf-about-info-value">' + V.esc(d.value) + '</span></span></div>';
+                    }).join('');
+                }
+                var waBtn = document.getElementById('aboutWaBtn');
+                if (waBtn) { waBtn.href = V.waLink(t.waPrefill); waBtn.innerHTML = V.waIcon() + '<span>' + V.esc(t.waBtn) + '</span>'; }
+                var contactBtn = document.getElementById('aboutContactBtn');
+                if (contactBtn) contactBtn.innerHTML = V.icon('mail', 17) + '<span>' + V.esc(t.contactBtn) + '</span>';
+                document.title = 'VISA GUIDE AF — ' + t.eyebrow;
+            }
+            var backIcon = document.querySelector('.vgaf-back-icon');
+            if (backIcon) backIcon.innerHTML = V.icon('arrow-left', 15);
+            paint();
+            V.ready.then(paint);
+            window.addEventListener('vgaf:langchange', paint);
+            window.addEventListener('vgaf:settings', paint);
+        });
+    </script>
+</body>
+</html>
