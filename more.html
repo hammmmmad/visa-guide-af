@@ -79,6 +79,10 @@
                         <select class="vgaf-input" id="customerProgram" name="program" required></select>
                         <p class="vgaf-contact-program-hint" id="customerProgramHint" hidden></p>
                     </div>
+                    <div class="vgaf-field vgaf-field-full" id="customerProgramOtherField" hidden>
+                        <label class="vgaf-label" for="customerProgramOther"><span data-customer="programOtherLabel"></span> <span class="vgaf-contact-required">*</span></label>
+                        <input class="vgaf-input" id="customerProgramOther" name="program_other" type="text" maxlength="240" autocomplete="off" required>
+                    </div>
                 </div>
                 <button type="submit" class="vgaf-btn vgaf-contact-submit" id="customerSubmit"></button>
             </form>
@@ -122,13 +126,13 @@
                     emailLabel: 'آدرس ایمیل', emailPh: 'name@example.com',
                     requestTypeLabel: 'نوع درخواست', requestTypePh: 'نوع درخواست را انتخاب کنید…',
                     programLabel: 'برنامه / دسته‌بندی مورد نظر', programPh: 'برنامه را انتخاب کنید…',
-                    programOther: 'سایر / برنامه دیگر', programLoading: 'در حال بارگذاری برنامه‌ها…',
+                    programOther: 'سایر / برنامه دیگر', programOtherLabel: 'مشخصات برنامه / درخواست خود را بنویسید', programOtherPh: 'نام برنامه یا نوع درخواست خود را مشخص کنید…', programLoading: 'در حال بارگذاری برنامه‌ها…',
                     programEmpty: 'برای این نوع درخواست برنامه‌ای ثبت نشده است؛ می‌توانید «سایر / برنامه دیگر» را انتخاب کنید.',
                     types: { visa: 'ویزای بشردوستانه', scholarship: 'بورسیه تحصیلی', job: 'فرصت شغلی', software: 'خدمات نرم‌افزاری', other: 'سایر' },
                     submit: 'ثبت معلومات', submitting: 'در حال ثبت…',
                     successTitle: 'معلومات شما با موفقیت ثبت شد', successText: 'شماره ثبت شما:', successHint: 'معلومات شما در سیستم ثبت شد. تیم ویزا گاید اف به زودی با شما تماس می‌گیرد.',
                     errFirst: 'لطفاً نام خود را وارد کنید (حداقل ۲ حرف).', errLast: 'لطفاً تخلص خود را وارد کنید (حداقل ۲ حرف).',
-                    errEmail: 'لطفاً آدرس ایمیل معتبر وارد کنید.', errType: 'لطفاً نوع درخواست را انتخاب کنید.', errProgram: 'لطفاً برنامه / دسته‌بندی مورد نظر را انتخاب کنید.',
+                    errEmail: 'لطفاً آدرس ایمیل معتبر وارد کنید.', errType: 'لطفاً نوع درخواست را انتخاب کنید.', errProgram: 'لطفاً برنامه / دسته‌بندی مورد نظر را انتخاب کنید.', errProgramOther: 'لطفاً مشخص کنید برنامه یا درخواست شما چیست (حداقل ۲ حرف).',
                     errGeneric: 'ثبت معلومات ناموفق بود. لطفاً دوباره تلاش کنید.', toastOk: 'معلومات مشتری ثبت شد.'
                 },
                 ps: {
@@ -138,13 +142,13 @@
                     emailLabel: 'ایمیل پته', emailPh: 'name@example.com',
                     requestTypeLabel: 'د غوښتنې ډول', requestTypePh: 'د غوښتنې ډول وټاکئ…',
                     programLabel: 'پروګرام / کټګوري', programPh: 'پروګرام وټاکئ…',
-                    programOther: 'نور / بل پروګرام', programLoading: 'پروګرامونه بارېږي…',
+                    programOther: 'نور / بل پروګرام', programOtherLabel: 'خپل پروګرام / غوښتنه ولیکئ', programOtherPh: 'د پروګرام یا غوښتنې نوم ولیکئ…', programLoading: 'پروګرامونه بارېږي…',
                     programEmpty: 'د دې غوښتنې ډول لپاره هیڅ پروګرام نه دی ثبت شوی؛ تاسو «نور / بل پروګرام» غوره کولی شئ.',
                     types: { visa: 'بشردوستانه ویزه', scholarship: 'د زده کړې بورس', job: 'کاري فرصت', software: 'سافټویر خدمات', other: 'نور' },
                     submit: 'معلومات ثبت کړئ', submitting: 'ثبتېږي…',
                     successTitle: 'ستاسو معلومات په بریالیتوب سره ثبت شول', successText: 'ستاسو د ثبت شمېره:', successHint: 'ستاسو معلومات په سیستم کې ثبت شول. د ویزا ګایډ اف ټیم به ژر له تاسو سره اړیکه ونیسي.',
                     errFirst: 'مهرباني وکړئ خپل نوم ولیکئ (لږ تر لږه ۲ توري).', errLast: 'مهرباني وکړئ خپل تخلص ولیکئ (لږ تر لږه ۲ توري).',
-                    errEmail: 'مهرباني وکړئ سمه ایمیل پته ولیکئ.', errType: 'مهرباني وکړئ د غوښتنې ډول وټاکئ.', errProgram: 'مهرباني وکړئ پروګرام / کټګوري وټاکئ.',
+                    errEmail: 'مهرباني وکړئ سمه ایمیل پته ولیکئ.', errType: 'مهرباني وکړئ د غوښتنې ډول وټاکئ.', errProgram: 'مهرباني وکړئ پروګرام / کټګوري وټاکئ.', errProgramOther: 'مهرباني وکړئ ولیکئ چې ستاسو پروګرام یا غوښتنه څه ده (لږ تر لږه ۲ توري).',
                     errGeneric: 'ثبت نشو. مهرباني وکړئ بیا هڅه وکړئ.', toastOk: 'د مشتری معلومات ثبت شول.'
                 },
                 en: {
@@ -154,13 +158,13 @@
                     emailLabel: 'Email address', emailPh: 'name@example.com',
                     requestTypeLabel: 'Request type', requestTypePh: 'Select request type…',
                     programLabel: 'Program / Category', programPh: 'Select program…',
-                    programOther: 'Other / another program', programLoading: 'Loading programs…',
+                    programOther: 'Other / another program', programOtherLabel: 'Describe your program / request', programOtherPh: 'Write the program name or describe your request…', programLoading: 'Loading programs…',
                     programEmpty: 'No program is published for this request type yet; you can choose “Other / another program”.',
                     types: { visa: 'Humanitarian Visa', scholarship: 'Scholarship', job: 'Job Opportunity', software: 'Software Services', other: 'Other' },
                     submit: 'Submit details', submitting: 'Submitting…',
                     successTitle: 'Your details were registered successfully', successText: 'Registration number:', successHint: 'Your details are saved. The Visa Guide AF team will contact you soon.',
                     errFirst: 'Please enter your first name (at least 2 characters).', errLast: 'Please enter your last name (at least 2 characters).',
-                    errEmail: 'Please enter a valid email address.', errType: 'Please select a request type.', errProgram: 'Please select a program / category.',
+                    errEmail: 'Please enter a valid email address.', errType: 'Please select a request type.', errProgram: 'Please select a program / category.', errProgramOther: 'Please describe your program or request (at least 2 characters).',
                     errGeneric: 'Registration failed. Please try again.', toastOk: 'Customer details registered.'
                 }
             };
@@ -170,6 +174,8 @@
             var customerType = document.getElementById('customerRequestType');
             var customerProgram = document.getElementById('customerProgram');
             var customerProgramHint = document.getElementById('customerProgramHint');
+            var customerProgramOtherField = document.getElementById('customerProgramOtherField');
+            var customerProgramOther = document.getElementById('customerProgramOther');
             var customerPrograms = [];
             var customerProgramsLoaded = false;
             var customerState = null;
@@ -198,7 +204,37 @@
             }
             function customerProgramTitle(item) {
                 var d = (item && item.data) || {};
-                return V.pickLang(d.title, V.getLang()) || V.pickLang(d.country_name, V.getLang()) || ('#' + item.id);
+                var lang = V.getLang();
+                if (item && item.kind === 'visa') {
+                    var source = V.pickLang(d.country_name, lang) || V.pickLang(d.title, lang) || ('#' + item.id);
+                    var hay = [source, V.pickLang(d.title, 'fa'), V.pickLang(d.title, 'en'), V.pickLang(d.country_name, 'fa'), V.pickLang(d.country_name, 'en')].join(' ');
+                    var countries = [
+                        { re: /استرالیا|آسترالیا|australia/i, fa: 'استرالیا', ps: 'استرالیا', en: 'Australia' },
+                        { re: /فرانسه|france|french/i, fa: 'فرانسه', ps: 'فرانسه', en: 'France' },
+                        { re: /برازیل|برزیل|brazil/i, fa: 'برازیل', ps: 'برازیل', en: 'Brazil' },
+                        { re: /ایتالیا|italy|italian/i, fa: 'ایتالیا', ps: 'ایتالیا', en: 'Italy' },
+                        { re: /هالند|هلند|netherlands|dutch/i, fa: 'هالند', ps: 'هالند', en: 'Netherlands' },
+                        { re: /نیوزیلند|نیوزلند|new\s*zealand/i, fa: 'نیوزیلند', ps: 'نیوزیلند', en: 'New Zealand' }
+                    ];
+                    for (var i = 0; i < countries.length; i += 1) {
+                        if (countries[i].re.test(hay)) return countries[i][lang] || countries[i].fa;
+                    }
+                    var cleaned = String(source).replace(/^\s*(?:برنامه\s+)?ویزای\s+بشردوستانه\s*/, '').replace(/^\s*برنامه\s+/, '');
+                    cleaned = cleaned.replace(/\s+(?:ویژه|مخصوص|برای).*$/, '').replace(/\s+for\s+.*$/i, '').trim();
+                    return cleaned || source;
+                }
+                return V.pickLang(d.title, lang) || V.pickLang(d.country_name, lang) || ('#' + item.id);
+            }
+            function isCustomerProgramOther() {
+                return customerType.value === 'other' || customerProgram.value === 'other';
+            }
+            function updateCustomerProgramOtherVisibility() {
+                var show = isCustomerProgramOther();
+                if (customerProgramOtherField) customerProgramOtherField.hidden = !show;
+                if (!show) {
+                    customerProgramOther.value = '';
+                    markCustomerInvalid('customerProgramOther', false);
+                }
             }
             function fillCustomerPrograms() {
                 var tr = ct();
@@ -236,6 +272,7 @@
                 else if (type && type !== 'other' && !matching.length) hint = tr.programEmpty;
                 customerProgramHint.textContent = hint;
                 customerProgramHint.hidden = !hint;
+                updateCustomerProgramOtherVisibility();
             }
             function loadCustomerPrograms() {
                 return V.ready.then(function () {
@@ -270,6 +307,7 @@
                 document.getElementById('customerFirstName').placeholder = tr.firstNamePh;
                 document.getElementById('customerLastName').placeholder = tr.lastNamePh;
                 document.getElementById('customerEmail').placeholder = tr.emailPh;
+                if (customerProgramOther) customerProgramOther.placeholder = tr.programOtherPh;
                 fillCustomerTypes();
                 fillCustomerPrograms();
                 paintCustomerSubmit();
@@ -289,17 +327,21 @@
                 var email = document.getElementById('customerEmail').value.trim();
                 var requestType = customerType.value;
                 var programValue = customerProgram.value;
+                var otherMode = requestType === 'other' || programValue === 'other';
+                var programOther = otherMode ? customerProgramOther.value.trim() : '';
                 var errors = [];
                 markCustomerInvalid('customerFirstName', false);
                 markCustomerInvalid('customerLastName', false);
                 markCustomerInvalid('customerEmail', false);
                 markCustomerInvalid('customerRequestType', false);
                 markCustomerInvalid('customerProgram', false);
+                markCustomerInvalid('customerProgramOther', false);
                 if (firstName.length < 2) { errors.push(tr.errFirst); markCustomerInvalid('customerFirstName', true); }
                 if (lastName.length < 2) { errors.push(tr.errLast); markCustomerInvalid('customerLastName', true); }
                 if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { errors.push(tr.errEmail); markCustomerInvalid('customerEmail', true); }
                 if (!requestType) { errors.push(tr.errType); markCustomerInvalid('customerRequestType', true); }
                 if (!programValue) { errors.push(tr.errProgram); markCustomerInvalid('customerProgram', true); }
+                if (otherMode && programOther.length < 2) { errors.push(tr.errProgramOther); markCustomerInvalid('customerProgramOther', true); }
                 if (errors.length) {
                     customerState = { type: 'error', message: errors.join(' ') };
                     paintCustomerStatus();
@@ -315,6 +357,7 @@
                             email: email,
                             request_type: requestType,
                             program_id: programValue && programValue !== 'other' ? Number(programValue) : null,
+                            program_other: programOther,
                             language: V.getLang()
                         }
                     });
@@ -322,9 +365,11 @@
                     customerState = { type: 'success', ref: saved && saved.id ? '#' + saved.id : '' };
                     customerForm.reset();
                     customerType.value = '';
+                    customerProgramOther.value = '';
                     fillCustomerTypes();
                     customerProgram.value = '';
                     fillCustomerPrograms();
+                    updateCustomerProgramOtherVisibility();
                     if (typeof V.toast === 'function') V.toast(tr.toastOk, 'success');
                     paintCustomerStatus();
                     try { customerStatus.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* ignore */ }
@@ -349,6 +394,10 @@
             });
             customerProgram.addEventListener('change', function () {
                 markCustomerInvalid('customerProgram', false);
+                updateCustomerProgramOtherVisibility();
+            });
+            customerProgramOther.addEventListener('input', function () {
+                markCustomerInvalid('customerProgramOther', false);
             });
 
             paint();

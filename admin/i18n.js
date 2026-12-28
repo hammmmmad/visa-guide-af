@@ -953,6 +953,7 @@
         'Filter by program': { fa: 'فیلتر بر اساس برنامه', ps: 'د پروګرام له مخې فلټر' },
         'All programs': { fa: 'همه برنامه‌ها', ps: 'ټول پروګرامونه' },
         'Program / Category': { fa: 'برنامه / دسته‌بندی', ps: 'پروګرام / کټګوري' },
+        'Other program / request': { fa: 'برنامه / درخواست دیگر', ps: 'بل پروګرام / غوښتنه' },
         'Other / not specified': { fa: 'سایر / مشخص‌نشده', ps: 'نور / نه ټاکل شوی' },
         'Customer': { fa: 'مشتری', ps: 'مراجع' },
         'Email address': { fa: 'آدرس ایمیل', ps: 'ایمیل پته' },

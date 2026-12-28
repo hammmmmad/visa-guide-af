@@ -3973,12 +3973,16 @@
         const content = $('#pageContent');
         const s = view.stats || {};
         const typeKeys = Object.keys(CUSTOMER_TYPE_LABELS);
-        const programKeyOf = (customer) => customer && customer.program_id != null ? `p:${customer.program_id}` : 'other';
+        const programKeyOf = (customer) => {
+            if (customer && customer.program_id != null) return `p:${customer.program_id}`;
+            return `o:${((customer && customer.program_other) || '').trim()}`;
+        };
+        const programDisplayOf = (customer) => (customer.program_title || '').trim() || (customer.program_other || '').trim() || 'Other / not specified';
         const programOptionMap = new Map();
         view.items.forEach((customer) => {
             const key = programKeyOf(customer);
             if (programOptionMap.has(key)) return;
-            const title = (customer.program_title || '').trim() || 'Other / not specified';
+            const title = programDisplayOf(customer);
             programOptionMap.set(key, { key, title });
         });
         const programOptions = Array.from(programOptionMap.values()).sort((a, b) => a.title.localeCompare(b.title));
@@ -4030,7 +4034,7 @@
                 if (view.type && customer.request_type !== view.type) return false;
                 if (view.program && programKeyOf(customer) !== view.program) return false;
                 if (search) {
-                    const hay = `${customer.first_name} ${customer.last_name} ${customer.email} ${customer.request_type} ${CUSTOMER_TYPE_LABELS[customer.request_type] || ''} ${customer.program_title || ''} ${customer.program_kind || ''}`.toLowerCase();
+                    const hay = `${customer.first_name} ${customer.last_name} ${customer.email} ${customer.request_type} ${CUSTOMER_TYPE_LABELS[customer.request_type] || ''} ${customer.program_title || ''} ${customer.program_other || ''} ${customer.program_kind || ''}`.toLowerCase();
                     if (!hay.includes(search)) return false;
                 }
                 return true;
@@ -4051,7 +4055,7 @@
                         <td>${esc(customer.first_name)} ${esc(customer.last_name)}</td>
                         <td><a href="mailto:${esc(customer.email)}">${esc(customer.email)}</a></td>
                         <td>${customerTypeBadge(customer.request_type)}</td>
-                        <td class="cell-program">${customer.program_title ? esc(customer.program_title) : '—'}</td>
+                        <td class="cell-program">${esc(programDisplayOf(customer))}</td>
                         <td class="cell-date">${esc(formatDate(customer.created_at))}</td>
                         <td class="cell-actions"><div class="row-actions">
                             <a class="icon-btn" href="mailto:${esc(customer.email)}" title="Send email" aria-label="Send email to ${esc(customer.email)}">${icon('mail', 16)}</a>
@@ -4081,8 +4085,8 @@
             return;
         }
         const csvCell = (value) => `"${String(value == null ? '' : value).replace(/"/g, '""')}"`;
-        const rows = [['ID', 'First name', 'Last name', 'Email address', 'Request type', 'Program / Category', 'Registered at']].concat(
-            list.map((c) => [c.id, c.first_name, c.last_name, c.email, CUSTOMER_TYPE_LABELS[c.request_type] || c.request_type, c.program_title || '', c.created_at || ''])
+        const rows = [['ID', 'First name', 'Last name', 'Email address', 'Request type', 'Program / Category', 'Other program / request', 'Registered at']].concat(
+            list.map((c) => [c.id, c.first_name, c.last_name, c.email, CUSTOMER_TYPE_LABELS[c.request_type] || c.request_type, c.program_title || '', c.program_other || '', c.created_at || ''])
         );
         const csv = '\uFEFF' + rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
