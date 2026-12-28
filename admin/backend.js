@@ -709,7 +709,7 @@
                     p_id: null,
                     p_kind: payloadIn.kind || '',
                     p_payload: {
-                        status: payloadIn.status || 'draft',
+                        status: payloadIn.status || 'published',
                         sort_order: payloadIn.sort_order != null ? payloadIn.sort_order : 0,
                         data: payloadIn.data || {}
                     }

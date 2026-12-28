@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/app.css?v=20261238">
+    <link rel="stylesheet" href="/app.css?v=20261239">
     <meta name="theme-color" content="#C30000">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -33,13 +33,15 @@
         </header>
         <div id="visaResults" aria-live="polite"></div>
     </main>
-    <script src="/app.js?v=20261238" defer></script>
+    <script src="/app.js?v=20261239" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var V = window.VGAF;
             var results = document.getElementById('visaResults');
             var items = [];
             var loaded = false;
+            var openId = null;
+
             function msgBox(text, iconName) {
                 return '<div class="vgaf-state"><div class="vgaf-state-icon">' + V.icon(iconName || 'plane', 26) + '</div><p>' + V.esc(text) + '</p></div>';
             }
@@ -55,79 +57,138 @@
                 var type = data.fee_type === 'family' ? V.t('visaFamily') : (data.fee_type === 'individual' ? V.t('visaIndividual') : '');
                 return '<span class="vgaf-chip">' + V.icon('banknote', 13) + V.esc(type ? type + ' · ' : '') + V.esc(V.formatMoney(fee, data.currency)) + '</span>';
             }
-            function render() {
+            function findById(id) {
+                for (var i = 0; i < items.length; i += 1) {
+                    if (String(items[i].id) === String(id)) return items[i];
+                }
+                return null;
+            }
+            function detailsUrl(item) {
+                return '/visa-program.html?id=' + encodeURIComponent(item.id);
+            }
+            function cardHtml(item, idx) {
+                var d = item.data || {};
+                var lang = V.getLang();
+                var country = V.pickLang(d.country_name, lang) || V.t('country');
+                var title = V.pickLang(d.title, lang) || country;
+                var shortDesc = V.pickLang(d.short_description, lang) || '';
+                var shareName = country + ' — ' + title;
+                var detailUrl = detailsUrl(item);
+                var panelId = 'visa-expand-' + String(item.id).replace(/[^a-zA-Z0-9_-]/g, '-');
+                return '<article class="vgaf-card vgaf-expandable" data-index="' + idx + '" data-id="' + V.esc(item.id) + '" data-href="' + V.esc(detailUrl) + '">' +
+                    '<div class="vgaf-card-top">' + flagHtml(d) + feeChip(d) + '</div>' +
+                    '<div><h2 class="vgaf-card-title">' + V.esc(country) + '</h2>' +
+                    (title && title !== country ? '<p class="vgaf-card-sub">' + V.esc(title) + '</p>' : '') + '</div>' +
+                    (shortDesc ? '<p class="vgaf-card-desc">' + V.esc(shortDesc) + '</p>' : '') +
+                    '<div class="vgaf-card-actions">' +
+                        '<button type="button" class="vgaf-icon-btn" data-cart-add title="' + V.esc(V.t('addToCart')) + '" aria-label="' + V.esc(V.t('addToCart')) + '">' + V.icon('shopping-cart', 21) + '</button>' +
+                        '<a class="vgaf-icon-btn" href="' + V.esc(V.waLink(shareName)) + '" target="_blank" rel="noopener" title="' + V.esc(V.t('whatsapp')) + '" aria-label="' + V.esc(V.t('whatsapp')) + '">' + V.waIcon() + '</a>' +
+                        '<a class="vgaf-icon-btn" href="' + V.esc(detailUrl) + '" title="' + V.esc(V.t('openDetailPage')) + '" aria-label="' + V.esc(V.t('openDetailPage')) + '">' + V.icon('arrow-up-right', 19) + '</a>' +
+                        '<button type="button" class="vgaf-expand-btn" data-expand-toggle aria-expanded="false" aria-controls="' + V.esc(panelId) + '"><span class="vgaf-expand-plus">' + V.icon('plus', 18) + '</span><span class="vgaf-expand-label">' + V.esc(V.t('expandDetails')) + '</span></button>' +
+                    '</div>' +
+                    V.expandPanelHtml(panelId) +
+                '</article>';
+            }
+            function inlineVisaHtml(item) {
+                var d = item.data || {};
+                var lang = V.getLang();
+                var country = V.pickLang(d.country_name, lang) || V.t('country');
+                var title = V.pickLang(d.title, lang) || country;
+                var shortDesc = V.pickLang(d.short_description, lang) || '';
+                var fee = Number(d.fee != null ? d.fee : 0);
+                var hasFee = Number.isFinite(fee) && fee > 0;
+                var typeLabel = d.fee_type === 'family' ? V.t('visaFamily') : (d.fee_type === 'individual' ? V.t('visaIndividual') : '');
+                var feeLabel = d.fee_type === 'family' ? V.t('visaFeeFamily') : (d.fee_type === 'individual' ? V.t('visaFeeIndividual') : V.t('registrationFee'));
+                var waLink = V.waLink(country + ' — ' + title);
+                function infoCard(titleKey, field, iconName) {
+                    var value = d[field];
+                    var text = V.pickLang(value, lang);
+                    if (!text || V.isNA(text)) return '';
+                    return '<section class="opp-info-card"><h2 class="opp-info-title"><span class="opp-info-icon">' + V.icon(iconName || 'info', 18) + '</span><span>' + V.esc(V.t(titleKey)) + '</span></h2><div class="opp-rich">' + V.richText(value, lang) + '</div></section>';
+                }
+                var sections = infoCard('programInfo', 'description', 'file-text') +
+                    infoCard('eligibility', 'eligibility', 'badge-check') +
+                    infoCard('conditions', 'conditions', 'shield') +
+                    infoCard('documents', 'documents', 'file-check') +
+                    infoCard('instructions', 'instructions', 'book-open');
+                if (!sections) sections = '<div class="opp-info-card"><p class="vgaf-empty-value">' + V.esc(V.t('noContent')) + '</p></div>';
+                return '<div class="opp-inline-detail">' +
+                    '<div class="opp-inline-head">' +
+                        '<div class="opp-inline-ident">' +
+                            '<div class="opp-inline-media">' + flagHtml(d) + '</div>' +
+                            '<div class="opp-inline-heading">' +
+                                '<p class="opp-inline-eyebrow">' + V.icon('plane', 14) + '<span>' + V.esc(V.t('visaProgram')) + '</span></p>' +
+                                '<h3 class="opp-inline-title">' + V.esc(country) + '</h3>' +
+                                (title && title !== country ? '<p class="opp-inline-org">' + V.esc(title) + '</p>' : '') +
+                                '<div class="opp-inline-chips">' + feeChip(d) + (typeLabel ? '<span class="vgaf-chip">' + V.icon('users', 13) + V.esc(typeLabel) + '</span>' : '') + '</div>' +
+                            '</div>' +
+                        '</div>' +
+                        V.expandCloseHtml() +
+                    '</div>' +
+                    (shortDesc ? '<p class="opp-inline-summary">' + V.esc(shortDesc) + '</p>' : '') +
+                    (hasFee ? '<div class="opp-fee-banner"><div><span class="opp-fee-label">' + V.esc(feeLabel) + '</span><strong class="opp-fee-amount">' + V.esc(V.formatMoney(fee, d.currency)) + '</strong></div><span class="opp-fee-tag">' + V.icon('shield', 15) + V.esc(V.t('serviceFees')) + '</span></div>' : '') +
+                    '<div class="opp-inline-actions">' +
+                        '<button type="button" class="opp-action-btn is-primary" data-cart-add>' + V.icon('shopping-cart', 18) + '<span>' + V.esc(V.t('addToApplication')) + '</span></button>' +
+                        '<a class="opp-action-btn is-wa" href="' + V.esc(waLink) + '" target="_blank" rel="noopener">' + V.waIcon() + '<span>' + V.esc(V.t('whatsapp')) + '</span></a>' +
+                    '</div>' +
+                    V.linkBoxHtml(V.permanentUrl('visa', item.id), 'is-inline') +
+                    '<div class="opp-sections">' + sections + '</div>' +
+                '</div>';
+            }
+            function renderCardContent(card) {
+                var item = card ? findById(card.getAttribute('data-id')) : null;
+                return item ? inlineVisaHtml(item) : '';
+            }
+            function restoreOpenCard() {
+                if (openId == null) return;
+                var cards = results.querySelectorAll('.vgaf-expandable[data-id]');
+                for (var i = 0; i < cards.length; i += 1) {
+                    if (String(cards[i].getAttribute('data-id')) === String(openId)) {
+                        V.setExpanded(cards[i], true, renderCardContent);
+                        break;
+                    }
+                }
+            }
+            function paint() {
                 if (!loaded) { results.innerHTML = '<div class="vgaf-state"><div class="vgaf-spinner"></div>' + V.esc(V.t('loading')) + '</div>'; return; }
                 if (!items.length) {
                     results.innerHTML = '<div class="vgaf-state"><div class="vgaf-state-icon">' + V.icon('plane', 26) + '</div><h3>' + V.esc(V.t('visaEmpty')) + '</h3><p>' + V.esc(V.t('visaEmptyHint')) + '</p></div>';
                     return;
                 }
-                var lang = V.getLang();
-                results.innerHTML = '<section class="vgaf-grid">' + items.map(function (item) {
-                    var d = item.data || {};
-                    var country = V.pickLang(d.country_name, lang) || V.t('country');
-                    var title = V.pickLang(d.title, lang) || country;
-                    var shortDesc = V.pickLang(d.short_description, lang) || '';
-                    var shareName = country + ' — ' + title;
-                    return '<article class="vgaf-card" data-href="/visa-program.html?id=' + encodeURIComponent(item.id) + '">' +
-                        '<div class="vgaf-card-top">' + flagHtml(d) + feeChip(d) + '</div>' +
-                        '<div><h2 class="vgaf-card-title">' + V.esc(country) + '</h2>' +
-                        (title && title !== country ? '<p class="vgaf-card-sub">' + V.esc(title) + '</p>' : '') + '</div>' +
-                        (shortDesc ? '<p class="vgaf-card-desc">' + V.esc(shortDesc) + '</p>' : '') +
-                        '<div class="vgaf-card-actions">' +
-                            '<button type="button" class="vgaf-icon-btn" data-cart-add title="' + V.esc(V.t('addToCart')) + '" aria-label="' + V.esc(V.t('addToCart')) + '">' + V.icon('shopping-cart', 21) + '</button>' +
-                            '<a class="vgaf-icon-btn" href="' + V.esc(V.waLink(shareName)) + '" target="_blank" rel="noopener" data-stop title="' + V.esc(V.t('whatsapp')) + '" aria-label="' + V.esc(V.t('whatsapp')) + '">' + V.waIcon() + '</a>' +
-                            '<span class="vgaf-details-hint">' + V.esc(V.t('viewDetails')) + V.icon('arrow-right', 14) + '</span>' +
-                        '</div></article>';
-                }).join('') + '</section>';
+                results.innerHTML = '<section class="vgaf-grid">' + items.map(cardHtml).join('') + '</section>';
+                restoreOpenCard();
             }
-            function cardClick(event) {
-                var card = event.target.closest('.vgaf-card');
+            function toggleCard(card) {
                 if (!card) return;
-                if (event.target.closest('[data-stop]')) return;
-                var cartBtn = event.target.closest('[data-cart-add]');
-                if (cartBtn) {
+                var nowOpen = V.toggleExpanded(card, renderCardContent);
+                openId = nowOpen ? card.getAttribute('data-id') : (String(openId) === String(card.getAttribute('data-id')) ? null : openId);
+            }
+            results.addEventListener('click', function (event) {
+                var card = event.target.closest('.vgaf-expandable');
+                if (!card) return;
+                var item = findById(card.getAttribute('data-id'));
+                if (!item) return;
+                var toggleBtn = event.target.closest('[data-expand-toggle]');
+                if (toggleBtn) {
                     event.preventDefault();
                     event.stopPropagation();
-                    var idx = Number(cartBtn.closest('.vgaf-card').getAttribute('data-index'));
-                    if (items[idx]) V.cart.add(items[idx]);
+                    toggleCard(card);
                     return;
                 }
-                window.location.href = card.getAttribute('data-href');
-            }
-            function onClick(event) {
-                var card = event.target.closest('.vgaf-card');
-                if (!card) return;
-                if (event.target.closest('.vgaf-icon-btn[href]')) return;
-                var cartBtn = event.target.closest('[data-cart-add]');
-                var idx = Number(card.getAttribute('data-index'));
-                if (cartBtn) { event.preventDefault(); event.stopPropagation(); if (items[idx]) V.cart.add(items[idx]); return; }
-                window.location.href = card.getAttribute('data-href');
-            }
-            function paint() {
-                var lang = V.getLang();
-                results.innerHTML = '';
-                // re-render with data-index attributes
-                if (!loaded) { results.innerHTML = '<div class="vgaf-state"><div class="vgaf-spinner"></div>' + V.esc(V.t('loading')) + '</div>'; return; }
-                if (!items.length) { render(); return; }
-                results.innerHTML = '<section class="vgaf-grid">' + items.map(function (item, idx) {
-                    var d = item.data || {};
-                    var country = V.pickLang(d.country_name, lang) || V.t('country');
-                    var title = V.pickLang(d.title, lang) || country;
-                    var shortDesc = V.pickLang(d.short_description, lang) || '';
-                    var shareName = country + ' — ' + title;
-                    return '<article class="vgaf-card" data-index="' + idx + '" data-href="/visa-program.html?id=' + encodeURIComponent(item.id) + '">' +
-                        '<div class="vgaf-card-top">' + flagHtml(d) + feeChip(d) + '</div>' +
-                        '<div><h2 class="vgaf-card-title">' + V.esc(country) + '</h2>' +
-                        (title && title !== country ? '<p class="vgaf-card-sub">' + V.esc(title) + '</p>' : '') + '</div>' +
-                        (shortDesc ? '<p class="vgaf-card-desc">' + V.esc(shortDesc) + '</p>' : '') +
-                        '<div class="vgaf-card-actions">' +
-                            '<button type="button" class="vgaf-icon-btn" data-cart-add title="' + V.esc(V.t('addToCart')) + '" aria-label="' + V.esc(V.t('addToCart')) + '">' + V.icon('shopping-cart', 21) + '</button>' +
-                            '<a class="vgaf-icon-btn" href="' + V.esc(V.waLink(shareName)) + '" target="_blank" rel="noopener" title="' + V.esc(V.t('whatsapp')) + '" aria-label="' + V.esc(V.t('whatsapp')) + '">' + V.waIcon() + '</a>' +
-                            '<span class="vgaf-details-hint">' + V.esc(V.t('viewDetails')) + V.icon('arrow-right', 14) + '</span>' +
-                        '</div></article>';
-                }).join('') + '</section>';
-            }
-            results.addEventListener('click', onClick);
+                if (event.target.closest('[data-cart-add]')) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    V.cart.add(item);
+                    return;
+                }
+                if (event.target.closest('.vgaf-expand, a, button, [data-vgaf-copy-link], [data-vgaf-expand-close]')) return;
+                event.preventDefault();
+                toggleCard(card);
+            });
+            results.addEventListener('vgaf:collapsed', function (event) {
+                var card = event.target && event.target.closest ? event.target.closest('.vgaf-expandable[data-id]') : null;
+                if (card && String(openId) === String(card.getAttribute('data-id'))) openId = null;
+            });
             function refreshText() {
                 document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = V.t(el.getAttribute('data-i18n')); });
                 var backIcon = document.querySelector('.vgaf-back-icon');

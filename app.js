@@ -599,6 +599,40 @@
         manualPayPending: 'Awaiting payment verification'
     });
 
+    Object.assign(STR.fa, {
+        expandDetails: 'مشاهده جزئیات',
+        collapseDetails: 'بستن جزئیات',
+        permanentLink: 'لینک ثابت و دائمی',
+        copyLink: 'کپی لینک',
+        linkCopied: 'لینک به کلیپ‌بورد کپی شد',
+        linkCopyFailed: 'کپی لینک ناموفق بود. لینک را دستی کاپی کنید.',
+        openDetailPage: 'باز کردن صفحه',
+        inlineDetailsTitle: 'همه معلومات',
+        quickDetails: 'جزئیات کامل'
+    });
+    Object.assign(STR.ps, {
+        expandDetails: 'تفصیلات وګورئ',
+        collapseDetails: 'تفصیلات بند کړئ',
+        permanentLink: 'ثابت او دایمي لینک',
+        copyLink: 'لینک کاپي کړئ',
+        linkCopied: 'لینک کلیپ بورډ ته کاپي شو',
+        linkCopyFailed: 'د لینک کاپي ناکام شو. لینک لاسي کاپي کړئ.',
+        openDetailPage: 'صفحه پرانیزئ',
+        inlineDetailsTitle: 'ټول معلومات',
+        quickDetails: 'بشپړ تفصیلات'
+    });
+    Object.assign(STR.en, {
+        expandDetails: 'View details',
+        collapseDetails: 'Hide details',
+        permanentLink: 'Permanent public link',
+        copyLink: 'Copy link',
+        linkCopied: 'Link copied to clipboard',
+        linkCopyFailed: 'Could not copy the link. Please copy it manually.',
+        openDetailPage: 'Open page',
+        inlineDetailsTitle: 'All details',
+        quickDetails: 'Full details'
+    });
+
     function safeStorageGet(key) {
         try { return window.localStorage.getItem(key); } catch (e) { return null; }
     }
@@ -698,7 +732,12 @@
         'book-open': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2Z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7Z"/>',
         shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>',
         'file-check': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 15l2 2 4-4"/>',
-        'badge-check': '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>'
+        'badge-check': '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
+        link: '<path d="M10 13a5 5 0 0 0 7.1.1l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1-.1l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/>',
+        copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+        share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+        eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+        'arrow-up-right': '<path d="M7 17 17 7M7 7h10v10"/>'
     };
     function icon(name, size) {
         var path = ICON_PATHS[name] || ICON_PATHS.info;
@@ -1281,7 +1320,38 @@
         if (event.key === CART_KEY) updateCartBadge();
     });
 
-    /* --------------------------- Copy helper ----------------------------- */
+    /* ---------------------- Copy, links & inline expand ------------------ */
+    function fallbackCopy(value, done, fail) {
+        var ok = false;
+        try {
+            var ta = document.createElement('textarea');
+            ta.value = value;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '0';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            ok = document.execCommand('copy');
+            ta.remove();
+        } catch (e) { ok = false; }
+        if (ok) { if (done) done(); return true; }
+        if (fail) fail();
+        return false;
+    }
+    function copyText(value) {
+        var text = String(value == null ? '' : value);
+        return new Promise(function (resolve) {
+            function ok() { resolve(true); }
+            function bad() { resolve(false); }
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(ok).catch(function () { fallbackCopy(text, ok, bad); });
+                } else fallbackCopy(text, ok, bad);
+            } catch (e) { fallbackCopy(text, ok, bad); }
+        });
+    }
     document.addEventListener('click', function (event) {
         var btn = event.target && event.target.closest ? event.target.closest('[data-pay-copy]') : null;
         if (!btn) return;
@@ -1293,19 +1363,150 @@
             btn.textContent = t('manualPayCopied');
             setTimeout(function () { if (btn.isConnected) btn.textContent = original; }, 1600);
         }
+        copyText(value).then(function (ok) { if (ok) done(); else toast(t('linkCopyFailed'), 'error'); });
+    }, true);
+
+    function permanentUrl(kind, id) {
+        var pages = {
+            visa: '/visa-program.html',
+            scholarship: '/scholarship.html',
+            job: '/job.html',
+            software: '/software-service.html'
+        };
+        var page = pages[kind] || '/';
+        return page + '?id=' + encodeURIComponent(String(id == null ? '' : id));
+    }
+    function absoluteUrl(path) {
+        try { return new URL(String(path || ''), window.location.origin).href; }
+        catch (e) { return String(path || ''); }
+    }
+    function updateCanonical(path) {
+        var abs = absoluteUrl(path || (window.location.pathname + window.location.search));
         try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(value).then(done).catch(function () { fallbackCopy(value, done); });
-            } else fallbackCopy(value, done);
-        } catch (e) { fallbackCopy(value, done); }
-    });
-    function fallbackCopy(value, done) {
-        try {
-            var ta = document.createElement('textarea');
-            ta.value = value; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done();
+            var link = document.head.querySelector('link[rel="canonical"]');
+            if (!link) {
+                link = document.createElement('link');
+                link.setAttribute('rel', 'canonical');
+                document.head.appendChild(link);
+            }
+            link.setAttribute('href', abs);
+            var og = document.head.querySelector('meta[property="og:url"]');
+            if (!og) {
+                og = document.createElement('meta');
+                og.setAttribute('property', 'og:url');
+                document.head.appendChild(og);
+            }
+            og.setAttribute('content', abs);
         } catch (e) { /* ignore */ }
     }
+    function linkBoxHtml(url, extraClass) {
+        var raw = String(url || '');
+        var abs = absoluteUrl(raw);
+        return '<div class="vgaf-perm-link' + (extraClass ? ' ' + extraClass : '') + '">' +
+            '<div class="vgaf-perm-link-head">' +
+                '<span class="vgaf-perm-link-icon">' + icon('link', 16) + '</span>' +
+                '<div class="vgaf-perm-link-text">' +
+                    '<span class="vgaf-perm-link-label">' + esc(t('permanentLink')) + '</span>' +
+                    '<code class="vgaf-perm-link-url" dir="ltr">' + esc(abs) + '</code>' +
+                '</div>' +
+            '</div>' +
+            '<div class="vgaf-perm-link-actions">' +
+                '<button type="button" class="vgaf-perm-copy" data-vgaf-copy-link="' + esc(abs) + '">' + icon('copy', 14) + '<span>' + esc(t('copyLink')) + '</span></button>' +
+                '<a class="vgaf-perm-open" href="' + esc(raw) + '">' + icon('external-link', 14) + '<span>' + esc(t('openDetailPage')) + '</span></a>' +
+            '</div>' +
+        '</div>';
+    }
+    function expandToggleHtml(controlsId) {
+        return '<button type="button" class="vgaf-expand-btn" data-expand-toggle aria-expanded="false"' + (controlsId ? ' aria-controls="' + esc(controlsId) + '"' : '') + '>' +
+            '<span class="vgaf-expand-plus">' + icon('plus', 18) + '</span>' +
+            '<span class="vgaf-expand-label">' + esc(t('expandDetails')) + '</span>' +
+        '</button>';
+    }
+    function expandPanelHtml(controlsId, extraClass) {
+        return '<div class="vgaf-expand"' + (controlsId ? ' id="' + esc(controlsId) + '"' : '') + ' aria-hidden="true">' +
+            '<div class="vgaf-expand-inner">' +
+                '<div class="vgaf-expand-content' + (extraClass ? ' ' + extraClass : '') + '" data-expand-content></div>' +
+            '</div>' +
+        '</div>';
+    }
+    function expandCloseHtml() {
+        return '<button type="button" class="vgaf-expand-close" data-vgaf-expand-close>' + icon('x', 15) + '<span>' + esc(t('collapseDetails')) + '</span></button>';
+    }
+    function setExpanded(card, open, renderFn) {
+        if (!card) return;
+        var panel = card.querySelector('.vgaf-expand');
+        if (!panel) return;
+        var btn = card.querySelector('[data-expand-toggle]');
+        var content = panel.querySelector('[data-expand-content]');
+        open = !!open;
+        if (open && content && content.dataset.rendered !== '1' && typeof renderFn === 'function') {
+            try {
+                content.innerHTML = String(renderFn(card) || '');
+                content.dataset.rendered = '1';
+            } catch (e) { /* ignore */ }
+        }
+        card.classList.toggle('open', open);
+        panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (btn) {
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            var label = btn.querySelector('.vgaf-expand-label');
+            if (label) label.textContent = open ? t('collapseDetails') : t('expandDetails');
+        }
+        if (open) {
+            var reduce = false;
+            try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* ignore */ }
+            try { card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) { /* ignore */ }
+        }
+    }
+    function toggleExpanded(card, renderFn) {
+        if (!card) return false;
+        var willOpen = !card.classList.contains('open');
+        if (willOpen) {
+            var scope = card.parentElement || document;
+            Array.prototype.forEach.call(scope.querySelectorAll('.vgaf-expandable.open'), function (other) {
+                if (other !== card) setExpanded(other, false);
+            });
+        }
+        setExpanded(card, willOpen, renderFn);
+        return willOpen;
+    }
+    document.addEventListener('click', function (event) {
+        var copyBtn = event.target && event.target.closest ? event.target.closest('[data-vgaf-copy-link]') : null;
+        if (copyBtn) {
+            event.preventDefault();
+            event.stopPropagation();
+            var val = copyBtn.getAttribute('data-vgaf-copy-link') || '';
+            copyText(val).then(function (ok) {
+                if (ok) {
+                    toast(t('linkCopied'), 'success');
+                    var label = copyBtn.querySelector('span');
+                    var original = label ? label.textContent : '';
+                    copyBtn.classList.add('is-copied');
+                    if (label) label.textContent = t('linkCopied');
+                    setTimeout(function () {
+                        copyBtn.classList.remove('is-copied');
+                        if (label && copyBtn.isConnected) label.textContent = original || t('copyLink');
+                    }, 1800);
+                } else {
+                    toast(t('linkCopyFailed'), 'error');
+                }
+            });
+            return;
+        }
+        var closeBtn = event.target && event.target.closest ? event.target.closest('[data-vgaf-expand-close]') : null;
+        if (closeBtn) {
+            event.preventDefault();
+            event.stopPropagation();
+            var card = closeBtn.closest('.vgaf-expandable');
+            if (card) {
+                setExpanded(card, false);
+                try { card.dispatchEvent(new CustomEvent('vgaf:collapsed', { bubbles: true })); } catch (e) { /* ignore */ }
+                var reduce = false;
+                try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* ignore */ }
+                try { card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) { /* ignore */ }
+            }
+        }
+    }, true);
 
     /* ------------------------------- Init -------------------------------- */
     var readyResolve;
@@ -1372,6 +1573,16 @@
         myApps: { read: readMyApps, remember: rememberApplication },
         hesabpay: { status: hesabpayStatus, start: hesabpayStart, verify: hesabpayVerify, manualSubmit: hesabpayManualSubmit },
         manualAccountsHtml: manualAccountsHtml,
-        applyI18n: applyI18n
+        applyI18n: applyI18n,
+        permanentUrl: permanentUrl,
+        absoluteUrl: absoluteUrl,
+        updateCanonical: updateCanonical,
+        copyText: copyText,
+        linkBoxHtml: linkBoxHtml,
+        expandToggleHtml: expandToggleHtml,
+        expandPanelHtml: expandPanelHtml,
+        expandCloseHtml: expandCloseHtml,
+        setExpanded: setExpanded,
+        toggleExpanded: toggleExpanded
     };
 })();

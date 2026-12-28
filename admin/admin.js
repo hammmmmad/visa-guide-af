@@ -85,6 +85,7 @@
         'chevron-left': '<path d="m15 18-6-6 6-6"/>',
         'chevron-right': '<path d="m9 18 6-6-6-6"/>',
         link: '<path d="M10 13a5 5 0 0 0 7.1.1l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1-.1l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/>',
+        copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
         'wifi-off': '<path d="m2 2 20 20M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5-2.7M19 12.9a10 10 0 0 0-4-2.5M2 8.8a15 15 0 0 1 4.5-2.8M22 8.8a15 15 0 0 0-11-3.7"/><path d="M12 20h.01"/>',
         maximize: '<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>',
         plane: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.4-.1.8.3 1L9 12l-3 3-2.5-.5c-.4-.1-.8.1-1 .5l-.2.4c-.1.4 0 .8.4 1L6 18l1.6 3.3c.2.4.6.5 1 .4l.4-.2c.4-.2.6-.6.5-1L9 18l3-3 4.3 5.3c.2.3.6.5 1 .3l.5-.3c.4-.2.6-.6.5-1.1Z"/>',
@@ -2761,17 +2762,76 @@
         }
     }
 
+    async function copyToClipboard(value, successMessage) {
+        const text = String(value == null ? '' : value);
+        let ok = false;
+        try {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                await navigator.clipboard.writeText(text);
+                ok = true;
+            }
+        } catch (error) { /* fall through to legacy copy */ }
+        if (!ok) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '0';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                ok = document.execCommand('copy');
+                ta.remove();
+            } catch (error) { ok = false; }
+        }
+        if (ok) toast(successMessage || 'Link copied to clipboard.', 'success', 2600);
+        else toast(`Copy this link manually: ${text}`, 'info', 9000);
+        return ok;
+    }
+
     async function copyImageUrl(url) {
         let absolute = url;
         try { absolute = new URL(url, location.origin).href; } catch (error) { /* keep relative */ }
-        try {
-            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-                await navigator.clipboard.writeText(absolute);
-                toast('Image URL copied to clipboard.', 'success', 2600);
-                return;
-            }
-        } catch (error) { /* fall through to showing the URL */ }
-        toast(`Image URL: ${absolute}`, 'info', 9000);
+        const ok = await copyToClipboard(absolute, 'Image URL copied to clipboard.');
+        if (!ok) toast(`Image URL: ${absolute}`, 'info', 9000);
+    }
+
+    function itemPublicPath(kind, id) {
+        const pages = {
+            visa: 'visa-program.html',
+            scholarship: 'scholarship.html',
+            job: 'job.html',
+            software: 'software-service.html',
+        };
+        return `/${pages[kind] || ''}?id=${encodeURIComponent(String(id))}`;
+    }
+
+    function itemPublicUrl(kind, id) {
+        const path = itemPublicPath(kind, id);
+        try { return new URL(path, location.origin).href; } catch (error) { return path; }
+    }
+
+    function itemLinkBoxHtml(kind, id, options = {}) {
+        if (!id) return '';
+        const url = itemPublicUrl(kind, id);
+        const path = itemPublicPath(kind, id);
+        const note = options.note || '';
+        return `<div class="item-pub-link${options.compact ? ' is-compact' : ''}">
+            <div class="item-pub-link-head">
+                <span class="item-pub-link-icon">${icon('link', 16)}</span>
+                <div class="item-pub-link-text">
+                    <strong>${esc(options.title || 'Permanent public link')}</strong>
+                    <code dir="ltr">${esc(url)}</code>
+                    ${note ? `<span class="item-pub-note">${esc(note)}</span>` : ''}
+                </div>
+            </div>
+            <div class="item-pub-link-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-item-copy-link="${esc(url)}">${icon('copy', 14)} Copy link</button>
+                <a class="btn btn-outline btn-sm" href="${esc(path)}" target="_blank" rel="noopener">${icon('external', 14)} Open page</a>
+            </div>
+        </div>`;
     }
 
     /* ======================================================================
@@ -3216,6 +3276,10 @@
                             <td class="cell-date">${esc(formatDate(item.updated_at || item.created_at))}</td>
                             <td class="cell-actions">
                                 <div class="row-actions">
+                                    ${item.status === 'published'
+                                        ? `<button type="button" class="icon-btn" data-item-action="copy-link" data-id="${esc(item.id)}" title="Copy public link" aria-label="Copy public link for ${esc(itemDisplayTitle(item))}">${icon('link', 15)}</button>
+                                           <button type="button" class="icon-btn" data-item-action="open-page" data-id="${esc(item.id)}" title="Open public page" aria-label="Open public page for ${esc(itemDisplayTitle(item))}">${icon('external', 15)}</button>`
+                                        : ''}
                                     <button type="button" class="icon-btn" data-item-action="preview" data-id="${esc(item.id)}" title="Preview" aria-label="Preview ${esc(itemDisplayTitle(item))}">${icon('eye', 15)}</button>
                                     <button type="button" class="icon-btn" data-item-action="edit" data-id="${esc(item.id)}" title="Edit ${esc(meta.singular)}" aria-label="Edit ${esc(itemDisplayTitle(item))}">${icon('pencil', 15)}</button>
                                     <button type="button" class="icon-btn" data-item-action="duplicate" data-id="${esc(item.id)}" title="Duplicate" aria-label="Duplicate ${esc(itemDisplayTitle(item))}">${icon('newspaper', 14)}</button>
@@ -3333,7 +3397,7 @@
         if (kind === 'software' && !data.category) data.category = 'website';
 
         const fields = ITEM_FIELDS[kind] || [];
-        const currentStatus = item ? item.status : 'draft';
+        const currentStatus = item ? item.status : 'published';
         const currentSort = item ? item.sort_order : 0;
         let fieldsHtml = '';
         let openSection = false;
@@ -3389,6 +3453,8 @@
                                 <input class="input" id="itemSortOrder" name="sort_order" type="number" step="1" value="${esc(currentSort)}">
                             </div>
                         </div>
+                        <p class="field-hint">New items are published online immediately by default, with a permanent public link.</p>
+                        ${item ? `<div class="item-modal-link-wrap">${itemLinkBoxHtml(kind, item.id, { note: currentStatus === 'published' ? '' : 'This item is not published yet. Set Status to Published and save to make the link live.' })}</div>` : ''}
                     </div>
                 </div>
                 <div class="modal-foot">
@@ -3557,11 +3623,23 @@
             const saveBtn = modal.querySelector('#itemSaveBtn');
             saveBtn.disabled = true;
             try {
-                if (item) await api(`/api/admin/items/${item.id}`, { method: 'PUT', json: payload });
-                else await api('/api/admin/items', { method: 'POST', json: payload });
+                const res = item
+                    ? await api(`/api/admin/items/${item.id}`, { method: 'PUT', json: payload })
+                    : await api('/api/admin/items', { method: 'POST', json: payload });
+                const savedItem = res && res.item ? res.item : null;
                 closeModal();
-                toast(item ? 'Item updated.' : 'Item created.', 'success');
                 renderRoute();
+                if (!item) {
+                    if (savedItem && savedItem.status === 'published') {
+                        toast('Item created and published online.', 'success');
+                        openItemPublishedModal(savedItem);
+                    } else {
+                        toast(savedItem && savedItem.status === 'draft' ? 'Item saved as draft.' : 'Item created.', 'success');
+                    }
+                } else {
+                    toast('Item updated.', 'success');
+                    if (savedItem && savedItem.status === 'published' && item.status !== 'published') openItemPublishedModal(savedItem);
+                }
             } catch (error) {
                 if (error.status === 401) return;
                 const detail = error.details && typeof error.details === 'object' ? Object.values(error.details).filter(Boolean)[0] : '';
@@ -3576,7 +3654,7 @@
         if (previewBtn) previewBtn.addEventListener('click', () => {
             const { out, badNumber } = collectItemForm();
             if (badNumber) { toast(`${badNumber} must be a valid number.`, 'error'); return; }
-            openItemPreviewModal(kind, out);
+            openItemPreviewModal(kind, out, item);
         });
         hydrateIcons(modal);
     }
@@ -3765,7 +3843,7 @@
         hydrateIcons(modal);
     }
 
-    function openItemPreviewModal(kind, data) {
+    function openItemPreviewModal(kind, data, item) {
         const meta = ITEM_KIND_META[kind];
         const skipKeys = new Set(['custom_fields']);
         const rows = [];
@@ -3794,11 +3872,42 @@
                 <button type="button" class="icon-btn" data-modal-close aria-label="Close dialog">${icon('x', 18)}</button>
             </div>
             <div class="modal-body-scroll" style="padding:16px">
+                ${item && item.id ? `<div style="margin-bottom:12px">${itemLinkBoxHtml(kind, item.id, { compact: true, note: item.status === 'published' ? 'This link is live on the public website.' : 'This item is not published yet. Publish it to make this link live.' })}</div>` : ''}
                 <div class="help-box" style="margin-bottom:12px">This is how the announcement information is organized. Empty or N/A fields are hidden on the public page.</div>
                 ${rows.length ? rows.join('') : '<p>No information entered yet.</p>'}
             </div>
             <div class="modal-foot"><button type="button" class="btn btn-outline" data-modal-close>Close preview</button></div>`, {
             className: 'modal modal-lg', labelledBy: 'itemPreviewTitle',
+        });
+        if (modal) hydrateIcons(modal);
+    }
+
+    function openItemPublishedModal(item) {
+        if (!item || !item.id) return;
+        const meta = ITEM_KIND_META[item.kind] || {};
+        const path = itemPublicPath(item.kind, item.id);
+        const singular = meta.singular || 'Item';
+        const modal = openModal(`
+            <div class="modal-head">
+                <div>
+                    <p class="modal-eyebrow">${icon('check-circle', 14)} Live on the website</p>
+                    <h2 id="itemPublishedTitle">${esc(singular)} published online</h2>
+                </div>
+                <button type="button" class="icon-btn" data-modal-close aria-label="Close dialog">${icon('x', 18)}</button>
+            </div>
+            <div class="modal-body-scroll" style="padding:16px">
+                <div class="item-live-hero">
+                    <span class="item-live-icon">${icon('check-circle', 32)}</span>
+                    <h3>${esc(itemDisplayTitle(item))}</h3>
+                    <p>This ${esc(singular.toLowerCase())} is now live on the public website. Its permanent link is ready to copy and share.</p>
+                </div>
+                ${itemLinkBoxHtml(item.kind, item.id, { title: 'Permanent online link', note: 'This link stays the same and can be shared anywhere.' })}
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn btn-outline" data-modal-close>Done</button>
+                <a class="btn btn-primary" href="${esc(path)}" target="_blank" rel="noopener">${icon('external', 16)} Open public page</a>
+            </div>`, {
+            className: 'modal modal-md', labelledBy: 'itemPublishedTitle',
         });
         if (modal) hydrateIcons(modal);
     }
@@ -4858,6 +4967,13 @@
         const target = raw && raw.nodeType === 1 ? raw : raw && raw.parentElement;
         if (!target || typeof target.closest !== 'function') return;
 
+        const itemCopyEl = target.closest('[data-item-copy-link]');
+        if (itemCopyEl) {
+            event.preventDefault();
+            copyToClipboard(itemCopyEl.dataset.itemCopyLink || '', 'Permanent public link copied.');
+            return;
+        }
+
         const modalClose = target.closest('[data-modal-close]');
         if (modalClose) {
             event.preventDefault();
@@ -4959,7 +5075,11 @@
             if (action === 'edit') {
                 openItemModal(item.kind, item).catch((error) => toast((error && error.message) || 'The item form could not be opened.', 'error'));
             } else if (action === 'preview') {
-                openItemPreviewModal(item.kind, item.data || {});
+                openItemPreviewModal(item.kind, item.data || {}, item);
+            } else if (action === 'copy-link') {
+                copyToClipboard(itemPublicUrl(item.kind, item.id), 'Permanent public link copied.');
+            } else if (action === 'open-page') {
+                window.open(itemPublicPath(item.kind, item.id), '_blank', 'noopener');
             } else if (action === 'duplicate') {
                 const copy = JSON.parse(JSON.stringify(item.data || {}));
                 copy.featured = false;
@@ -4967,7 +5087,11 @@
             } else if (action === 'publish' || action === 'unpublish' || action === 'archive') {
                 const next = action === 'publish' ? 'published' : action === 'unpublish' ? 'draft' : 'archived';
                 api(`/api/admin/items/${item.id}/status`, { method: 'POST', json: { status: next } })
-                    .then(() => { toast(action === 'publish' ? 'Item published.' : action === 'unpublish' ? 'Item moved to draft.' : 'Item archived.', 'success'); renderRoute(); })
+                    .then((res) => {
+                        toast(action === 'publish' ? 'Item published online.' : action === 'unpublish' ? 'Item moved to draft.' : 'Item archived.', 'success');
+                        renderRoute();
+                        if (action === 'publish') openItemPublishedModal((res && res.item) || Object.assign({}, item, { status: next }));
+                    })
                     .catch((error) => { if (error.status !== 401) toast(error.message || 'The status could not be updated.', 'error'); });
             } else if (action === 'delete') {
                 if (!isAdmin()) { toast('Only administrators can delete items.', 'error'); return; }

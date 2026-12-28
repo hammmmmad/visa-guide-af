@@ -179,7 +179,8 @@
         var catLine = categoryOrStatusText(item);
         if (catLine) lines.push('<span class="opp-card-line">' + V.icon('layers', 15) + '<span>' + esc(catLine) + '</span></span>');
         var summary = clean(d, 'short_description') || clean(d, 'description');
-        return '<article class="vgaf-card vgaf-opp-card" data-id="' + esc(item.id) + '" data-href="' + esc(detailUrl) + '">' +
+        var panelId = 'opp-expand-' + String(item.id).replace(/[^a-zA-Z0-9_-]/g, '-');
+        return '<article class="vgaf-card vgaf-opp-card vgaf-expandable" data-id="' + esc(item.id) + '" data-href="' + esc(detailUrl) + '">' +
             '<div class="opp-card-head"><div class="opp-card-media">' + thumbHtml(item, 'opp-thumb') + '</div><div class="opp-card-chips">' + statusChips(item) + '</div></div>' +
             '<div class="opp-card-main"><h2 class="vgaf-card-title">' + esc(title) + '</h2>' +
                 '<div class="opp-card-lines">' + lines.join('') + '</div>' +
@@ -187,10 +188,69 @@
             '</div>' +
             '<div class="vgaf-card-meta">' + metaChips.join('') + '</div>' +
             '<div class="vgaf-card-actions">' +
-                '<a class="opp-view-btn" href="' + esc(detailUrl) + '">' + V.icon('arrow-left', 16) + '<span>' + esc(T('viewDetails')) + '</span></a>' +
+                '<button type="button" class="opp-view-btn vgaf-expand-btn" data-expand-toggle aria-expanded="false" aria-controls="' + esc(panelId) + '">' +
+                    '<span class="vgaf-expand-plus">' + V.icon('plus', 18) + '</span>' +
+                    '<span class="vgaf-expand-label">' + esc(T('expandDetails')) + '</span>' +
+                '</button>' +
+                '<a class="vgaf-icon-btn opp-page-btn" href="' + esc(detailUrl) + '" title="' + esc(T('openDetailPage')) + '" aria-label="' + esc(T('openDetailPage')) + '">' + V.icon('arrow-up-right', 19) + '</a>' +
                 '<a class="vgaf-icon-btn opp-wa-btn" href="' + esc(wa) + '" target="_blank" rel="noopener" title="' + esc(T('whatsapp')) + '" aria-label="' + esc(T('whatsapp')) + '">' + V.waIcon() + '</a>' +
             '</div>' +
+            V.expandPanelHtml(panelId) +
         '</article>';
+    }
+
+    function inlineDetailHtml(item) {
+        var d = item.data || {};
+        var st = statusInfo(item);
+        var info = item.kind === 'job' ? jobDetailsHtml(item) : scholarshipDetailsHtml(item);
+        var title = titleOf(item);
+        var org = orgOf(item);
+        var place = placeOf(item);
+        var fee = feeOf(item);
+        var wa = V.waOpportunityLink(item);
+        var detailPath = V.permanentUrl(item.kind, item.id);
+        var chips = statusChips(item);
+        if (place) chips += '<span class="vgaf-chip">' + V.icon('map-pin', 13) + esc(place) + '</span>';
+        if (st.deadline) chips += '<span class="vgaf-chip' + (st.expired ? ' is-expired' : '') + '">' + V.icon('calendar', 13) + esc(deadlineText(item)) + '</span>';
+        if (item.kind === 'job') {
+            var salary = clean(d, 'salary');
+            if (salary) chips += '<span class="vgaf-chip">' + V.icon('banknote', 13) + esc(salary) + '</span>';
+        } else {
+            var ft = labelValue(d, 'funding_type');
+            if (ft) chips += '<span class="vgaf-chip">' + V.icon('banknote', 13) + esc(ft) + '</span>';
+        }
+        var officialBtn = info.officialApp
+            ? '<a class="opp-action-btn" href="' + esc(info.officialApp) + '" target="_blank" rel="noopener">' + V.icon('external-link', 18) + '<span>' + esc(T('officialApplication')) + '</span></a>'
+            : '<button type="button" class="opp-action-btn" disabled title="' + esc(T('officialLinkUnavailable')) + '">' + V.icon('external-link', 18) + '<span>' + esc(T('officialApplication')) + '</span></button>';
+        var feeHtml = fee > 0
+            ? '<div class="opp-fee-banner"><div><span class="opp-fee-label">' + esc(T('serviceFeeNote')) + '</span><strong class="opp-fee-amount">' + esc(V.formatMoney(fee, d.currency)) + '</strong><p>' + esc(T('feeSeparateNote')) + '</p></div><span class="opp-fee-tag">' + V.icon('shield', 15) + esc(isFA() ? 'جدا از هزینه کارفرما / دانشگاه' : 'Separate from employer / university fees') + '</span></div>'
+            : '';
+        var deadlineNotice = st.expired ? '<div class="vgaf-notice"><span>' + V.icon('alert-circle', 18) + '</span><span>' + esc(T('deadlinePassedNotice')) + '</span></div>' : '';
+        var sectionsHtml = info.sections.filter(Boolean).join('');
+        return '<div class="opp-inline-detail">' +
+            '<div class="opp-inline-head">' +
+                '<div class="opp-inline-ident">' +
+                    '<div class="opp-inline-media">' + thumbHtml(item, 'opp-inline-thumb') + '</div>' +
+                    '<div class="opp-inline-heading">' +
+                        '<p class="opp-inline-eyebrow">' + V.icon(item.kind === 'job' ? 'briefcase' : 'graduation-cap', 14) + '<span>' + esc(T(item.kind === 'job' ? 'jobDetails' : 'scholarshipDetails')) + '</span></p>' +
+                        '<h3 class="opp-inline-title">' + esc(title) + '</h3>' +
+                        (org ? '<p class="opp-inline-org">' + esc(org) + '</p>' : '') +
+                        '<div class="opp-inline-chips">' + chips + '</div>' +
+                    '</div>' +
+                '</div>' +
+                V.expandCloseHtml() +
+            '</div>' +
+            deadlineNotice + feeHtml +
+            '<div class="opp-inline-actions">' +
+                '<button type="button" class="opp-action-btn is-primary" data-opp-action="register">' + V.icon('users', 18) + '<span>' + esc(T('register')) + '</span></button>' +
+                '<button type="button" class="opp-action-btn" data-opp-action="pay">' + V.icon('credit-card', 18) + '<span>' + esc(T('payServiceFee')) + '</span></button>' +
+                '<a class="opp-action-btn is-wa" href="' + esc(wa) + '" target="_blank" rel="noopener">' + V.waIcon() + '<span>' + esc(T('whatsapp')) + '</span></a>' +
+                officialBtn +
+            '</div>' +
+            '<p class="opp-action-note">' + V.icon('info', 14) + esc(T('registrationStepNote')) + '</p>' +
+            V.linkBoxHtml(detailPath, 'is-inline') +
+            '<div class="opp-sections">' + sectionsHtml + '</div>' +
+        '</div>';
     }
 
     function emptyState(kind) {
@@ -209,7 +269,40 @@
         var loaded = false;
         var activeLevel = 'all';
         var query = '';
+        var openId = null;
         var levels = ['all', 'high_school', 'bachelor', 'master', 'phd', 'other'];
+
+        function findById(id) {
+            for (var i = 0; i < items.length; i += 1) {
+                if (String(items[i].id) === String(id)) return items[i];
+            }
+            return null;
+        }
+        function renderCardContent(card) {
+            var item = card ? findById(card.getAttribute('data-id')) : null;
+            return item ? inlineDetailHtml(item) : '';
+        }
+        function restoreOpenCard() {
+            if (openId == null) return;
+            var cards = host.querySelectorAll('.vgaf-expandable[data-id]');
+            for (var i = 0; i < cards.length; i += 1) {
+                if (String(cards[i].getAttribute('data-id')) === String(openId)) {
+                    V.setExpanded(cards[i], true, renderCardContent);
+                    break;
+                }
+            }
+        }
+        function paintResults() {
+            var list = filtered();
+            if (!list.length) { host.innerHTML = emptyState(kind); return; }
+            host.innerHTML = '<section class="vgaf-grid vgaf-opp-grid">' + list.map(cardHtml).join('') + '</section>';
+            restoreOpenCard();
+        }
+        function toggleCard(card) {
+            if (!card) return;
+            var nowOpen = V.toggleExpanded(card, renderCardContent);
+            openId = nowOpen ? card.getAttribute('data-id') : (String(openId) === String(card.getAttribute('data-id')) ? null : openId);
+        }
 
         function applyText() {
             var searchInput = toolbar.querySelector('#oppListSearch');
@@ -247,13 +340,11 @@
                 host.innerHTML = '<div class="vgaf-state"><div class="vgaf-spinner"></div>' + esc(T('loading')) + '</div>';
                 return;
             }
-            var list = filtered();
-            if (!list.length) { host.innerHTML = emptyState(kind); return; }
-            host.innerHTML = '<section class="vgaf-grid vgaf-opp-grid">' + list.map(cardHtml).join('') + '</section>';
+            paintResults();
         }
         toolbar.innerHTML = '<div class="opp-search-box">' + V.icon('search', 17) + '<input id="oppListSearch" type="search" maxlength="100" autocomplete="off"></div><span class="opp-result-count" aria-live="polite"></span>';
         toolbar.addEventListener('input', function (event) {
-            if (event.target && event.target.id === 'oppListSearch') { query = event.target.value || ''; applyText(); if (loaded) { var list = filtered(); host.innerHTML = list.length ? '<section class="vgaf-grid vgaf-opp-grid">' + list.map(cardHtml).join('') + '</section>' : emptyState(kind); } }
+            if (event.target && event.target.id === 'oppListSearch') { query = event.target.value || ''; applyText(); if (loaded) paintResults(); }
         });
         if (tabsHost) tabsHost.addEventListener('click', function (event) {
             var btn = event.target.closest('[data-level]');
@@ -262,10 +353,27 @@
             paint();
         });
         host.addEventListener('click', function (event) {
-            if (event.target.closest('a')) return;
-            var card = event.target.closest('.vgaf-opp-card');
+            var toggleBtn = event.target.closest('[data-expand-toggle]');
+            if (toggleBtn) {
+                event.preventDefault();
+                event.stopPropagation();
+                toggleCard(toggleBtn.closest('.vgaf-expandable'));
+                return;
+            }
+            if (event.target.closest('.vgaf-expand, a, button, [data-opp-action], [data-opp-toggle], [data-opp-lightbox], [data-vgaf-copy-link], [data-vgaf-expand-close]')) return;
+            var card = event.target.closest('.vgaf-opp-card.vgaf-expandable');
             if (!card) return;
-            window.location.href = card.getAttribute('data-href');
+            event.preventDefault();
+            toggleCard(card);
+        });
+        host.addEventListener('vgaf:collapsed', function (event) {
+            var card = event.target && event.target.closest ? event.target.closest('.vgaf-expandable[data-id]') : null;
+            if (card && String(openId) === String(card.getAttribute('data-id'))) openId = null;
+        });
+        bindDetailEvents(host, function (target) {
+            if (!target || !target.closest) return null;
+            var card = target.closest('.vgaf-expandable[data-id]');
+            return card ? findById(card.getAttribute('data-id')) : null;
         });
         paint();
         V.ready.then(function () { return V.rpc('public_items', { p_kind: kind }); }).then(function (data) {
@@ -508,6 +616,7 @@
                 '</div>' +
             '</section>' +
             deadlineNotice + feeHtml +
+            V.linkBoxHtml(V.permanentUrl(item.kind, item.id), 'is-detail') +
             '<div class="opp-sections">' + sectionsHtml + '</div>' +
         '</div>';
     }
@@ -684,13 +793,13 @@
         host.addEventListener('click', function (event) {
             var lightboxBtn = event.target.closest('[data-opp-lightbox]');
             if (lightboxBtn) {
-                var item = getItem();
+                var item = getItem(event.target);
                 openLightbox(lightboxBtn.getAttribute('data-src'), item ? titleOf(item) : '');
                 return;
             }
             var actionBtn = event.target.closest('[data-opp-action]');
             if (actionBtn) {
-                var current = getItem();
+                var current = getItem(event.target);
                 if (!current) return;
                 var action = actionBtn.getAttribute('data-opp-action');
                 if (action === 'register') openRegisterModal(current, 'register');
@@ -726,6 +835,7 @@
             }
             host.innerHTML = detailHtml(current);
             document.title = 'VISA GUIDE AF — ' + titleOf(current);
+            V.updateCanonical(V.permanentUrl(current.kind, current.id));
         }
         bindDetailEvents(host, function () { return current; });
         paint();
