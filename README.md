@@ -225,7 +225,7 @@ The admin panel can import a PDF announcement (Humanitarian Visa, Scholarship, J
 Required Edge Function secrets (`supabase secrets set ...` or Dashboard → Edge Functions → Secrets):
 
 - `DEEPSEEK_API_KEY` — DeepSeek API key (required; server-side only)
-- `DEEPSEEK_MODEL` — optional, defaults to `deepseek-chat`
+- `DEEPSEEK_MODEL` — optional, defaults to `deepseek-flash`
 - `DEEPSEEK_API_URL` — optional, defaults to `https://api.deepseek.com/chat/completions`
 
 Deploy the function with `verify_jwt = true` (see `supabase/config.toml`):
