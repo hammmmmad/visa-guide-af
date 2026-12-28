@@ -698,6 +698,304 @@
         throw new Error('This PDF type is not supported.');
     }
 
+    /* ---------------------- AI (DeepSeek) mapping ------------------------- */
+
+    function aiClean(value) {
+        return String(value == null ? '' : value).replace(/\r\n?/g, '\n').trim();
+    }
+
+    function aiInline(value) {
+        return aiClean(value).replace(/\s+/g, ' ').trim();
+    }
+
+    function aiBi(en, fa) {
+        return { en: aiClean(en), fa: aiClean(fa) };
+    }
+
+    function aiBiInline(en, fa) {
+        return { en: aiInline(en), fa: aiInline(fa) };
+    }
+
+    function aiJoin() {
+        var parts = [];
+        for (var i = 0; i < arguments.length; i += 1) {
+            var part = aiClean(arguments[i]);
+            if (part) parts.push(part);
+        }
+        return parts.join('\n\n');
+    }
+
+    function aiBullets(text) {
+        var lines = aiClean(text).split('\n').map(function (line) { return line.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+        if (!lines.length) return '';
+        return lines.map(function (line) { return '• ' + line.replace(/^[\s•●▪◦*\-–—]+/, '').trim(); }).join('\n');
+    }
+
+    function aiDocs(docs) {
+        if (!Array.isArray(docs)) return aiBi('', '');
+        var en = [];
+        var fa = [];
+        docs.forEach(function (item) {
+            if (!item || typeof item !== 'object') return;
+            var e = aiInline(item.en);
+            var d = aiInline(item.dari || item.fa);
+            if (e) en.push('• ' + e);
+            if (d) fa.push('• ' + d);
+        });
+        return aiBi(en.join('\n'), fa.join('\n'));
+    }
+
+    function aiNormalizeCategory(category) {
+        var c = aiInline(category).toLowerCase().replace(/[\s-]+/g, '_');
+        if (c === 'humanitarian_visa' || c === 'humanitarian' || c === 'visa') return 'humanitarian_visa';
+        if (c === 'scholarship' || c === 'scholarships' || c === 'fellowship' || c === 'grant') return 'scholarship';
+        if (c === 'job' || c === 'jobs' || c === 'job_opportunity' || c === 'employment') return 'job';
+        if (c === 'software' || c === 'software_development' || c === 'it') return 'software';
+        return '';
+    }
+
+    function mapCategoryToKind(category) {
+        var c = aiNormalizeCategory(category);
+        if (c === 'humanitarian_visa') return 'visa';
+        if (c === 'scholarship') return 'scholarship';
+        if (c === 'job') return 'job';
+        if (c === 'software') return 'software';
+        return '';
+    }
+
+    function aiLocationParts(ai) {
+        var country = aiInline(ai.country);
+        var loc = aiInline(ai.location);
+        var city = '';
+        if (loc) {
+            var parts = loc.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+            if (parts.length > 1) {
+                if (!country) country = parts[parts.length - 1];
+                city = parts.slice(0, -1).join(', ');
+            } else if (loc.toLowerCase() !== country.toLowerCase()) {
+                city = loc;
+            }
+        }
+        if (!country) country = '';
+        return {
+            country: country,
+            city: city,
+            location: loc || [city, country].filter(Boolean).join(', '),
+        };
+    }
+
+    function aiFundingType(value) {
+        var v = aiInline(value).toLowerCase();
+        if (!v) return '';
+        if (/fully|full[\s-]*(funded|funding|scholarship|tuition)/i.test(v)) return 'Fully Funded';
+        if (/partial|tuition[\s-]*fee[\s-]*waiver|waiver/i.test(v)) return 'Partially Funded';
+        if (/self/i.test(v)) return 'Self-Funded';
+        return '';
+    }
+
+    function aiEmploymentType(value) {
+        var v = aiInline(value).toLowerCase();
+        if (!v) return '';
+        if (/full[\s-]*time/i.test(v)) return 'Full Time';
+        if (/part[\s-]*time/i.test(v)) return 'Part Time';
+        if (/intern/i.test(v)) return 'Internship';
+        if (/remote/i.test(v)) return 'Remote';
+        if (/contract|temporary|freelance/i.test(v)) return 'Contract';
+        return '';
+    }
+
+    function aiDegreeLevel(value) {
+        var v = aiInline(value).toLowerCase();
+        if (!v) return '';
+        if (/ph\.?d|doctor/i.test(v)) return 'phd';
+        if (/master|m\.?sc|m\.?a\b/i.test(v)) return 'master';
+        if (/bachelor|b\.?sc|b\.?a\b|undergrad/i.test(v)) return 'bachelor';
+        if (/high[\s-]*school|grade\s*12/i.test(v)) return 'high_school';
+        if (/diploma/i.test(v)) return 'diploma';
+        if (/postdoc/i.test(v)) return 'postdoctoral';
+        return 'other';
+    }
+
+    function aiSoftwareCategory(value) {
+        var v = aiInline(value).toLowerCase();
+        if (!v) return '';
+        if (/android/i.test(v)) return 'android';
+        if (/\bios\b|iphone|ipad/i.test(v)) return 'ios';
+        if (/api|backend|back[\s-]*end|database/i.test(v)) return 'backend';
+        if (/web[\s-]*app|management system/i.test(v)) return 'webapp';
+        if (/website|web[\s-]*development|web\b/i.test(v)) return 'website';
+        if (/ui|ux|design/i.test(v)) return 'uiux';
+        if (/mobile/i.test(v)) return 'android';
+        if (/desktop|other|custom/i.test(v)) return 'custom';
+        return '';
+    }
+
+    function aiExtraContact(ai) {
+        var bits = [];
+        if (aiInline(ai.contact_information)) bits.push(aiInline(ai.contact_information));
+        return bits;
+    }
+
+    function aiCustomFields(ai) {
+        var fields = [];
+        function add(label, value, type, icon) {
+            var v = aiInline(value);
+            if (!v) return;
+            fields.push({ label: label, type: type || 'text', value: v, icon: icon || 'info', options: '', order: fields.length });
+        }
+        add('Version', ai.version, 'text', 'info');
+        add('License type', ai.license_type, 'text', 'shield');
+        add('Download URL', ai.download_url, 'url', 'download');
+        add('Official website', ai.source_url, 'url', 'globe');
+        add('Contact email', ai.contact_email, 'text', 'mail');
+        add('Contact information', ai.contact_information, 'text', 'link');
+        var tech = aiJoin(ai.technical_details_en, ai.technical_details_dari);
+        if (tech) add('Technical details', tech, 'textarea', 'info');
+        return fields;
+    }
+
+    function mapAiToItem(kind, ai) {
+        var a = ai && typeof ai === 'object' ? ai : {};
+        var title = aiBi(a.title_en, a.title_dari);
+        var summary = aiBi(a.summary_en, a.summary_dari);
+        var content = aiBi(a.content_en, a.content_dari);
+        var eligibility = aiBi(a.eligibility_en, a.eligibility_dari);
+        var requirements = aiBi(a.requirements_en, a.requirements_dari);
+        var benefits = aiBi(a.benefits_en, a.benefits_dari);
+        var features = aiBi(a.features_en, a.features_dari);
+        var docs = aiDocs(a.required_documents);
+        var place = aiLocationParts(a);
+        var deadline = parseDateToIso(ai.deadline) || (/^\d{4}-\d{2}-\d{2}$/.test(aiInline(ai.deadline)) ? aiInline(ai.deadline) : '');
+        var applicationMethod = aiBi(a.application_method_en, a.application_method_dari);
+        var extraContact = aiExtraContact(a);
+
+        if (kind === 'visa') {
+            var visaCountry = aiInline(a.country);
+            var visaInstructionsEn = aiJoin(
+                a.application_method_en,
+                a.application_url ? 'Official application URL: ' + aiInline(a.application_url) : '',
+                a.source_url ? 'Official source: ' + aiInline(a.source_url) : '',
+                a.contact_email ? 'Contact email: ' + aiInline(a.contact_email) : '',
+                extraContact.join('\n'),
+                a.duration ? 'Duration: ' + aiInline(a.duration) : ''
+            );
+            var visaInstructionsDari = aiJoin(
+                a.application_method_dari,
+                a.application_url ? 'لینک رسمی درخواست: ' + aiInline(a.application_url) : '',
+                a.source_url ? 'منبع رسمی: ' + aiInline(a.source_url) : '',
+                a.contact_email ? 'ایمیل تماس: ' + aiInline(a.contact_email) : '',
+                extraContact.join('\n'),
+                a.duration ? 'مدت: ' + aiInline(a.duration) : ''
+            );
+            return {
+                country_name: aiBiInline(visaCountry, visaCountry),
+                country_code: countryCode(visaCountry),
+                title: title,
+                short_description: summary,
+                description: content,
+                eligibility: eligibility,
+                conditions: requirements,
+                documents: docs,
+                instructions: aiBi(visaInstructionsEn, visaInstructionsDari),
+                featured: false,
+            };
+        }
+
+        if (kind === 'scholarship') {
+            var institution = aiInline(a.university) || aiInline(a.organization);
+            var instructions = aiBi(
+                aiJoin(a.application_method_en, a.contact_information ? 'Contact: ' + aiInline(a.contact_information) : ''),
+                aiJoin(a.application_method_dari, a.contact_information ? 'تماس: ' + aiInline(a.contact_information) : '')
+            );
+            return {
+                title: title,
+                institution: institution,
+                country_name: aiBiInline(place.country, place.country),
+                country_code: countryCode(place.country),
+                city: place.city,
+                study_location: place.location,
+                category: 'Scholarship',
+                opportunity_type: aiInline(a.degree_level),
+                publication_date: '',
+                deadline: deadline,
+                featured: false,
+                short_description: summary,
+                level: aiDegreeLevel(a.degree_level),
+                degree_requirements: requirements,
+                academic_qualifications: requirements,
+                funding_type: aiFundingType(a.funding_type),
+                benefits: benefits,
+                description: content,
+                eligibility: eligibility,
+                documents: docs,
+                instructions: instructions,
+                program_duration: aiInline(a.duration),
+                application_url: aiInline(a.application_url),
+                official_website: aiInline(a.source_url),
+                official_source: aiInline(a.source_url),
+                contact_email: aiInline(a.contact_email),
+                whatsapp_contact: '',
+                faq: aiBi('', ''),
+                important_notes: aiBi('', ''),
+            };
+        }
+
+        if (kind === 'job') {
+            var jobInstructions = aiBi(
+                aiJoin(a.application_method_en, a.contact_information ? 'Contact: ' + aiInline(a.contact_information) : ''),
+                aiJoin(a.application_method_dari, a.contact_information ? 'تماس: ' + aiInline(a.contact_information) : '')
+            );
+            return {
+                title: title,
+                organization: aiInline(a.organization),
+                country: place.country,
+                country_code: countryCode(place.country),
+                city: place.city,
+                location: place.location,
+                employment_type: aiEmploymentType(a.employment_type),
+                salary: aiInline(a.salary),
+                contract_duration: aiInline(a.duration),
+                deadline: deadline,
+                featured: false,
+                short_description: summary,
+                job_summary: summary,
+                description: content,
+                academic_qualifications: aiBi('', ''),
+                technical_skills: aiBi('', ''),
+                other_requirements: eligibility,
+                qualifications: requirements,
+                responsibilities: aiBi('', ''),
+                benefits: benefits,
+                documents: docs,
+                instructions: jobInstructions,
+                additional_information: aiBi(
+                    aiJoin(a.contact_information, a.source_url ? 'Official source: ' + aiInline(a.source_url) : ''),
+                    aiJoin(a.contact_information, a.source_url ? 'منبع رسمی: ' + aiInline(a.source_url) : '')
+                ),
+                application_url: aiInline(a.application_url),
+                official_website: aiInline(a.source_url),
+                contact_email: aiInline(a.contact_email),
+                nationality: aiInline(a.eligibility_en),
+            };
+        }
+
+        if (kind === 'software') {
+            return {
+                title: title,
+                category: aiSoftwareCategory(a.software_type),
+                short_description: summary,
+                description: content,
+                features: features,
+                process: applicationMethod,
+                delivery_time: aiInline(a.duration),
+                featured: false,
+                custom_fields: aiCustomFields(a),
+            };
+        }
+
+        throw new Error('Unsupported item type for AI import: ' + kind);
+    }
+
     window.VGAFPDFImport = {
         extract: extract,
         parse: parse,
@@ -705,5 +1003,7 @@
         parseScholarship: parseScholarship,
         joinPageItems: joinPageItems,
         parseDateToIso: parseDateToIso,
+        mapAiToItem: mapAiToItem,
+        mapCategoryToKind: mapCategoryToKind,
     };
 })();

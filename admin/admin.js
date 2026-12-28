@@ -3142,7 +3142,7 @@
                 eyebrow: meta.eyebrow,
                 title: meta.title,
                 subtitle: meta.subtitle,
-                actions: `${(view.kind === 'job' || view.kind === 'scholarship') ? `<button type="button" class="btn btn-outline" data-action="import-pdf" data-kind="${esc(view.kind)}">${icon('upload', 17)} Import PDF</button>` : ''}<button type="button" class="btn btn-primary" data-action="new-item" data-kind="${esc(view.kind)}">${icon('plus', 17)} Add New</button>`,
+                actions: `<button type="button" class="btn btn-outline" data-action="import-pdf" data-kind="${esc(view.kind)}">${icon('upload', 17)} Import PDF (AI)</button><button type="button" class="btn btn-primary" data-action="new-item" data-kind="${esc(view.kind)}">${icon('plus', 17)} Add New</button>`,
             })}
             <section class="panel panel-table">
                 <div class="toolbar" role="search">
@@ -3605,13 +3605,20 @@
             </div>
             <div class="modal-body-scroll" style="padding:16px">
                 <div class="help-box" style="margin-bottom:14px">
-                    ${icon('info', 15)} Choose one or more PDF files. Text is extracted in your browser, including tables and lists. Scanned pages are processed with OCR when available. Nothing is saved until you review the editable fields and click Create or Save changes.
+                    ${icon('info', 15)} Choose one or more PDF files. Text is extracted in your browser, including tables and lists. Scanned pages are processed with OCR when available. With <strong>AI extraction</strong> enabled, the extracted text is sent securely to DeepSeek to detect the category (visa, scholarship, job or software), fill every CMS field automatically and translate everything into English and Dari. Nothing is saved until you review the editable fields and click Create or Save changes.
                 </div>
                 <label class="pdf-dropzone" for="pdfFilesInput">
                     <span class="pdf-dropzone-icon">${icon('upload', 26)}</span>
                     <strong>Select PDF files</strong>
                     <span>Multi-PDF upload supported · text and scanned pages · max 15 MB per file</span>
                     <input id="pdfFilesInput" type="file" accept="application/pdf,.pdf" multiple hidden>
+                </label>
+                <label style="display:flex;align-items:flex-start;gap:9px;margin:12px 0;padding:10px 12px;border:1px solid #e2e5ea;border-radius:10px;background:#fff;cursor:pointer">
+                    <input id="pdfUseAi" type="checkbox" checked style="margin-top:2px;width:17px;height:17px;flex:0 0 auto">
+                    <span style="font-size:13px;line-height:1.55">
+                        <strong>Use AI (DeepSeek) — extract &amp; translate all fields</strong><br>
+                        Detects the category automatically and fills every relevant field in English and Dari. Uncheck to use the basic offline parser instead.
+                    </span>
                 </label>
                 <div id="pdfImportStatus" class="field-hint" role="status" aria-live="polite" style="margin:10px 0"></div>
                 <div id="pdfFileList" class="pdf-file-list"></div>
@@ -3694,21 +3701,65 @@
         };
 
         input.addEventListener('change', () => { handleFiles(input.files).catch(() => {}); input.value = ''; });
+        const aiToggle = modal.querySelector('#pdfUseAi');
+        const parseLabel = 'Continue to editable preview';
+        const aiLabel = 'Extract with AI & preview';
+        if (aiToggle) {
+            const syncLabel = () => { if (!processing) parseBtn.innerHTML = `${icon('file-text', 16)} ${aiToggle.checked ? aiLabel : parseLabel}`; hydrateIcons(parseBtn); };
+            syncLabel();
+            aiToggle.addEventListener('change', syncLabel);
+        }
         parseBtn.addEventListener('click', async () => {
             const entry = entries[selected];
             if (!entry || !entry.text || !entry.text.trim()) return;
+            const useAi = Boolean(aiToggle && aiToggle.checked);
+            const originalHtml = parseBtn.innerHTML;
             parseBtn.disabled = true;
+            statusBox.textContent = useAi
+                ? `Sending ${entry.name} to DeepSeek for extraction and English/Dari translation… This can take 20–90 seconds.`
+                : 'Parsing extracted text…';
             try {
-                const parsed = window.VGAFPDFImport.parse(entry.text, kind);
-                parsed.source_pdf_name = entry.name;
                 const presets = await loadFeesPresets();
-                if (parsed.fee == null) parsed.fee = kind === 'job' ? presets.job : presets.scholarship;
+                let targetKind = kind;
+                let parsed;
+                if (useAi) {
+                    if (typeof window.VGAFPDFImport.mapAiToItem !== 'function' || typeof window.VGAFPDFImport.mapCategoryToKind !== 'function') {
+                        throw new Error('The AI PDF mapper is not available. Refresh the page and try again.');
+                    }
+                    const result = await api('/api/admin/ai-pdf-extract', {
+                        method: 'POST',
+                        json: { text: entry.text, kind, filename: entry.name },
+                    });
+                    const ai = result && result.data ? result.data : result;
+                    if (!ai || typeof ai !== 'object') throw new Error('The AI service returned an invalid result.');
+                    const detectedKind = window.VGAFPDFImport.mapCategoryToKind(ai.category) || kind;
+                    targetKind = detectedKind;
+                    parsed = window.VGAFPDFImport.mapAiToItem(detectedKind, ai);
+                    if (detectedKind !== kind) {
+                        toast(`Detected category: ${ai.category || detectedKind}. Opening the ${ITEM_KIND_META[detectedKind].singular} form.`, 'info', 6000);
+                    }
+                } else {
+                    parsed = window.VGAFPDFImport.parse(entry.text, kind);
+                }
+                parsed.source_pdf_name = entry.name;
+                if (parsed.fee == null) {
+                    if (targetKind === 'job') parsed.fee = presets.job;
+                    else if (targetKind === 'scholarship') parsed.fee = presets.scholarship;
+                    else if (targetKind === 'visa') {
+                        parsed.fee_type = parsed.fee_type === 'family' ? 'family' : 'individual';
+                        parsed.fee = parsed.fee_type === 'family' ? presets.family : presets.individual;
+                    }
+                }
+                if (targetKind === 'visa' && !parsed.fee_type) parsed.fee_type = 'individual';
                 if (!parsed.currency) parsed.currency = 'AFN';
                 closeModal();
-                openItemModal(kind, null, parsed).catch((error) => toast((error && error.message) || 'The item form could not be opened.', 'error'));
+                openItemModal(targetKind, null, parsed).catch((error) => toast((error && error.message) || 'The item form could not be opened.', 'error'));
             } catch (error) {
+                parseBtn.innerHTML = originalHtml;
+                if (parseBtn.isConnected) hydrateIcons(parseBtn);
                 parseBtn.disabled = false;
-                toast((error && error.message) || 'The extracted text could not be parsed.', 'error');
+                statusBox.textContent = '';
+                toast((error && error.message) || (useAi ? 'The AI extraction failed.' : 'The extracted text could not be parsed.'), 'error', 7000);
             }
         });
         hydrateIcons(modal);

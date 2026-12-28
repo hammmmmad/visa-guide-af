@@ -536,6 +536,48 @@
         return payload;
     }
 
+    async function callPdfExtract(token, body) {
+        var response = await safeFetch(SUPABASE_URL + '/functions/v1/pdf-extract', {
+            method: 'POST',
+            headers: authHeaders(token, { 'Content-Type': 'application/json' }),
+            body: JSON.stringify(body)
+        });
+        var payload = await readJson(response);
+        return { response: response, payload: payload };
+    }
+
+    async function handleAiPdfExtract(body) {
+        assertConfigured();
+        var input = body && typeof body === 'object' ? body : {};
+        var text = String(input.text == null ? '' : input.text).trim();
+        if (!text) throw new BackendError(400, 'The PDF contains no readable text.');
+        if (text.length > 180000) throw new BackendError(413, 'The PDF text is too long. Try a shorter document.');
+        var token = await ensureFreshToken(false);
+        if (!token) throw new BackendError(401, 'Authentication required. Please sign in again.');
+        var payloadBody = {
+            text: text,
+            kind: String(input.kind || '').trim(),
+            filename: String(input.filename || '').trim()
+        };
+        var result = await callPdfExtract(token, payloadBody);
+        if (result.response.status === 401) {
+            var newToken = await refreshAccessToken(token);
+            if (newToken) result = await callPdfExtract(newToken, payloadBody);
+            else clearSession();
+        }
+        if (!result.response.ok || !result.payload || result.payload.ok === false) {
+            var message = result.payload && typeof result.payload.error === 'string' && result.payload.error
+                ? result.payload.error
+                : (result.payload && typeof result.payload.message === 'string' && result.payload.message
+                    ? result.payload.message
+                    : 'AI extraction failed. Please try again.');
+            var status = result.response.status || 502;
+            if (status === 401) clearSession();
+            throw new BackendError(status, message);
+        }
+        return result.payload;
+    }
+
     async function handlePaymentProofUrl(path) {
         assertConfigured();
         var token = await ensureFreshToken(false);
@@ -737,6 +779,7 @@
         if (pathname === '/api/admin/payments' && method === 'GET') return rpc('admin_list_payments', {});
 
         if (pathname === '/api/admin/hesabpay-status' && method === 'GET') return handleHesabpayStatus();
+        if (pathname === '/api/admin/ai-pdf-extract' && method === 'POST') return handleAiPdfExtract(json || {});
         if (pathname === '/api/admin/payment-proof' && method === 'GET') return handlePaymentProofUrl(query.get('path') || '');
 
         if (pathname === '/api/admin/settings' && method === 'GET') return rpc('admin_get_settings', {});

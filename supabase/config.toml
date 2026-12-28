@@ -2,3 +2,6 @@ project_id = "kupggbtpgpggeqziajkh"
 
 [functions.hesabpay]
 verify_jwt = false
+
+[functions.pdf-extract]
+verify_jwt = true
