@@ -1366,6 +1366,19 @@
         copyText(value).then(function (ok) { if (ok) done(); else toast(t('linkCopyFailed'), 'error'); });
     }, true);
 
+    function safeUrl(url) {
+        var s = String(url || '').trim();
+        if (/^https?:\/\//i.test(s)) return s;
+        if (/^\/(?!\/)/.test(s)) return s;
+        return '';
+    }
+    function flagUrlFor(d, size) {
+        var custom = safeUrl(d && d.flag_url);
+        if (custom) return custom;
+        var code = String((d && d.country_code) || '').trim().toLowerCase();
+        if (/^[a-z]{2}$/.test(code)) return 'https://flagcdn.com/w' + (size || 320) + '/' + encodeURIComponent(code) + '.png';
+        return '';
+    }
     function permanentUrl(kind, id) {
         var pages = {
             visa: '/visa-program.html',
@@ -1575,6 +1588,8 @@
         manualAccountsHtml: manualAccountsHtml,
         applyI18n: applyI18n,
         permanentUrl: permanentUrl,
+        safeUrl: safeUrl,
+        flagUrlFor: flagUrlFor,
         absoluteUrl: absoluteUrl,
         updateCanonical: updateCanonical,
         copyText: copyText,

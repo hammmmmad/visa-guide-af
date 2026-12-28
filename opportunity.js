@@ -156,7 +156,6 @@
         var st = statusInfo(item);
         var deadline = deadlineText(item);
         var fee = feeOf(item);
-        var detailUrl = '/' + (item.kind === 'job' ? 'job' : 'scholarship') + '.html?id=' + encodeURIComponent(item.id);
         var wa = V.waOpportunityLink(item);
         var metaChips = [];
         if (st.publication) metaChips.push('<span class="vgaf-chip">' + V.icon('calendar', 13) + esc(T('publishedOn')) + ': ' + esc(V.formatDate(st.publication)) + '</span>');
@@ -180,7 +179,7 @@
         if (catLine) lines.push('<span class="opp-card-line">' + V.icon('layers', 15) + '<span>' + esc(catLine) + '</span></span>');
         var summary = clean(d, 'short_description') || clean(d, 'description');
         var panelId = 'opp-expand-' + String(item.id).replace(/[^a-zA-Z0-9_-]/g, '-');
-        return '<article class="vgaf-card vgaf-opp-card vgaf-expandable" data-id="' + esc(item.id) + '" data-href="' + esc(detailUrl) + '">' +
+        return '<article class="vgaf-card vgaf-opp-card vgaf-expandable" data-id="' + esc(item.id) + '">' +
             '<div class="opp-card-head"><div class="opp-card-media">' + thumbHtml(item, 'opp-thumb') + '</div><div class="opp-card-chips">' + statusChips(item) + '</div></div>' +
             '<div class="opp-card-main"><h2 class="vgaf-card-title">' + esc(title) + '</h2>' +
                 '<div class="opp-card-lines">' + lines.join('') + '</div>' +
@@ -192,7 +191,6 @@
                     '<span class="vgaf-expand-plus">' + V.icon('plus', 18) + '</span>' +
                     '<span class="vgaf-expand-label">' + esc(T('expandDetails')) + '</span>' +
                 '</button>' +
-                '<a class="vgaf-icon-btn opp-page-btn" href="' + esc(detailUrl) + '" title="' + esc(T('openDetailPage')) + '" aria-label="' + esc(T('openDetailPage')) + '">' + V.icon('arrow-up-right', 19) + '</a>' +
                 '<a class="vgaf-icon-btn opp-wa-btn" href="' + esc(wa) + '" target="_blank" rel="noopener" title="' + esc(T('whatsapp')) + '" aria-label="' + esc(T('whatsapp')) + '">' + V.waIcon() + '</a>' +
             '</div>' +
             V.expandPanelHtml(panelId) +
@@ -208,7 +206,10 @@
         var place = placeOf(item);
         var fee = feeOf(item);
         var wa = V.waOpportunityLink(item);
-        var detailPath = V.permanentUrl(item.kind, item.id);
+        var cover = safeUrl(d.image_url) || safeUrl(d.cover_image_url) || safeUrl(d.logo_url) || flagSrc(item, 640);
+        var posterHtml = cover
+            ? '<div class="opp-inline-poster"><img src="' + esc(cover) + '" alt="' + esc(title) + '" loading="lazy"></div>'
+            : '';
         var chips = statusChips(item);
         if (place) chips += '<span class="vgaf-chip">' + V.icon('map-pin', 13) + esc(place) + '</span>';
         if (st.deadline) chips += '<span class="vgaf-chip' + (st.expired ? ' is-expired' : '') + '">' + V.icon('calendar', 13) + esc(deadlineText(item)) + '</span>';
@@ -228,6 +229,7 @@
         var deadlineNotice = st.expired ? '<div class="vgaf-notice"><span>' + V.icon('alert-circle', 18) + '</span><span>' + esc(T('deadlinePassedNotice')) + '</span></div>' : '';
         var sectionsHtml = info.sections.filter(Boolean).join('');
         return '<div class="opp-inline-detail">' +
+            posterHtml +
             '<div class="opp-inline-head">' +
                 '<div class="opp-inline-ident">' +
                     '<div class="opp-inline-media">' + thumbHtml(item, 'opp-inline-thumb') + '</div>' +
@@ -248,7 +250,6 @@
                 officialBtn +
             '</div>' +
             '<p class="opp-action-note">' + V.icon('info', 14) + esc(T('registrationStepNote')) + '</p>' +
-            V.linkBoxHtml(detailPath, 'is-inline') +
             '<div class="opp-sections">' + sectionsHtml + '</div>' +
         '</div>';
     }
@@ -616,7 +617,6 @@
                 '</div>' +
             '</section>' +
             deadlineNotice + feeHtml +
-            V.linkBoxHtml(V.permanentUrl(item.kind, item.id), 'is-detail') +
             '<div class="opp-sections">' + sectionsHtml + '</div>' +
         '</div>';
     }

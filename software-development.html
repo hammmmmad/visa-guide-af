@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/app.css?v=20261239">
+    <link rel="stylesheet" href="/app.css?v=20261240">
     <meta name="theme-color" content="#C30000">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -34,7 +34,7 @@
         <div class="vgaf-tabs" id="softwareTabs" role="tablist"></div>
         <div id="softwareResults" aria-live="polite"></div>
     </main>
-    <script src="/app.js?v=20261239" defer></script>
+    <script src="/app.js?v=20261240" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var V = window.VGAF;
@@ -72,9 +72,8 @@
                 var price = priceOf(d);
                 var hasPrice = price > 0;
                 var catIcon = d.icon || icons[cat] || 'code';
-                var detailUrl = '/software-service.html?id=' + encodeURIComponent(item.id);
                 var panelId = 'soft-expand-' + String(item.id).replace(/[^a-zA-Z0-9_-]/g, '-');
-                return '<article class="vgaf-card vgaf-expandable" data-id="' + V.esc(item.id) + '" data-href="' + V.esc(detailUrl) + '">' +
+                return '<article class="vgaf-card vgaf-expandable" data-id="' + V.esc(item.id) + '">' +
                     '<div class="vgaf-card-top"><span class="vgaf-card-icon">' + V.icon(catIcon, 24) + '</span>' +
                         (cat ? '<span class="vgaf-chip">' + V.esc(V.softwareCategoryLabel(cat)) + '</span>' : '') + '</div>' +
                     '<div><h2 class="vgaf-card-title">' + V.esc(title) + '</h2></div>' +
@@ -86,7 +85,6 @@
                     '<div class="vgaf-card-actions">' +
                         '<button type="button" class="vgaf-icon-btn" data-cart-add title="' + V.esc(V.t('requestService')) + '" aria-label="' + V.esc(V.t('requestService')) + '">' + V.icon('shopping-cart', 21) + '</button>' +
                         '<a class="vgaf-icon-btn" href="' + V.esc(V.waLink(title)) + '" target="_blank" rel="noopener" title="' + V.esc(V.t('whatsapp')) + '" aria-label="' + V.esc(V.t('whatsapp')) + '">' + V.waIcon() + '</a>' +
-                        '<a class="vgaf-icon-btn" href="' + V.esc(detailUrl) + '" title="' + V.esc(V.t('openDetailPage')) + '" aria-label="' + V.esc(V.t('openDetailPage')) + '">' + V.icon('arrow-up-right', 19) + '</a>' +
                         '<button type="button" class="vgaf-expand-btn" data-expand-toggle aria-expanded="false" aria-controls="' + V.esc(panelId) + '"><span class="vgaf-expand-plus">' + V.icon('plus', 18) + '</span><span class="vgaf-expand-label">' + V.esc(V.t('expandDetails')) + '</span></button>' +
                     '</div>' +
                     V.expandPanelHtml(panelId) +
@@ -114,7 +112,12 @@
                     sections += '<section class="opp-info-card"><h2 class="opp-info-title"><span class="opp-info-icon">' + V.icon('clock', 18) + '</span><span>' + V.esc(V.t('deliveryTime')) + '</span></h2><div class="opp-rich"><p>' + V.esc(d.delivery_time) + '</p></div></section>';
                 }
                 if (!sections) sections = '<div class="opp-info-card"><p class="vgaf-empty-value">' + V.esc(V.t('noContent')) + '</p></div>';
+                var cover = V.safeUrl(d.image_url) || V.safeUrl(d.cover_image_url);
+                var posterHtml = cover
+                    ? '<div class="opp-inline-poster"><img src="' + V.esc(cover) + '" alt="' + V.esc(title) + '" loading="lazy"></div>'
+                    : '';
                 return '<div class="opp-inline-detail">' +
+                    posterHtml +
                     '<div class="opp-inline-head">' +
                         '<div class="opp-inline-ident">' +
                             '<div class="opp-inline-media">' + (d.image_url ? '<img class="opp-inline-thumb is-cover" src="' + V.esc(d.image_url) + '" alt="" loading="lazy">' : '<span class="opp-inline-icon">' + V.icon(catIcon, 26) + '</span>') + '</div>' +
@@ -135,7 +138,6 @@
                         '<button type="button" class="opp-action-btn is-primary" data-cart-add>' + V.icon('shopping-cart', 18) + '<span>' + V.esc(V.t('requestService')) + '</span></button>' +
                         '<a class="opp-action-btn is-wa" href="' + V.esc(waLink) + '" target="_blank" rel="noopener">' + V.waIcon() + '<span>' + V.esc(V.t('whatsapp')) + '</span></a>' +
                     '</div>' +
-                    V.linkBoxHtml(V.permanentUrl('software', item.id), 'is-inline') +
                     '<div class="opp-sections">' + sections + '</div>' +
                 '</div>';
             }

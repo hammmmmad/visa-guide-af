@@ -2567,23 +2567,21 @@ a.vgaf-contact-info-card { transition: transform 0.16s ease, box-shadow 0.16s ea
 .vgaf-expandable.open .vgaf-expand-btn:hover { background: rgba(255, 255, 255, 0.3); color: #FFFFFF; }
 
 .vgaf-expand {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  visibility: hidden;
-  margin-top: 0;
+  display: none;
   position: relative;
   z-index: 2;
-  transition: grid-template-rows 0.42s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease,
-    visibility 0.3s ease, margin-top 0.3s ease;
+  margin-top: 0;
 }
 .vgaf-expandable.open .vgaf-expand {
-  grid-template-rows: 1fr;
-  opacity: 1;
-  visibility: visible;
+  display: block;
   margin-top: 14px;
+  animation: vgafExpandIn 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-.vgaf-expand-inner { overflow: hidden; min-height: 0; }
+@keyframes vgafExpandIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+.vgaf-expand-inner { min-height: 0; }
 .vgaf-expand-content {
   padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.26);
@@ -2767,3 +2765,57 @@ a.vgaf-contact-info-card { transition: transform 0.16s ease, box-shadow 0.16s ea
   .vgaf-perm-link { padding: 11px; }
 }
 .opp-inline-media .vgaf-flag { width: 100%; height: 100%; border-radius: 0; border: 0; }
+
+/* Inline poster / cover image: rises from below when a card opens */
+.opp-inline-poster {
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: #FFFFFF;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+}
+.opp-inline-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+  background: #FFFFFF;
+}
+.vgaf-expandable.open .opp-inline-poster {
+  animation: inlineRise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.vgaf-expandable.open .opp-inline-head,
+.vgaf-expandable.open .opp-inline-summary,
+.vgaf-expandable.open .opp-inline-detail > .opp-fee-banner,
+.vgaf-expandable.open .opp-inline-detail > .opp-inline-actions,
+.vgaf-expandable.open .opp-inline-detail > .opp-sections {
+  animation: inlineRise 0.44s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.vgaf-expandable.open .opp-inline-head { animation-delay: 0.04s; }
+.vgaf-expandable.open .opp-inline-summary { animation-delay: 0.08s; }
+.vgaf-expandable.open .opp-inline-detail > .opp-fee-banner { animation-delay: 0.1s; }
+.vgaf-expandable.open .opp-inline-detail > .opp-inline-actions { animation-delay: 0.14s; }
+.vgaf-expandable.open .opp-inline-detail > .opp-sections { animation-delay: 0.18s; }
+@keyframes inlineRise {
+  from { opacity: 0; transform: translateY(26px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vgaf-expandable.open .vgaf-expand,
+  .vgaf-expandable.open .opp-inline-poster,
+  .vgaf-expandable.open .opp-inline-head,
+  .vgaf-expandable.open .opp-inline-summary,
+  .vgaf-expandable.open .opp-inline-detail > .opp-fee-banner,
+  .vgaf-expandable.open .opp-inline-detail > .opp-inline-actions,
+  .vgaf-expandable.open .opp-inline-detail > .opp-sections {
+    animation: none !important;
+  }
+}
+@media (max-width: 640px) {
+  .opp-inline-poster { border-radius: 14px; }
+  .opp-inline-poster img { max-height: 380px; }
+  .opp-inline-head { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+  .opp-inline-head .vgaf-expand-close { align-self: flex-end; }
+}
