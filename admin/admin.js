@@ -3957,6 +3957,7 @@
                 stats: data.stats || {},
                 search: '',
                 type: '',
+                program: '',
                 filtered: [],
             };
             paintCustomersView();
@@ -3972,11 +3973,20 @@
         const content = $('#pageContent');
         const s = view.stats || {};
         const typeKeys = Object.keys(CUSTOMER_TYPE_LABELS);
+        const programKeyOf = (customer) => customer && customer.program_id != null ? `p:${customer.program_id}` : 'other';
+        const programOptionMap = new Map();
+        view.items.forEach((customer) => {
+            const key = programKeyOf(customer);
+            if (programOptionMap.has(key)) return;
+            const title = (customer.program_title || '').trim() || 'Other / not specified';
+            programOptionMap.set(key, { key, title });
+        });
+        const programOptions = Array.from(programOptionMap.values()).sort((a, b) => a.title.localeCompare(b.title));
         content.innerHTML = `
             ${pageHead({
                 eyebrow: 'Requests & Payments',
                 title: 'Customers',
-                subtitle: 'Review customer registrations submitted from the More page (name, last name, email address and request type).',
+                subtitle: 'Review customer registrations submitted from the More page (name, last name, email address, request type and program).',
                 actions: `
                     <button type="button" class="btn btn-outline btn-sm" data-action="export-customers">${icon('download', 15)} Export CSV</button>
                     <button type="button" class="btn btn-outline btn-sm" data-action="refresh-customers">${icon('refresh', 15)} Refresh</button>`,
@@ -3990,13 +4000,19 @@
                 <div class="toolbar" role="search">
                     <div class="search-box">
                         <span class="search-box-icon">${icon('search', 17)}</span>
-                        <input id="customersSearch" class="input search-input" type="search" placeholder="Search name, last name, email or request type…" maxlength="100" aria-label="Search customers" autocomplete="off">
+                        <input id="customersSearch" class="input search-input" type="search" placeholder="Search name, last name, email, request type or program…" maxlength="120" aria-label="Search customers" autocomplete="off">
                     </div>
                     <div class="toolbar-selects">
                         <label class="select-wrap"><span class="sr-only">Filter by request type</span>
                             <select id="customersTypeFilter" class="input select">
                                 <option value="">All request types</option>
                                 ${typeKeys.map((k) => `<option value="${k}">${CUSTOMER_TYPE_LABELS[k]}</option>`).join('')}
+                            </select>
+                        </label>
+                        <label class="select-wrap"><span class="sr-only">Filter by program</span>
+                            <select id="customersProgramFilter" class="input select">
+                                <option value="">All programs</option>
+                                ${programOptions.map((p) => `<option value="${esc(p.key)}">${esc(p.title)}</option>`).join('')}
                             </select>
                         </label>
                     </div>
@@ -4006,26 +4022,28 @@
         hydrateIcons(content);
         const searchInput = $('#customersSearch');
         const typeFilter = $('#customersTypeFilter');
+        const programFilter = $('#customersProgramFilter');
         const wrap = $('#customersTableWrap');
         const draw = () => {
             const search = (view.search || '').toLowerCase();
             const list = view.items.filter((customer) => {
                 if (view.type && customer.request_type !== view.type) return false;
+                if (view.program && programKeyOf(customer) !== view.program) return false;
                 if (search) {
-                    const hay = `${customer.first_name} ${customer.last_name} ${customer.email} ${customer.request_type} ${CUSTOMER_TYPE_LABELS[customer.request_type] || ''}`.toLowerCase();
+                    const hay = `${customer.first_name} ${customer.last_name} ${customer.email} ${customer.request_type} ${CUSTOMER_TYPE_LABELS[customer.request_type] || ''} ${customer.program_title || ''} ${customer.program_kind || ''}`.toLowerCase();
                     if (!hay.includes(search)) return false;
                 }
                 return true;
             });
             view.filtered = list;
             if (!list.length) {
-                wrap.innerHTML = `<div class="empty-state"><span class="empty-state-icon">${icon('users', 24)}</span><h3 class="empty-state-title">${view.items.length ? 'No customers match these filters' : 'No customers yet'}</h3><p class="empty-state-text">${view.items.length ? 'Try a different keyword or request type.' : 'Customers registered from the More page will appear here automatically.'}</p></div>`;
+                wrap.innerHTML = `<div class="empty-state"><span class="empty-state-icon">${icon('users', 24)}</span><h3 class="empty-state-title">${view.items.length ? 'No customers match these filters' : 'No customers yet'}</h3><p class="empty-state-text">${view.items.length ? 'Try a different keyword, request type or program.' : 'Customers registered from the More page will appear here automatically.'}</p></div>`;
                 hydrateIcons(wrap);
                 return;
             }
             wrap.innerHTML = `<table class="data-table">
                 <thead><tr>
-                    <th scope="col">#</th><th scope="col">Customer</th><th scope="col">Email address</th><th scope="col">Request type</th><th scope="col">Registered</th><th scope="col" class="th-actions">Actions</th>
+                    <th scope="col">#</th><th scope="col">Customer</th><th scope="col">Email address</th><th scope="col">Request type</th><th scope="col">Program / Category</th><th scope="col">Registered</th><th scope="col" class="th-actions">Actions</th>
                 </tr></thead>
                 <tbody>${list.map((customer) => `
                     <tr data-customer-row="${esc(customer.id)}">
@@ -4033,6 +4051,7 @@
                         <td>${esc(customer.first_name)} ${esc(customer.last_name)}</td>
                         <td><a href="mailto:${esc(customer.email)}">${esc(customer.email)}</a></td>
                         <td>${customerTypeBadge(customer.request_type)}</td>
+                        <td class="cell-program">${customer.program_title ? esc(customer.program_title) : '—'}</td>
                         <td class="cell-date">${esc(formatDate(customer.created_at))}</td>
                         <td class="cell-actions"><div class="row-actions">
                             <a class="icon-btn" href="mailto:${esc(customer.email)}" title="Send email" aria-label="Send email to ${esc(customer.email)}">${icon('mail', 16)}</a>
@@ -4045,6 +4064,7 @@
         draw();
         searchInput.addEventListener('input', () => { view.search = searchInput.value.trim(); draw(); });
         typeFilter.addEventListener('change', () => { view.type = typeFilter.value; draw(); });
+        programFilter.addEventListener('change', () => { view.program = programFilter.value; draw(); });
     }
 
     function findLoadedCustomer(id) {
@@ -4055,14 +4075,14 @@
 
     function exportCustomersCsv() {
         const view = state.customersView;
-        const list = view ? ((view.search || view.type) ? (view.filtered || []) : (view.items || [])) : [];
+        const list = view ? ((view.search || view.type || view.program) ? (view.filtered || []) : (view.items || [])) : [];
         if (!list.length) {
             toast('There are no customers to export.', 'info');
             return;
         }
         const csvCell = (value) => `"${String(value == null ? '' : value).replace(/"/g, '""')}"`;
-        const rows = [['ID', 'First name', 'Last name', 'Email address', 'Request type', 'Registered at']].concat(
-            list.map((c) => [c.id, c.first_name, c.last_name, c.email, CUSTOMER_TYPE_LABELS[c.request_type] || c.request_type, c.created_at || ''])
+        const rows = [['ID', 'First name', 'Last name', 'Email address', 'Request type', 'Program / Category', 'Registered at']].concat(
+            list.map((c) => [c.id, c.first_name, c.last_name, c.email, CUSTOMER_TYPE_LABELS[c.request_type] || c.request_type, c.program_title || '', c.created_at || ''])
         );
         const csv = '\uFEFF' + rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });

@@ -1065,6 +1065,8 @@ a.stat-card-primary:hover .stat-arrow { color: #FFFFFF; }
 .th-actions { text-align: end !important; }
 .cell-actions { text-align: end; white-space: nowrap; }
 .cell-date { white-space: nowrap; color: var(--muted); font-size: 13px; }
+.cell-program { min-width: 170px; max-width: 300px; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+#customersProgramFilter { max-width: min(280px, 100%); }
 .cell-empty { padding: 0 !important; }
 
 .article-cell { display: flex; align-items: center; gap: 12px; min-width: 240px; max-width: 430px; }

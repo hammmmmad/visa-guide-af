@@ -1675,6 +1675,8 @@ body.opp-modal-open { overflow: hidden; }
 .vgaf-contact-form-head p { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--vgaf-muted); }
 .vgaf-contact-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
 .vgaf-contact-form .vgaf-field { margin-bottom: 12px; }
+.vgaf-contact-form .vgaf-field-full { grid-column: 1 / -1; }
+.vgaf-contact-program-hint { margin: 0; font-size: 11.5px; line-height: 1.65; color: var(--vgaf-muted); }
 .vgaf-contact-form .vgaf-input { min-height: 46px; }
 .vgaf-contact-form select.vgaf-input { appearance: auto; }
 .vgaf-contact-form textarea.vgaf-input { min-height: 128px; resize: vertical; line-height: 1.75; }

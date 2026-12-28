@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/app.css?v=20261242">
+    <link rel="stylesheet" href="/app.css?v=20261243">
     <meta name="theme-color" content="#C30000">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -74,6 +74,11 @@
                         <label class="vgaf-label" for="customerRequestType"><span data-customer="requestTypeLabel"></span> <span class="vgaf-contact-required">*</span></label>
                         <select class="vgaf-input" id="customerRequestType" name="request_type" required></select>
                     </div>
+                    <div class="vgaf-field vgaf-field-full">
+                        <label class="vgaf-label" for="customerProgram"><span data-customer="programLabel"></span> <span class="vgaf-contact-required">*</span></label>
+                        <select class="vgaf-input" id="customerProgram" name="program" required></select>
+                        <p class="vgaf-contact-program-hint" id="customerProgramHint" hidden></p>
+                    </div>
                 </div>
                 <button type="submit" class="vgaf-btn vgaf-contact-submit" id="customerSubmit"></button>
             </form>
@@ -116,11 +121,14 @@
                     lastNameLabel: 'تخلص', lastNamePh: 'تخلص شما…',
                     emailLabel: 'آدرس ایمیل', emailPh: 'name@example.com',
                     requestTypeLabel: 'نوع درخواست', requestTypePh: 'نوع درخواست را انتخاب کنید…',
+                    programLabel: 'برنامه / دسته‌بندی مورد نظر', programPh: 'برنامه را انتخاب کنید…',
+                    programOther: 'سایر / برنامه دیگر', programLoading: 'در حال بارگذاری برنامه‌ها…',
+                    programEmpty: 'برای این نوع درخواست برنامه‌ای ثبت نشده است؛ می‌توانید «سایر / برنامه دیگر» را انتخاب کنید.',
                     types: { visa: 'ویزای بشردوستانه', scholarship: 'بورسیه تحصیلی', job: 'فرصت شغلی', software: 'خدمات نرم‌افزاری', other: 'سایر' },
                     submit: 'ثبت معلومات', submitting: 'در حال ثبت…',
                     successTitle: 'معلومات شما با موفقیت ثبت شد', successText: 'شماره ثبت شما:', successHint: 'معلومات شما در سیستم ثبت شد. تیم ویزا گاید اف به زودی با شما تماس می‌گیرد.',
                     errFirst: 'لطفاً نام خود را وارد کنید (حداقل ۲ حرف).', errLast: 'لطفاً تخلص خود را وارد کنید (حداقل ۲ حرف).',
-                    errEmail: 'لطفاً آدرس ایمیل معتبر وارد کنید.', errType: 'لطفاً نوع درخواست را انتخاب کنید.',
+                    errEmail: 'لطفاً آدرس ایمیل معتبر وارد کنید.', errType: 'لطفاً نوع درخواست را انتخاب کنید.', errProgram: 'لطفاً برنامه / دسته‌بندی مورد نظر را انتخاب کنید.',
                     errGeneric: 'ثبت معلومات ناموفق بود. لطفاً دوباره تلاش کنید.', toastOk: 'معلومات مشتری ثبت شد.'
                 },
                 ps: {
@@ -129,11 +137,14 @@
                     lastNameLabel: 'تخلص', lastNamePh: 'ستاسو تخلص…',
                     emailLabel: 'ایمیل پته', emailPh: 'name@example.com',
                     requestTypeLabel: 'د غوښتنې ډول', requestTypePh: 'د غوښتنې ډول وټاکئ…',
+                    programLabel: 'پروګرام / کټګوري', programPh: 'پروګرام وټاکئ…',
+                    programOther: 'نور / بل پروګرام', programLoading: 'پروګرامونه بارېږي…',
+                    programEmpty: 'د دې غوښتنې ډول لپاره هیڅ پروګرام نه دی ثبت شوی؛ تاسو «نور / بل پروګرام» غوره کولی شئ.',
                     types: { visa: 'بشردوستانه ویزه', scholarship: 'د زده کړې بورس', job: 'کاري فرصت', software: 'سافټویر خدمات', other: 'نور' },
                     submit: 'معلومات ثبت کړئ', submitting: 'ثبتېږي…',
                     successTitle: 'ستاسو معلومات په بریالیتوب سره ثبت شول', successText: 'ستاسو د ثبت شمېره:', successHint: 'ستاسو معلومات په سیستم کې ثبت شول. د ویزا ګایډ اف ټیم به ژر له تاسو سره اړیکه ونیسي.',
                     errFirst: 'مهرباني وکړئ خپل نوم ولیکئ (لږ تر لږه ۲ توري).', errLast: 'مهرباني وکړئ خپل تخلص ولیکئ (لږ تر لږه ۲ توري).',
-                    errEmail: 'مهرباني وکړئ سمه ایمیل پته ولیکئ.', errType: 'مهرباني وکړئ د غوښتنې ډول وټاکئ.',
+                    errEmail: 'مهرباني وکړئ سمه ایمیل پته ولیکئ.', errType: 'مهرباني وکړئ د غوښتنې ډول وټاکئ.', errProgram: 'مهرباني وکړئ پروګرام / کټګوري وټاکئ.',
                     errGeneric: 'ثبت نشو. مهرباني وکړئ بیا هڅه وکړئ.', toastOk: 'د مشتری معلومات ثبت شول.'
                 },
                 en: {
@@ -142,11 +153,14 @@
                     lastNameLabel: 'Last name (Takhallos)', lastNamePh: 'Your last name…',
                     emailLabel: 'Email address', emailPh: 'name@example.com',
                     requestTypeLabel: 'Request type', requestTypePh: 'Select request type…',
+                    programLabel: 'Program / Category', programPh: 'Select program…',
+                    programOther: 'Other / another program', programLoading: 'Loading programs…',
+                    programEmpty: 'No program is published for this request type yet; you can choose “Other / another program”.',
                     types: { visa: 'Humanitarian Visa', scholarship: 'Scholarship', job: 'Job Opportunity', software: 'Software Services', other: 'Other' },
                     submit: 'Submit details', submitting: 'Submitting…',
                     successTitle: 'Your details were registered successfully', successText: 'Registration number:', successHint: 'Your details are saved. The Visa Guide AF team will contact you soon.',
                     errFirst: 'Please enter your first name (at least 2 characters).', errLast: 'Please enter your last name (at least 2 characters).',
-                    errEmail: 'Please enter a valid email address.', errType: 'Please select a request type.',
+                    errEmail: 'Please enter a valid email address.', errType: 'Please select a request type.', errProgram: 'Please select a program / category.',
                     errGeneric: 'Registration failed. Please try again.', toastOk: 'Customer details registered.'
                 }
             };
@@ -154,6 +168,10 @@
             var customerStatus = document.getElementById('customerStatus');
             var customerSubmit = document.getElementById('customerSubmit');
             var customerType = document.getElementById('customerRequestType');
+            var customerProgram = document.getElementById('customerProgram');
+            var customerProgramHint = document.getElementById('customerProgramHint');
+            var customerPrograms = [];
+            var customerProgramsLoaded = false;
             var customerState = null;
             var customerSubmitting = false;
             function ct() { return CDATA[V.getLang()] || CDATA.fa; }
@@ -178,6 +196,62 @@
                 }).join('');
                 if (current) customerType.value = current;
             }
+            function customerProgramTitle(item) {
+                var d = (item && item.data) || {};
+                return V.pickLang(d.title, V.getLang()) || V.pickLang(d.country_name, V.getLang()) || ('#' + item.id);
+            }
+            function fillCustomerPrograms() {
+                var tr = ct();
+                var current = customerProgram.value;
+                var type = customerType.value;
+                var kinds = ['visa', 'scholarship', 'job', 'software'];
+                var hadFocus = document.activeElement === customerProgram;
+                var html = '<option value="">' + V.esc(tr.programPh) + '</option>';
+                var matching = [];
+                if (!type) {
+                    kinds.forEach(function (kind) {
+                        var group = customerPrograms.filter(function (item) { return item.kind === kind; });
+                        if (!group.length) return;
+                        html += '<optgroup label="' + V.esc(tr.types[kind]) + '">' + group.map(function (item) {
+                            return '<option value="' + V.esc(item.id) + '">' + V.esc(customerProgramTitle(item)) + '</option>';
+                        }).join('') + '</optgroup>';
+                    });
+                } else if (type !== 'other') {
+                    matching = customerPrograms.filter(function (item) { return item.kind === type; });
+                    html += matching.map(function (item) {
+                        return '<option value="' + V.esc(item.id) + '">' + V.esc(customerProgramTitle(item)) + '</option>';
+                    }).join('');
+                }
+                html += '<option value="other">' + V.esc(tr.programOther) + '</option>';
+                customerProgram.innerHTML = html;
+                var values = [];
+                Array.prototype.forEach.call(customerProgram.options, function (opt) { if (opt.value) values.push(opt.value); });
+                if (current && values.indexOf(current) !== -1) customerProgram.value = current;
+                else if (type === 'other') customerProgram.value = 'other';
+                else customerProgram.value = '';
+                if (hadFocus) { try { customerProgram.focus(); } catch (e) { /* ignore */ } }
+                var hint = '';
+                if (!customerProgramsLoaded) hint = tr.programLoading;
+                else if (!type && !customerPrograms.length) hint = tr.programEmpty;
+                else if (type && type !== 'other' && !matching.length) hint = tr.programEmpty;
+                customerProgramHint.textContent = hint;
+                customerProgramHint.hidden = !hint;
+            }
+            function loadCustomerPrograms() {
+                return V.ready.then(function () {
+                    return V.rpc('public_items', {});
+                }).then(function (data) {
+                    customerPrograms = (data && Array.isArray(data.items) ? data.items : []).filter(function (item) {
+                        return item && item.id != null && ['visa', 'scholarship', 'job', 'software'].indexOf(item.kind) !== -1;
+                    });
+                    customerProgramsLoaded = true;
+                    fillCustomerPrograms();
+                }).catch(function () {
+                    customerPrograms = [];
+                    customerProgramsLoaded = true;
+                    fillCustomerPrograms();
+                });
+            }
             function paintCustomerSubmit() {
                 customerSubmit.disabled = customerSubmitting;
                 customerSubmit.innerHTML = customerSubmitting
@@ -197,6 +271,7 @@
                 document.getElementById('customerLastName').placeholder = tr.lastNamePh;
                 document.getElementById('customerEmail').placeholder = tr.emailPh;
                 fillCustomerTypes();
+                fillCustomerPrograms();
                 paintCustomerSubmit();
                 paintCustomerStatus();
             }
@@ -213,15 +288,18 @@
                 var lastName = document.getElementById('customerLastName').value.trim();
                 var email = document.getElementById('customerEmail').value.trim();
                 var requestType = customerType.value;
+                var programValue = customerProgram.value;
                 var errors = [];
                 markCustomerInvalid('customerFirstName', false);
                 markCustomerInvalid('customerLastName', false);
                 markCustomerInvalid('customerEmail', false);
                 markCustomerInvalid('customerRequestType', false);
+                markCustomerInvalid('customerProgram', false);
                 if (firstName.length < 2) { errors.push(tr.errFirst); markCustomerInvalid('customerFirstName', true); }
                 if (lastName.length < 2) { errors.push(tr.errLast); markCustomerInvalid('customerLastName', true); }
                 if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { errors.push(tr.errEmail); markCustomerInvalid('customerEmail', true); }
                 if (!requestType) { errors.push(tr.errType); markCustomerInvalid('customerRequestType', true); }
+                if (!programValue) { errors.push(tr.errProgram); markCustomerInvalid('customerProgram', true); }
                 if (errors.length) {
                     customerState = { type: 'error', message: errors.join(' ') };
                     paintCustomerStatus();
@@ -236,13 +314,17 @@
                             last_name: lastName,
                             email: email,
                             request_type: requestType,
+                            program_id: programValue && programValue !== 'other' ? Number(programValue) : null,
                             language: V.getLang()
                         }
                     });
                     var saved = res && res.customer ? res.customer : res;
                     customerState = { type: 'success', ref: saved && saved.id ? '#' + saved.id : '' };
                     customerForm.reset();
+                    customerType.value = '';
                     fillCustomerTypes();
+                    customerProgram.value = '';
+                    fillCustomerPrograms();
                     if (typeof V.toast === 'function') V.toast(tr.toastOk, 'success');
                     paintCustomerStatus();
                     try { customerStatus.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* ignore */ }
@@ -260,8 +342,17 @@
                     paintCustomerSubmit();
                 }
             });
+            customerType.addEventListener('change', function () {
+                markCustomerInvalid('customerRequestType', false);
+                fillCustomerPrograms();
+                markCustomerInvalid('customerProgram', false);
+            });
+            customerProgram.addEventListener('change', function () {
+                markCustomerInvalid('customerProgram', false);
+            });
 
             paint();
+            loadCustomerPrograms();
             V.ready.then(paint);
             window.addEventListener('vgaf:langchange', paint);
             window.addEventListener('vgaf:settings', paint);
