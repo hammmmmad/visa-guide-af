@@ -373,6 +373,7 @@
         const labelAttr = options.labelledBy ? ` aria-labelledby="${esc(options.labelledBy)}"` : '';
         backdrop.innerHTML = `<div class="modal ${options.className || ''}" role="dialog" aria-modal="true"${labelAttr} tabindex="-1">${innerHtml}</div>`;
         root.appendChild(backdrop);
+        document.documentElement.classList.add('modal-open');
         document.body.classList.add('modal-open');
         const modal = backdrop.firstElementChild;
         const previousFocus = document.activeElement;
@@ -395,7 +396,10 @@
         const current = activeModal;
         activeModal = null;
         if (current.backdrop && current.backdrop.parentNode) current.backdrop.parentNode.removeChild(current.backdrop);
-        if (!activeModal) document.body.classList.remove('modal-open');
+        if (!activeModal) {
+            document.documentElement.classList.remove('modal-open');
+            document.body.classList.remove('modal-open');
+        }
         try { if (typeof current.onClose === 'function') current.onClose(); } catch (error) { /* ignore */ }
         const previous = current.previousFocus;
         if (previous && previous.isConnected && typeof previous.focus === 'function') {
@@ -668,6 +672,7 @@
         if (login) login.hidden = false;
         $('#modalRoot').innerHTML = '';
         activeModal = null;
+        document.documentElement.classList.remove('modal-open');
         document.body.classList.remove('modal-open');
         state.viewToken += 1;
         if (message) showLoginError(message);
@@ -4727,7 +4732,7 @@
                                 </div>
                             </div>
                             <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin:4px 0 12px">
-                                <div><div class="field-label" style="margin-bottom:5px">HesabPay QR preview</div><img src="${esc(acc.qr_image_url || '/images/hesabpay-qr.jpg')}" alt="HesabPay QR" style="width:120px;border-radius:12px;border:1px solid #E6E7EB;background:#fff;padding:4px"></div>
+                                <div><div class="field-label" style="margin-bottom:5px">HesabPay QR preview</div><img src="${esc(acc.qr_image_url || '/images/hesabpay-qr.jpg')}" alt="HesabPay QR" width="120" height="120" style="width:120px;height:120px;object-fit:contain;display:block;border-radius:12px;border:1px solid #E6E7EB;background:#fff;padding:4px"></div>
                                 <div><div class="field-label" style="margin-bottom:5px">ATOMA / Momo logo preview</div><img src="/images/atoma-logo.png" alt="ATOMA" style="height:44px;border-radius:10px;border:1px solid #E6E7EB;background:#fff;padding:4px"></div>
                             </div>
                             <div class="field">
