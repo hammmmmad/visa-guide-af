@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/app.css?v=20261240">
+    <link rel="stylesheet" href="/app.css?v=20261241">
     <meta name="theme-color" content="#C30000">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -33,7 +33,7 @@
         </header>
         <div id="visaResults" aria-live="polite"></div>
     </main>
-    <script src="/app.js?v=20261240" defer></script>
+    <script src="/app.js?v=20261241" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var V = window.VGAF;
@@ -107,21 +107,18 @@
                     infoCard('documents', 'documents', 'file-check') +
                     infoCard('instructions', 'instructions', 'book-open');
                 if (!sections) sections = '<div class="opp-info-card"><p class="vgaf-empty-value">' + V.esc(V.t('noContent')) + '</p></div>';
-                var cover = V.safeUrl(d.cover_image_url) || V.safeUrl(d.image_url) || V.flagUrlFor(d, 640);
+                var cover = V.safeUrl(d.cover_image_url) || V.safeUrl(d.image_url);
                 var posterHtml = cover
-                    ? '<div class="opp-inline-poster"><img src="' + V.esc(cover) + '" alt="' + V.esc(country + ' — ' + title) + '" loading="lazy"></div>'
+                    ? '<div class="opp-inline-poster"><img src="' + V.esc(cover) + '" alt="' + V.esc(country + ' — ' + title) + '" decoding="async"></div>'
                     : '';
                 return '<div class="opp-inline-detail">' +
                     posterHtml +
                     '<div class="opp-inline-head">' +
-                        '<div class="opp-inline-ident">' +
-                            '<div class="opp-inline-media">' + flagHtml(d) + '</div>' +
-                            '<div class="opp-inline-heading">' +
-                                '<p class="opp-inline-eyebrow">' + V.icon('plane', 14) + '<span>' + V.esc(V.t('visaProgram')) + '</span></p>' +
-                                '<h3 class="opp-inline-title">' + V.esc(country) + '</h3>' +
-                                (title && title !== country ? '<p class="opp-inline-org">' + V.esc(title) + '</p>' : '') +
-                                '<div class="opp-inline-chips">' + feeChip(d) + (typeLabel ? '<span class="vgaf-chip">' + V.icon('users', 13) + V.esc(typeLabel) + '</span>' : '') + '</div>' +
-                            '</div>' +
+                        '<div class="opp-inline-heading">' +
+                            '<p class="opp-inline-eyebrow">' + V.icon('plane', 14) + '<span>' + V.esc(V.t('visaProgram')) + '</span></p>' +
+                            '<h3 class="opp-inline-title">' + V.esc(country) + '</h3>' +
+                            (title && title !== country ? '<p class="opp-inline-org">' + V.esc(title) + '</p>' : '') +
+                            '<div class="opp-inline-chips">' + feeChip(d) + (typeLabel ? '<span class="vgaf-chip">' + V.icon('users', 13) + V.esc(typeLabel) + '</span>' : '') + '</div>' +
                         '</div>' +
                         V.expandCloseHtml() +
                     '</div>' +

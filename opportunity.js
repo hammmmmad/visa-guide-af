@@ -206,9 +206,9 @@
         var place = placeOf(item);
         var fee = feeOf(item);
         var wa = V.waOpportunityLink(item);
-        var cover = safeUrl(d.image_url) || safeUrl(d.cover_image_url) || safeUrl(d.logo_url) || flagSrc(item, 640);
+        var cover = safeUrl(d.image_url) || safeUrl(d.cover_image_url);
         var posterHtml = cover
-            ? '<div class="opp-inline-poster"><img src="' + esc(cover) + '" alt="' + esc(title) + '" loading="lazy"></div>'
+            ? '<div class="opp-inline-poster"><img src="' + esc(cover) + '" alt="' + esc(title) + '" decoding="async"></div>'
             : '';
         var chips = statusChips(item);
         if (place) chips += '<span class="vgaf-chip">' + V.icon('map-pin', 13) + esc(place) + '</span>';
@@ -231,14 +231,11 @@
         return '<div class="opp-inline-detail">' +
             posterHtml +
             '<div class="opp-inline-head">' +
-                '<div class="opp-inline-ident">' +
-                    '<div class="opp-inline-media">' + thumbHtml(item, 'opp-inline-thumb') + '</div>' +
-                    '<div class="opp-inline-heading">' +
-                        '<p class="opp-inline-eyebrow">' + V.icon(item.kind === 'job' ? 'briefcase' : 'graduation-cap', 14) + '<span>' + esc(T(item.kind === 'job' ? 'jobDetails' : 'scholarshipDetails')) + '</span></p>' +
-                        '<h3 class="opp-inline-title">' + esc(title) + '</h3>' +
-                        (org ? '<p class="opp-inline-org">' + esc(org) + '</p>' : '') +
-                        '<div class="opp-inline-chips">' + chips + '</div>' +
-                    '</div>' +
+                '<div class="opp-inline-heading">' +
+                    '<p class="opp-inline-eyebrow">' + V.icon(item.kind === 'job' ? 'briefcase' : 'graduation-cap', 14) + '<span>' + esc(T(item.kind === 'job' ? 'jobDetails' : 'scholarshipDetails')) + '</span></p>' +
+                    '<h3 class="opp-inline-title">' + esc(title) + '</h3>' +
+                    (org ? '<p class="opp-inline-org">' + esc(org) + '</p>' : '') +
+                    '<div class="opp-inline-chips">' + chips + '</div>' +
                 '</div>' +
                 V.expandCloseHtml() +
             '</div>' +
