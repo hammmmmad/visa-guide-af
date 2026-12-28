@@ -278,6 +278,7 @@
         limitsLoaded: false,
         media: null,
         newsList: null,
+        customersView: null,
         editor: null,
         editorDirty: false,
     };
@@ -835,7 +836,7 @@
         if (parts.length === 2 && parts[0] === 'items' && ['visa', 'scholarship', 'job', 'software'].includes(parts[1])) {
             return { name: 'items', kind: parts[1], id: null, nav: 'items-' + parts[1] };
         }
-        if (parts.length === 1 && ['messages', 'applications', 'payments', 'hesabpay', 'settings', 'staff'].includes(parts[0])) {
+        if (parts.length === 1 && ['messages', 'customers', 'applications', 'payments', 'hesabpay', 'settings', 'staff'].includes(parts[0])) {
             return { name: parts[0], id: null, adminOnly: true };
         }
         return { name: 'dashboard', id: null, unknown: true };
@@ -848,6 +849,7 @@
         categories: 'News Categories',
         images: 'Media Library',
         messages: 'Contact Messages',
+        customers: 'Customers',
         applications: 'Applications & Orders',
         payments: 'Payment Management',
         hesabpay: 'HesabPay Settings',
@@ -903,6 +905,7 @@
         else if (route.name === 'images') renderImages(token);
         else if (route.name === 'items') renderItemsView(token, route.kind);
         else if (route.name === 'messages') renderMessagesView(token);
+        else if (route.name === 'customers') renderCustomersView(token);
         else if (route.name === 'applications') renderApplicationsView(token);
         else if (route.name === 'payments') renderPaymentsView(token);
         else if (route.name === 'hesabpay') renderHesabpaySettings(token);
@@ -3918,6 +3921,157 @@
         return view.items.find((item) => Number(item.id) === Number(id)) || null;
     }
 
+
+    /* ------------------------------ Customers ---------------------------- */
+
+    const CUSTOMER_TYPE_LABELS = {
+        visa: 'Humanitarian Visa',
+        scholarship: 'Scholarship',
+        job: 'Job Opportunity',
+        software: 'Software Services',
+        other: 'Other',
+    };
+    const CUSTOMER_TYPE_ICONS = {
+        visa: 'plane', scholarship: 'graduation-cap', job: 'briefcase', software: 'code', other: 'file-text',
+    };
+
+    function customerTypeBadge(type) {
+        const label = CUSTOMER_TYPE_LABELS[type] || type || '—';
+        const iconName = CUSTOMER_TYPE_ICONS[type] || 'file-text';
+        return `<span class="status-badge status-pending">${icon(iconName, 13)} ${esc(label)}</span>`;
+    }
+
+    async function renderCustomersView(token) {
+        const content = $('#pageContent');
+        content.innerHTML = loadingPanel('Loading customers…');
+        try {
+            const data = await api('/api/admin/customers');
+            if (token !== state.viewToken) return;
+            state.customersView = {
+                items: Array.isArray(data.items) ? data.items : [],
+                stats: data.stats || {},
+                search: '',
+                type: '',
+                filtered: [],
+            };
+            paintCustomersView();
+        } catch (error) {
+            if (token !== state.viewToken) return;
+            content.innerHTML = errorPanelHtml('Customers could not be loaded', error.message);
+        }
+    }
+
+    function paintCustomersView() {
+        const view = state.customersView;
+        if (!view) return;
+        const content = $('#pageContent');
+        const s = view.stats || {};
+        const typeKeys = Object.keys(CUSTOMER_TYPE_LABELS);
+        content.innerHTML = `
+            ${pageHead({
+                eyebrow: 'Requests & Payments',
+                title: 'Customers',
+                subtitle: 'Review customer registrations submitted from the More page (name, last name, email address and request type).',
+                actions: `
+                    <button type="button" class="btn btn-outline btn-sm" data-action="export-customers">${icon('download', 15)} Export CSV</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-action="refresh-customers">${icon('refresh', 15)} Refresh</button>`,
+            })}
+            <section class="stat-grid" aria-label="Customers overview">
+                ${statCardHtml({ label: 'Total customers', value: s.total || 0, iconName: 'users', primary: true })}
+                ${statCardHtml({ label: 'Registered today', value: s.today || 0, iconName: 'calendar' })}
+                ${statCardHtml({ label: 'Last 7 days', value: s.week || 0, iconName: 'clock' })}
+            </section>
+            <section class="panel panel-table">
+                <div class="toolbar" role="search">
+                    <div class="search-box">
+                        <span class="search-box-icon">${icon('search', 17)}</span>
+                        <input id="customersSearch" class="input search-input" type="search" placeholder="Search name, last name, email or request type…" maxlength="100" aria-label="Search customers" autocomplete="off">
+                    </div>
+                    <div class="toolbar-selects">
+                        <label class="select-wrap"><span class="sr-only">Filter by request type</span>
+                            <select id="customersTypeFilter" class="input select">
+                                <option value="">All request types</option>
+                                ${typeKeys.map((k) => `<option value="${k}">${CUSTOMER_TYPE_LABELS[k]}</option>`).join('')}
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <div id="customersTableWrap" class="table-wrap"></div>
+            </section>`;
+        hydrateIcons(content);
+        const searchInput = $('#customersSearch');
+        const typeFilter = $('#customersTypeFilter');
+        const wrap = $('#customersTableWrap');
+        const draw = () => {
+            const search = (view.search || '').toLowerCase();
+            const list = view.items.filter((customer) => {
+                if (view.type && customer.request_type !== view.type) return false;
+                if (search) {
+                    const hay = `${customer.first_name} ${customer.last_name} ${customer.email} ${customer.request_type} ${CUSTOMER_TYPE_LABELS[customer.request_type] || ''}`.toLowerCase();
+                    if (!hay.includes(search)) return false;
+                }
+                return true;
+            });
+            view.filtered = list;
+            if (!list.length) {
+                wrap.innerHTML = `<div class="empty-state"><span class="empty-state-icon">${icon('users', 24)}</span><h3 class="empty-state-title">${view.items.length ? 'No customers match these filters' : 'No customers yet'}</h3><p class="empty-state-text">${view.items.length ? 'Try a different keyword or request type.' : 'Customers registered from the More page will appear here automatically.'}</p></div>`;
+                hydrateIcons(wrap);
+                return;
+            }
+            wrap.innerHTML = `<table class="data-table">
+                <thead><tr>
+                    <th scope="col">#</th><th scope="col">Customer</th><th scope="col">Email address</th><th scope="col">Request type</th><th scope="col">Registered</th><th scope="col" class="th-actions">Actions</th>
+                </tr></thead>
+                <tbody>${list.map((customer) => `
+                    <tr data-customer-row="${esc(customer.id)}">
+                        <td><strong>#${esc(customer.id)}</strong></td>
+                        <td>${esc(customer.first_name)} ${esc(customer.last_name)}</td>
+                        <td><a href="mailto:${esc(customer.email)}">${esc(customer.email)}</a></td>
+                        <td>${customerTypeBadge(customer.request_type)}</td>
+                        <td class="cell-date">${esc(formatDate(customer.created_at))}</td>
+                        <td class="cell-actions"><div class="row-actions">
+                            <a class="icon-btn" href="mailto:${esc(customer.email)}" title="Send email" aria-label="Send email to ${esc(customer.email)}">${icon('mail', 16)}</a>
+                            <button type="button" class="icon-btn icon-btn-danger" data-customer-action="delete" data-id="${esc(customer.id)}" title="Delete customer" aria-label="Delete customer #${esc(customer.id)}">${icon('trash', 15)}</button>
+                        </div></td>
+                    </tr>`).join('')}
+                </tbody></table>`;
+            hydrateIcons(wrap);
+        };
+        draw();
+        searchInput.addEventListener('input', () => { view.search = searchInput.value.trim(); draw(); });
+        typeFilter.addEventListener('change', () => { view.type = typeFilter.value; draw(); });
+    }
+
+    function findLoadedCustomer(id) {
+        const view = state.customersView;
+        if (!view) return null;
+        return view.items.find((c) => Number(c.id) === Number(id)) || null;
+    }
+
+    function exportCustomersCsv() {
+        const view = state.customersView;
+        const list = view ? ((view.search || view.type) ? (view.filtered || []) : (view.items || [])) : [];
+        if (!list.length) {
+            toast('There are no customers to export.', 'info');
+            return;
+        }
+        const csvCell = (value) => `"${String(value == null ? '' : value).replace(/"/g, '""')}"`;
+        const rows = [['ID', 'First name', 'Last name', 'Email address', 'Request type', 'Registered at']].concat(
+            list.map((c) => [c.id, c.first_name, c.last_name, c.email, CUSTOMER_TYPE_LABELS[c.request_type] || c.request_type, c.created_at || ''])
+        );
+        const csv = '\uFEFF' + rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `visa-guide-customers-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        toast('Customers exported as CSV.', 'success');
+    }
+
     /* -------------------------- Contact Messages ------------------------- */
 
     const MESSAGE_STATUS_LABELS = { new: 'New', read: 'Read', replied: 'Replied', archived: 'Archived' };
@@ -5009,7 +5163,8 @@
                 return;
             }
             if (action === 'export-applications') { exportApplicationsCsv(); return; }
-            if (action === 'refresh-items' || action === 'refresh-applications' || action === 'refresh-messages') { renderRoute(); return; }
+            if (action === 'export-customers') { exportCustomersCsv(); return; }
+            if (action === 'refresh-items' || action === 'refresh-applications' || action === 'refresh-messages' || action === 'refresh-customers') { renderRoute(); return; }
             if (action === 'clear-item-filters') {
                 if (state.itemsView) { state.itemsView.search = ''; state.itemsView.status = ''; paintItemsView(); }
                 return;
@@ -5121,6 +5276,33 @@
         if (txActionEl) {
             const tx = findLoadedTransaction(Number(txActionEl.dataset.id));
             if (tx && txActionEl.dataset.txAction === 'view') openPaymentTxModal(tx);
+            return;
+        }
+
+        const customerActionEl = target.closest('[data-customer-action]');
+        if (customerActionEl) {
+            const id = Number(customerActionEl.dataset.id);
+            const customer = findLoadedCustomer(id);
+            if (!customer) return;
+            if (customerActionEl.dataset.customerAction === 'delete') {
+                confirmDialog({
+                    title: 'Delete this customer?',
+                    message: `Customer ${customer.first_name} ${customer.last_name} (${customer.email}) will be removed permanently. This cannot be undone.`,
+                    confirmLabel: 'Delete customer',
+                    cancelLabel: 'Cancel',
+                    danger: true,
+                    icon: 'trash',
+                }).then(async (ok) => {
+                    if (!ok) return;
+                    try {
+                        await api(`/api/admin/customers/${customer.id}`, { method: 'DELETE' });
+                        toast('Customer deleted.', 'success');
+                        renderRoute();
+                    } catch (error) {
+                        if (error.status !== 401) toast(error.message || 'The customer could not be deleted.', 'error');
+                    }
+                });
+            }
             return;
         }
 

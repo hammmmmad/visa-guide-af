@@ -46,6 +46,38 @@
                 </a>
             </div>
         </section>
+
+        <section class="vgaf-contact-form-card" id="customerSection" aria-labelledby="customerFormTitle" style="margin-top:18px">
+            <div class="vgaf-contact-form-head">
+                <span class="vgaf-contact-form-icon" id="customerFormIcon"></span>
+                <div>
+                    <h2 id="customerFormTitle"></h2>
+                    <p id="customerFormDesc"></p>
+                </div>
+            </div>
+            <div id="customerStatus" class="vgaf-contact-status" role="status" aria-live="polite" hidden></div>
+            <form id="customerForm" class="vgaf-contact-form" novalidate autocomplete="on">
+                <div class="vgaf-contact-form-grid">
+                    <div class="vgaf-field">
+                        <label class="vgaf-label" for="customerFirstName"><span data-customer="firstNameLabel"></span> <span class="vgaf-contact-required">*</span></label>
+                        <input class="vgaf-input" id="customerFirstName" name="first_name" type="text" maxlength="80" autocomplete="given-name" required>
+                    </div>
+                    <div class="vgaf-field">
+                        <label class="vgaf-label" for="customerLastName"><span data-customer="lastNameLabel"></span> <span class="vgaf-contact-required">*</span></label>
+                        <input class="vgaf-input" id="customerLastName" name="last_name" type="text" maxlength="80" autocomplete="family-name" required>
+                    </div>
+                    <div class="vgaf-field">
+                        <label class="vgaf-label" for="customerEmail"><span data-customer="emailLabel"></span> <span class="vgaf-contact-required">*</span></label>
+                        <input class="vgaf-input" id="customerEmail" name="email" type="email" maxlength="120" inputmode="email" autocomplete="email" dir="ltr" required>
+                    </div>
+                    <div class="vgaf-field">
+                        <label class="vgaf-label" for="customerRequestType"><span data-customer="requestTypeLabel"></span> <span class="vgaf-contact-required">*</span></label>
+                        <select class="vgaf-input" id="customerRequestType" name="request_type" required></select>
+                    </div>
+                </div>
+                <button type="submit" class="vgaf-btn vgaf-contact-submit" id="customerSubmit"></button>
+            </form>
+        </section>
     </main>
     <script src="/app.js?v=20261240" defer></script>
     <script>
@@ -73,7 +105,162 @@
                 var wa = document.getElementById('moreWhatsApp');
                 if (wa) wa.href = V.waLink();
                 document.title = 'VISA GUIDE AF — ' + V.t('moreTitle');
+                paintCustomer();
             }
+
+            /* ---------------------- Customer registration ---------------------- */
+            var CDATA = {
+                fa: {
+                    title: 'ثبت مشتری', desc: 'برای دریافت خدمات، معلومات خود را در فورم زیر ثبت کنید. تیم ما به زودی با شما تماس می‌گیرد.',
+                    firstNameLabel: 'نام', firstNamePh: 'نام شما…',
+                    lastNameLabel: 'تخلص', lastNamePh: 'تخلص شما…',
+                    emailLabel: 'آدرس ایمیل', emailPh: 'name@example.com',
+                    requestTypeLabel: 'نوع درخواست', requestTypePh: 'نوع درخواست را انتخاب کنید…',
+                    types: { visa: 'ویزای بشردوستانه', scholarship: 'بورسیه تحصیلی', job: 'فرصت شغلی', software: 'خدمات نرم‌افزاری', other: 'سایر' },
+                    submit: 'ثبت معلومات', submitting: 'در حال ثبت…',
+                    successTitle: 'معلومات شما با موفقیت ثبت شد', successText: 'شماره ثبت شما:', successHint: 'معلومات شما در سیستم ثبت شد. تیم ویزا گاید اف به زودی با شما تماس می‌گیرد.',
+                    errFirst: 'لطفاً نام خود را وارد کنید (حداقل ۲ حرف).', errLast: 'لطفاً تخلص خود را وارد کنید (حداقل ۲ حرف).',
+                    errEmail: 'لطفاً آدرس ایمیل معتبر وارد کنید.', errType: 'لطفاً نوع درخواست را انتخاب کنید.',
+                    errGeneric: 'ثبت معلومات ناموفق بود. لطفاً دوباره تلاش کنید.', toastOk: 'معلومات مشتری ثبت شد.'
+                },
+                ps: {
+                    title: 'د مشتری ثبت', desc: 'د خدماتو ترلاسه کولو لپاره خپل معلومات لاندې فورمه کې ثبت کړئ. زموږ ټیم به ژر له تاسو سره اړیکه ونیسي.',
+                    firstNameLabel: 'نوم', firstNamePh: 'ستاسو نوم…',
+                    lastNameLabel: 'تخلص', lastNamePh: 'ستاسو تخلص…',
+                    emailLabel: 'ایمیل پته', emailPh: 'name@example.com',
+                    requestTypeLabel: 'د غوښتنې ډول', requestTypePh: 'د غوښتنې ډول وټاکئ…',
+                    types: { visa: 'بشردوستانه ویزه', scholarship: 'د زده کړې بورس', job: 'کاري فرصت', software: 'سافټویر خدمات', other: 'نور' },
+                    submit: 'معلومات ثبت کړئ', submitting: 'ثبتېږي…',
+                    successTitle: 'ستاسو معلومات په بریالیتوب سره ثبت شول', successText: 'ستاسو د ثبت شمېره:', successHint: 'ستاسو معلومات په سیستم کې ثبت شول. د ویزا ګایډ اف ټیم به ژر له تاسو سره اړیکه ونیسي.',
+                    errFirst: 'مهرباني وکړئ خپل نوم ولیکئ (لږ تر لږه ۲ توري).', errLast: 'مهرباني وکړئ خپل تخلص ولیکئ (لږ تر لږه ۲ توري).',
+                    errEmail: 'مهرباني وکړئ سمه ایمیل پته ولیکئ.', errType: 'مهرباني وکړئ د غوښتنې ډول وټاکئ.',
+                    errGeneric: 'ثبت نشو. مهرباني وکړئ بیا هڅه وکړئ.', toastOk: 'د مشتری معلومات ثبت شول.'
+                },
+                en: {
+                    title: 'Customer Registration', desc: 'Enter your details below to request a service. Our team will contact you soon.',
+                    firstNameLabel: 'First name', firstNamePh: 'Your first name…',
+                    lastNameLabel: 'Last name (Takhallos)', lastNamePh: 'Your last name…',
+                    emailLabel: 'Email address', emailPh: 'name@example.com',
+                    requestTypeLabel: 'Request type', requestTypePh: 'Select request type…',
+                    types: { visa: 'Humanitarian Visa', scholarship: 'Scholarship', job: 'Job Opportunity', software: 'Software Services', other: 'Other' },
+                    submit: 'Submit details', submitting: 'Submitting…',
+                    successTitle: 'Your details were registered successfully', successText: 'Registration number:', successHint: 'Your details are saved. The Visa Guide AF team will contact you soon.',
+                    errFirst: 'Please enter your first name (at least 2 characters).', errLast: 'Please enter your last name (at least 2 characters).',
+                    errEmail: 'Please enter a valid email address.', errType: 'Please select a request type.',
+                    errGeneric: 'Registration failed. Please try again.', toastOk: 'Customer details registered.'
+                }
+            };
+            var customerForm = document.getElementById('customerForm');
+            var customerStatus = document.getElementById('customerStatus');
+            var customerSubmit = document.getElementById('customerSubmit');
+            var customerType = document.getElementById('customerRequestType');
+            var customerState = null;
+            var customerSubmitting = false;
+            function ct() { return CDATA[V.getLang()] || CDATA.fa; }
+            function setCustText(id, value) { var el = document.getElementById(id); if (el) el.textContent = value || ''; }
+            function paintCustomerStatus() {
+                if (!customerState) { customerStatus.hidden = true; customerStatus.innerHTML = ''; return; }
+                if (customerState.type === 'success') {
+                    customerStatus.className = 'vgaf-contact-status is-success';
+                    customerStatus.innerHTML = V.icon('check-circle', 18) + '<span><strong>' + V.esc(ct().successTitle) + '</strong>' + V.esc(ct().successText) + ' <code>' + V.esc(customerState.ref) + '</code><br>' + V.esc(ct().successHint) + '</span>';
+                } else {
+                    customerStatus.className = 'vgaf-contact-status is-error';
+                    customerStatus.innerHTML = V.icon('alert-circle', 18) + '<span>' + V.esc(customerState.message || ct().errGeneric) + '</span>';
+                }
+                customerStatus.hidden = false;
+            }
+            function fillCustomerTypes() {
+                var current = customerType.value;
+                var labels = ct().types;
+                var keys = ['visa', 'scholarship', 'job', 'software', 'other'];
+                customerType.innerHTML = '<option value="">' + V.esc(ct().requestTypePh) + '</option>' + keys.map(function (key) {
+                    return '<option value="' + key + '"' + (current === key ? ' selected' : '') + '>' + V.esc(labels[key]) + '</option>';
+                }).join('');
+                if (current) customerType.value = current;
+            }
+            function paintCustomerSubmit() {
+                customerSubmit.disabled = customerSubmitting;
+                customerSubmit.innerHTML = customerSubmitting
+                    ? V.icon('clock', 18) + '<span>' + V.esc(ct().submitting) + '</span>'
+                    : V.icon('send', 18) + '<span>' + V.esc(ct().submit) + '</span>';
+            }
+            function paintCustomer() {
+                var tr = ct();
+                setCustText('customerFormTitle', tr.title);
+                setCustText('customerFormDesc', tr.desc);
+                var fIcon = document.getElementById('customerFormIcon');
+                if (fIcon) fIcon.innerHTML = V.icon('users', 21);
+                document.querySelectorAll('[data-customer]').forEach(function (el) {
+                    el.textContent = tr[el.getAttribute('data-customer')] || '';
+                });
+                document.getElementById('customerFirstName').placeholder = tr.firstNamePh;
+                document.getElementById('customerLastName').placeholder = tr.lastNamePh;
+                document.getElementById('customerEmail').placeholder = tr.emailPh;
+                fillCustomerTypes();
+                paintCustomerSubmit();
+                paintCustomerStatus();
+            }
+            function markCustomerInvalid(id, invalid) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                if (invalid) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+            }
+            customerForm.addEventListener('submit', async function (event) {
+                event.preventDefault();
+                if (customerSubmitting) return;
+                var tr = ct();
+                var firstName = document.getElementById('customerFirstName').value.trim();
+                var lastName = document.getElementById('customerLastName').value.trim();
+                var email = document.getElementById('customerEmail').value.trim();
+                var requestType = customerType.value;
+                var errors = [];
+                markCustomerInvalid('customerFirstName', false);
+                markCustomerInvalid('customerLastName', false);
+                markCustomerInvalid('customerEmail', false);
+                markCustomerInvalid('customerRequestType', false);
+                if (firstName.length < 2) { errors.push(tr.errFirst); markCustomerInvalid('customerFirstName', true); }
+                if (lastName.length < 2) { errors.push(tr.errLast); markCustomerInvalid('customerLastName', true); }
+                if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { errors.push(tr.errEmail); markCustomerInvalid('customerEmail', true); }
+                if (!requestType) { errors.push(tr.errType); markCustomerInvalid('customerRequestType', true); }
+                if (errors.length) {
+                    customerState = { type: 'error', message: errors.join(' ') };
+                    paintCustomerStatus();
+                    return;
+                }
+                customerSubmitting = true;
+                paintCustomerSubmit();
+                try {
+                    var res = await V.rpc('public_customer_register', {
+                        p_payload: {
+                            first_name: firstName,
+                            last_name: lastName,
+                            email: email,
+                            request_type: requestType,
+                            language: V.getLang()
+                        }
+                    });
+                    var saved = res && res.customer ? res.customer : res;
+                    customerState = { type: 'success', ref: saved && saved.id ? '#' + saved.id : '' };
+                    customerForm.reset();
+                    fillCustomerTypes();
+                    if (typeof V.toast === 'function') V.toast(tr.toastOk, 'success');
+                    paintCustomerStatus();
+                    try { customerStatus.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { /* ignore */ }
+                } catch (err) {
+                    var errText = (err && err.message) || tr.errGeneric;
+                    if (err && err.details && typeof err.details === 'object') {
+                        var first = Object.keys(err.details).map(function (k) { return err.details[k]; }).filter(Boolean)[0];
+                        if (first) errText = first;
+                    }
+                    customerState = { type: 'error', message: errText };
+                    paintCustomerStatus();
+                    if (typeof V.toast === 'function') V.toast(errText, 'error');
+                } finally {
+                    customerSubmitting = false;
+                    paintCustomerSubmit();
+                }
+            });
+
             paint();
             V.ready.then(paint);
             window.addEventListener('vgaf:langchange', paint);

@@ -758,6 +758,15 @@
             }
             if (method === 'DELETE') return rpc('admin_delete_application', { p_id: applicationId });
         }
+        if (pathname === '/api/admin/customers' && method === 'GET') {
+            return rpc('admin_list_customers', {
+                p_search: query.get('search') || '',
+                p_request_type: query.get('request_type') || ''
+            });
+        }
+        if (segments.length === 4 && segments[0] === 'api' && segments[1] === 'admin' && segments[2] === 'customers' && /^\d+$/.test(segments[3])) {
+            if (method === 'DELETE') return rpc('admin_delete_customer', { p_id: Number(segments[3]) });
+        }
         if (pathname === '/api/admin/contact-messages' && method === 'GET') {
             return rpc('admin_list_contact_messages', {
                 p_status: query.get('status') || '',
