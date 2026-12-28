@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/app.css?v=20261241">
+    <link rel="stylesheet" href="/app.css?v=20261242">
     <meta name="theme-color" content="#C30000">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -33,7 +33,7 @@
         </header>
         <div id="visaResults" aria-live="polite"></div>
     </main>
-    <script src="/app.js?v=20261241" defer></script>
+    <script src="/app.js?v=20261242" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var V = window.VGAF;
@@ -69,7 +69,6 @@
                 var country = V.pickLang(d.country_name, lang) || V.t('country');
                 var title = V.pickLang(d.title, lang) || country;
                 var shortDesc = V.pickLang(d.short_description, lang) || '';
-                var shareName = country + ' — ' + title;
                 var panelId = 'visa-expand-' + String(item.id).replace(/[^a-zA-Z0-9_-]/g, '-');
                 return '<article class="vgaf-card vgaf-expandable" data-index="' + idx + '" data-id="' + V.esc(item.id) + '">' +
                     '<div class="vgaf-card-top">' + flagHtml(d) + feeChip(d) + '</div>' +
@@ -78,7 +77,6 @@
                     (shortDesc ? '<p class="vgaf-card-desc">' + V.esc(shortDesc) + '</p>' : '') +
                     '<div class="vgaf-card-actions">' +
                         '<button type="button" class="vgaf-icon-btn" data-cart-add title="' + V.esc(V.t('addToCart')) + '" aria-label="' + V.esc(V.t('addToCart')) + '">' + V.icon('shopping-cart', 21) + '</button>' +
-                        '<a class="vgaf-icon-btn" href="' + V.esc(V.waLink(shareName)) + '" target="_blank" rel="noopener" title="' + V.esc(V.t('whatsapp')) + '" aria-label="' + V.esc(V.t('whatsapp')) + '">' + V.waIcon() + '</a>' +
                         '<button type="button" class="vgaf-expand-btn" data-expand-toggle aria-expanded="false" aria-controls="' + V.esc(panelId) + '"><span class="vgaf-expand-plus">' + V.icon('plus', 18) + '</span><span class="vgaf-expand-label">' + V.esc(V.t('expandDetails')) + '</span></button>' +
                     '</div>' +
                     V.expandPanelHtml(panelId) +
@@ -140,7 +138,7 @@
                 var cards = results.querySelectorAll('.vgaf-expandable[data-id]');
                 for (var i = 0; i < cards.length; i += 1) {
                     if (String(cards[i].getAttribute('data-id')) === String(openId)) {
-                        V.setExpanded(cards[i], true, renderCardContent);
+                        V.setExpanded(cards[i], true, renderCardContent, { scroll: false });
                         break;
                     }
                 }

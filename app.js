@@ -1445,10 +1445,11 @@
     function expandCloseHtml() {
         return '<button type="button" class="vgaf-expand-close" data-vgaf-expand-close>' + icon('x', 15) + '<span>' + esc(t('collapseDetails')) + '</span></button>';
     }
-    function setExpanded(card, open, renderFn) {
+    function setExpanded(card, open, renderFn, options) {
         if (!card) return;
         var panel = card.querySelector('.vgaf-expand');
         if (!panel) return;
+        var opts = options || {};
         var btn = card.querySelector('[data-expand-toggle]');
         var content = panel.querySelector('[data-expand-content]');
         open = !!open;
@@ -1465,10 +1466,13 @@
             var label = btn.querySelector('.vgaf-expand-label');
             if (label) label.textContent = open ? t('collapseDetails') : t('expandDetails');
         }
-        if (open) {
-            var reduce = false;
-            try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* ignore */ }
-            try { card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) { /* ignore */ }
+        if (open && opts.scroll !== false) {
+            /* Bring the expanded details to the top so they are read from the very beginning. */
+            try {
+                panel.scrollIntoView({ behavior: 'auto', block: 'start' });
+            } catch (e) {
+                try { panel.scrollIntoView(true); } catch (e2) { /* ignore */ }
+            }
         }
     }
     function toggleExpanded(card, renderFn) {

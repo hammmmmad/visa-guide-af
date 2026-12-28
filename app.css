@@ -1105,8 +1105,6 @@ body.vgaf-has-bottom-nav { padding-bottom: calc(100px + env(safe-area-inset-bott
 }
 .opp-view-btn:hover { background: #FFF2F2; color: #870000; transform: translateY(-1px); }
 .vgaf-app[dir="rtl"] .opp-view-btn .vgaf-icon { transform: scaleX(-1); }
-.opp-wa-btn { width: 44px; height: 44px; background: rgba(255, 255, 255, 0.18); }
-.opp-wa-btn:hover { background: #FFFFFF; color: #C30000; }
 
 /* Detail hero — dark brand red with white text/icons */
 .opp-detail { gap: 16px; }
@@ -2571,6 +2569,7 @@ a.vgaf-contact-info-card { transition: transform 0.16s ease, box-shadow 0.16s ea
   position: relative;
   z-index: 2;
   margin-top: 0;
+  scroll-margin-top: 72px;
 }
 .vgaf-expandable.open .vgaf-expand {
   display: block;

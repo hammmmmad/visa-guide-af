@@ -156,7 +156,6 @@
         var st = statusInfo(item);
         var deadline = deadlineText(item);
         var fee = feeOf(item);
-        var wa = V.waOpportunityLink(item);
         var metaChips = [];
         if (st.publication) metaChips.push('<span class="vgaf-chip">' + V.icon('calendar', 13) + esc(T('publishedOn')) + ': ' + esc(V.formatDate(st.publication)) + '</span>');
         if (deadline) metaChips.push('<span class="vgaf-chip' + (st.expired ? ' is-expired' : '') + '">' + V.icon('calendar', 13) + esc(deadline) + '</span>');
@@ -191,7 +190,6 @@
                     '<span class="vgaf-expand-plus">' + V.icon('plus', 18) + '</span>' +
                     '<span class="vgaf-expand-label">' + esc(T('expandDetails')) + '</span>' +
                 '</button>' +
-                '<a class="vgaf-icon-btn opp-wa-btn" href="' + esc(wa) + '" target="_blank" rel="noopener" title="' + esc(T('whatsapp')) + '" aria-label="' + esc(T('whatsapp')) + '">' + V.waIcon() + '</a>' +
             '</div>' +
             V.expandPanelHtml(panelId) +
         '</article>';
@@ -285,7 +283,7 @@
             var cards = host.querySelectorAll('.vgaf-expandable[data-id]');
             for (var i = 0; i < cards.length; i += 1) {
                 if (String(cards[i].getAttribute('data-id')) === String(openId)) {
-                    V.setExpanded(cards[i], true, renderCardContent);
+                    V.setExpanded(cards[i], true, renderCardContent, { scroll: false });
                     break;
                 }
             }
