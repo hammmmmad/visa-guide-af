@@ -1596,6 +1596,90 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             .vgaf-snow-layer,
             .vgaf-snowman { display: none !important; }
         }
+
+        /* ============================================
+           WINTER ICICLES ABOVE LOGO + GLASS SNOW ON ICONS
+           ============================================ */
+        .hero-logo-wrap {
+            position: relative;
+            display: inline-block;
+            max-width: 100%;
+            margin-bottom: 18px;
+            line-height: 0;
+        }
+        .hero-logo-wrap .hero-logo { margin-bottom: 0; }
+        .hero-icicles {
+            position: absolute;
+            top: -26px;
+            left: 50%;
+            z-index: 2;
+            width: 132px;
+            height: 38px;
+            transform: translateX(-50%);
+            pointer-events: none;
+            filter: drop-shadow(0 3px 4px rgba(86, 146, 210, 0.26));
+        }
+        .hero-icicles svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+        @media (max-width: 480px) {
+            .hero-icicles {
+                top: -22px;
+                width: 112px;
+                height: 32px;
+            }
+        }
+
+        .control-btn,
+        .btn-ios,
+        .nav-icon,
+        .more-icon,
+        .news-retry,
+        .news-more,
+        .news-empty-icon,
+        .news-error-icon { position: relative; }
+
+        .control-btn::before,
+        .btn-ios::before,
+        .nav-icon::before,
+        .home-orb::before,
+        .home-service-icon::before,
+        .more-icon::before,
+        .news-retry::before,
+        .news-more::before,
+        .news-empty-icon::before,
+        .news-error-icon::before {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            z-index: 3;
+            width: 68%;
+            min-width: 16px;
+            max-width: 36px;
+            height: 9px;
+            transform: translateX(-50%);
+            border-radius: 60% 60% 45% 45% / 100% 100% 45% 45%;
+            background:
+                radial-gradient(circle at 31% 34%, rgba(255, 255, 255, 0.98) 0 8%, transparent 9%),
+                radial-gradient(circle at 67% 46%, rgba(255, 255, 255, 0.86) 0 7%, transparent 8%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(219, 240, 255, 0.86) 48%, rgba(156, 204, 246, 0.58) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow:
+                0 2px 5px rgba(89, 148, 212, 0.28),
+                inset 0 1px 1px rgba(255, 255, 255, 0.96),
+                inset 0 -2px 4px rgba(128, 185, 238, 0.36);
+            -webkit-backdrop-filter: blur(2px);
+            backdrop-filter: blur(2px);
+            pointer-events: none;
+        }
+        .home-orb::before { top: -4px; }
+        .nav-icon::before { top: -4px; }
+        .news-retry::before,
+        .news-more::before { height: 8px; }
     </style>
     <!-- PWA -->
     <link rel="manifest" href="/manifest.webmanifest">
@@ -1666,7 +1750,30 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
 <main>
         <section class="hero">
             <div class="badge"><i class="fas fa-star-of-life"></i> <span data-key="trusted">خدمات معتبر مهاجرت</span></div>
-            <img src="images/logo.png" class="hero-logo" alt="Visa Guide">
+            <span class="hero-logo-wrap">
+                <span class="hero-icicles" aria-hidden="true">
+                    <svg viewBox="0 0 160 46" preserveAspectRatio="xMidYMid meet" focusable="false">
+                        <defs>
+                            <linearGradient id="vgafIceLedge" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.97"/>
+                                <stop offset="0.55" stop-color="#E2F2FF" stop-opacity="0.9"/>
+                                <stop offset="1" stop-color="#B7DBFB" stop-opacity="0.72"/>
+                            </linearGradient>
+                            <linearGradient id="vgafIcicleFill" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.96"/>
+                                <stop offset="0.48" stop-color="#D6ECFF" stop-opacity="0.82"/>
+                                <stop offset="1" stop-color="#8FC4F5" stop-opacity="0.54"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M0 6 C12 1 24 7 38 3 C52 -1 65 7 80 3 C95 -1 108 7 122 3 C136 -1 148 6 160 3 L160 11 C146 14 134 10 122 13 C106 16 94 10 80 13 C64 16 50 10 36 13 C22 16 12 11 0 12 Z" fill="url(#vgafIceLedge)" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="0.7"/>
+                        <path d="M7.0 10 Q7.8 22.1 12.0 32.0 Q16.2 22.1 17.0 10 Z M26.0 10 Q26.8 17.7 30.0 24.0 Q33.2 17.7 34.0 10 Z M43.0 10 Q43.8 25.4 49.0 38.0 Q54.2 25.4 55.0 10 Z M64.5 10 Q65.3 18.8 68.0 26.0 Q70.7 18.8 71.5 10 Z M80.5 10 Q81.3 23.2 86.0 34.0 Q90.7 23.2 91.5 10 Z M101.0 10 Q101.8 26.5 105.0 40.0 Q108.2 26.5 109.0 10 Z M118.0 10 Q118.8 21.0 124.0 30.0 Q129.2 21.0 130.0 10 Z M138.0 10 Q138.8 18.2 142.0 25.0 Q145.2 18.2 146.0 10 Z M150.0 10 Q150.8 23.2 155.0 34.0 Q159.2 23.2 160.0 10 Z" fill="url(#vgafIcicleFill)" stroke="#EAF7FF" stroke-opacity="0.8" stroke-width="0.6"/>
+                        <path d="M17 5 Q31 8 45 5" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1" stroke-linecap="round"/>
+                        <path d="M78 5 Q94 8 110 5" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1" stroke-linecap="round"/>
+                        <path d="M129 5 Q142 8 153 5" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <img src="images/logo.png" class="hero-logo" alt="Visa Guide">
+            </span>
             <h1 class="hero-title" data-key="heroTitle">خدمات مهاجرت برای افغان‌ها</h1>
             <div class="hero-desc" id="heroDesc"><strong>VISA GUIDE AF</strong> بزرگترین مرجع مشاوره مهاجرت و ثبت‌نام ویزای بشردوستانه برای <strong>افغان‌ها</strong> — همراه مطمئن شما تا امنیت و آرامش.</div>
             <div class="hero-actions">
