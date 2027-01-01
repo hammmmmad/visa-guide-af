@@ -281,6 +281,7 @@
         customersView: null,
         editor: null,
         editorDirty: false,
+        visaGlobals: null,
     };
 
     let filePickerHandler = null;
@@ -3190,8 +3191,12 @@
         if (!meta) { content.innerHTML = errorPanelHtml('Unknown content type', 'The requested management section does not exist.'); return; }
         content.innerHTML = loadingPanel(`Loading ${meta.title}…`);
         try {
-            const data = await api(`/api/admin/items?kind=${encodeURIComponent(kind)}`);
+            const [data, presets] = await Promise.all([
+                api(`/api/admin/items?kind=${encodeURIComponent(kind)}`),
+                kind === 'visa' ? loadFeesPresets() : Promise.resolve(null),
+            ]);
             if (token !== state.viewToken) return;
+            if (kind === 'visa') state.visaPresets = presets || DEFAULT_FEE_PRESETS;
             state.itemsView = {
                 kind,
                 items: Array.isArray(data.items) ? data.items : [],
@@ -3203,6 +3208,232 @@
             if (token !== state.viewToken) return;
             content.innerHTML = errorPanelHtml('Content could not be loaded', error.message);
         }
+    }
+
+    function normalizeVisaSpecial(source) {
+        return (Array.isArray(source) ? source : []).filter((x) => x && typeof x === 'object').map((x) => ({
+            label: String(x.label || x.title || ''),
+            value: x.value == null ? '' : String(x.value),
+            options: x.options == null ? '' : String(x.options),
+            icon: String(x.icon || 'sparkles') || 'sparkles',
+        }));
+    }
+
+    function itemNormalizedVisaFees(d) {
+        d = d && typeof d === 'object' ? d : {};
+        const valid = (v) => v != null && v !== '' && Number.isFinite(Number(v)) && Number(v) >= 0;
+        let ind = valid(d.fee_individual) ? Number(d.fee_individual) : null;
+        let fam = valid(d.fee_family) ? Number(d.fee_family) : null;
+        const legacy = valid(d.fee) && Number(d.fee) > 0 ? Number(d.fee) : null;
+        if (ind == null && fam == null && legacy != null) {
+            if (d.fee_type === 'family') fam = legacy;
+            else ind = legacy;
+        }
+        return { individual: ind, family: fam };
+    }
+
+    function computeVisaGlobals(items, presets) {
+        const list = Array.isArray(items) ? items : [];
+        const first = list.find((it) => it && it.data && typeof it.data === 'object') || null;
+        const d0 = first ? first.data : {};
+        const fees0 = itemNormalizedVisaFees(d0);
+        const feeIndividual = fees0.individual != null ? fees0.individual : presets.individual;
+        const feeFamily = fees0.family != null ? fees0.family : presets.family;
+        const feeType = d0.fee_type === 'family' ? 'family' : 'individual';
+        const currency = String(d0.currency || 'AFN').trim() || 'AFN';
+        const seen = new Set();
+        const specialOptions = [];
+        list.forEach((it) => {
+            const data = it && it.data && typeof it.data === 'object' ? it.data : {};
+            const source = Array.isArray(data.special_options) && data.special_options.length
+                ? data.special_options
+                : (Array.isArray(data.custom_fields) ? data.custom_fields : []);
+            normalizeVisaSpecial(source).forEach((so) => {
+                if (!so.label && !so.value && !so.options) return;
+                const key = [so.label, so.value, so.options].join('\u0001');
+                if (seen.has(key)) return;
+                seen.add(key);
+                specialOptions.push(so);
+            });
+        });
+        return { feeIndividual, feeFamily, feeType, currency, specialOptions };
+    }
+
+    function visaGlobalPanelHtml(items, presets) {
+        const g = computeVisaGlobals(items, presets);
+        state.visaGlobals = g;
+        return `<section class="panel visa-global-panel" aria-labelledby="visaGlobalHeading">
+            <div class="panel-head">
+                <div>
+                    <h2 class="panel-title" id="visaGlobalHeading">All countries — common fields</h2>
+                    <p class="panel-subtitle">These fields are shown above all countries and apply the same values to every humanitarian visa program. Saving updates all countries together.</p>
+                </div>
+            </div>
+            <form id="visaGlobalForm" class="settings-form" novalidate autocomplete="off">
+                <div class="form-grid-2">
+                    <div class="field">
+                        <label class="field-label" for="visaGlobalFeeInd">Individual fee</label>
+                        <input class="input" id="visaGlobalFeeInd" type="number" min="0" step="any" value="${esc(g.feeIndividual)}">
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="visaGlobalFeeFam">Family fee</label>
+                        <input class="input" id="visaGlobalFeeFam" type="number" min="0" step="any" value="${esc(g.feeFamily)}">
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="visaGlobalFeeType">Default cart fee type</label>
+                        <select class="input select" id="visaGlobalFeeType">
+                            <option value="individual"${g.feeType !== 'family' ? ' selected' : ''}>Individual</option>
+                            <option value="family"${g.feeType === 'family' ? ' selected' : ''}>Family</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="visaGlobalCurrency">Currency</label>
+                        <input class="input" id="visaGlobalCurrency" type="text" maxlength="12" value="${esc(g.currency)}" placeholder="AFN">
+                    </div>
+                </div>
+                <div class="item-form-section visa-global-specials">
+                    <h3 class="item-form-section-title">Special options (all countries)</h3>
+                    <div id="visaGlobalSpecialList"></div>
+                    <button type="button" class="btn btn-outline btn-sm" id="visaGlobalAddSpecial">${icon('plus', 15)} Add special option</button>
+                    <p class="field-hint">Add as many special options as needed. Each option can have a title, details/price and comma-separated choices. The same list is applied to every country.</p>
+                </div>
+                <div class="visa-global-actions">
+                    <button type="submit" class="btn btn-primary" id="visaGlobalSaveBtn">${icon('save', 16)} Save for all countries</button>
+                    <span class="field-hint" id="visaGlobalStatus" role="status" aria-live="polite"></span>
+                </div>
+            </form>
+        </section>`;
+    }
+
+    function bindVisaGlobalPanel(form) {
+        const view = state.itemsView;
+        if (!form || !view || view.kind !== 'visa') return;
+        const listBox = form.querySelector('#visaGlobalSpecialList');
+        const addBtn = form.querySelector('#visaGlobalAddSpecial');
+        const statusBox = form.querySelector('#visaGlobalStatus');
+        const saveBtn = form.querySelector('#visaGlobalSaveBtn');
+        let specials = normalizeVisaSpecial(state.visaGlobals ? state.visaGlobals.specialOptions : []);
+        const rowHtml = (so, idx) => `<div class="cf-row cf-row-special" data-gso-idx="${idx}">
+            <input class="input cf-label" data-gso-prop="label" type="text" maxlength="160" placeholder="Option title" value="${esc(so.label)}">
+            <input class="input cf-value" data-gso-prop="value" type="text" maxlength="500" placeholder="Price / details" value="${esc(so.value)}">
+            <input class="input cf-special-options" data-gso-prop="options" type="text" maxlength="500" placeholder="Choices (comma separated)" value="${esc(so.options)}">
+            <div class="cf-row-actions">
+                <button type="button" class="icon-btn" data-gso-action="up" title="Move up" aria-label="Move option up"${idx === 0 ? ' disabled' : ''}>${icon('chevron-left', 14)}</button>
+                <button type="button" class="icon-btn" data-gso-action="down" title="Move down" aria-label="Move option down"${idx === specials.length - 1 ? ' disabled' : ''}>${icon('chevron-right', 14)}</button>
+                <button type="button" class="icon-btn icon-btn-danger" data-gso-action="remove" title="Remove option" aria-label="Remove option">${icon('trash', 14)}</button>
+            </div>
+        </div>`;
+        const renderSpecials = () => {
+            if (!listBox) return;
+            listBox.innerHTML = specials.length ? specials.map(rowHtml).join('') : '<p class="field-hint">No special options yet.</p>';
+            hydrateIcons(listBox);
+        };
+        renderSpecials();
+        if (addBtn) addBtn.addEventListener('click', () => {
+            specials.push({ label: '', value: '', options: '', icon: 'sparkles' });
+            renderSpecials();
+        });
+        if (listBox) {
+            listBox.addEventListener('input', (event) => {
+                const row = event.target.closest('[data-gso-idx]');
+                if (!row) return;
+                const idx = Number(row.getAttribute('data-gso-idx'));
+                const prop = event.target.getAttribute('data-gso-prop');
+                if (!prop || !specials[idx]) return;
+                specials[idx][prop] = event.target.value;
+            });
+            listBox.addEventListener('click', (event) => {
+                const btn = event.target.closest('[data-gso-action]');
+                if (!btn) return;
+                const row = btn.closest('[data-gso-idx]');
+                if (!row) return;
+                const idx = Number(row.getAttribute('data-gso-idx'));
+                const act = btn.getAttribute('data-gso-action');
+                if (act === 'remove') specials.splice(idx, 1);
+                else if (act === 'up' && idx > 0) { const t = specials[idx - 1]; specials[idx - 1] = specials[idx]; specials[idx] = t; }
+                else if (act === 'down' && idx < specials.length - 1) { const t = specials[idx + 1]; specials[idx + 1] = specials[idx]; specials[idx] = t; }
+                renderSpecials();
+            });
+        }
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (saveBtn.disabled) return;
+            const readNum = (sel) => {
+                const raw = form.querySelector(sel).value.trim();
+                if (raw === '') return null;
+                const n = Number(raw);
+                return Number.isFinite(n) && n >= 0 ? n : NaN;
+            };
+            const ind = readNum('#visaGlobalFeeInd');
+            const fam = readNum('#visaGlobalFeeFam');
+            if (Number.isNaN(ind) || Number.isNaN(fam)) {
+                if (statusBox) statusBox.textContent = 'Fees must be valid positive numbers.';
+                toast('Fees must be valid positive numbers.', 'error');
+                return;
+            }
+            const feeTypeRaw = form.querySelector('#visaGlobalFeeType').value === 'family' ? 'family' : 'individual';
+            const currency = form.querySelector('#visaGlobalCurrency').value.trim() || 'AFN';
+            const specialsOut = specials
+                .map((so, i) => ({
+                    label: String(so.label || '').trim(),
+                    value: String(so.value == null ? '' : so.value).trim(),
+                    options: String(so.options == null ? '' : so.options).trim(),
+                    icon: String(so.icon || 'sparkles').trim() || 'sparkles',
+                    order: i,
+                }))
+                .filter((so) => so.label || so.value || so.options);
+            const items = view.items || [];
+            if (!items.length) {
+                if (statusBox) statusBox.textContent = 'There are no visa countries to update yet.';
+                toast('There are no visa countries to update yet.', 'info');
+                return;
+            }
+            let pref = feeTypeRaw;
+            if (pref === 'family' && fam == null && ind != null) pref = 'individual';
+            if (pref === 'individual' && ind == null && fam != null) pref = 'family';
+            const chosen = pref === 'family' ? fam : ind;
+            const fee = chosen != null ? chosen : null;
+            const customFields = specialsOut.map((so, i) => ({ label: so.label, type: 'text', value: so.value, icon: so.icon, options: so.options, order: i }));
+            saveBtn.disabled = true;
+            let done = 0;
+            try {
+                for (const item of items) {
+                    if (statusBox) statusBox.textContent = `Saving all countries… ${done + 1} / ${items.length}`;
+                    const data = JSON.parse(JSON.stringify(item.data || {}));
+                    data.fee_individual = ind;
+                    data.fee_family = fam;
+                    data.fee_type = pref;
+                    data.fee = fee;
+                    data.currency = currency;
+                    data.special_options = specialsOut;
+                    data.custom_fields = customFields;
+                    const res = await api(`/api/admin/items/${item.id}`, {
+                        method: 'PUT',
+                        json: { kind: 'visa', status: item.status, sort_order: item.sort_order, data },
+                    });
+                    const saved = res && res.item ? res.item : null;
+                    if (saved) {
+                        item.data = saved.data || data;
+                        item.updated_at = saved.updated_at || new Date().toISOString();
+                    } else {
+                        item.data = data;
+                        item.updated_at = new Date().toISOString();
+                    }
+                    done += 1;
+                }
+                state.visaGlobals = { feeIndividual: ind, feeFamily: fam, feeType: pref, currency, specialOptions: specialsOut };
+                toast(`Common visa fields saved for all ${items.length} countries.`, 'success');
+                paintItemsView();
+            } catch (error) {
+                if (statusBox) statusBox.textContent = done ? `Saved ${done} of ${items.length}. ${error.message || 'Could not save all countries.'}` : '';
+                if (error.status !== 401) toast(error.message || 'The common visa fields could not be saved for all countries.', 'error');
+                if (done > 0) {
+                    try { paintItemsView(); } catch (e) { /* ignore */ }
+                } else if (saveBtn.isConnected) {
+                    saveBtn.disabled = false;
+                }
+            }
+        });
     }
 
     function paintItemsView() {
@@ -3217,6 +3448,7 @@
                 subtitle: meta.subtitle,
                 actions: `<button type="button" class="btn btn-outline" data-action="import-pdf" data-kind="${esc(view.kind)}">${icon('upload', 17)} Import PDF (AI)</button><button type="button" class="btn btn-primary" data-action="new-item" data-kind="${esc(view.kind)}">${icon('plus', 17)} Add New</button>`,
             })}
+            ${view.kind === 'visa' ? visaGlobalPanelHtml(view.items, state.visaPresets || DEFAULT_FEE_PRESETS) : ''}
             <section class="panel panel-table">
                 <div class="toolbar" role="search">
                     <div class="search-box">
@@ -3240,6 +3472,8 @@
                 <div id="itemsTableWrap" class="table-wrap"></div>
             </section>`;
         hydrateIcons(content);
+        const visaGlobalForm = content.querySelector('#visaGlobalForm');
+        if (visaGlobalForm) bindVisaGlobalPanel(visaGlobalForm);
         const searchInput = $('#itemsSearch');
         const statusFilter = $('#itemsStatusFilter');
         const tableWrap = $('#itemsTableWrap');
@@ -3394,10 +3628,15 @@
         if (!data.currency) data.currency = 'AFN';
         if (!item && !prefillData) {
             if (kind === 'visa') {
-                if (!data.fee_type) data.fee_type = 'individual';
-                if (data.fee_individual == null || data.fee_individual === '') data.fee_individual = presets.individual;
-                if (data.fee_family == null || data.fee_family === '') data.fee_family = presets.family;
-                if (data.fee == null) data.fee = presets.individual;
+                const globalVisa = state.visaGlobals;
+                if (!data.fee_type) data.fee_type = globalVisa ? globalVisa.feeType : 'individual';
+                if (data.fee_individual == null || data.fee_individual === '') data.fee_individual = globalVisa && globalVisa.feeIndividual != null ? globalVisa.feeIndividual : presets.individual;
+                if (data.fee_family == null || data.fee_family === '') data.fee_family = globalVisa && globalVisa.feeFamily != null ? globalVisa.feeFamily : presets.family;
+                if (!data.currency && globalVisa && globalVisa.currency) data.currency = globalVisa.currency;
+                if (globalVisa && Array.isArray(globalVisa.specialOptions) && globalVisa.specialOptions.length && !Array.isArray(data.special_options)) {
+                    data.special_options = globalVisa.specialOptions.map((so, i) => ({ label: so.label, value: so.value, options: so.options, icon: so.icon || 'sparkles', order: i }));
+                }
+                if (data.fee == null) data.fee = data.fee_type === 'family' ? data.fee_family : data.fee_individual;
             } else if (kind === 'scholarship') {
                 if (!data.level) data.level = 'high_school';
                 if (data.fee == null) data.fee = presets.scholarship;

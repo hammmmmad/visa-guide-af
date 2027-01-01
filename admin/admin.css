@@ -1965,6 +1965,27 @@ html[data-admin-lang="ps"] .lang-native { display: none; }
 .cf-row.cf-row-special {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1.1fr) auto;
 }
+.visa-global-panel {
+    margin-bottom: 16px;
+    min-width: 0;
+}
+.visa-global-panel .panel-head { padding-bottom: 12px; }
+.visa-global-panel form { padding: 0 22px 20px; min-width: 0; }
+.visa-global-panel .item-form-section { margin-top: 14px; margin-bottom: 0; }
+.visa-global-specials #visaGlobalSpecialList { margin-bottom: 10px; }
+.visa-global-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+.visa-global-actions .field-hint { flex: 1 1 220px; min-width: 0; }
+@media (max-width: 620px) {
+    .visa-global-panel form { padding: 0 16px 16px; }
+}
 @media (max-width: 860px) {
     .cf-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cf-row .cf-icon, .cf-row .cf-options { grid-column: 1 / -1; }
