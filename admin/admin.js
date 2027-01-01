@@ -4052,7 +4052,7 @@
                 <label style="display:flex;align-items:flex-start;gap:9px;margin:12px 0;padding:10px 12px;border:1px solid #e2e5ea;border-radius:10px;background:#fff;cursor:pointer">
                     <input id="pdfUseAi" type="checkbox" checked style="margin-top:2px;width:17px;height:17px;flex:0 0 auto">
                     <span style="font-size:13px;line-height:1.55">
-                        <strong>Use AI (DeepSeek) — extract &amp; translate all fields</strong><br>
+                        <strong>Use AI (DeepSeek V4.1 Flash 1214) — extract &amp; translate all fields</strong><br>
                         Detects the category automatically and fills every relevant field in English and Dari. Uncheck to use the basic offline parser instead.
                     </span>
                 </label>
@@ -4158,21 +4158,30 @@
                 const presets = await loadFeesPresets();
                 let targetKind = kind;
                 let parsed;
+                let usedOffline = !useAi;
                 if (useAi) {
-                    if (typeof window.VGAFPDFImport.mapAiToItem !== 'function' || typeof window.VGAFPDFImport.mapCategoryToKind !== 'function') {
-                        throw new Error('The AI PDF mapper is not available. Refresh the page and try again.');
-                    }
-                    const result = await api('/api/admin/ai-pdf-extract', {
-                        method: 'POST',
-                        json: { text: entry.text, kind, filename: entry.name },
-                    });
-                    const ai = result && result.data ? result.data : result;
-                    if (!ai || typeof ai !== 'object') throw new Error('The AI service returned an invalid result.');
-                    const detectedKind = window.VGAFPDFImport.mapCategoryToKind(ai.category) || kind;
-                    targetKind = detectedKind;
-                    parsed = window.VGAFPDFImport.mapAiToItem(detectedKind, ai);
-                    if (detectedKind !== kind) {
-                        toast(`Detected category: ${ai.category || detectedKind}. Opening the ${ITEM_KIND_META[detectedKind].singular} form.`, 'info', 6000);
+                    try {
+                        if (typeof window.VGAFPDFImport.mapAiToItem !== 'function' || typeof window.VGAFPDFImport.mapCategoryToKind !== 'function') {
+                            throw new Error('The AI PDF mapper is not available. Refresh the page and try again.');
+                        }
+                        const result = await api('/api/admin/ai-pdf-extract', {
+                            method: 'POST',
+                            json: { text: entry.text, kind, filename: entry.name },
+                        });
+                        const ai = result && result.data ? result.data : result;
+                        if (!ai || typeof ai !== 'object') throw new Error('The AI service returned an invalid result.');
+                        const detectedKind = window.VGAFPDFImport.mapCategoryToKind(ai.category) || kind;
+                        targetKind = detectedKind;
+                        parsed = window.VGAFPDFImport.mapAiToItem(detectedKind, ai);
+                        if (detectedKind !== kind) {
+                            toast(`Detected category: ${ai.category || detectedKind}. Opening the ${ITEM_KIND_META[detectedKind].singular} form.`, 'info', 6000);
+                        }
+                    } catch (aiError) {
+                        console.warn('DeepSeek PDF extraction failed; using offline parser.', aiError);
+                        usedOffline = true;
+                        targetKind = kind;
+                        parsed = window.VGAFPDFImport.parse(entry.text, kind);
+                        toast('AI extraction failed — used the offline PDF parser instead.', 'info', 6500);
                     }
                 } else {
                     parsed = window.VGAFPDFImport.parse(entry.text, kind);
@@ -4229,7 +4238,7 @@
                 <label style="display:flex;align-items:flex-start;gap:9px;margin:12px 0;padding:10px 12px;border:1px solid #e2e5ea;border-radius:10px;background:#fff;cursor:pointer">
                     <input id="newsPdfUseAi" type="checkbox" checked style="margin-top:2px;width:17px;height:17px;flex:0 0 auto">
                     <span style="font-size:13px;line-height:1.55">
-                        <strong>Use AI (DeepSeek) — extract &amp; translate all fields</strong><br>
+                        <strong>Use AI (DeepSeek V4.1 Flash 1214) — extract &amp; translate all fields</strong><br>
                         Fills the article in Dari, Pashto and English from the PDF. Uncheck to use the basic offline parser instead.
                     </span>
                 </label>
@@ -4333,18 +4342,26 @@
                 : 'Parsing extracted text…';
             try {
                 let draft;
+                let usedOffline = !useAi;
                 if (useAi) {
-                    const result = await api('/api/admin/ai-pdf-extract', {
-                        method: 'POST',
-                        json: { text: entry.text, kind: 'news', filename: entry.name },
-                    });
-                    const ai = result && result.data ? result.data : result;
-                    if (!ai || typeof ai !== 'object') throw new Error('The AI service returned an invalid result.');
-                    draft = window.VGAFPDFImport.mapAiToNews(ai);
-                    const hasAny = draft && draft.translations && Object.values(draft.translations).some((t) => t && (t.title || t.shortDescription || t.fullContent));
-                    if (!hasAny) throw new Error('The AI did not return article fields for this PDF. Try again or use the offline parser.');
-                    if (ai.category && ai.category !== 'news') {
-                        toast(`Detected category: ${ai.category}. The fields were opened in a news article draft.`, 'info', 6000);
+                    try {
+                        const result = await api('/api/admin/ai-pdf-extract', {
+                            method: 'POST',
+                            json: { text: entry.text, kind: 'news', filename: entry.name },
+                        });
+                        const ai = result && result.data ? result.data : result;
+                        if (!ai || typeof ai !== 'object') throw new Error('The AI service returned an invalid result.');
+                        draft = window.VGAFPDFImport.mapAiToNews(ai);
+                        const hasAny = draft && draft.translations && Object.values(draft.translations).some((t) => t && (t.title || t.shortDescription || t.fullContent));
+                        if (!hasAny) throw new Error('The AI did not return article fields for this PDF. Try again or use the offline parser.');
+                        if (ai.category && ai.category !== 'news') {
+                            toast(`Detected category: ${ai.category}. The fields were opened in a news article draft.`, 'info', 6000);
+                        }
+                    } catch (aiError) {
+                        console.warn('DeepSeek PDF extraction failed; using offline parser.', aiError);
+                        usedOffline = true;
+                        draft = window.VGAFPDFImport.parseNews(entry.text);
+                        toast('AI extraction failed — used the offline PDF parser instead.', 'info', 6500);
                     }
                 } else {
                     draft = window.VGAFPDFImport.parseNews(entry.text);
@@ -4353,7 +4370,7 @@
                 closeModal();
                 if (location.hash === '#/news/new') renderRoute();
                 else location.hash = '#/news/new';
-                toast(useAi ? 'PDF imported with AI. Review the article fields and add a banner image if you want.' : 'PDF text imported. Review and complete the article fields before publishing.', 'success', 6000);
+                toast(usedOffline ? 'PDF text imported. Review and complete the article fields before publishing.' : 'PDF imported with AI. Review the article fields and add a banner image if you want.', 'success', 6000);
             } catch (error) {
                 parseBtn.innerHTML = originalHtml;
                 if (parseBtn.isConnected) hydrateIcons(parseBtn);

@@ -213,7 +213,7 @@ Customers transfer the exact registration fee, then submit the payment method, p
 
 ### AI PDF import with DeepSeek
 
-The admin panel can import a PDF announcement (Humanitarian Visa, Scholarship, Job Opportunity, Software Development or News Article), extract readable text in the browser (OCR for scanned pages when available), and send the text to the Supabase Edge Function `pdf-extract`. The function calls the **DeepSeek API** with the Visa Guide extraction/translation system prompt and returns the structured CMS JSON with English and Dari fields already filled and translated (news articles additionally receive Dari, Pashto and English title/summary/content). The admin reviews the editable form and saves it like any other item. News banner/cover images are optional and are uploaded manually in the editor.
+The admin panel can import a PDF announcement (Humanitarian Visa, Scholarship, Job Opportunity, Software Development or News Article), extract readable text in the browser (OCR for scanned pages when available), and send the text to the Supabase Edge Function `pdf-extract`. The function always calls the **DeepSeek API** with the **`deepseek-flash` model (DeepSeek V4.1 Flash 1214)** and the Visa Guide extraction/translation system prompt, returning the structured CMS JSON with English and Dari fields already filled and translated (news articles additionally receive Dari, Pashto and English title/summary/content). If the AI service is unavailable (for example, an out-of-balance DeepSeek account), every PDF import automatically falls back to the built-in offline parser so extraction still works. The admin reviews the editable form and saves it like any other item. News banner/cover images are optional and are uploaded manually in the editor.
 
 - **Function:** `supabase/functions/pdf-extract/index.ts` (+ `prompt.ts` system prompt)
 - **Function call:** `POST /functions/v1/pdf-extract` with the signed-in staff Supabase JWT, body `{ "text": "...", "kind": "visa|scholarship|job|software|news", "filename": "..." }`
@@ -225,7 +225,6 @@ The admin panel can import a PDF announcement (Humanitarian Visa, Scholarship, J
 Required Edge Function secrets (`supabase secrets set ...` or Dashboard → Edge Functions → Secrets):
 
 - `DEEPSEEK_API_KEY` — DeepSeek API key (required; server-side only)
-- `DEEPSEEK_MODEL` — optional, defaults to `deepseek-flash`
 - `DEEPSEEK_API_URL` — optional, defaults to `https://api.deepseek.com/chat/completions`
 
 Deploy the function with `verify_jwt = true` (see `supabase/config.toml`):

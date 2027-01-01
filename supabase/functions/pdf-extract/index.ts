@@ -20,7 +20,8 @@ import { SYSTEM_PROMPT } from './prompt.ts';
 type JsonRecord = Record<string, unknown>;
 
 const DEEPSEEK_API_KEY = (Deno.env.get('DEEPSEEK_API_KEY') || '').trim();
-const DEEPSEEK_MODEL = (Deno.env.get('DEEPSEEK_MODEL') || 'deepseek-flash').trim();
+// Locked to DeepSeek V4.1 Flash 1214 (API model id: deepseek-flash) for every PDF import.
+const DEEPSEEK_MODEL = 'deepseek-flash';
 const DEEPSEEK_API_URL = (Deno.env.get('DEEPSEEK_API_URL') || 'https://api.deepseek.com/chat/completions').trim();
 const SUPABASE_URL = (Deno.env.get('SUPABASE_URL') || '').trim().replace(/\/+$/, '');
 const SUPABASE_ANON_KEY = (Deno.env.get('SUPABASE_ANON_KEY') || Deno.env.get('SUPABASE_PUBLISHABLE_KEY') || '').trim();
