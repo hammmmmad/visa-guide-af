@@ -2757,3 +2757,122 @@ a.vgaf-contact-info-card { transition: transform 0.16s ease, box-shadow 0.16s ea
   .opp-inline-head { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
   .opp-inline-head .vgaf-expand-close { align-self: flex-end; }
 }
+
+/* ==========================================================================
+   Humanitarian visa — individual/family fees and special options
+   ========================================================================== */
+.vgaf-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.vgaf-fee-stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+.opp-fee-banner-grid { align-items: stretch; }
+.opp-fee-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  flex: 1 1 300px;
+  min-width: 0;
+}
+.opp-fee-item {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(195, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.78);
+  min-width: 0;
+}
+.vgaf-app.dark-mode .opp-fee-item {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.opp-fee-item .opp-fee-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+.opp-fee-item .opp-fee-label .vgaf-icon {
+  width: 14px;
+  height: 14px;
+  color: #C30000;
+  flex-shrink: 0;
+}
+.opp-special-list {
+  display: grid;
+  gap: 8px;
+}
+.opp-special-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--vgaf-surface-2);
+  border: 1px solid var(--vgaf-border);
+  min-width: 0;
+}
+.opp-special-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--vgaf-text);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.opp-special-label .vgaf-icon {
+  width: 14px;
+  height: 14px;
+  color: #C30000;
+  flex-shrink: 0;
+}
+.opp-special-value {
+  font-size: 13px;
+  font-weight: 850;
+  color: #C30000;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.vgaf-app.dark-mode .opp-special-value { color: #FF9A9A; }
+.opp-special-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: 100%;
+}
+.opp-special-option {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--vgaf-red-soft);
+  color: var(--vgaf-red);
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.vgaf-card-specials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+}
+.vgaf-chip-special {
+  white-space: normal;
+  text-align: start;
+  line-height: 1.55;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

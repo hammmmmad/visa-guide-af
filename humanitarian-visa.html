@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/app.css?v=20261242">
+    <link rel="stylesheet" href="/app.css?v=20261244">
     <meta name="theme-color" content="#C30000">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -33,7 +33,7 @@
         </header>
         <div id="visaResults" aria-live="polite"></div>
     </main>
-    <script src="/app.js?v=20261242" defer></script>
+    <script src="/app.js?v=20261244" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var V = window.VGAF;
@@ -51,11 +51,41 @@
                 if (src) return '<img class="vgaf-flag" src="' + V.esc(src) + '" alt="" loading="lazy">';
                 return '<span class="vgaf-card-icon">' + V.icon('flag', 24) + '</span>';
             }
-            function feeChip(data) {
-                var fee = Number(data.fee != null ? data.fee : 0);
-                if (!Number.isFinite(fee) || fee <= 0) return '';
-                var type = data.fee_type === 'family' ? V.t('visaFamily') : (data.fee_type === 'individual' ? V.t('visaIndividual') : '');
-                return '<span class="vgaf-chip">' + V.icon('banknote', 13) + V.esc(type ? type + ' · ' : '') + V.esc(V.formatMoney(fee, data.currency)) + '</span>';
+            function feeChips(data) {
+                var fees = V.visaFees(data);
+                if (!fees.length) return '';
+                return fees.map(function (f) {
+                    return '<span class="vgaf-chip">' + V.icon(f.type === 'family' ? 'users' : 'user', 13) + V.esc(V.t(f.shortKey)) + ' · ' + V.esc(V.formatMoney(f.amount, data.currency)) + '</span>';
+                }).join('');
+            }
+            function specialChipsHtml(data) {
+                var options = V.visaSpecialOptions(data);
+                if (!options.length) return '';
+                var html = options.map(function (opt) {
+                    var text = opt.label || '';
+                    if (opt.value) text = text ? text + ': ' + opt.value : opt.value;
+                    return '<span class="vgaf-chip vgaf-chip-special">' + V.icon(opt.icon || 'sparkles', 13) + V.esc(text) + '</span>';
+                }).join('');
+                return '<div class="vgaf-card-specials">' + html + '</div>';
+            }
+            function feeBannerHtml(data) {
+                var fees = V.visaFees(data);
+                if (!fees.length) return '';
+                var items = fees.map(function (f) {
+                    return '<div class="opp-fee-item"><span class="opp-fee-label">' + V.icon(f.type === 'family' ? 'users' : 'user', 14) + V.esc(V.t(f.labelKey)) + '</span><strong class="opp-fee-amount">' + V.esc(V.formatMoney(f.amount, data.currency)) + '</strong></div>';
+                }).join('');
+                return '<div class="opp-fee-banner opp-fee-banner-grid"><div class="opp-fee-list">' + items + '</div><span class="opp-fee-tag">' + V.icon('shield', 15) + V.esc(V.t('serviceFees')) + '</span></div>';
+            }
+            function specialOptionsHtml(data) {
+                var options = V.visaSpecialOptions(data);
+                if (!options.length) return '';
+                var rows = options.map(function (opt) {
+                    var label = opt.label ? '<span class="opp-special-label">' + V.icon(opt.icon || 'sparkles', 14) + V.esc(opt.label) + '</span>' : '';
+                    var value = opt.value ? '<span class="opp-special-value">' + V.esc(opt.value) + '</span>' : '';
+                    var opts = opt.options ? '<div class="opp-special-options">' + opt.options.split(/[,\n،]/).map(function (x) { return x.trim(); }).filter(Boolean).map(function (x) { return '<span class="opp-special-option">' + V.esc(x) + '</span>'; }).join('') + '</div>' : '';
+                    return '<div class="opp-special-item">' + label + value + opts + '</div>';
+                }).join('');
+                return '<section class="opp-info-card opp-special-card"><h2 class="opp-info-title"><span class="opp-info-icon">' + V.icon('sparkles', 18) + '</span><span>' + V.esc(V.t('specialOptions')) + '</span></h2><div class="opp-special-list">' + rows + '</div></section>';
             }
             function findById(id) {
                 for (var i = 0; i < items.length; i += 1) {
@@ -71,10 +101,11 @@
                 var shortDesc = V.pickLang(d.short_description, lang) || '';
                 var panelId = 'visa-expand-' + String(item.id).replace(/[^a-zA-Z0-9_-]/g, '-');
                 return '<article class="vgaf-card vgaf-expandable" data-index="' + idx + '" data-id="' + V.esc(item.id) + '">' +
-                    '<div class="vgaf-card-top">' + flagHtml(d) + feeChip(d) + '</div>' +
+                    '<div class="vgaf-card-top">' + flagHtml(d) + '<div class="vgaf-card-chips">' + feeChips(d) + '</div></div>' +
                     '<div><h2 class="vgaf-card-title">' + V.esc(country) + '</h2>' +
                     (title && title !== country ? '<p class="vgaf-card-sub">' + V.esc(title) + '</p>' : '') + '</div>' +
                     (shortDesc ? '<p class="vgaf-card-desc">' + V.esc(shortDesc) + '</p>' : '') +
+                    specialChipsHtml(d) +
                     '<div class="vgaf-card-actions">' +
                         '<button type="button" class="vgaf-icon-btn" data-cart-add title="' + V.esc(V.t('addToCart')) + '" aria-label="' + V.esc(V.t('addToCart')) + '">' + V.icon('shopping-cart', 21) + '</button>' +
                         '<button type="button" class="vgaf-expand-btn" data-expand-toggle aria-expanded="false" aria-controls="' + V.esc(panelId) + '"><span class="vgaf-expand-plus">' + V.icon('plus', 18) + '</span><span class="vgaf-expand-label">' + V.esc(V.t('expandDetails')) + '</span></button>' +
@@ -88,10 +119,6 @@
                 var country = V.pickLang(d.country_name, lang) || V.t('country');
                 var title = V.pickLang(d.title, lang) || country;
                 var shortDesc = V.pickLang(d.short_description, lang) || '';
-                var fee = Number(d.fee != null ? d.fee : 0);
-                var hasFee = Number.isFinite(fee) && fee > 0;
-                var typeLabel = d.fee_type === 'family' ? V.t('visaFamily') : (d.fee_type === 'individual' ? V.t('visaIndividual') : '');
-                var feeLabel = d.fee_type === 'family' ? V.t('visaFeeFamily') : (d.fee_type === 'individual' ? V.t('visaFeeIndividual') : V.t('registrationFee'));
                 var waLink = V.waLink(country + ' — ' + title);
                 function infoCard(titleKey, field, iconName) {
                     var value = d[field];
@@ -99,7 +126,8 @@
                     if (!text || V.isNA(text)) return '';
                     return '<section class="opp-info-card"><h2 class="opp-info-title"><span class="opp-info-icon">' + V.icon(iconName || 'info', 18) + '</span><span>' + V.esc(V.t(titleKey)) + '</span></h2><div class="opp-rich">' + V.richText(value, lang) + '</div></section>';
                 }
-                var sections = infoCard('programInfo', 'description', 'file-text') +
+                var sections = specialOptionsHtml(d) +
+                    infoCard('programInfo', 'description', 'file-text') +
                     infoCard('eligibility', 'eligibility', 'badge-check') +
                     infoCard('conditions', 'conditions', 'shield') +
                     infoCard('documents', 'documents', 'file-check') +
@@ -116,12 +144,12 @@
                             '<p class="opp-inline-eyebrow">' + V.icon('plane', 14) + '<span>' + V.esc(V.t('visaProgram')) + '</span></p>' +
                             '<h3 class="opp-inline-title">' + V.esc(country) + '</h3>' +
                             (title && title !== country ? '<p class="opp-inline-org">' + V.esc(title) + '</p>' : '') +
-                            '<div class="opp-inline-chips">' + feeChip(d) + (typeLabel ? '<span class="vgaf-chip">' + V.icon('users', 13) + V.esc(typeLabel) + '</span>' : '') + '</div>' +
+                            '<div class="opp-inline-chips">' + feeChips(d) + '</div>' +
                         '</div>' +
                         V.expandCloseHtml() +
                     '</div>' +
                     (shortDesc ? '<p class="opp-inline-summary">' + V.esc(shortDesc) + '</p>' : '') +
-                    (hasFee ? '<div class="opp-fee-banner"><div><span class="opp-fee-label">' + V.esc(feeLabel) + '</span><strong class="opp-fee-amount">' + V.esc(V.formatMoney(fee, d.currency)) + '</strong></div><span class="opp-fee-tag">' + V.icon('shield', 15) + V.esc(V.t('serviceFees')) + '</span></div>' : '') +
+                    feeBannerHtml(d) +
                     '<div class="opp-inline-actions">' +
                         '<button type="button" class="opp-action-btn is-primary" data-cart-add>' + V.icon('shopping-cart', 18) + '<span>' + V.esc(V.t('addToApplication')) + '</span></button>' +
                         '<a class="opp-action-btn is-wa" href="' + V.esc(waLink) + '" target="_blank" rel="noopener">' + V.waIcon() + '<span>' + V.esc(V.t('whatsapp')) + '</span></a>' +

@@ -2918,8 +2918,9 @@
             { key: 'title', label: 'Program title', type: 'i18n-text' },
             { key: 'flag_url', label: 'Country flag image', type: 'image' },
             { key: 'cover_image_url', label: 'Cover image', type: 'image' },
-            { key: 'fee_type', label: 'Registration fee type', type: 'select', options: [['individual', 'Individual'], ['family', 'Family']], feeLinked: true },
-            { key: 'fee', label: 'Registration fee', type: 'number' },
+            { key: 'fee_individual', label: 'Individual fee', type: 'number' },
+            { key: 'fee_family', label: 'Family fee', type: 'number' },
+            { key: 'fee_type', label: 'Default cart fee type', type: 'select', options: [['individual', 'Individual'], ['family', 'Family']] },
             { key: 'currency', label: 'Currency', type: 'text', placeholder: 'AFN' },
             { key: 'short_description', label: 'Short description', type: 'i18n-textarea' },
             { section: 'Program details' },
@@ -3133,8 +3134,12 @@
         const d = item.data || {};
         const bits = [];
         if (item.kind === 'visa') {
-            bits.push(d.fee_type === 'family' ? 'Family' : 'Individual');
-            if (d.fee != null) bits.push(`${Number(d.fee).toLocaleString('en-US')} ${d.currency || 'AFN'}`);
+            const cur = d.currency || 'AFN';
+            const hasInd = d.fee_individual != null && d.fee_individual !== '' && Number.isFinite(Number(d.fee_individual));
+            const hasFam = d.fee_family != null && d.fee_family !== '' && Number.isFinite(Number(d.fee_family));
+            if (hasInd) bits.push(`Individual: ${Number(d.fee_individual).toLocaleString('en-US')} ${cur}`);
+            if (hasFam) bits.push(`Family: ${Number(d.fee_family).toLocaleString('en-US')} ${cur}`);
+            if (!hasInd && !hasFam && d.fee != null) bits.push(`${Number(d.fee).toLocaleString('en-US')} ${cur}`);
         } else if (item.kind === 'scholarship') {
             const lvl = EDUCATION_LEVEL_OPTIONS.find((o) => o[0] === d.level);
             if (d.institution) bits.push(String(d.institution));
@@ -3390,6 +3395,8 @@
         if (!item && !prefillData) {
             if (kind === 'visa') {
                 if (!data.fee_type) data.fee_type = 'individual';
+                if (data.fee_individual == null || data.fee_individual === '') data.fee_individual = presets.individual;
+                if (data.fee_family == null || data.fee_family === '') data.fee_family = presets.family;
                 if (data.fee == null) data.fee = presets.individual;
             } else if (kind === 'scholarship') {
                 if (!data.level) data.level = 'high_school';
@@ -3402,6 +3409,18 @@
             }
         }
         if (kind === 'visa' && !data.fee_type) data.fee_type = 'individual';
+        if (kind === 'visa' && (item || prefillData)) {
+            const hasInd = data.fee_individual != null && data.fee_individual !== '';
+            const hasFam = data.fee_family != null && data.fee_family !== '';
+            const legacyFee = data.fee != null && data.fee !== '' ? data.fee : null;
+            if (!hasInd && !hasFam && legacyFee != null) {
+                if (data.fee_type === 'family') data.fee_family = legacyFee;
+                else data.fee_individual = legacyFee;
+            } else if (legacyFee != null) {
+                if (!hasInd && data.fee_type !== 'family') data.fee_individual = legacyFee;
+                if (!hasFam && data.fee_type === 'family') data.fee_family = legacyFee;
+            }
+        }
         if (kind === 'software' && !data.category) data.category = 'website';
 
         const fields = ITEM_FIELDS[kind] || [];
@@ -3435,16 +3454,21 @@
             <form id="itemForm" class="modal-form" novalidate autocomplete="off">
                 <div class="modal-body-scroll">
                     <div class="form-section-error" id="itemFormError" role="alert" hidden></div>
-                    ${kind === 'visa' ? `<div class="help-box" style="margin-bottom:14px">${icon('info', 15)} Standard registration fees: Individual <strong>${esc(String(presets.individual))} AFN</strong> · Family <strong>${esc(String(presets.family))} AFN</strong>. Choose the fee type for this program; the fee is added to the customer cart.</div>` : ''}
+                    ${kind === 'visa' ? `<div class="help-box" style="margin-bottom:14px">${icon('info', 15)} Standard registration fees: Individual <strong>${esc(String(presets.individual))} AFN</strong> · Family <strong>${esc(String(presets.family))} AFN</strong>. Both fees are shown on the public visa page. The default cart fee type decides which fee is added to the cart; add special options below.</div>` : ''}
                     ${kind === 'scholarship' ? `<div class="help-box" style="margin-bottom:14px">${icon('info', 15)} Default registration fee per country: <strong>${esc(String(presets.scholarship))} AFN</strong> (editable per scholarship).</div>` : ''}
                     ${kind === 'job' ? `<div class="help-box" style="margin-bottom:14px">${icon('info', 15)} Default registration fee: <strong>${esc(String(presets.job))} AFN</strong>. Set fee to 0 to disable the paid registration icon for this job.</div>` : ''}
                     ${fieldsHtml}
-                    <div class="item-form-section">
+                    ${kind === 'visa' ? `<div class="item-form-section">
+                        <h3 class="item-form-section-title">Special options</h3>
+                        <div id="specialOptionsList"></div>
+                        <button type="button" class="btn btn-outline btn-sm" id="addSpecialOptionBtn">${icon('plus', 15)} Add special option</button>
+                        <p class="field-hint">Add as many special options as needed (for example women's special category, price or notes). Each option is displayed on the public visa card and permanent page.</p>
+                    </div>` : `<div class="item-form-section">
                         <h3 class="item-form-section-title">Custom fields</h3>
                         <div id="customFieldsList"></div>
                         <button type="button" class="btn btn-outline btn-sm" id="addCustomFieldBtn">${icon('plus', 15)} Add custom field</button>
                         <p class="field-hint">Add extra fields, remove or reorder them. Leave values empty or N/A to hide them on the public page.</p>
-                    </div>
+                    </div>`}
                     <div class="item-form-section">
                         <h3 class="item-form-section-title">Publishing</h3>
                         <div class="form-grid-2">
@@ -3477,14 +3501,6 @@
         if (!modal) return;
         const form = modal.querySelector('#itemForm');
         const errorBox = modal.querySelector('#itemFormError');
-        const feeTypeSelect = modal.querySelector('[data-fee-type-select]');
-        if (feeTypeSelect) {
-            feeTypeSelect.addEventListener('change', () => {
-                const feeInput = modal.querySelector('[data-plain-field="fee"]');
-                if (!feeInput) return;
-                if (kind === 'visa') feeInput.value = feeTypeSelect.value === 'family' ? presets.family : presets.individual;
-            });
-        }
         modal.querySelectorAll('[data-image-file]').forEach((input) => {
             input.addEventListener('change', async () => {
                 const file = input.files && input.files[0];
@@ -3524,7 +3540,57 @@
             }
         });
 
-        // Custom fields (add / remove / reorder / dynamic types)
+        // Special options for humanitarian visa (multiple options)
+        let specialOptions = [];
+        const specialList = modal.querySelector('#specialOptionsList');
+        if (specialList) {
+            const source = Array.isArray(data.special_options) && data.special_options.length
+                ? data.special_options
+                : (Array.isArray(data.custom_fields) ? data.custom_fields : []);
+            specialOptions = source.filter((x) => x && typeof x === 'object').map((x) => ({
+                label: String(x.label || x.title || ''),
+                value: x.value == null ? '' : String(x.value),
+                options: x.options == null ? '' : String(x.options),
+                icon: String(x.icon || 'sparkles') || 'sparkles',
+            }));
+            const soRowHtml = (so, idx) => `<div class="cf-row cf-row-special" data-so-idx="${idx}">
+                <input class="input cf-label" data-so-prop="label" type="text" maxlength="160" placeholder="Option title" value="${esc(so.label)}">
+                <input class="input cf-value" data-so-prop="value" type="text" maxlength="500" placeholder="Price / details" value="${esc(so.value)}">
+                <input class="input cf-special-options" data-so-prop="options" type="text" maxlength="500" placeholder="Choices (comma separated)" value="${esc(so.options)}">
+                <div class="cf-row-actions">
+                    <button type="button" class="icon-btn" data-so-action="up" title="Move up" aria-label="Move option up"${idx === 0 ? ' disabled' : ''}>${icon('chevron-left', 14)}</button>
+                    <button type="button" class="icon-btn" data-so-action="down" title="Move down" aria-label="Move option down"${idx === specialOptions.length - 1 ? ' disabled' : ''}>${icon('chevron-right', 14)}</button>
+                    <button type="button" class="icon-btn icon-btn-danger" data-so-action="remove" title="Remove option" aria-label="Remove option">${icon('trash', 14)}</button>
+                </div>
+            </div>`;
+            const renderSpecial = () => {
+                specialList.innerHTML = specialOptions.length ? specialOptions.map(soRowHtml).join('') : '<p class="field-hint">No special options yet.</p>';
+                hydrateIcons(specialList);
+            };
+            renderSpecial();
+            const addSpecialBtn = modal.querySelector('#addSpecialOptionBtn');
+            if (addSpecialBtn) addSpecialBtn.addEventListener('click', () => {
+                specialOptions.push({ label: '', value: '', options: '', icon: 'sparkles' });
+                renderSpecial();
+            });
+            specialList.addEventListener('input', (event) => {
+                const row = event.target.closest('[data-so-idx]'); if (!row) return;
+                const idx = Number(row.getAttribute('data-so-idx')); const prop = event.target.getAttribute('data-so-prop');
+                if (!prop || !specialOptions[idx]) return;
+                specialOptions[idx][prop] = event.target.value;
+            });
+            specialList.addEventListener('click', (event) => {
+                const btn = event.target.closest('[data-so-action]'); if (!btn) return;
+                const row = btn.closest('[data-so-idx]'); if (!row) return;
+                const idx = Number(row.getAttribute('data-so-idx')); const act = btn.getAttribute('data-so-action');
+                if (act === 'remove') specialOptions.splice(idx, 1);
+                else if (act === 'up' && idx > 0) { const t = specialOptions[idx - 1]; specialOptions[idx - 1] = specialOptions[idx]; specialOptions[idx] = t; }
+                else if (act === 'down' && idx < specialOptions.length - 1) { const t = specialOptions[idx + 1]; specialOptions[idx + 1] = specialOptions[idx]; specialOptions[idx] = t; }
+                renderSpecial();
+            });
+        }
+
+        // Custom fields (other item types: add / remove / reorder / dynamic types)
         let customFields = Array.isArray(data.custom_fields)
             ? data.custom_fields.filter((x) => x && typeof x === 'object').map((x, i) => ({
                 label: String(x.label || ''), type: String(x.type || 'text'), value: x.value == null ? '' : String(x.value),
@@ -3612,10 +3678,28 @@
                 }
             }
             if (!badNumber) {
-                const cfs = customFields
-                    .map((cf, i) => ({ label: String(cf.label || '').trim(), type: String(cf.type || 'text'), value: String(cf.value == null ? '' : cf.value).trim(), icon: String(cf.icon || 'info').trim(), options: String(cf.options || '').trim(), order: i }))
-                    .filter((cf) => cf.label || cf.value || cf.options);
-                if (cfs.length || (data.custom_fields && data.custom_fields.length)) out.custom_fields = cfs;
+                if (kind === 'visa') {
+                    const specials = specialOptions
+                        .map((so, i) => ({ label: String(so.label || '').trim(), value: String(so.value == null ? '' : so.value).trim(), options: String(so.options == null ? '' : so.options).trim(), icon: String(so.icon || 'sparkles').trim() || 'sparkles', order: i }))
+                        .filter((so) => so.label || so.value || so.options);
+                    out.special_options = specials;
+                    out.custom_fields = specials.map((so, i) => ({ label: so.label, type: 'text', value: so.value, icon: so.icon, options: so.options, order: i }));
+                    const hasInd = out.fee_individual != null && out.fee_individual !== '';
+                    const hasFam = out.fee_family != null && out.fee_family !== '';
+                    let pref = out.fee_type === 'family' ? 'family' : 'individual';
+                    if (pref === 'family' && !hasFam && hasInd) pref = 'individual';
+                    if (pref === 'individual' && !hasInd && hasFam) pref = 'family';
+                    out.fee_type = pref;
+                    const chosen = pref === 'family' ? out.fee_family : out.fee_individual;
+                    if (chosen != null && chosen !== '' && Number.isFinite(Number(chosen))) out.fee = Number(chosen);
+                    else if (data.fee != null && Number.isFinite(Number(data.fee))) out.fee = Number(data.fee);
+                    else out.fee = null;
+                } else {
+                    const cfs = customFields
+                        .map((cf, i) => ({ label: String(cf.label || '').trim(), type: String(cf.type || 'text'), value: String(cf.value == null ? '' : cf.value).trim(), icon: String(cf.icon || 'info').trim(), options: String(cf.options || '').trim(), order: i }))
+                        .filter((cf) => cf.label || cf.value || cf.options);
+                    if (cfs.length || (data.custom_fields && data.custom_fields.length)) out.custom_fields = cfs;
+                }
             }
             return { out, badNumber };
         };
@@ -3867,10 +3951,15 @@
             const labelText = window.AdminI18n && typeof window.AdminI18n.t === 'function' ? window.AdminI18n.t(field.label) : field.label;
             rows.push(`<div class="preview-line"><strong>${esc(labelText)}:</strong> ${esc(short)}</div>`);
         }
-        if (Array.isArray(data.custom_fields)) {
-            data.custom_fields.forEach((cf) => {
-                if (cf && cf.label && cf.value && !/^(n\/a|na)$/i.test(String(cf.value).trim())) {
-                    rows.push(`<div class="preview-line"><strong>${esc(cf.label)}:</strong> ${esc(String(cf.value).slice(0, 140))}</div>`);
+        const extraFields = Array.isArray(data.special_options) && data.special_options.length
+            ? data.special_options
+            : (Array.isArray(data.custom_fields) ? data.custom_fields : []);
+        if (Array.isArray(extraFields)) {
+            extraFields.forEach((cf) => {
+                if (cf && (cf.label || cf.value || cf.options) && !/^(n\/a|na)$/i.test(String(cf.value || '').trim())) {
+                    const extra = cf.options ? ` (${String(cf.options).slice(0, 120)})` : '';
+                    const head = cf.label ? `<strong>${esc(cf.label)}:</strong> ` : '';
+                    rows.push(`<div class="preview-line">${head}${esc(String(cf.value || '').slice(0, 140))}${esc(extra)}</div>`);
                 }
             });
         }

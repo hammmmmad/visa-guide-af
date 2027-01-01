@@ -117,7 +117,7 @@
             errRequired: 'لطفاً فیلدهای الزامی را تکمیل کنید.', errPhone: 'شماره تماس معتبر وارد کنید.', errEmail: 'آدرس ایمیل معتبر نیست.',
             errGeneric: 'خطایی رخ داد. لطفاً دوباره تلاش کنید.', errNetwork: 'اتصال به سرور برقرار نشد. اتصال خود را بررسی کنید.', errSubmit: 'ثبت درخواست ناموفق بود.',
             browseCategories: 'مشاهده خدمات', goToCart: 'رفتن به سبد', noContent: 'اطلاعات موجود نیست', added: 'اضافه شد',
-            visaFeeIndividual: 'فیس ثبت‌نام انفرادی', visaFeeFamily: 'فیس ثبت‌نام فامیلی', applyNowBtn: 'درخواست / تماس',
+            visaFeeIndividual: 'فیس ثبت‌نام انفرادی', visaFeeFamily: 'فیس ثبت‌نام فامیلی', specialOptions: 'موارد ویژه', applyNowBtn: 'درخواست / تماس',
             noFeeConfigured: 'فیس ثبت‌نام برای این مورد تنظیم نشده', viewCart: 'مشاهده سبد', appFollowing: 'برای پیگیری، شماره مرجع را نزد خود نگه دارید.'
         },
         ps: {
@@ -188,7 +188,7 @@
             errRequired: 'مهرباني وکړئ اړین ځایونه ډک کړئ.', errPhone: 'سمه تلیفون شمېره ولیکئ.', errEmail: 'ایمیل پته سمه نه ده.',
             errGeneric: 'یوه ستونزه رامنځته شوه. بیا هڅه وکړئ.', errNetwork: 'سرور ته لاسرسی نه شو. خپل اتصال وګورئ.', errSubmit: 'غوښتنه ثبت نشوه.',
             browseCategories: 'خدمات وګورئ', goToCart: 'سبد ته لاړ شه', noContent: 'معلومات نشته', added: 'اضافه شو',
-            visaFeeIndividual: 'انفرادي ثبت فیس', visaFeeFamily: 'کورنی ثبت فیس', applyNowBtn: 'غوښتنه / اړیکه',
+            visaFeeIndividual: 'انفرادي ثبت فیس', visaFeeFamily: 'کورنی ثبت فیس', specialOptions: 'ځانګړي انتخابونه', applyNowBtn: 'غوښتنه / اړیکه',
             noFeeConfigured: 'د دې مورد لپاره د ثبت فیس نه دی ټاکل شوی', viewCart: 'سبد وګورئ', appFollowing: 'د تعقیب لپاره مرجع شمېره له ځان سره وساتئ.'
         },
         en: {
@@ -259,7 +259,7 @@
             errRequired: 'Please complete the required fields.', errPhone: 'Enter a valid phone number.', errEmail: 'Email address is not valid.',
             errGeneric: 'Something went wrong. Please try again.', errNetwork: 'Could not reach the server. Check your connection.', errSubmit: 'Could not submit the application.',
             browseCategories: 'Browse services', goToCart: 'Go to cart', noContent: 'No information available', added: 'Added',
-            visaFeeIndividual: 'Individual registration fee', visaFeeFamily: 'Family registration fee', applyNowBtn: 'Apply / Contact',
+            visaFeeIndividual: 'Individual registration fee', visaFeeFamily: 'Family registration fee', specialOptions: 'Special options', applyNowBtn: 'Apply / Contact',
             noFeeConfigured: 'No registration fee is configured for this item', viewCart: 'View cart', appFollowing: 'Keep your reference number to track your application.'
         }
     };
@@ -949,6 +949,52 @@
         var s = String(value).trim().toLowerCase();
         return !s || s === 'n/a' || s === 'na' || s === 'none' || s === 'null' || s === '—' || s === '-';
     }
+    function visaFees(data) {
+        data = data || {};
+        var out = [];
+        var indRaw = data.fee_individual;
+        var famRaw = data.fee_family;
+        var legacy = data.fee != null && data.fee !== '' ? Number(data.fee) : NaN;
+        var ind = indRaw != null && indRaw !== '' ? Number(indRaw) : NaN;
+        var fam = famRaw != null && famRaw !== '' ? Number(famRaw) : NaN;
+        var hasInd = Number.isFinite(ind) && ind >= 0;
+        var hasFam = Number.isFinite(fam) && fam >= 0;
+        if (!hasInd && !hasFam) {
+            if (Number.isFinite(legacy) && legacy > 0) {
+                if (data.fee_type === 'family') { fam = legacy; hasFam = true; }
+                else { ind = legacy; hasInd = true; }
+            }
+        } else {
+            if (!hasInd && data.fee_type === 'individual' && Number.isFinite(legacy) && legacy > 0) { ind = legacy; hasInd = true; }
+            if (!hasFam && data.fee_type === 'family' && Number.isFinite(legacy) && legacy > 0) { fam = legacy; hasFam = true; }
+        }
+        if (hasInd && ind > 0) out.push({ type: 'individual', labelKey: 'visaFeeIndividual', shortKey: 'visaIndividual', amount: ind, icon: 'user' });
+        if (hasFam && fam > 0) out.push({ type: 'family', labelKey: 'visaFeeFamily', shortKey: 'visaFamily', amount: fam, icon: 'users' });
+        return out;
+    }
+    function visaSpecialOptions(data) {
+        data = data || {};
+        var source = Array.isArray(data.special_options) && data.special_options.length
+            ? data.special_options
+            : (Array.isArray(data.custom_fields) ? data.custom_fields : []);
+        var out = [];
+        source.forEach(function (item) {
+            if (!item || typeof item !== 'object') return;
+            var label = String(item.label || item.title || '').trim();
+            var value = item.value == null ? '' : String(item.value).trim();
+            if (isNA(value)) value = '';
+            var options = item.options == null ? '' : String(item.options).trim();
+            if (isNA(options)) options = '';
+            if (!label && !value) return;
+            out.push({
+                label: label,
+                value: value,
+                options: options,
+                icon: String(item.icon || 'sparkles').trim() || 'sparkles'
+            });
+        });
+        return out;
+    }
     function statusLabel(status) {
         var map = {
             new: 'statusNew', pending: 'statusPending', pending_payment: 'statusPendingPayment', paid: 'statusPaid',
@@ -1033,6 +1079,10 @@
         var data = item.data || {};
         var price = 0;
         var rawFee = data.fee != null ? data.fee : data.price;
+        if ((rawFee == null || rawFee === '') && kind === 'visa') {
+            var visaFeeRows = visaFees(data);
+            if (visaFeeRows.length) rawFee = visaFeeRows[0].amount;
+        }
         if (rawFee != null && rawFee !== '' && Number.isFinite(Number(rawFee))) price = Math.max(0, Number(rawFee));
         if (kind === 'job' && price <= 0) {
             toast(t('noFeeConfigured'), 'error');
@@ -1570,6 +1620,8 @@
         opportunityReference: opportunityReference,
         opportunityTitle: opportunityTitle,
         isNA: isNA,
+        visaFees: visaFees,
+        visaSpecialOptions: visaSpecialOptions,
         statusLabel: statusLabel,
         getPageLangs: getPageLangs,
         formatMoney: formatMoney,

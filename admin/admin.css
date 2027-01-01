@@ -1962,14 +1962,20 @@ html[data-admin-lang="ps"] .lang-native { display: none; }
 .cf-row-actions { display: flex; align-items: center; gap: 4px; }
 .cf-row-actions .icon-btn { width: 34px; height: 34px; }
 .cf-row .cf-options { grid-column: 1 / -1; }
+.cf-row.cf-row-special {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1.1fr) auto;
+}
 @media (max-width: 860px) {
     .cf-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cf-row .cf-icon, .cf-row .cf-options { grid-column: 1 / -1; }
     .cf-row .cf-value { grid-column: 1 / -1; }
     .cf-row .cf-row-actions { grid-column: 1 / -1; justify-content: flex-end; }
+    .cf-row.cf-row-special { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cf-row.cf-row-special .cf-special-options { grid-column: 1 / -1; }
 }
 @media (max-width: 520px) {
     .cf-row { grid-template-columns: minmax(0, 1fr); }
+    .cf-row.cf-row-special { grid-template-columns: minmax(0, 1fr); }
 }
 .preview-line {
     max-width: 100%;
