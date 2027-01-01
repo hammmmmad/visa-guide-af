@@ -4,7 +4,7 @@
  * POST /functions/v1/pdf-extract
  *   Authorization: Bearer <staff Supabase access token>
  *   apikey: <public publishable key>
- *   Body: { "text": "<extracted PDF text>", "kind": "visa|scholarship|job|software", "filename": "..." }
+ *   Body: { "text": "<extracted PDF text>", "kind": "visa|scholarship|job|software|news", "filename": "..." }
  *
  * Security:
  * - DEEPSEEK_API_KEY is a server-side Edge Function secret. It is never sent
@@ -40,10 +40,13 @@ const SCALAR_KEYS = [
     'category',
     'title_en',
     'title_dari',
+    'title_ps',
     'summary_en',
     'summary_dari',
+    'summary_ps',
     'content_en',
     'content_dari',
+    'content_ps',
     'country',
     'organization',
     'university',
@@ -74,15 +77,17 @@ const SCALAR_KEYS = [
     'technical_details_dari',
     'version',
     'license_type',
+    'source_name',
 ] as const;
 
-const ALLOWED_LANGUAGES = ['en', 'dari', 'fa'];
-const ALLOWED_CATEGORIES = ['humanitarian_visa', 'scholarship', 'job', 'software'];
+const ALLOWED_LANGUAGES = ['en', 'dari', 'fa', 'ps'];
+const ALLOWED_CATEGORIES = ['humanitarian_visa', 'scholarship', 'job', 'software', 'news'];
 const KIND_TO_CATEGORY: Record<string, string> = {
     visa: 'humanitarian_visa',
     scholarship: 'scholarship',
     job: 'job',
     software: 'software',
+    news: 'news',
 };
 
 function jsonResponse(body: JsonRecord, status = 200): Response {
@@ -198,9 +203,12 @@ function normalizeDeadline(value: unknown): string {
 function normalizeResult(raw: JsonRecord, fallbackKind: string): JsonRecord {
     const out: JsonRecord = {};
     for (const key of SCALAR_KEYS) {
-        out[key] = scalarText(raw[key], key.endsWith('_en') || key.endsWith('_dari') ? 30000 : 5000);
+        const max = key.endsWith('_en') || key.endsWith('_dari') || key.endsWith('_ps') ? 30000 : 5000;
+        out[key] = scalarText(raw[key], max);
     }
-    const language = String(out.detected_language || '').toLowerCase();
+    let language = String(out.detected_language || '').toLowerCase();
+    if (language === 'pashto' || language === 'pbt' || language === 'pst') language = 'ps';
+    if (language === 'persian' || language === 'farsi') language = 'fa';
     out.detected_language = ALLOWED_LANGUAGES.includes(language) ? language : 'en';
 
     const category = String(out.category || '').toLowerCase();
@@ -216,14 +224,15 @@ function normalizeResult(raw: JsonRecord, fallbackKind: string): JsonRecord {
     // Preserve exact key order for stable CMS integration.
     const ordered: JsonRecord = {};
     const keys = [
-        'detected_language', 'category', 'title_en', 'title_dari', 'summary_en', 'summary_dari',
-        'content_en', 'content_dari', 'country', 'organization', 'university', 'location',
-        'degree_level', 'funding_type', 'employment_type', 'software_type', 'eligibility_en',
-        'eligibility_dari', 'requirements_en', 'requirements_dari', 'required_documents',
-        'benefits_en', 'benefits_dari', 'duration', 'salary', 'deadline', 'application_method_en',
-        'application_method_dari', 'application_url', 'source_url', 'download_url', 'contact_email',
-        'contact_information', 'features_en', 'features_dari', 'technical_details_en',
-        'technical_details_dari', 'version', 'license_type',
+        'detected_language', 'category', 'title_en', 'title_dari', 'title_ps', 'summary_en',
+        'summary_dari', 'summary_ps', 'content_en', 'content_dari', 'content_ps', 'country',
+        'organization', 'university', 'location', 'degree_level', 'funding_type', 'employment_type',
+        'software_type', 'eligibility_en', 'eligibility_dari', 'requirements_en',
+        'requirements_dari', 'required_documents', 'benefits_en', 'benefits_dari', 'duration',
+        'salary', 'deadline', 'application_method_en', 'application_method_dari',
+        'application_url', 'source_url', 'download_url', 'contact_email', 'contact_information',
+        'features_en', 'features_dari', 'technical_details_en', 'technical_details_dari', 'version',
+        'license_type', 'source_name',
     ];
     for (const key of keys) ordered[key] = out[key];
     return ordered;
@@ -272,8 +281,9 @@ async function handleExtract(request: Request): Promise<Response> {
         : '';
 
     const userPrompt = [
-        'Analyze the following document text, detect its language and category, extract the information, and translate it into English and Dari as instructed.',
+        'Analyze the following document text, detect its language and category, extract the information, and translate it into English, Dari and Pashto (for news articles) as instructed.',
         kind ? `The admin panel is currently in the "${kind}" section, but always trust the actual document content for the detected category.` : '',
+        kind === 'news' ? 'For news articles, fill title_en/title_dari/title_ps, summary_en/summary_dari/summary_ps and content_en/content_dari/content_ps with complete English, Dari and Pashto versions, plus source_name and source_url when stated.' : '',
         filename ? `Source file name: ${filename}` : '',
         'Return ONLY the final valid JSON object with the exact schema. Do not include markdown fences, explanations or extra text.',
         '',

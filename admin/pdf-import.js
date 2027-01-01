@@ -996,14 +996,212 @@
         throw new Error('Unsupported item type for AI import: ' + kind);
     }
 
+    /* ---------------------- News PDF import ------------------------------- */
+
+    function newsDetectLanguage(text) {
+        var value = String(text || '');
+        if (/[\u0600-\u06FF]/.test(value)) {
+            // Distinctive Pashto letters (ښ ږ ګ ځ څ ډ ړ ڼ ۍ ې ټ) separate it from Dari/Persian.
+            return /[ښږګځڅډړڼۍېټ]/.test(value) ? 'ps' : 'fa';
+        }
+        return 'en';
+    }
+
+    function newsCleanLine(line) {
+        return String(line == null ? '' : line).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function newsClipInline(value, max) {
+        var text = newsCleanLine(value);
+        if (text.length <= max) return text;
+        var cut = text.slice(0, Math.max(1, max - 1));
+        var space = cut.lastIndexOf(' ');
+        if (space > Math.floor(max * 0.55)) cut = cut.slice(0, space);
+        return cut.replace(/[\s,.;:،؛-]+$/, '').trim() + '…';
+    }
+
+    function newsClipContent(value, max) {
+        var text = String(value == null ? '' : value).replace(/\r\n?/g, '\n').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+        if (text.length <= max) return text;
+        return text.slice(0, max - 1).trimEnd() + '…';
+    }
+
+    function newsExtractUrl(text) {
+        var match = String(text || '').match(/https?:\/\/[^\s<>"'`]+/i);
+        if (!match) return '';
+        return match[0].replace(/[.,;:!?)\]}»،؛]+$/g, '');
+    }
+
+    function newsExtractSourceName(text) {
+        var match = String(text || '').match(/^\s*(?:source|source\s*name|منبع|سرچینه|سرچينه)\s*[:\-–—]\s*(.+)$/im);
+        if (!match) return '';
+        return newsClipInline(match[1], 120);
+    }
+
+    function newsSummaryFromBody(body, title) {
+        var first = String(body || '').split(/\n\s*\n/)[0];
+        first = newsCleanLine(first);
+        if (!first) return newsClipInline(title || '', 300);
+        if (first.length > 280) {
+            var cut = first.slice(0, 260);
+            var endMatch = cut.match(/^([\s\S]{60,}?[.!?؟۔])(\s|$)/);
+            if (endMatch) first = endMatch[1];
+            else {
+                var space = cut.lastIndexOf(' ');
+                first = (space > 100 ? cut.slice(0, space) : cut).trim() + '…';
+            }
+        }
+        return newsClipInline(first, 300);
+    }
+
+    function parseNews(rawText) {
+        if (!rawText || !String(rawText).trim()) throw new Error('The selected PDF contains no readable text.');
+        var text = String(rawText).replace(/\r\n?/g, '\n').replace(/\u0000/g, '');
+        var lines = text.split('\n').map(function (line, index) {
+            var cleaned = newsCleanLine(line);
+            if (cleaned && /^(?:page\s+)?\d+\s*(?:of\s*\d+)?$/i.test(cleaned)) return '';
+            if (cleaned && /^[-–—]\s*\d+\s*[-–—]$/.test(cleaned)) return '';
+            return cleaned ? cleaned : (index > 0 ? '' : '');
+        });
+        // Trim leading/trailing blank lines.
+        while (lines.length && !lines[0]) lines.shift();
+        while (lines.length && !lines[lines.length - 1]) lines.pop();
+
+        var titleIndex = -1;
+        for (var i = 0; i < lines.length; i += 1) {
+            var candidate = lines[i];
+            if (!candidate) continue;
+            if (/^https?:\/\//i.test(candidate)) continue;
+            if (candidate.length < 3) continue;
+            titleIndex = i;
+            break;
+        }
+        if (titleIndex < 0) throw new Error('No readable article title was found in this PDF.');
+
+        var title = newsClipInline(lines[titleIndex], 160);
+        var bodyLines = lines.slice(titleIndex + 1);
+        // Drop a leading repeated title line in the body.
+        var nextNonEmpty = bodyLines.findIndex(function (line) { return Boolean(line); });
+        if (nextNonEmpty >= 0 && bodyLines[nextNonEmpty] && bodyLines[nextNonEmpty].length === lines[titleIndex].length
+            && bodyLines[nextNonEmpty].toLowerCase() === lines[titleIndex].toLowerCase()) {
+            bodyLines.splice(nextNonEmpty, 1);
+        }
+
+        var blocks = [];
+        var current = [];
+        bodyLines.forEach(function (line) {
+            if (!line) {
+                if (current.length) { blocks.push(current); current = []; }
+                return;
+            }
+            current.push(line);
+        });
+        if (current.length) blocks.push(current);
+
+        var body = blocks.map(function (block) { return block.join(' ').trim(); })
+            .filter(Boolean)
+            .join('\n\n');
+        // Keep a clean paragraph break when the PDF only has single lines.
+        if (!body && blocks.length) body = blocks.map(function (block) { return block.join(' ').trim(); }).join('\n\n');
+        body = body.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, 20000);
+
+        var summary = newsSummaryFromBody(body, title);
+        var sourceName = newsExtractSourceName(text);
+        var sourceUrl = newsExtractUrl(text);
+        var primaryLanguage = newsDetectLanguage(title + '\n' + body);
+
+        var translations = {};
+        ['fa', 'ps', 'en'].forEach(function (lang) {
+            translations[lang] = { title: '', shortDescription: '', fullContent: '', sourceName: '', sourceUrl: '' };
+        });
+        translations[primaryLanguage] = {
+            title: title,
+            shortDescription: summary,
+            fullContent: body,
+            sourceName: sourceName,
+            sourceUrl: sourceUrl,
+        };
+
+        return {
+            primaryLanguage: primaryLanguage,
+            translations: translations,
+            sourceName: sourceName,
+            sourceUrl: sourceUrl,
+            offline: true,
+        };
+    }
+
+    function mapAiToNews(ai) {
+        var a = ai && typeof ai === 'object' ? ai : {};
+        var sourceName = newsClipInline(a.source_name || a.sourceName || a.organization || '', 120);
+        var sourceUrl = aiInline(a.source_url || a.sourceUrl || '');
+        if (sourceUrl && !/^https?:\/\//i.test(sourceUrl)) sourceUrl = '';
+
+        var titles = {
+            en: newsClipInline(a.title_en || a.title_english || '', 160),
+            fa: newsClipInline(a.title_dari || a.title_fa || a.title_farsi || '', 160),
+            ps: newsClipInline(a.title_ps || a.title_pashto || '', 160),
+        };
+        var summaries = {
+            en: newsClipInline(a.summary_en || a.summary_english || '', 300),
+            fa: newsClipInline(a.summary_dari || a.summary_fa || a.summary_farsi || '', 300),
+            ps: newsClipInline(a.summary_ps || a.summary_pashto || '', 300),
+        };
+        var contents = {
+            en: newsClipContent(a.content_en || a.content_english || '', 20000),
+            fa: newsClipContent(a.content_dari || a.content_fa || a.content_farsi || '', 20000),
+            ps: newsClipContent(a.content_ps || a.content_pashto || '', 20000),
+        };
+
+        ['fa', 'ps', 'en'].forEach(function (lang) {
+            if (!summaries[lang] && contents[lang]) summaries[lang] = newsSummaryFromBody(contents[lang], titles[lang]);
+        });
+
+        var translations = {};
+        ['fa', 'ps', 'en'].forEach(function (lang) {
+            var hasContent = Boolean(titles[lang] || summaries[lang] || contents[lang]);
+            translations[lang] = hasContent
+                ? {
+                    title: titles[lang],
+                    shortDescription: summaries[lang],
+                    fullContent: contents[lang],
+                    sourceName: sourceName,
+                    sourceUrl: sourceUrl,
+                }
+                : { title: '', shortDescription: '', fullContent: '', sourceName: '', sourceUrl: '' };
+        });
+
+        var detected = aiInline(a.detected_language).toLowerCase();
+        var primaryLanguage = '';
+        if (detected === 'en' || detected === 'english') primaryLanguage = 'en';
+        else if (detected === 'ps' || detected === 'pashto') primaryLanguage = 'ps';
+        else if (detected === 'dari' || detected === 'fa' || detected === 'farsi' || detected === 'persian') primaryLanguage = 'fa';
+        if (!primaryLanguage || !titles[primaryLanguage]) {
+            if (titles.fa) primaryLanguage = 'fa';
+            else if (titles.ps) primaryLanguage = 'ps';
+            else if (titles.en) primaryLanguage = 'en';
+            else primaryLanguage = primaryLanguage || 'fa';
+        }
+
+        return {
+            primaryLanguage: primaryLanguage,
+            translations: translations,
+            sourceName: sourceName,
+            sourceUrl: sourceUrl,
+            category: aiInline(a.category) || 'news',
+        };
+    }
+
     window.VGAFPDFImport = {
         extract: extract,
         parse: parse,
         parseJob: parseJob,
         parseScholarship: parseScholarship,
+        parseNews: parseNews,
+        mapAiToItem: mapAiToItem,
+        mapAiToNews: mapAiToNews,
+        mapCategoryToKind: mapCategoryToKind,
         joinPageItems: joinPageItems,
         parseDateToIso: parseDateToIso,
-        mapAiToItem: mapAiToItem,
-        mapCategoryToKind: mapCategoryToKind,
     };
 })();

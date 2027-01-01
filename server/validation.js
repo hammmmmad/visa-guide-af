@@ -89,7 +89,7 @@ function slugifyCategory(value) {
 /**
  * Validates and normalizes a news payload.
  * mode = "draft" allows partial translations; mode = "published" requires all
- * three languages, a category, a cover image and a valid publication date.
+ * three languages, a category and a valid publication date. The cover image is optional.
  */
 function validateNewsPayload(payload, { mode = 'draft' } = {}) {
     const publishing = mode === 'published';
@@ -175,12 +175,8 @@ function validateNewsPayload(payload, { mode = 'draft' } = {}) {
     }
 
     const coverImage = cleanText(raw.coverImage);
-    if (coverImage) {
-        if (!isSafeCoverImage(coverImage)) {
-            errors.coverImage = 'Cover image must be an uploaded image from the media library.';
-        }
-    } else if (publishing) {
-        errors.coverImage = 'Cover image is required before publishing.';
+    if (coverImage && !isSafeCoverImage(coverImage)) {
+        errors.coverImage = 'Cover image must be an uploaded image from the media library.';
     }
 
     let publishedAt = null;

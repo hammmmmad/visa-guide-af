@@ -282,6 +282,7 @@
         editor: null,
         editorDirty: false,
         visaGlobals: null,
+        pendingNewsDraft: null,
     };
 
     let filePickerHandler = null;
@@ -1286,7 +1287,7 @@
                     eyebrow: 'Content',
                     title: 'News Management',
                     subtitle: 'Write, review and publish immigration updates in Dari, Pashto and English. Drafts stay private until you publish them.',
-                    actions: `<a class="btn btn-primary" href="#/news/new">${icon('plus', 17)} New article</a>`,
+                    actions: `<button type="button" class="btn btn-outline" data-action="import-news-pdf">${icon('upload', 17)} Import PDF (AI)</button><a class="btn btn-primary" href="#/news/new">${icon('plus', 17)} New article</a>`,
                 })}
                 <section class="panel panel-table">
                     <div class="toolbar" role="search">
@@ -1379,7 +1380,7 @@
         if (action === 'publish') {
             const ok = await confirmDialog({
                 title: 'Publish this article?',
-                message: `“${title}” will appear on the public news feed immediately. It must be complete in Dari, Pashto and English, with a category and cover image.`,
+                message: `“${title}” will appear on the public news feed immediately. It must be complete in Dari, Pashto and English, with a category. A cover image is optional.`,
                 confirmLabel: 'Publish article',
                 icon: 'send',
             });
@@ -1492,6 +1493,28 @@
         };
     }
 
+    function applyPendingNewsDraft(ed, draft) {
+        if (!ed || !draft || typeof draft !== 'object') return false;
+        let hasAny = false;
+        for (const lang of LANGUAGES) {
+            const src = draft.translations && draft.translations[lang];
+            if (!src || typeof src !== 'object') continue;
+            const normalized = normalizeArticleTranslation(src);
+            if (normalized.title || normalized.shortDescription || normalized.fullContent || normalized.sourceName || normalized.sourceUrl) {
+                ed.translations[lang] = normalized;
+                if (normalized.title || normalized.shortDescription || normalized.fullContent) hasAny = true;
+            }
+        }
+        if (!hasAny) return false;
+        if (draft.primaryLanguage && LANGUAGES.includes(draft.primaryLanguage)) {
+            ed.primaryLanguage = draft.primaryLanguage;
+        }
+        const preferred = [draft.primaryLanguage, ed.primaryLanguage, 'fa', 'ps', 'en']
+            .find((lang) => lang && LANGUAGES.includes(lang) && ed.translations[lang] && ed.translations[lang].title);
+        ed.activeLang = preferred || 'fa';
+        return true;
+    }
+
     function editorStateFromArticle(article, activeLang) {
         const translations = {};
         for (const lang of LANGUAGES) {
@@ -1534,6 +1557,8 @@
         content.innerHTML = loadingPanel(id ? 'Loading article…' : 'Preparing editor…');
         try {
             const articlePromise = id ? api(`/api/admin/news/${id}`) : Promise.resolve(null);
+            const pendingDraft = !id ? state.pendingNewsDraft : null;
+            if (pendingDraft) state.pendingNewsDraft = null;
             const results = await Promise.all([
                 loadCategories().catch(() => null),
                 ensureUploadLimits().catch(() => null),
@@ -1541,13 +1566,15 @@
             ]);
             if (token !== state.viewToken) return;
             const articleRes = results[2];
+            let importedDraft = false;
             if (id) {
                 if (!articleRes || !articleRes.article) throw new ApiError(404, 'Article not found.');
                 state.editor = editorStateFromArticle(articleRes.article, 'fa');
             } else {
                 state.editor = newEditorState();
+                if (pendingDraft) importedDraft = applyPendingNewsDraft(state.editor, pendingDraft);
             }
-            state.editorDirty = false;
+            state.editorDirty = importedDraft;
             paintEditor();
         } catch (error) {
             if (token !== state.viewToken) return;
@@ -1580,7 +1607,7 @@
                     eyebrow: isNew ? 'New article' : (isPublished ? 'Published article' : 'Draft article'),
                     title: isNew ? 'Create a new article' : 'Edit article',
                     subtitle: isNew
-                        ? 'Write the story in Dari, Pashto and English, upload a cover image, preview it and publish when ready.'
+                        ? 'Write the story in Dari, Pashto and English, optionally upload a cover image, preview it and publish when ready.'
                         : 'Update the content, cover image or publishing settings. Save your changes before leaving this page.',
                     actions: `<a class="btn btn-ghost" href="#/news">${icon('arrow-left', 16)} Back to news</a>`,
                 })}
@@ -1694,9 +1721,10 @@
 
                             <section class="panel editor-panel" aria-labelledby="coverHeading">
                                 <div class="panel-head panel-head-compact">
-                                    <h2 class="panel-title" id="coverHeading">Cover image <span class="req" aria-hidden="true">*</span></h2>
+                                    <h2 class="panel-title" id="coverHeading">Cover image <span class="optional">Optional</span></h2>
                                 </div>
                                 <div id="coverBox" class="cover-box"></div>
+                                <p class="field-hint">Optional — upload a banner/cover image or leave it empty.</p>
                                 <p class="field-error" data-error-for="coverImage" role="alert"></p>
                             </section>
 
@@ -1913,7 +1941,6 @@
             label: `${meta.label} (${meta.native}) content complete`,
         }));
         items.push({ ok: Boolean(ed.categoryId), label: 'Category selected' });
-        items.push({ ok: Boolean(ed.coverImage), label: 'Cover image uploaded' });
         items.push({ ok: Boolean(ed.publishedAt), label: 'Publication date set' });
         const allOk = items.every((item) => item.ok);
         box.innerHTML = `
@@ -1952,7 +1979,7 @@
         box.innerHTML = `
             <div class="cover-drop">
                 <span class="cover-drop-icon">${icon('image', 22)}</span>
-                <p class="cover-drop-title">No cover image yet</p>
+                <p class="cover-drop-title">No cover image yet (optional)</p>
                 <p class="cover-drop-text">JPG, PNG, WebP or GIF · up to ${esc(state.uploadLimits.maxUploadMb)} MB</p>
                 <button type="button" class="btn btn-primary btn-sm" data-cover-action="upload"${ed.saving ? ' disabled' : ''}>${icon('upload', 15)} Upload cover image</button>
             </div>`;
@@ -4174,6 +4201,170 @@
         hydrateIcons(modal);
     }
 
+    async function openNewsPdfImportModal() {
+        if (!window.VGAFPDFImport || typeof window.VGAFPDFImport.extract !== 'function'
+            || typeof window.VGAFPDFImport.mapAiToNews !== 'function'
+            || typeof window.VGAFPDFImport.parseNews !== 'function') {
+            toast('The PDF reader is not available. Refresh the page and try again.', 'error');
+            return;
+        }
+        const modal = openModal(`
+            <div class="modal-head">
+                <div>
+                    <p class="modal-eyebrow">${icon('upload', 14)} PDF Import</p>
+                    <h2 id="newsPdfImportTitle">Import PDF — News Article</h2>
+                </div>
+                <button type="button" class="icon-btn" data-modal-close aria-label="Close dialog">${icon('x', 18)}</button>
+            </div>
+            <div class="modal-body-scroll" style="padding:16px">
+                <div class="help-box" style="margin-bottom:14px">
+                    ${icon('info', 15)} Choose one or more PDF files. Text is extracted in your browser, including tables and lists. Scanned pages are processed with OCR when available. With <strong>AI extraction</strong> enabled, the extracted text is sent securely to DeepSeek to fill the article title, summary, full content and source, and translate the article into Dari, Pashto and English. The banner/cover image is optional and can be uploaded manually in the editor afterwards. Nothing is saved until you review the fields and save the article.
+                </div>
+                <label class="pdf-dropzone" for="newsPdfFilesInput">
+                    <span class="pdf-dropzone-icon">${icon('upload', 26)}</span>
+                    <strong>Select PDF files</strong>
+                    <span>Multi-PDF upload supported · text and scanned pages · max 15 MB per file</span>
+                    <input id="newsPdfFilesInput" type="file" accept="application/pdf,.pdf" multiple hidden>
+                </label>
+                <label style="display:flex;align-items:flex-start;gap:9px;margin:12px 0;padding:10px 12px;border:1px solid #e2e5ea;border-radius:10px;background:#fff;cursor:pointer">
+                    <input id="newsPdfUseAi" type="checkbox" checked style="margin-top:2px;width:17px;height:17px;flex:0 0 auto">
+                    <span style="font-size:13px;line-height:1.55">
+                        <strong>Use AI (DeepSeek) — extract &amp; translate all fields</strong><br>
+                        Fills the article in Dari, Pashto and English from the PDF. Uncheck to use the basic offline parser instead.
+                    </span>
+                </label>
+                <div id="newsPdfImportStatus" class="field-hint" role="status" aria-live="polite" style="margin:10px 0"></div>
+                <div id="newsPdfFileList" class="pdf-file-list"></div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+                <button type="button" class="btn btn-primary" id="newsPdfParseBtn" disabled>${icon('file-text', 16)} Continue to editable preview</button>
+            </div>`, { className: 'modal modal-lg', labelledBy: 'newsPdfImportTitle' });
+        if (!modal) return;
+        const input = modal.querySelector('#newsPdfFilesInput');
+        const statusBox = modal.querySelector('#newsPdfImportStatus');
+        const listBox = modal.querySelector('#newsPdfFileList');
+        const parseBtn = modal.querySelector('#newsPdfParseBtn');
+        const entries = [];
+        let selected = -1;
+        let processing = false;
+
+        const renderList = () => {
+            if (!entries.length) { listBox.innerHTML = ''; parseBtn.disabled = true; return; }
+            listBox.innerHTML = entries.map((entry, idx) => {
+                const ok = !entry.error && entry.text && entry.text.trim().length > 0;
+                const disabled = !ok;
+                const excerpt = ok ? entry.text.replace(/\s+/g, ' ').trim().slice(0, 320) : '';
+                return `<label class="pdf-file-card${idx === selected ? ' is-selected' : ''}${disabled ? ' is-error' : ''}">
+                    <input type="radio" name="newsPdfImportChoice" value="${idx}"${idx === selected ? ' checked' : ''}${disabled ? ' disabled' : ''}>
+                    <span class="pdf-file-main">
+                        <strong>${esc(entry.name)}</strong>
+                        <span class="pdf-file-meta">${entry.loading ? 'Extracting…' : entry.error ? esc(entry.error) : `${esc(entry.pageCount)} page(s) · ${esc(entry.text.trim().length.toLocaleString('en-US'))} characters${entry.ocrPages ? ` · OCR: ${esc(entry.ocrPages)} page(s)` : ''} · ${esc(formatBytes(entry.size))}`}</span>
+                        ${excerpt ? `<span class="pdf-file-excerpt">${esc(excerpt)}${entry.text.trim().length > 320 ? '…' : ''}</span>` : ''}
+                    </span>
+                </label>`;
+            }).join('');
+        };
+        listBox.addEventListener('change', (event) => {
+            const radio = event.target.closest('input[name="newsPdfImportChoice"]');
+            if (!radio) return;
+            selected = Number(radio.value);
+            renderList();
+            parseBtn.disabled = selected < 0 || processing;
+        });
+
+        const handleFiles = async (fileList) => {
+            const files = Array.from(fileList || []).filter((f) => /\.pdf$/i.test(f.name || '') || f.type === 'application/pdf');
+            if (!files.length) { statusBox.textContent = 'Please choose PDF files.'; return; }
+            if (processing) return;
+            processing = true;
+            parseBtn.disabled = true;
+            for (const file of files) {
+                const entry = { file, name: file.name || 'document.pdf', size: file.size || 0, loading: true, text: '', pageCount: 0, ocrPages: 0, error: '' };
+                entries.push(entry);
+                const idx = entries.length - 1;
+                if (file.size > 15 * 1024 * 1024) {
+                    entry.loading = false;
+                    entry.error = 'File is larger than 15 MB.';
+                    renderList();
+                    continue;
+                }
+                renderList();
+                statusBox.textContent = `Reading ${file.name} (${entries.filter((e) => !e.loading).length + 1} of ${entries.length})…`;
+                try {
+                    const result = await window.VGAFPDFImport.extract(file, {
+                        onProgress: (message) => { statusBox.textContent = `${file.name}: ${message}`; },
+                    });
+                    entry.text = result.text || '';
+                    entry.pageCount = result.pageCount || 0;
+                    entry.ocrPages = result.ocrPages || 0;
+                    entry.loading = false;
+                    if (!entry.text.trim()) entry.error = 'No readable text found in this PDF.';
+                } catch (error) {
+                    entry.loading = false;
+                    entry.error = (error && error.message) || 'Could not read this PDF.';
+                }
+                if (selected < 0 && !entry.error && entry.text.trim()) selected = idx;
+                renderList();
+            }
+            processing = false;
+            const okCount = entries.filter((e) => !e.loading && !e.error && e.text.trim()).length;
+            statusBox.textContent = okCount ? `${okCount} PDF file(s) ready. Select a file and continue to the editable preview.` : 'No readable text could be extracted from the selected PDF files.';
+            parseBtn.disabled = selected < 0;
+        };
+
+        input.addEventListener('change', () => { handleFiles(input.files).catch(() => {}); input.value = ''; });
+        const aiToggle = modal.querySelector('#newsPdfUseAi');
+        const parseLabel = 'Continue to editable preview';
+        const aiLabel = 'Extract with AI & preview';
+        if (aiToggle) {
+            const syncLabel = () => { if (!processing) parseBtn.innerHTML = `${icon('file-text', 16)} ${aiToggle.checked ? aiLabel : parseLabel}`; hydrateIcons(parseBtn); };
+            syncLabel();
+            aiToggle.addEventListener('change', syncLabel);
+        }
+        parseBtn.addEventListener('click', async () => {
+            const entry = entries[selected];
+            if (!entry || !entry.text || !entry.text.trim()) return;
+            const useAi = Boolean(aiToggle && aiToggle.checked);
+            const originalHtml = parseBtn.innerHTML;
+            parseBtn.disabled = true;
+            statusBox.textContent = useAi
+                ? `Sending ${entry.name} to DeepSeek for extraction and Dari/Pashto/English translation… This can take 20–90 seconds.`
+                : 'Parsing extracted text…';
+            try {
+                let draft;
+                if (useAi) {
+                    const result = await api('/api/admin/ai-pdf-extract', {
+                        method: 'POST',
+                        json: { text: entry.text, kind: 'news', filename: entry.name },
+                    });
+                    const ai = result && result.data ? result.data : result;
+                    if (!ai || typeof ai !== 'object') throw new Error('The AI service returned an invalid result.');
+                    draft = window.VGAFPDFImport.mapAiToNews(ai);
+                    const hasAny = draft && draft.translations && Object.values(draft.translations).some((t) => t && (t.title || t.shortDescription || t.fullContent));
+                    if (!hasAny) throw new Error('The AI did not return article fields for this PDF. Try again or use the offline parser.');
+                    if (ai.category && ai.category !== 'news') {
+                        toast(`Detected category: ${ai.category}. The fields were opened in a news article draft.`, 'info', 6000);
+                    }
+                } else {
+                    draft = window.VGAFPDFImport.parseNews(entry.text);
+                }
+                state.pendingNewsDraft = draft;
+                closeModal();
+                if (location.hash === '#/news/new') renderRoute();
+                else location.hash = '#/news/new';
+                toast(useAi ? 'PDF imported with AI. Review the article fields and add a banner image if you want.' : 'PDF text imported. Review and complete the article fields before publishing.', 'success', 6000);
+            } catch (error) {
+                parseBtn.innerHTML = originalHtml;
+                if (parseBtn.isConnected) hydrateIcons(parseBtn);
+                parseBtn.disabled = false;
+                statusBox.textContent = '';
+                toast((error && error.message) || (useAi ? 'The AI extraction failed.' : 'The extracted text could not be parsed.'), 'error', 7000);
+            }
+        });
+        hydrateIcons(modal);
+    }
+
     function openItemPreviewModal(kind, data, item) {
         const meta = ITEM_KIND_META[kind];
         const skipKeys = new Set(['custom_fields']);
@@ -5517,6 +5708,10 @@
             }
             if (action === 'import-pdf') {
                 openPdfImportModal(actionEl.dataset.kind).catch((error) => toast((error && error.message) || 'The PDF import dialog could not be opened.', 'error'));
+                return;
+            }
+            if (action === 'import-news-pdf') {
+                openNewsPdfImportModal().catch((error) => toast((error && error.message) || 'The PDF import dialog could not be opened.', 'error'));
                 return;
             }
             if (action === 'export-applications') { exportApplicationsCsv(); return; }
