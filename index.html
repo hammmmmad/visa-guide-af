@@ -1509,6 +1509,111 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             .hero-flight .hf-plane { left: 62%; top: 26%; opacity: 1; }
             .hero-flight .hf-cloud { transform: none; }
         }
+
+        /* ============================================
+           NEW YEAR 2027 — SNOWFALL + SNOWMAN
+           ============================================ */
+        .vgaf-snow-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            overflow: hidden;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .vgaf-snowflake {
+            position: absolute;
+            top: -10vh;
+            display: block;
+            border-radius: 50%;
+            background: rgba(126, 176, 232, 0.8);
+            box-shadow: 0 0 4px rgba(255, 255, 255, 0.78);
+            opacity: 0;
+            animation-name: vgafSnowFall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            will-change: transform, opacity;
+        }
+        body.dark-mode .vgaf-snowflake {
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
+        }
+        .vgaf-snowflake.is-crystal {
+            border-radius: 0;
+            background: linear-gradient(currentColor, currentColor) center / 150% 1.5px no-repeat;
+            box-shadow: none;
+            color: rgba(115, 166, 224, 0.86);
+        }
+        body.dark-mode .vgaf-snowflake.is-crystal { color: rgba(255, 255, 255, 0.92); }
+        .vgaf-snowflake.is-crystal::before,
+        .vgaf-snowflake.is-crystal::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 150%;
+            height: 1.5px;
+            border-radius: 999px;
+            background: currentColor;
+        }
+        .vgaf-snowflake.is-crystal::before { transform: translate(-50%, -50%) rotate(60deg); }
+        .vgaf-snowflake.is-crystal::after { transform: translate(-50%, -50%) rotate(-60deg); }
+        @keyframes vgafSnowFall {
+            0% {
+                transform: translate3d(0, 0, 0) rotate(0deg);
+                opacity: 0;
+            }
+            8% { opacity: var(--flake-opacity, 0.8); }
+            90% { opacity: var(--flake-opacity, 0.8); }
+            100% {
+                transform: translate3d(var(--drift, 30px), 112vh, 0) rotate(300deg);
+                opacity: 0;
+            }
+        }
+
+        .vgaf-snowman {
+            --snowman-w: 78px;
+            position: fixed;
+            left: 0;
+            bottom: calc(var(--bottom-nav-height) + 18px + env(safe-area-inset-bottom, 0px));
+            z-index: 61;
+            width: var(--snowman-w);
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-select: none;
+            filter: drop-shadow(0 8px 8px rgba(44, 89, 140, 0.2));
+            animation: vgafSnowmanRoam 30s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+        .vgaf-snowman svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+        .vgaf-snowman-inner {
+            transform-origin: 50% 100%;
+            animation: vgafSnowmanBob 1.6s ease-in-out infinite alternate;
+        }
+        @keyframes vgafSnowmanRoam {
+            0% { transform: translateX(5vw); }
+            100% { transform: translateX(calc(100vw - var(--snowman-w) - 5vw)); }
+        }
+        @keyframes vgafSnowmanBob {
+            from { transform: translateY(0) rotate(-3.5deg); }
+            to { transform: translateY(-4px) rotate(3.5deg); }
+        }
+        @media (max-width: 640px) {
+            .vgaf-snowman { --snowman-w: 64px; }
+        }
+        @media (max-width: 360px) {
+            .vgaf-snowman { --snowman-w: 56px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .vgaf-snow-layer,
+            .vgaf-snowman { display: none !important; }
+        }
     </style>
     <!-- PWA -->
     <link rel="manifest" href="/manifest.webmanifest">
@@ -2439,6 +2544,63 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
 
         if (window.lucide) lucide.createIcons();
 
+    </script>
+    <script>
+        (function () {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (document.querySelector('.vgaf-snow-layer')) return;
+
+            var layer = document.createElement('div');
+            layer.className = 'vgaf-snow-layer';
+            layer.setAttribute('aria-hidden', 'true');
+
+            var width = window.innerWidth || document.documentElement.clientWidth || 1024;
+            var count = width <= 380 ? 18 : (width <= 640 ? 26 : 44);
+            for (var i = 0; i < count; i += 1) {
+                var flake = document.createElement('span');
+                var size = 2.5 + Math.random() * 5.5;
+                flake.className = 'vgaf-snowflake' + (i % 5 === 0 ? ' is-crystal' : '');
+                flake.style.left = (Math.random() * 100).toFixed(2) + 'vw';
+                flake.style.width = size.toFixed(2) + 'px';
+                flake.style.height = size.toFixed(2) + 'px';
+                flake.style.animationDuration = (9 + Math.random() * 12).toFixed(2) + 's';
+                flake.style.animationDelay = (-Math.random() * 21).toFixed(2) + 's';
+                flake.style.setProperty('--drift', ((Math.random() * 2 - 1) * 70).toFixed(1) + 'px');
+                flake.style.setProperty('--flake-opacity', (0.35 + Math.random() * 0.55).toFixed(2));
+                layer.appendChild(flake);
+            }
+
+            var snowman = document.createElement('div');
+            snowman.className = 'vgaf-snowman';
+            snowman.setAttribute('aria-hidden', 'true');
+            snowman.innerHTML =
+                '<div class="vgaf-snowman-inner">' +
+                    '<svg viewBox="0 0 84 98" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+                        '<ellipse cx="42" cy="92" rx="27" ry="5.5" fill="rgba(44,89,140,0.14)"/>' +
+                        '<path d="M28 55 L10 44 M10 44 L6 40 M10 44 L13 38" stroke="#7C5A3A" stroke-width="2.4" stroke-linecap="round"/>' +
+                        '<path d="M56 55 L74 44 M74 44 L78 40 M74 44 L71 38" stroke="#7C5A3A" stroke-width="2.4" stroke-linecap="round"/>' +
+                        '<circle cx="42" cy="70" r="22" fill="#FFFFFF" stroke="#A9C8EA" stroke-width="2"/>' +
+                        '<circle cx="42" cy="46" r="16" fill="#FFFFFF" stroke="#A9C8EA" stroke-width="2"/>' +
+                        '<circle cx="42" cy="24" r="13" fill="#FFFFFF" stroke="#A9C8EA" stroke-width="2"/>' +
+                        '<path d="M27 14 Q42 2 57 14 L57 20 Q42 24 27 20 Z" fill="#C30000"/>' +
+                        '<path d="M30 7 Q42 -1 54 7 L54 14 Q42 17 30 14 Z" fill="#8E0000"/>' +
+                        '<path d="M28 32 Q42 39 56 32 L56 37 Q42 44 28 37 Z" fill="#C30000"/>' +
+                        '<path d="M53 35 L58 47 L53 49 L49 37 Z" fill="#A80000"/>' +
+                        '<circle cx="37" cy="22" r="1.9" fill="#213D5A"/>' +
+                        '<circle cx="47" cy="22" r="1.9" fill="#213D5A"/>' +
+                        '<path d="M46 26 L58 28.5 L46 30 Z" fill="#F28C28"/>' +
+                        '<path d="M38 32 Q42 35 46 32" stroke="#213D5A" stroke-width="1.6" stroke-linecap="round"/>' +
+                        '<circle cx="42" cy="41" r="1.8" fill="#2B4F73"/>' +
+                        '<circle cx="42" cy="47" r="1.8" fill="#2B4F73"/>' +
+                        '<circle cx="42" cy="60" r="1.9" fill="#2B4F73"/>' +
+                        '<circle cx="42" cy="68" r="1.9" fill="#2B4F73"/>' +
+                        '<circle cx="42" cy="76" r="1.9" fill="#2B4F73"/>' +
+                    '</svg>' +
+                '</div>';
+
+            document.body.appendChild(layer);
+            document.body.appendChild(snowman);
+        })();
     </script>
     <script src="/pwa.js?v=1" defer></script>
 </body>
