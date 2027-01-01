@@ -1523,12 +1523,14 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             -webkit-user-select: none;
         }
         .vgaf-snowflake {
+            --snow-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23fff'%20stroke-width='1.8'%20stroke-linecap='round'%3E%3Cpath%20d='M12%202v20'/%3E%3Cpath%20d='M3.34%207l17.32%2010'/%3E%3Cpath%20d='M20.66%207L3.34%2017'/%3E%3Cpath%20d='M12%205.5L9.8%203.3M12%205.5l2.2-2.2M12%2018.5l-2.2%202.2M12%2018.5l2.2%202.2'/%3E%3Cpath%20d='M6.2%2010.1L3.3%209.4M6.2%2010.1l-.7-2.9M17.8%2013.9l2.9.7M17.8%2013.9l.7%202.9'/%3E%3Cpath%20d='M17.8%2010.1l2.9-.7M17.8%2010.1l.7-2.9M6.2%2013.9l-2.9.7M6.2%2013.9l-.7%202.9'/%3E%3C/svg%3E");
             position: absolute;
             top: -10vh;
             display: block;
-            border-radius: 50%;
-            background: rgba(126, 176, 232, 0.8);
-            box-shadow: 0 0 4px rgba(255, 255, 255, 0.78);
+            background-color: rgba(115, 166, 224, 0.88);
+            -webkit-mask: var(--snow-mask) center / contain no-repeat;
+            mask: var(--snow-mask) center / contain no-repeat;
+            filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.45));
             opacity: 0;
             animation-name: vgafSnowFall;
             animation-timing-function: linear;
@@ -1536,29 +1538,9 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             will-change: transform, opacity;
         }
         body.dark-mode .vgaf-snowflake {
-            background: rgba(255, 255, 255, 0.92);
-            box-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
+            background-color: rgba(255, 255, 255, 0.94);
+            filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.45));
         }
-        .vgaf-snowflake.is-crystal {
-            border-radius: 0;
-            background: linear-gradient(currentColor, currentColor) center / 150% 1.5px no-repeat;
-            box-shadow: none;
-            color: rgba(115, 166, 224, 0.86);
-        }
-        body.dark-mode .vgaf-snowflake.is-crystal { color: rgba(255, 255, 255, 0.92); }
-        .vgaf-snowflake.is-crystal::before,
-        .vgaf-snowflake.is-crystal::after {
-            content: "";
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            width: 150%;
-            height: 1.5px;
-            border-radius: 999px;
-            background: currentColor;
-        }
-        .vgaf-snowflake.is-crystal::before { transform: translate(-50%, -50%) rotate(60deg); }
-        .vgaf-snowflake.is-crystal::after { transform: translate(-50%, -50%) rotate(-60deg); }
         @keyframes vgafSnowFall {
             0% {
                 transform: translate3d(0, 0, 0) rotate(0deg);
@@ -2558,8 +2540,8 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             var count = width <= 380 ? 18 : (width <= 640 ? 26 : 44);
             for (var i = 0; i < count; i += 1) {
                 var flake = document.createElement('span');
-                var size = 2.5 + Math.random() * 5.5;
-                flake.className = 'vgaf-snowflake' + (i % 5 === 0 ? ' is-crystal' : '');
+                var size = 4 + Math.random() * 5;
+                flake.className = 'vgaf-snowflake';
                 flake.style.left = (Math.random() * 100).toFixed(2) + 'vw';
                 flake.style.width = size.toFixed(2) + 'px';
                 flake.style.height = size.toFixed(2) + 'px';
