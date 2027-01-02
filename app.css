@@ -2876,3 +2876,142 @@ a.vgaf-contact-info-card { transition: transform 0.16s ease, box-shadow 0.16s ea
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+
+/* ==========================================================================
+   Humanitarian visa — moving country top bar
+   ========================================================================== */
+.vgaf-country-ticker {
+  position: relative;
+  margin: 0 0 18px;
+  padding-block: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(195, 0, 0, 0.18);
+  background: linear-gradient(90deg, var(--vgaf-red-dark), var(--vgaf-red) 45%, var(--vgaf-red-dark));
+  box-shadow: 0 10px 26px rgba(195, 0, 0, 0.22);
+  overflow: hidden;
+  direction: ltr;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.vgaf-country-ticker-inner {
+  display: flex;
+  width: max-content;
+  animation: vgafCountryTicker 32s linear infinite;
+  will-change: transform;
+}
+.vgaf-country-ticker:hover .vgaf-country-ticker-inner,
+.vgaf-country-ticker:focus-within .vgaf-country-ticker-inner { animation-play-state: paused; }
+.vgaf-country-ticker-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 8px;
+  flex: 0 0 auto;
+}
+.vgaf-country-ticker-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF !important;
+  font-size: 12.5px;
+  font-weight: 750;
+  line-height: 1.6;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+.vgaf-country-ticker-link:hover {
+  background: #FFFFFF;
+  color: var(--vgaf-red) !important;
+  transform: translateY(-1px);
+}
+.vgaf-country-ticker-link .vgaf-icon { width: 14px; height: 14px; flex: 0 0 auto; }
+.vgaf-country-ticker-link .vgaf-country-ticker-name {
+  display: inline-block;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  unicode-bidi: plaintext;
+}
+.vgaf-country-ticker[hidden] { display: none; }
+@keyframes vgafCountryTicker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vgaf-country-ticker {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .vgaf-country-ticker::-webkit-scrollbar { display: none; }
+  .vgaf-country-ticker-inner { animation: none; width: auto; }
+  .vgaf-country-ticker-group[aria-hidden="true"] { display: none; }
+  .vgaf-country-ticker-group { flex-wrap: wrap; padding: 2px 8px; }
+}
+
+/* ==========================================================================
+   Payment section — structured payment instructions
+   ========================================================================== */
+.vgaf-payment-guide {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(195, 0, 0, 0.16);
+  background: var(--vgaf-red-soft);
+  color: var(--vgaf-text);
+  min-width: 0;
+}
+.vgaf-app.dark-mode .vgaf-payment-guide {
+  background: rgba(195, 0, 0, 0.14);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.vgaf-payment-guide-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  color: var(--vgaf-red);
+  font-size: 13px;
+  font-weight: 800;
+}
+.vgaf-app.dark-mode .vgaf-payment-guide-head { color: #FF9A9A; }
+.vgaf-payment-guide-head .vgaf-icon { width: 16px; height: 16px; flex: 0 0 auto; }
+.vgaf-payment-guide-list {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--vgaf-text);
+  overflow-wrap: anywhere;
+}
+.vgaf-payment-guide-list li { padding-inline-start: 2px; }
+.vgaf-payment-guide-list li::marker { color: var(--vgaf-red); font-weight: 800; }
+.vgaf-pay-guide-refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.vgaf-pay-guide-ref {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--vgaf-surface);
+  border: 1px solid var(--vgaf-border);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+.vgaf-pay-guide-ref-label { color: var(--vgaf-muted); font-weight: 650; }
+.vgaf-pay-guide-ref-number { color: var(--vgaf-red); font-weight: 850; letter-spacing: 0.02em; }
+.vgaf-app.dark-mode .vgaf-pay-guide-ref-number { color: #FF9A9A; }

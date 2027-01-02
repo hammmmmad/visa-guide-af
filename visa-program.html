@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/app.css?v=20261244">
+    <link rel="stylesheet" href="/app.css?v=20270102b">
     <meta name="theme-color" content="#C30000">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,10 +25,10 @@
 <body class="light-mode vgaf-app" data-vgaf-app="1">
     <div id="appTopControls"></div>
     <main class="vgaf-main">
-        <a class="vgaf-back-link" href="/humanitarian-visa.html"><span class="vgaf-back-icon"></span><span data-i18n="visaTitle"></span></a>
+        <a class="vgaf-back-link" href="/humanitarian-visa"><span class="vgaf-back-icon"></span><span data-i18n="visaTitle"></span></a>
         <div id="programDetail" aria-live="polite"></div>
     </main>
-    <script src="/app.js?v=20261244" defer></script>
+    <script src="/app.js?v=20270102b" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var V = window.VGAF;
@@ -62,7 +62,7 @@
             function paint() {
                 if (!loaded) { host.innerHTML = '<div class="vgaf-state"><div class="vgaf-spinner"></div>' + V.esc(V.t('loading')) + '</div>'; return; }
                 if (!current) {
-                    host.innerHTML = '<div class="vgaf-state"><div class="vgaf-state-icon">' + V.icon('alert-circle', 26) + '</div><h3>' + V.esc(V.t('noResults')) + '</h3><p>' + V.esc(V.t('visaEmptyHint')) + '</p><a class="vgaf-btn" href="/humanitarian-visa.html">' + V.esc(V.t('visaTitle')) + '</a></div>';
+                    host.innerHTML = '<div class="vgaf-state"><div class="vgaf-state-icon">' + V.icon('alert-circle', 26) + '</div><h3>' + V.esc(V.t('noResults')) + '</h3><p>' + V.esc(V.t('visaEmptyHint')) + '</p><a class="vgaf-btn" href="/humanitarian-visa">' + V.esc(V.t('visaTitle')) + '</a></div>';
                     return;
                 }
                 var lang = V.getLang();
@@ -107,7 +107,7 @@
                 document.title = 'VISA GUIDE AF — ' + country + (title && title !== country ? ' — ' + title : '');
                 V.updateCanonical(V.permanentUrl('visa', current.id));
                 var btn = document.getElementById('addProgramBtn');
-                if (btn) btn.addEventListener('click', function () { if (V.cart.add(current)) window.location.href = '/cart.html'; });
+                if (btn) btn.addEventListener('click', function () { if (V.cart.add(current)) window.location.href = '/cart'; });
             }
             function textStrings() {
                 document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = V.t(el.getAttribute('data-i18n')); });

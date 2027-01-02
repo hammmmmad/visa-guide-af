@@ -544,7 +544,14 @@
         manualPaySubmitting: 'در حال ارسال…',
         manualPayErr: 'لطفاً فیلدهای الزامی را کامل کنید.',
         manualPayErrFile: 'تصویر رسید باید JPG، PNG یا WebP و کمتر از ۵ مگابایت باشد.',
-        manualPayPending: 'در انتظار تأیید پرداخت'
+        manualPayPending: 'در انتظار تأیید پرداخت',
+        manualPayGuideTitle: 'رهنمودهای پرداخت',
+        manualPayGuideStep1: 'به نمایندگی یکی از شرکت‌ها مراجعه کنید و به نماینده حساب‌پی (HesabPay) یا اتوما پی (ATOMA) شمارهٔ زیر را بدهید تا مبلغ فیس را برای شما پرداخت نماید:',
+        manualPayGuideStep2: 'یا از طریق بانک اقدام کنید: به د افغانستان بانک مراجعه کرده و شمارهٔ حساب بانکی ذکرشده در زیر را ارائه دهید.',
+        manualPayGuideStep3: 'پس از پرداخت، تصویر رسید را نگه دارید و اطلاعات پرداخت را در همین بخش ثبت کنید تا تأیید شود.',
+        manualPayGuideHesabpay: 'شماره حساب‌پی',
+        manualPayGuideAtoma: 'شماره اتوما پی',
+        manualPayGuideBank: 'شماره حساب بانکی / AfPay'
     });
     Object.assign(STR.ps, {
         manualPayTitle: 'د مستقیم تادیې لارې',
@@ -570,7 +577,14 @@
         manualPaySubmitting: 'لیږل کیږي…',
         manualPayErr: 'مهرباني وکړئ اړین ځایونه ډک کړئ.',
         manualPayErrFile: 'د رسید انځور باید JPG، PNG یا WebP او له ۵ MB کم وي.',
-        manualPayPending: 'د تادیې د تصدیق په تمه'
+        manualPayPending: 'د تادیې د تصدیق په تمه',
+        manualPayGuideTitle: 'د تادیې لارښوونې',
+        manualPayGuideStep1: 'د یوې شرکت استازولۍ ته لاړ شئ او د حساب پی (HesabPay) یا اتوما پی (ATOMA) استازي ته لاندې شمېره ورکړئ څو د فیس مبلغ ستاسو لپاره تادیه کړي:',
+        manualPayGuideStep2: 'یا د بانک له لارې اقدام وکړئ: د افغانستان بانک ته لاړ شئ او لاندې ذکر شوې بانکي حساب شمېره وښایاست.',
+        manualPayGuideStep3: 'له تادیې وروسته، د رسید انځور وساتئ او د تادیې معلومات په همدې برخه کې ثبت کړئ څو تصدیق شي.',
+        manualPayGuideHesabpay: 'د حساب پی شمېره',
+        manualPayGuideAtoma: 'د اتوما پی شمېره',
+        manualPayGuideBank: 'بانکي حساب / AfPay شمېره'
     });
     Object.assign(STR.en, {
         manualPayTitle: 'Direct payment methods',
@@ -596,7 +610,14 @@
         manualPaySubmitting: 'Submitting…',
         manualPayErr: 'Please complete the required fields.',
         manualPayErrFile: 'Receipt image must be JPG, PNG or WebP under 5 MB.',
-        manualPayPending: 'Awaiting payment verification'
+        manualPayPending: 'Awaiting payment verification',
+        manualPayGuideTitle: 'Payment instructions',
+        manualPayGuideStep1: 'Go to the representative office of one of the companies and give the following number to the HesabPay or ATOMA representative so they can pay the fee for you:',
+        manualPayGuideStep2: 'Or pay through a bank: go to Da Afghanistan Bank and provide the bank account number shown below.',
+        manualPayGuideStep3: 'After payment, keep the receipt and submit your payment details in this section for verification.',
+        manualPayGuideHesabpay: 'HesabPay number',
+        manualPayGuideAtoma: 'ATOMA number',
+        manualPayGuideBank: 'Bank account / AfPay number'
     });
 
     Object.assign(STR.fa, {
@@ -829,6 +850,22 @@
     function hesabpayManualSubmit(payload) {
         return edgeFunction('hesabpay/manual-payment', payload || {});
     }
+    function manualPaymentGuideHtml(acc) {
+        function ref(label, value) {
+            if (!value) return '';
+            return '<span class="vgaf-pay-guide-ref"><span class="vgaf-pay-guide-ref-label">' + esc(label) + '</span><strong class="vgaf-pay-guide-ref-number" dir="ltr">' + esc(value) + '</strong></span>';
+        }
+        var repRefs = ref(t('manualPayGuideHesabpay'), acc.hesabpay_number) + ref(t('manualPayGuideAtoma'), acc.atoma_account);
+        var bankRef = ref(t('manualPayGuideBank'), acc.afpay_account);
+        return '<div class="vgaf-payment-guide">' +
+            '<div class="vgaf-payment-guide-head">' + icon('info', 16) + '<strong>' + esc(t('manualPayGuideTitle')) + '</strong></div>' +
+            '<ol class="vgaf-payment-guide-list">' +
+                '<li><span>' + esc(t('manualPayGuideStep1')) + '</span>' + (repRefs ? '<div class="vgaf-pay-guide-refs">' + repRefs + '</div>' : '') + '</li>' +
+                '<li><span>' + esc(t('manualPayGuideStep2')) + '</span>' + (bankRef ? '<div class="vgaf-pay-guide-refs">' + bankRef + '</div>' : '') + '</li>' +
+                '<li><span>' + esc(t('manualPayGuideStep3')) + '</span></li>' +
+            '</ol>' +
+        '</div>';
+    }
     function manualAccountsHtml() {
         var hb = (currentSettings && currentSettings.hesabpay) || {};
         if (hb.enabled !== true) return '';
@@ -857,6 +894,7 @@
         return '<div class="vgaf-manual-pay">' +
             '<div class="vgaf-manual-pay-head"><span class="vgaf-manual-pay-icon">' + icon('wallet', 19) + '</span><h3>' + esc(t('manualPayTitle')) + '</h3></div>' +
             '<p class="vgaf-manual-pay-note">' + esc(t('manualPayNote')) + '</p>' +
+            manualPaymentGuideHtml(acc) +
             '<div class="vgaf-pay-cards">' + cards.filter(Boolean).join('') + '</div>' +
             qr +
             (hb.instructions && String(hb.instructions).trim() ? '<div class="vgaf-manual-pay-extra">' + icon('info', 15) + '<span>' + esc(hb.instructions) + '</span></div>' : '') +
@@ -1261,29 +1299,37 @@
         }
     }
 
+    function cleanPathname(pathname) {
+        var p = String(pathname || '/');
+        p = p.replace(/\/index(?:\.html)?$/i, '/');
+        p = p.replace(/\.html$/i, '');
+        if (p === '/index') p = '/';
+        return p || '/';
+    }
     function navItemsHtml(lang) {
-        var path = window.location.pathname;
+        var path = cleanPathname(window.location.pathname).replace(/\/$/, '') || '/';
         function activeFor(href) {
-            if (href === '/index.html') return path === '/' || path.endsWith('/index.html');
-            return path.endsWith(href);
+            var target = cleanPathname(href).replace(/\/$/, '') || '/';
+            if (target === '/') return path === '/';
+            return path === target || path.endsWith(target);
         }
         var labels = {
             more: t('navMore'), categories: t('navCategories'), home: t('navHome'), rep: t('navRep'), payments: t('navPayments')
         };
         return (
-            '<a class="vgaf-nav-item' + (activeFor('/more.html') ? ' active' : '') + '" href="/more.html">' +
+            '<a class="vgaf-nav-item' + (activeFor('/more') ? ' active' : '') + '" href="/more">' +
                 '<span class="vgaf-nav-icon">' + icon('layout-grid', 21) + '</span><span class="vgaf-nav-label">' + esc(labels.more) + '</span>' +
             '</a>' +
-            '<a class="vgaf-nav-item' + (activeFor('/categories.html') ? ' active' : '') + '" href="/categories.html">' +
+            '<a class="vgaf-nav-item' + (activeFor('/categories') ? ' active' : '') + '" href="/categories">' +
                 '<span class="vgaf-nav-icon">' + icon('layers', 21) + '</span><span class="vgaf-nav-label">' + esc(labels.categories) + '</span>' +
             '</a>' +
-            '<a class="vgaf-nav-item vgaf-nav-home' + (activeFor('/index.html') ? ' active' : '') + '" href="/index.html" aria-label="' + esc(labels.home) + '">' +
+            '<a class="vgaf-nav-item vgaf-nav-home' + (activeFor('/') ? ' active' : '') + '" href="/" aria-label="' + esc(labels.home) + '">' +
                 '<span class="vgaf-home-orb">' + icon('house', 24) + '</span><span class="vgaf-nav-label">' + esc(labels.home) + '</span>' +
             '</a>' +
-            '<a class="vgaf-nav-item' + (activeFor('/agents.html') ? ' active' : '') + '" href="/agents.html">' +
+            '<a class="vgaf-nav-item' + (activeFor('/agents') ? ' active' : '') + '" href="/agents">' +
                 '<span class="vgaf-nav-icon">' + icon('user', 21) + '</span><span class="vgaf-nav-label">' + esc(labels.rep) + '</span>' +
             '</a>' +
-            '<a class="vgaf-nav-item' + (activeFor('/cart.html') ? ' active' : '') + '" href="/cart.html">' +
+            '<a class="vgaf-nav-item' + (activeFor('/cart') ? ' active' : '') + '" href="/cart">' +
                 '<span class="vgaf-nav-icon">' + icon('wallet', 21) + '</span><span class="vgaf-nav-label">' + esc(labels.payments) + '</span>' +
                 '<span class="vgaf-nav-badge" data-vgaf-cart-badge hidden>0</span>' +
             '</a>'
@@ -1292,10 +1338,10 @@
 
     function moreSheetHtml() {
         var links = [
-            { href: '/about.html', icon: 'shield', key: 'moreAbout' },
-            { href: '/contact.html', icon: 'phone', key: 'moreContact' },
-            { href: '/faq.html', icon: 'info', key: 'moreFaq' },
-            { href: '/guide.html', icon: 'book-open', key: 'moreGuide' }
+            { href: '/about', icon: 'shield', key: 'moreAbout' },
+            { href: '/contact', icon: 'phone', key: 'moreContact' },
+            { href: '/faq', icon: 'info', key: 'moreFaq' },
+            { href: '/guide', icon: 'book-open', key: 'moreGuide' }
         ];
         var settings = currentSettings.website || {};
         var wa = defaultWaLink();
@@ -1431,10 +1477,10 @@
     }
     function permanentUrl(kind, id) {
         var pages = {
-            visa: '/visa-program.html',
-            scholarship: '/scholarship.html',
-            job: '/job.html',
-            software: '/software-service.html'
+            visa: '/visa-program',
+            scholarship: '/scholarship',
+            job: '/job',
+            software: '/software-service'
         };
         var page = pages[kind] || '/';
         return page + '?id=' + encodeURIComponent(String(id == null ? '' : id));
@@ -1444,7 +1490,9 @@
         catch (e) { return String(path || ''); }
     }
     function updateCanonical(path) {
-        var abs = absoluteUrl(path || (window.location.pathname + window.location.search));
+        var raw = String(path || (window.location.pathname + window.location.search));
+        var clean = raw.replace(/^([^?#]*)/, function (p) { return cleanPathname(p); });
+        var abs = absoluteUrl(clean);
         try {
             var link = document.head.querySelector('link[rel="canonical"]');
             if (!link) {
@@ -1578,9 +1626,20 @@
     /* ------------------------------- Init -------------------------------- */
     var readyResolve;
     var ready = new Promise(function (resolve) { readyResolve = resolve; });
+    function normalizeAddressBar() {
+        try {
+            if (!window.history || !window.history.replaceState) return;
+            var clean = cleanPathname(window.location.pathname);
+            if (clean !== window.location.pathname) {
+                window.history.replaceState(null, '', clean + window.location.search + window.location.hash);
+            }
+        } catch (e) { /* ignore */ }
+    }
     function init() {
+        normalizeAddressBar();
         var isApp = document.body && document.body.dataset.vgafApp === '1';
         if (isApp) {
+            updateCanonical();
             applyDocumentLanguage();
             applyTheme(getTheme());
             mountControls();
@@ -1642,6 +1701,7 @@
         myApps: { read: readMyApps, remember: rememberApplication },
         hesabpay: { status: hesabpayStatus, start: hesabpayStart, verify: hesabpayVerify, manualSubmit: hesabpayManualSubmit },
         manualAccountsHtml: manualAccountsHtml,
+        manualPaymentGuideHtml: manualPaymentGuideHtml,
         applyI18n: applyI18n,
         permanentUrl: permanentUrl,
         safeUrl: safeUrl,

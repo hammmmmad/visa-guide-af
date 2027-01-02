@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/app.css?v=20261242">
+    <link rel="stylesheet" href="/app.css?v=20270102b">
     <meta name="theme-color" content="#C30000">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -94,7 +94,7 @@
             </aside>
         </div>
     </main>
-    <script src="/app.js?v=20261242" defer></script>
+    <script src="/app.js?v=20270102b" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var V = window.VGAF;
@@ -138,7 +138,7 @@
                 var items = V.cart.read();
                 var lang = V.getLang();
                 if (!items.length) {
-                    itemsWrap.innerHTML = '<div class="vgaf-state"><div class="vgaf-state-icon">' + V.icon('shopping-cart', 26) + '</div><h3>' + V.esc(V.t('cartEmpty')) + '</h3><p>' + V.esc(V.t('cartEmptyHint')) + '</p><a class="vgaf-btn" href="/categories.html">' + V.esc(V.t('continueShopping')) + '</a></div>';
+                    itemsWrap.innerHTML = '<div class="vgaf-state"><div class="vgaf-state-icon">' + V.icon('shopping-cart', 26) + '</div><h3>' + V.esc(V.t('cartEmpty')) + '</h3><p>' + V.esc(V.t('cartEmptyHint')) + '</p><a class="vgaf-btn" href="/categories">' + V.esc(V.t('continueShopping')) + '</a></div>';
                     regPanel.hidden = true;
                     payBtn.disabled = true;
                 } else {
@@ -239,6 +239,7 @@
                         '<button type="button" class="opp-modal-close" data-manual-close aria-label="' + V.esc(V.t('close')) + '">' + V.icon('x', 20) + '</button></div>' +
                     '<div class="opp-modal-body">' +
                         '<p class="opp-modal-lead">' + V.esc(V.t('manualPayModalLead')) + '</p>' +
+                        V.manualPaymentGuideHtml(acc) +
                         '<div class="opp-form-error" id="manualPayError" role="alert" hidden></div>' +
                         '<form id="manualPayForm" novalidate>' +
                             '<div class="vgaf-field"><label class="vgaf-label" for="manualMethod">' + V.esc(V.t('manualPayMethodLabel')) + ' *</label>' +
@@ -374,7 +375,7 @@
                         '<div id="receiptPayInfo" class="vgaf-notice" style="margin:10px 0 0" hidden></div>' +
                     '</div>' +
                     '<div class="vgaf-actions-row" style="margin-top:12px">' +
-                        '<a class="vgaf-btn" href="/categories.html">' + V.esc(V.t('continueShopping')) + '</a>' +
+                        '<a class="vgaf-btn" href="/categories">' + V.esc(V.t('continueShopping')) + '</a>' +
                         '<a class="vgaf-btn vgaf-btn-outline" href="' + V.esc(V.waLink()) + '" target="_blank" rel="noopener">' + V.waIcon() + V.esc(V.t('contactWhatsApp')) + '</a>' +
                     '</div></section>';
                 submittedWrap.hidden = false;

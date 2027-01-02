@@ -1,11 +1,10 @@
 'use strict';
 
 /* Visa Guide AF — PWA service worker (installable app + offline shell) */
-const CACHE_NAME = 'vgaf-pwa-v5';
+const CACHE_NAME = 'vgaf-pwa-v6';
 const CORE_ASSETS = [
   '/',
-  '/index.html',
-  '/offline.html',
+  '/offline',
   '/app.css',
   '/app.js',
   '/manifest.webmanifest',
@@ -48,9 +47,9 @@ self.addEventListener('fetch', (event) => {
       }).catch(async () => {
         const cached = await caches.match(request);
         if (cached) return cached;
-        const shell = await caches.match('/index.html');
+        const shell = await caches.match('/');
         if (shell) return shell;
-        return (await caches.match('/offline.html')) || new Response('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>Visa Guide AF</title><body style="font-family:sans-serif;text-align:center;padding:40px;color:#C30000"><h2>اتصال انترنت برقرار نیست</h2><p>لطفاً اتصال خود را بررسی کرده و دوباره تلاش کنید.</p></body></html>', { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+        return (await caches.match('/offline')) || new Response('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>Visa Guide AF</title><body style="font-family:sans-serif;text-align:center;padding:40px;color:#C30000"><h2>اتصال انترنت برقرار نیست</h2><p>لطفاً اتصال خود را بررسی کرده و دوباره تلاش کنید.</p></body></html>', { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
       })
     );
     return;

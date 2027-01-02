@@ -701,7 +701,7 @@
                 '<p class="opp-success-note">' + esc(T('registrationStatusNote')) + '</p>' +
                 '<div class="opp-modal-actions">' +
                     '<a class="vgaf-btn opp-btn-wa" href="' + esc(waFollow) + '" target="_blank" rel="noopener">' + V.waIcon() + '<span>' + esc(T('continueOnWhatsApp')) + '</span></a>' +
-                    '<a class="vgaf-btn vgaf-btn-outline" href="/cart.html">' + V.icon('wallet', 17) + '<span>' + esc(T('trackInCart')) + '</span></a>' +
+                    '<a class="vgaf-btn vgaf-btn-outline" href="/cart">' + V.icon('wallet', 17) + '<span>' + esc(T('trackInCart')) + '</span></a>' +
                 '</div>' +
                 '<div class="opp-success-id"><span class="vgaf-sr">' + esc(T('registrationId')) + '</span></div></div>';
         }
@@ -825,7 +825,7 @@
                 return;
             }
             if (!current) {
-                host.innerHTML = '<div class="vgaf-state"><div class="vgaf-state-icon">' + V.icon('alert-circle', 26) + '</div><h3>' + esc(T('noResults')) + '</h3><a class="vgaf-btn" href="/' + (kind === 'job' ? 'jobs' : 'scholarships') + '.html">' + esc(T(kind === 'job' ? 'jobsTitle' : 'scholarshipsTitle')) + '</a></div>';
+                host.innerHTML = '<div class="vgaf-state"><div class="vgaf-state-icon">' + V.icon('alert-circle', 26) + '</div><h3>' + esc(T('noResults')) + '</h3><a class="vgaf-btn" href="/' + (kind === 'job' ? 'jobs' : 'scholarships') + '">' + esc(T(kind === 'job' ? 'jobsTitle' : 'scholarshipsTitle')) + '</a></div>';
                 return;
             }
             host.innerHTML = detailHtml(current);

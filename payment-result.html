@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/app.css?v=20261242">
+    <link rel="stylesheet" href="/app.css?v=20270102b">
     <meta name="theme-color" content="#C30000">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,7 +32,7 @@
         </header>
         <div id="paymentResult" aria-live="polite"></div>
     </main>
-    <script src="/app.js?v=20261242" defer></script>
+    <script src="/app.js?v=20270102b" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var V = window.VGAF;
@@ -125,8 +125,8 @@
                     (rows ? '<div class="vgaf-pr-rows">' + rows + '</div>' : '') +
                     '<div class="vgaf-pr-actions">' +
                         ((state.canRetry) ? '<button type="button" class="vgaf-btn" id="prRetryBtn">' + V.icon('refresh', 17) + '<span>' + V.esc(tr.retry) + '</span></button>' : '') +
-                        '<a class="vgaf-btn vgaf-btn-outline" href="/cart.html">' + V.icon('wallet', 17) + '<span>' + V.esc(tr.track) + '</span></a>' +
-                        '<a class="vgaf-btn vgaf-btn-ghost-dark" href="/index.html">' + V.icon('house', 17) + '<span>' + V.esc(tr.home) + '</span></a>' +
+                        '<a class="vgaf-btn vgaf-btn-outline" href="/cart">' + V.icon('wallet', 17) + '<span>' + V.esc(tr.track) + '</span></a>' +
+                        '<a class="vgaf-btn vgaf-btn-ghost-dark" href="/">' + V.icon('house', 17) + '<span>' + V.esc(tr.home) + '</span></a>' +
                     '</div>' +
                     '<p class="vgaf-pr-note">' + V.icon('shield', 14) + '<span>' + V.esc(tr.insecureNote) + '</span></p>' +
                 '</section>';

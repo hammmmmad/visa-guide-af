@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="/app.css?v=20261244">
+    <link rel="stylesheet" href="/app.css?v=20270102b">
     <meta name="theme-color" content="#C30000">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,19 +25,21 @@
 <body class="light-mode vgaf-app" data-vgaf-app="1">
     <div id="appTopControls"></div>
     <main class="vgaf-main">
-        <a class="vgaf-back-link" href="/categories.html"><span class="vgaf-back-icon"></span><span data-i18n="back"></span></a>
+        <a class="vgaf-back-link" href="/categories"><span class="vgaf-back-icon"></span><span data-i18n="back"></span></a>
         <header class="vgaf-page-head">
             <p class="vgaf-eyebrow" data-i18n="navCategories"></p>
             <h1 class="vgaf-page-title" data-i18n="visaTitle"></h1>
             <p class="vgaf-page-subtitle" data-i18n="visaSubtitle"></p>
         </header>
+        <nav class="vgaf-country-ticker" id="visaCountryTicker" aria-label="Humanitarian Visa" hidden></nav>
         <div id="visaResults" aria-live="polite"></div>
     </main>
-    <script src="/app.js?v=20261244" defer></script>
+    <script src="/app.js?v=20270102b" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var V = window.VGAF;
             var results = document.getElementById('visaResults');
+            var ticker = document.getElementById('visaCountryTicker');
             var items = [];
             var loaded = false;
             var openId = null;
@@ -171,7 +173,33 @@
                     }
                 }
             }
+            function tickerLinkHtml(item, duplicate) {
+                var d = item.data || {};
+                var lang = V.getLang();
+                var raw = V.pickLang(d.country_name, lang) || V.pickLang(d.title, lang) || V.t('country');
+                var name = String(raw || '').replace(/\s+/g, ' ').trim();
+                var href = V.permanentUrl('visa', item.id);
+                return '<a class="vgaf-country-ticker-link" href="' + V.esc(href) + '" title="' + V.esc(name) + '"' + (duplicate ? ' tabindex="-1" aria-hidden="true"' : '') + '>' +
+                    V.icon('plane', 14) + '<span class="vgaf-country-ticker-name">' + V.esc(name) + '</span></a>';
+            }
+            function paintTicker() {
+                if (!ticker) return;
+                if (!loaded || !items.length) {
+                    ticker.innerHTML = '';
+                    ticker.hidden = true;
+                    return;
+                }
+                ticker.hidden = false;
+                ticker.setAttribute('aria-label', V.t('visaTitle'));
+                var links = items.map(function (item) { return tickerLinkHtml(item, false); }).join('');
+                var dupLinks = items.map(function (item) { return tickerLinkHtml(item, true); }).join('');
+                ticker.innerHTML = '<div class="vgaf-country-ticker-inner">' +
+                    '<div class="vgaf-country-ticker-group">' + links + '</div>' +
+                    '<div class="vgaf-country-ticker-group" aria-hidden="true">' + dupLinks + '</div>' +
+                '</div>';
+            }
             function paint() {
+                paintTicker();
                 if (!loaded) { results.innerHTML = '<div class="vgaf-state"><div class="vgaf-spinner"></div>' + V.esc(V.t('loading')) + '</div>'; return; }
                 if (!items.length) {
                     results.innerHTML = '<div class="vgaf-state"><div class="vgaf-state-icon">' + V.icon('plane', 26) + '</div><h3>' + V.esc(V.t('visaEmpty')) + '</h3><p>' + V.esc(V.t('visaEmptyHint')) + '</p></div>';

@@ -634,7 +634,7 @@
       body { padding-bottom: env(safe-area-inset-bottom); }
     }
   </style>
-    <link rel="stylesheet" href="/app.css?v=20261242">
+    <link rel="stylesheet" href="/app.css?v=20270102b">
     <meta name="theme-color" content="#C30000">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -650,7 +650,7 @@
 <body class="light-mode">
   <nav class="navbar">
     <div class="nav-inner">
-      <a href="index.html" class="logo-wrap">
+      <a href="/" class="logo-wrap">
         <img src="images/kha.jpg" alt="logo">
         <div class="logo-name">VISA GUIDE AF<small>رهنمای ویزا</small></div>
       </a>
@@ -658,13 +658,13 @@
       <div class="nav-wrap">
         <span class="nav-pill" id="navPill"></span>
         <ul class="nav-links" id="navLinks">
-          <li><a href="index.html"><span class="nav-icon"><img src="images/home.png"></span> <span class="nav-label" data-key="home">خانه</span></a></li>
-          <li><a href="services.html" class="active"><span class="nav-icon"><img src="images/customer.png"></span> <span class="nav-label" data-key="services">خدمات</span></a></li>
-          <li><a href="agents.html"><span class="nav-icon"><img src="images/map.png"></span> <span class="nav-label" data-key="agents">نماینده گی</span></a></li>
-          <li><a href="contact.html"><span class="nav-icon"><img src="images/call.png"></span> <span class="nav-label" data-key="contact">تماس</span></a></li>
-          <li><a href="faq.html"><span class="nav-icon"><img src="images/f&a.png"></span> <span class="nav-label" data-key="faq">سوالات</span></a></li>
-          <li><a href="news/day-news/day.html"><span class="nav-icon"><img src="images/event.png"></span> <span class="nav-label" data-key="news">اخبار</span></a></li>
-          <li><a href="document.html"><span class="nav-icon"><img src="images/event.png"></span> <span class="nav-label" data-key="documents">مستندات</span></a></li>
+          <li><a href="/"><span class="nav-icon"><img src="images/home.png"></span> <span class="nav-label" data-key="home">خانه</span></a></li>
+          <li><a href="/services" class="active"><span class="nav-icon"><img src="images/customer.png"></span> <span class="nav-label" data-key="services">خدمات</span></a></li>
+          <li><a href="/agents"><span class="nav-icon"><img src="images/map.png"></span> <span class="nav-label" data-key="agents">نماینده گی</span></a></li>
+          <li><a href="/contact"><span class="nav-icon"><img src="images/call.png"></span> <span class="nav-label" data-key="contact">تماس</span></a></li>
+          <li><a href="/faq"><span class="nav-icon"><img src="images/f&a.png"></span> <span class="nav-label" data-key="faq">سوالات</span></a></li>
+          <li><a href="/news/day-news/day"><span class="nav-icon"><img src="images/event.png"></span> <span class="nav-label" data-key="news">اخبار</span></a></li>
+          <li><a href="/document"><span class="nav-icon"><img src="images/event.png"></span> <span class="nav-label" data-key="documents">مستندات</span></a></li>
         </ul>
       </div>
 
@@ -788,28 +788,28 @@
 
     const services = {
       fa: [
-        { title: "مشاوره رایگان مهاجرت", desc: "ارائه مشاوره ابتدایی و تخصصی به‌صورت رایگان، جهت آشنایی شما با مسیرهای مختلف مهاجرت.", icon: "fas fa-handshake", color: "#007AFF", link: "contact/consulting.html" },
-        { title: "نشر اخبار مهاجرتی", desc: "پوشش تازه‌ترین اخبار و تحولات مهاجرتی تا شما همیشه از آخرین تغییرات آگاه باشید.", icon: "fas fa-newspaper", color: "#34C759", link: "news/day-news/day.html" },
-        { title: "ثبت‌نام ویزاهای بشردوستانه", desc: "راهنمایی و همراهی در پروسه ثبت‌نام ویزاهای بشردوستانه با معلومات دقیق.", icon: "fas fa-passport", color: "#FF9500", link: "visa/visa.html" },
-        { title: "رهنمودهای مهاجرتی", desc: "رهنمودهای گام به گام از انتخاب مقصد تا آماده‌سازی مدارک.", icon: "fas fa-map-signs", color: "#FF3B30", link: "guide.html" },
-        { title: "سمینارهای تقویتی", desc: "جلسات آموزشی و سمینارهای کاربردی جهت ارتقای دانش شما در زمینه مهاجرت.", icon: "fas fa-chalkboard-teacher", color: "#5856D6", link: "sem/sem.html" },
-        { title: "مشاور هوش مصنوعی", desc: "استفاده از هوش مصنوعی برای پاسخ به سوالات مهاجرتی به صورت فوری.", icon: "fas fa-robot", color: "#AF52DE", link: "ai.html" }
+        { title: "مشاوره رایگان مهاجرت", desc: "ارائه مشاوره ابتدایی و تخصصی به‌صورت رایگان، جهت آشنایی شما با مسیرهای مختلف مهاجرت.", icon: "fas fa-handshake", color: "#007AFF", link: "/contact/consulting" },
+        { title: "نشر اخبار مهاجرتی", desc: "پوشش تازه‌ترین اخبار و تحولات مهاجرتی تا شما همیشه از آخرین تغییرات آگاه باشید.", icon: "fas fa-newspaper", color: "#34C759", link: "/news/day-news/day" },
+        { title: "ثبت‌نام ویزاهای بشردوستانه", desc: "راهنمایی و همراهی در پروسه ثبت‌نام ویزاهای بشردوستانه با معلومات دقیق.", icon: "fas fa-passport", color: "#FF9500", link: "/visa/visa" },
+        { title: "رهنمودهای مهاجرتی", desc: "رهنمودهای گام به گام از انتخاب مقصد تا آماده‌سازی مدارک.", icon: "fas fa-map-signs", color: "#FF3B30", link: "/guide" },
+        { title: "سمینارهای تقویتی", desc: "جلسات آموزشی و سمینارهای کاربردی جهت ارتقای دانش شما در زمینه مهاجرت.", icon: "fas fa-chalkboard-teacher", color: "#5856D6", link: "/sem/sem" },
+        { title: "مشاور هوش مصنوعی", desc: "استفاده از هوش مصنوعی برای پاسخ به سوالات مهاجرتی به صورت فوری.", icon: "fas fa-robot", color: "#AF52DE", link: "/ai" }
       ],
       en: [
-        { title: "Free Migration Consultation", desc: "Free initial and specialized consultation to help you choose the best immigration path.", icon: "fas fa-handshake", color: "#007AFF", link: "contact/consulting.html" },
-        { title: "Immigration News", desc: "Latest immigration news so you stay updated with all changes.", icon: "fas fa-newspaper", color: "#34C759", link: "news/day-news/day.html" },
-        { title: "Humanitarian Visa Registration", desc: "Guidance in humanitarian visa registration with accurate information.", icon: "fas fa-passport", color: "#FF9500", link: "visa/visa.html" },
-        { title: "Immigration Guidelines", desc: "Step-by-step guidance from destination selection to document preparation.", icon: "fas fa-map-signs", color: "#FF3B30", link: "guide.html" },
-        { title: "Strengthening Seminars", desc: "Educational sessions to enhance your immigration knowledge.", icon: "fas fa-chalkboard-teacher", color: "#5856D6", link: "sem/sem.html" },
-        { title: "AI Advisor", desc: "Use AI to get instant answers to your immigration questions.", icon: "fas fa-robot", color: "#AF52DE", link: "ai.html" }
+        { title: "Free Migration Consultation", desc: "Free initial and specialized consultation to help you choose the best immigration path.", icon: "fas fa-handshake", color: "#007AFF", link: "/contact/consulting" },
+        { title: "Immigration News", desc: "Latest immigration news so you stay updated with all changes.", icon: "fas fa-newspaper", color: "#34C759", link: "/news/day-news/day" },
+        { title: "Humanitarian Visa Registration", desc: "Guidance in humanitarian visa registration with accurate information.", icon: "fas fa-passport", color: "#FF9500", link: "/visa/visa" },
+        { title: "Immigration Guidelines", desc: "Step-by-step guidance from destination selection to document preparation.", icon: "fas fa-map-signs", color: "#FF3B30", link: "/guide" },
+        { title: "Strengthening Seminars", desc: "Educational sessions to enhance your immigration knowledge.", icon: "fas fa-chalkboard-teacher", color: "#5856D6", link: "/sem/sem" },
+        { title: "AI Advisor", desc: "Use AI to get instant answers to your immigration questions.", icon: "fas fa-robot", color: "#AF52DE", link: "/ai" }
       ],
       ps: [
-        { title: "وړیا د مهاجرت مشوره", desc: "د کډوالۍ لپاره وړیا تخصصي مشوره.", icon: "fas fa-handshake", color: "#007AFF", link: "contact/consulting.html" },
-        { title: "د کډوالۍ خبرونه", desc: "د کډوالۍ وروستي خبرونه.", icon: "fas fa-newspaper", color: "#34C759", link: "news/day-news/day.html" },
-        { title: "د بشري ویزې ثبتنام", desc: "د بشري ویزې ثبتنام کې لارښوونه.", icon: "fas fa-passport", color: "#FF9500", link: "visa/visa.html" },
-        { title: "د کډوالۍ لارښودونه", desc: "د مهاجرت مرحلو ګام پرګام لارښوونه.", icon: "fas fa-map-signs", color: "#FF3B30", link: "guide.html" },
-        { title: "سیمینارونه", desc: "ستاسو د مهاجرت پوهه لوړوي.", icon: "fas fa-chalkboard-teacher", color: "#5856D6", link: "sem/sem.html" },
-        { title: "AI مشاور", desc: "AI سره د مهاجرت پوښتنو ځوابونه.", icon: "fas fa-robot", color: "#AF52DE", link: "ai.html" }
+        { title: "وړیا د مهاجرت مشوره", desc: "د کډوالۍ لپاره وړیا تخصصي مشوره.", icon: "fas fa-handshake", color: "#007AFF", link: "/contact/consulting" },
+        { title: "د کډوالۍ خبرونه", desc: "د کډوالۍ وروستي خبرونه.", icon: "fas fa-newspaper", color: "#34C759", link: "/news/day-news/day" },
+        { title: "د بشري ویزې ثبتنام", desc: "د بشري ویزې ثبتنام کې لارښوونه.", icon: "fas fa-passport", color: "#FF9500", link: "/visa/visa" },
+        { title: "د کډوالۍ لارښودونه", desc: "د مهاجرت مرحلو ګام پرګام لارښوونه.", icon: "fas fa-map-signs", color: "#FF3B30", link: "/guide" },
+        { title: "سیمینارونه", desc: "ستاسو د مهاجرت پوهه لوړوي.", icon: "fas fa-chalkboard-teacher", color: "#5856D6", link: "/sem/sem" },
+        { title: "AI مشاور", desc: "AI سره د مهاجرت پوښتنو ځوابونه.", icon: "fas fa-robot", color: "#AF52DE", link: "/ai" }
       ]
     };
 
@@ -936,7 +936,7 @@
     applyLanguage('fa');
     setTimeout(updateNavPill, 50);
   </script>
-    <script src="/app.js?v=20261242" defer></script>
+    <script src="/app.js?v=20270102b" defer></script>
     <script src="/pwa.js?v=1" defer></script>
 </body>
 
