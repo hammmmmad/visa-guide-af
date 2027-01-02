@@ -1,12 +1,15 @@
 'use strict';
 
 /* Visa Guide AF — PWA service worker (installable app + offline shell) */
-const CACHE_NAME = 'vgaf-pwa-v11';
+const CACHE_NAME = 'vgaf-pwa-v12';
 const CORE_ASSETS = [
   '/',
   '/offline',
+  '/ai',
   '/app.css',
   '/app.js',
+  '/ai.css',
+  '/ai.js',
   '/motion.css',
   '/motion.js',
   '/experience.css',

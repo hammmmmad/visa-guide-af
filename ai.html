@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="vgaf-supabase-url" content="https://kupggbtpgpggeqziajkh.supabase.co">
+    <meta name="vgaf-supabase-key" content="sb_publishable_DF6KISDi7ttCVVaD9tIrSA_qkBJXbH3">
+    <title>VISA GUIDE AF — دستیار هوشمند</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/app.css?v=20270102e">
+    <meta name="theme-color" content="#C30000">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Visa Guide AF">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+    <link rel="stylesheet" href="/pwa.css?v=1">
+    <link rel="stylesheet" href="/motion.css?v=20270102c">
+    <link rel="stylesheet" href="/experience-pages.css?v=20270102b">
+    <link rel="stylesheet" href="/ai.css?v=20270102a">
+</head>
+<body class="light-mode vgaf-app" data-vgaf-app="1">
+    <div id="appTopControls"></div>
+    <main class="vgaf-main ai-main">
+        <a class="vgaf-back-link" href="/more"><span class="vgaf-back-icon" id="aiBackIcon"></span><span data-i18n="moreTitle"></span></a>
+        <header class="vgaf-page-head ai-head">
+            <p class="vgaf-eyebrow" id="aiEyebrow"></p>
+            <h1 class="vgaf-page-title" id="aiTitle"></h1>
+            <p class="vgaf-page-subtitle" id="aiSubtitle"></p>
+        </header>
+
+        <section class="ai-shell" aria-labelledby="aiChatTitle">
+            <div class="ai-topbar">
+                <div class="ai-agent">
+                    <span class="ai-avatar" id="aiAvatar" aria-hidden="true"></span>
+                    <div class="ai-agent-copy">
+                        <h2 id="aiChatTitle"></h2>
+                        <p><span class="ai-status-dot" aria-hidden="true"></span><span id="aiAgentStatus"></span></p>
+                    </div>
+                </div>
+                <button type="button" class="ai-reset" id="aiReset" aria-label="New chat">
+                    <span class="ai-reset-icon" id="aiResetIcon" aria-hidden="true"></span>
+                    <span id="aiResetLabel"></span>
+                </button>
+            </div>
+
+            <div class="ai-topics" id="aiTopics" role="group" aria-label="Topics"></div>
+
+            <div class="ai-log" id="aiLog" role="log" aria-live="polite" aria-relevant="additions text"></div>
+
+            <form class="ai-composer" id="aiForm" autocomplete="off" novalidate>
+                <label class="ai-sr" for="aiInput" id="aiInputLabel"></label>
+                <input id="aiInput" class="ai-input" type="text" maxlength="500" inputmode="text" enterkeyhint="send" aria-describedby="aiFoot">
+                <button type="submit" class="ai-send" id="aiSend">
+                    <span id="aiSendLabel"></span>
+                    <span id="aiSendIcon" aria-hidden="true"></span>
+                </button>
+            </form>
+
+            <div class="ai-foot" id="aiFoot">
+                <span id="aiFootNote"></span>
+                <a class="ai-wa-inline" id="aiWaInline" href="https://wa.me/93792665622" target="_blank" rel="noopener"></a>
+            </div>
+        </section>
+    </main>
+
+    <script src="/app.js?v=20270102e" defer></script>
+    <script src="/ai.js?v=20270102a" defer></script>
+    <script src="/pwa.js?v=1" defer></script>
+    <script src="/vendor/gsap.min.js" defer></script>
+    <script src="/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="/vendor/lenis.min.js" defer></script>
+    <script src="/motion.js?v=20270102c" defer></script>
+    <script src="/experience-pages.js?v=20270102b" defer></script>
+</body>
+</html>

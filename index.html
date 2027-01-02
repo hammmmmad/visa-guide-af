@@ -28,7 +28,7 @@
     --ios-purple: #AF52DE;
 
     --bg-primary: #FFFFFF;
-    --bg-secondary: #FFFAFA;
+    --bg-secondary: #E7F4FB;
     --bg-tertiary: #FFFFFF;
 
     --label-primary: #000000;
@@ -100,6 +100,7 @@ body {
 }
 
 button, a { -webkit-tap-highlight-color: transparent; }
+button, input, select, textarea { font-family: var(--font); }
 
 /* ============================================
    TOP CONTROLS — Language selector + theme toggle
@@ -1608,8 +1609,8 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
     <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="stylesheet" href="/pwa.css?v=1">
-    <link rel="stylesheet" href="/motion.css?v=20270102b">
-    <link rel="stylesheet" href="/experience.css?v=20270102c">
+    <link rel="stylesheet" href="/motion.css?v=20270102c">
+    <link rel="stylesheet" href="/experience.css?v=20270102d">
 </head>
 
 <body class="light-mode">
@@ -2020,7 +2021,7 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
         </section>
     </main>
 
-    <!-- Bottom Navigation: More · Categories · Home · Agent · Payments -->
+    <!-- Bottom Navigation: More · Categories · Home · Agent · AI -->
     <nav class="bottom-nav-shell" aria-label="Primary navigation">
         <div class="bottom-nav" id="bottomNav">
             <a href="/more" class="nav-item">
@@ -2043,9 +2044,9 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 <span class="nav-label" data-key="navRep">نماینده</span>
             </a>
 
-            <a href="/cart" class="nav-item">
-                <span class="nav-icon"><i data-lucide="wallet"></i></span>
-                <span class="nav-label" data-key="navPayments">پرداخت‌ها</span>
+            <a href="/ai" class="nav-item">
+                <span class="nav-icon"><i data-lucide="sparkles"></i></span>
+                <span class="nav-label" data-key="navAi">هوش مصنوعی</span>
             </a>
         </div>
     </nav>
@@ -2057,7 +2058,7 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             fa: {
                 home: "خانه", services: "خدمات", ai: "هوش مصنوعی", contact: "تماس", faq: "سوالات", news: "اخبار",
                 documents: "مستندات", agents: "نماینده گی", guide: "رهنمودهای مهاجرتی", visa: "ویزای بشردوستانه",
-                navMore: "بیشتر", navCategories: "دسته‌بندی‌ها", navHome: "خانه", navRep: "نماینده", navPayments: "پرداخت‌ها",
+                navMore: "بیشتر", navCategories: "دسته‌بندی‌ها", navHome: "خانه", navRep: "نماینده", navPayments: "پرداخت‌ها", navAi: "هوش مصنوعی",
                 moreTitle: "بیشتر", moreSubtitle: "دسترسی سریع به همه بخش‌ها",
                 selectLang: "انتخاب زبان", themeToDark: "تغییر به حالت تاریک", themeToLight: "تغییر به حالت روشن",
                 close: "بستن",
@@ -2139,7 +2140,7 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             ps: {
                 home: "کور", services: "خدمات", ai: "AI", contact: "اړیکه", faq: "پوښتنې", news: "خبرونه",
                 documents: "اسناد", agents: "استازي", guide: "د مهاجرت لارښوونې", visa: "بشردوستانه ویزه",
-                navMore: "نور", navCategories: "کټګورۍ", navHome: "کور", navRep: "استازی", navPayments: "تادیات",
+                navMore: "نور", navCategories: "کټګورۍ", navHome: "کور", navRep: "استازی", navPayments: "تادیات", navAi: "هوش مصنوعي",
                 moreTitle: "نور", moreSubtitle: "ټولو برخو ته چټک لاسرسی",
                 selectLang: "ژبه وټاکئ", themeToDark: "تیاره حالت ته بدلون", themeToLight: "روښانه حالت ته بدلون",
                 close: "بندول",
@@ -2221,7 +2222,7 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             en: {
                 home: "Home", services: "Services", ai: "AI Assistant", contact: "Contact", faq: "FAQ", news: "News",
                 documents: "Documents", agents: "Agents", guide: "Immigration Guides", visa: "Humanitarian Visa",
-                navMore: "More", navCategories: "Categories", navHome: "Home", navRep: "Agent", navPayments: "Payments",
+                navMore: "More", navCategories: "Categories", navHome: "Home", navRep: "Agent", navPayments: "Payments", navAi: "AI Assistant",
                 moreTitle: "More", moreSubtitle: "Quick access to all sections",
                 selectLang: "Select language", themeToDark: "Switch to dark mode", themeToLight: "Switch to light mode",
                 close: "Close",
@@ -2960,7 +2961,7 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
     <script src="/vendor/gsap.min.js" defer></script>
     <script src="/vendor/ScrollTrigger.min.js" defer></script>
     <script src="/vendor/lenis.min.js" defer></script>
-    <script src="/motion.js?v=20270102b" defer></script>
+    <script src="/motion.js?v=20270102c" defer></script>
     <script src="/vendor/world-land.js?v=20270102b" defer></script>
     <script src="/experience.js?v=20270102b" defer></script>
 </body>

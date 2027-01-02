@@ -61,15 +61,16 @@ body.vgaf-app {
     radial-gradient(46vw 46vw at -8% 42%, rgba(227, 160, 75, 0.08), transparent 66%);
   background-repeat: no-repeat;
 }
-/* Snow-white light body (CSS snow #FFFAFA) with a faint frost haze */
+/* Icy blue–teal light body: a cool, alive backdrop that makes red cards pop */
 body.light-mode,
 body.vgaf-app.light-mode {
-  background-color: #FFFAFA;
+  background-color: #E7F4FB;
   background-image:
-    radial-gradient(60vw 46vw at 84% -8%, rgba(255, 255, 255, 0.96), transparent 62%),
-    radial-gradient(46vw 42vw at 6% 30%, rgba(214, 234, 255, 0.34), transparent 64%),
-    radial-gradient(52vw 46vw at 72% 104%, rgba(226, 240, 255, 0.42), transparent 66%),
-    radial-gradient(40vw 36vw at 96% 62%, rgba(195, 0, 0, 0.04), transparent 70%);
+    radial-gradient(56vw 44vw at 88% -8%, rgba(56, 189, 248, 0.34), transparent 64%),
+    radial-gradient(48vw 42vw at -4% 28%, rgba(45, 212, 191, 0.30), transparent 66%),
+    radial-gradient(54vw 48vw at 74% 108%, rgba(59, 130, 246, 0.26), transparent 68%),
+    radial-gradient(42vw 38vw at 96% 58%, rgba(195, 0, 0, 0.05), transparent 72%),
+    linear-gradient(165deg, #F3FAFE 0%, #DCEFFA 44%, #D2F0EE 100%);
   background-repeat: no-repeat;
 }
 body.dark-mode,

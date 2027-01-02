@@ -9,7 +9,7 @@
   --vgaf-red: #C30000;
   --vgaf-red-dark: #9E0000;
   --vgaf-red-soft: #FDECEC;
-  --vgaf-bg: #FFFAFA;
+  --vgaf-bg: #E7F4FB;
   --vgaf-surface: #FFFFFF;
   --vgaf-surface-2: #F7F7F9;
   --vgaf-text: #17171A;
@@ -45,7 +45,10 @@
 .vgaf-app a.vgaf-btn-outline,
 .vgaf-app a.vgaf-btn-outline:visited { color: var(--vgaf-red); }
 .vgaf-app a.vgaf-btn-outline:hover { color: var(--vgaf-red); }
-.vgaf-app a.vgaf-btn-soft { color: var(--vgaf-red); }
+.vgaf-app a.vgaf-btn-soft,
+.vgaf-app a.vgaf-btn-soft:visited { color: var(--vgaf-red); }
+.vgaf-app a.vgaf-contact-info-card,
+.vgaf-app a.vgaf-contact-info-card:visited { color: #FFFFFF; }
 .vgaf-app a.vgaf-icon-btn,
 .vgaf-app a.vgaf-icon-btn:visited { color: #FFFFFF; }
 .vgaf-app a.vgaf-icon-btn:hover { color: var(--vgaf-red); }
@@ -438,6 +441,44 @@
   box-shadow: none;
 }
 .vgaf-btn-soft:hover { background: #FADADA; color: var(--vgaf-red-dark); }
+/* Dark mode: lift red text on outline/soft buttons for readable contrast */
+.vgaf-app.dark-mode .vgaf-btn-outline,
+.vgaf-app.dark-mode a.vgaf-btn-outline,
+.vgaf-app.dark-mode a.vgaf-btn-outline:visited { color: #FF8A80; border-color: #FF8A80; }
+.vgaf-app.dark-mode .vgaf-btn-outline:hover,
+.vgaf-app.dark-mode a.vgaf-btn-outline:hover { background: rgba(255, 138, 128, 0.14); color: #FFB4AE; }
+.vgaf-app.dark-mode .vgaf-btn-soft,
+.vgaf-app.dark-mode a.vgaf-btn-soft,
+.vgaf-app.dark-mode a.vgaf-btn-soft:visited { color: #FFB4AE; }
+.vgaf-app.dark-mode .vgaf-btn-soft:hover { background: rgba(255, 138, 128, 0.18); color: #FFD0CC; }
+.vgaf-app.dark-mode a.vgaf-back-link:hover { color: #FF8A80; }
+/* Dark mode: keep red-accent text readable on dark surfaces (totals, links, chips, tabs) */
+.vgaf-app.dark-mode .vgaf-tab:hover { color: #FF8A80; border-color: rgba(255, 138, 128, 0.5); }
+.vgaf-app.dark-mode .vgaf-chip.is-light { color: #FFB4AE; background: rgba(195, 0, 0, 0.26); }
+.vgaf-app.dark-mode .vgaf-cart-line-total,
+.vgaf-app.dark-mode .vgaf-summary-total span:last-child { color: #FF8A80; }
+.vgaf-app.dark-mode .opp-fee-amount { color: #FF8A80; }
+.vgaf-app.dark-mode .opp-fee-label .vgaf-icon,
+.vgaf-app.dark-mode .opp-kv-label .vgaf-icon,
+.vgaf-app.dark-mode .opp-notice-soft .vgaf-icon,
+.vgaf-app.dark-mode .opp-special-label .vgaf-icon,
+.vgaf-app.dark-mode .vgaf-notice .vgaf-icon,
+.vgaf-app.dark-mode .vgaf-info-block h2 .vgaf-icon { color: #FF8A80; }
+.vgaf-app.dark-mode .vgaf-notice.is-success .vgaf-icon { color: #9EF0C8; }
+.vgaf-app.dark-mode .vgaf-payment-box .vgaf-notice .vgaf-icon { color: #FFFFFF; }
+.vgaf-app.dark-mode .opp-kv-link { color: #FF8A80 !important; }
+.vgaf-app.dark-mode .opp-special-option { background: rgba(195, 0, 0, 0.26); color: #FFB4AE; }
+.vgaf-app.dark-mode .vgaf-qty-btn:hover { border-color: #FF8A80; color: #FF8A80; }
+.vgaf-app.dark-mode .vgaf-pay-account .vgaf-pay-copy { background: rgba(195, 0, 0, 0.22); border-color: rgba(255, 138, 128, 0.32); color: #FFB4AE; }
+.vgaf-app.dark-mode .vgaf-pay-account .vgaf-pay-copy:hover { background: rgba(255, 138, 128, 0.2); color: #FFD0CC; }
+.vgaf-app.dark-mode .vgaf-pay-qr-wrap strong { color: #FF9A9A; }
+.vgaf-app.dark-mode .vgaf-contact-required { color: #FF8A80; }
+.vgaf-app.dark-mode .vgaf-manual-pay-extra .vgaf-icon { color: #FF8A80; }
+.vgaf-app.dark-mode .opp-modal-actions .vgaf-btn-outline { background: transparent !important; border-color: #FF8A80 !important; color: #FF8A80 !important; }
+.vgaf-app.dark-mode .opp-modal-actions .vgaf-btn-outline:hover { background: rgba(255, 138, 128, 0.14) !important; color: #FFB4AE !important; }
+.vgaf-app.dark-mode .vgaf-perm-link.is-detail .vgaf-perm-link-icon { background: rgba(195, 0, 0, 0.26); color: #FF8A80; }
+.vgaf-app.dark-mode .vgaf-perm-link.is-detail .vgaf-perm-open:hover,
+.vgaf-app.dark-mode a.vgaf-perm-open.is-detail:hover { background: rgba(255, 138, 128, 0.14); color: #FF8A80; }
 .vgaf-btn-block { width: 100%; }
 .vgaf-btn-sm { min-height: 36px; padding: 7px 12px; font-size: 12.5px; border-radius: 11px; }
 .vgaf-btn i.fa-whatsapp, .vgaf-btn .fa-brands { font-size: 18px; line-height: 1; }
@@ -2378,6 +2419,14 @@ a.vgaf-contact-info-card { transition: transform 0.16s ease, box-shadow 0.16s ea
   -webkit-tap-highlight-color: transparent;
 }
 .vgaf-pay-copy:hover { background: #FADADA; transform: translateY(-1px); }
+/* Copy buttons that sit on the red payment cards stay white with dark-red text */
+.vgaf-pay-copy.is-on-red {
+  background: #FFFFFF;
+  border-color: transparent;
+  color: #9E0000;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.16);
+}
+.vgaf-pay-copy.is-on-red:hover { background: #FFF2F2; color: #7A0000; }
 .vgaf-pay-qr-wrap {
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
   padding: 11px; border-radius: 16px;

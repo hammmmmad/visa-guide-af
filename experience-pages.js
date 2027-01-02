@@ -109,6 +109,7 @@
     }
 
     function injectHeroArt() {
+        if (cleanPath() === '/ai') return;
         var host = heroHost();
         if (!host || host.querySelector('.xpp-hero-art')) return;
         var art = doc.createElement('div');
@@ -151,7 +152,7 @@
 
     function skipCta() {
         var path = cleanPath();
-        return path === '/cart' || path === '/payment-result';
+        return path === '/cart' || path === '/payment-result' || path === '/ai';
     }
 
     function ctaCopy(lang) {

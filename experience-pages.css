@@ -514,12 +514,22 @@ body.vgaf-app .opp-hero-title { letter-spacing: -0.01em; }
   gap: 8px;
   padding: 12px 19px;
   border-radius: 14px;
+  font-family: inherit;
   font-size: 13.5px;
   font-weight: 800;
   text-decoration: none;
   border: 1px solid transparent;
   transition: transform 0.25s var(--xpp-ease), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
 }
+/* Anchor specificity guard: .vgaf-app a { color: inherit } must not wash out CTA text */
+.xpp-cta a.xpp-cta__btn,
+.xpp-cta a.xpp-cta__btn:visited { text-decoration: none; }
+.xpp-cta a.xpp-cta__btn--primary,
+.xpp-cta a.xpp-cta__btn--primary:visited { color: #9E0000; }
+.xpp-cta a.xpp-cta__btn--primary:hover { color: #7A0000; }
+.xpp-cta a.xpp-cta__btn--ghost,
+.xpp-cta a.xpp-cta__btn--ghost:visited { color: #FFFFFF; }
+.xpp-cta a.xpp-cta__btn--ghost:hover { color: #FFFFFF; }
 .xpp-cta__btn svg { width: 16px; height: 16px; }
 [dir="rtl"] .xpp-cta__btn svg { transform: scaleX(-1); }
 .xpp-cta__btn:hover { transform: translateY(-2px); }

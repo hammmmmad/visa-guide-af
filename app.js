@@ -3,7 +3,7 @@
 /* ==========================================================================
    VISA GUIDE AF — Public Web App shared runtime
    - Language (Dari / Pashto / English) + theme (light / dark) persistence
-   - Fixed bottom navigation (More · Categories · Home · Agent · Payments)
+   - Fixed bottom navigation (More · Categories · Home · Agent · AI)
    - Supabase public RPC client (publishable key from meta tags)
    - Cart (localStorage) + WhatsApp / fees settings helpers
    ========================================================================== */
@@ -50,7 +50,7 @@
 
     var STR = {
         fa: {
-            navMore: 'بیشتر', navCategories: 'دسته‌بندی‌ها', navHome: 'خانه', navRep: 'نماینده', navPayments: 'پرداخت‌ها',
+            navMore: 'بیشتر', navCategories: 'دسته‌بندی‌ها', navHome: 'خانه', navRep: 'نماینده', navPayments: 'پرداخت‌ها', navAi: 'هوش مصنوعی',
             moreTitle: 'بیشتر', moreSubtitle: 'دسترسی سریع به همه بخش‌ها', close: 'بستن',
             selectLanguage: 'انتخاب زبان', language: 'زبان', themeLight: 'حالت روشن', themeDark: 'حالت تاریک',
             loading: 'در حال بارگذاری…', loadError: 'بارگذاری اطلاعات ناموفق بود', retry: 'تلاش مجدد',
@@ -121,7 +121,7 @@
             noFeeConfigured: 'فیس ثبت‌نام برای این مورد تنظیم نشده', viewCart: 'مشاهده سبد', appFollowing: 'برای پیگیری، شماره مرجع را نزد خود نگه دارید.'
         },
         ps: {
-            navMore: 'نور', navCategories: 'کټګورۍ', navHome: 'کور', navRep: 'استازی', navPayments: 'تادیات',
+            navMore: 'نور', navCategories: 'کټګورۍ', navHome: 'کور', navRep: 'استازی', navPayments: 'تادیات', navAi: 'هوش مصنوعي',
             moreTitle: 'نور', moreSubtitle: 'ټولو برخو ته ژر لاسرسی', close: 'بندول',
             selectLanguage: 'ژبه وټاکه', language: 'ژبه', themeLight: 'روښانه حالت', themeDark: 'تیاره حالت',
             loading: 'بارېږي…', loadError: 'معلومات بار نشول', retry: 'بیا هڅه',
@@ -192,7 +192,7 @@
             noFeeConfigured: 'د دې مورد لپاره د ثبت فیس نه دی ټاکل شوی', viewCart: 'سبد وګورئ', appFollowing: 'د تعقیب لپاره مرجع شمېره له ځان سره وساتئ.'
         },
         en: {
-            navMore: 'More', navCategories: 'Categories', navHome: 'Home', navRep: 'Agent', navPayments: 'Payments',
+            navMore: 'More', navCategories: 'Categories', navHome: 'Home', navRep: 'Agent', navPayments: 'Payments', navAi: 'AI Assistant',
             moreTitle: 'More', moreSubtitle: 'Quick access to all sections', close: 'Close',
             selectLanguage: 'Select language', language: 'Language', themeLight: 'Light mode', themeDark: 'Dark mode',
             loading: 'Loading…', loadError: 'Could not load data', retry: 'Try again',
@@ -1314,7 +1314,7 @@
             return path === target || path.endsWith(target);
         }
         var labels = {
-            more: t('navMore'), categories: t('navCategories'), home: t('navHome'), rep: t('navRep'), payments: t('navPayments')
+            more: t('navMore'), categories: t('navCategories'), home: t('navHome'), rep: t('navRep'), ai: t('navAi')
         };
         return (
             '<a class="vgaf-nav-item' + (activeFor('/more') ? ' active' : '') + '" href="/more">' +
@@ -1329,9 +1329,8 @@
             '<a class="vgaf-nav-item' + (activeFor('/agents') ? ' active' : '') + '" href="/agents">' +
                 '<span class="vgaf-nav-icon">' + icon('user', 21) + '</span><span class="vgaf-nav-label">' + esc(labels.rep) + '</span>' +
             '</a>' +
-            '<a class="vgaf-nav-item' + (activeFor('/cart') ? ' active' : '') + '" href="/cart">' +
-                '<span class="vgaf-nav-icon">' + icon('wallet', 21) + '</span><span class="vgaf-nav-label">' + esc(labels.payments) + '</span>' +
-                '<span class="vgaf-nav-badge" data-vgaf-cart-badge hidden>0</span>' +
+            '<a class="vgaf-nav-item' + (activeFor('/ai') ? ' active' : '') + '" href="/ai">' +
+                '<span class="vgaf-nav-icon">' + icon('sparkles', 21) + '</span><span class="vgaf-nav-label">' + esc(labels.ai) + '</span>' +
             '</a>'
         );
     }
@@ -1341,7 +1340,8 @@
             { href: '/about', icon: 'shield', key: 'moreAbout' },
             { href: '/contact', icon: 'phone', key: 'moreContact' },
             { href: '/faq', icon: 'info', key: 'moreFaq' },
-            { href: '/guide', icon: 'book-open', key: 'moreGuide' }
+            { href: '/guide', icon: 'book-open', key: 'moreGuide' },
+            { href: '/cart', icon: 'wallet', key: 'navPayments' }
         ];
         var settings = currentSettings.website || {};
         var wa = defaultWaLink();
