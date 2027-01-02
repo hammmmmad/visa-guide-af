@@ -1,0 +1,576 @@
+/* ==========================================================================
+   VISA GUIDE AF — Cinematic Motion System (enhancement layer)
+   Loaded after app.css / inline page styles. Purely additive: every visual
+   effect is progressive and disabled under prefers-reduced-motion.
+   - Glassmorphism top bar & bottom navigation
+   - Ambient brand glows + film grain
+   - Scroll progress rail, page-transition curtain
+   - 3D tilt / glare / magnetic micro-interactions
+   - Hero 3D constellation canvas + gradient title sheen
+   ========================================================================== */
+
+:root {
+  --motion-red: #C30000;
+  --motion-red-bright: #FF453A;
+  --motion-gold: #E3A04B;
+  --motion-gold-deep: #B87722;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --motion-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-glass-bg: rgba(255, 255, 255, 0.72);
+  --motion-glass-border: rgba(255, 255, 255, 0.65);
+  --motion-glass-shadow: 0 20px 60px rgba(15, 15, 20, 0.14), 0 2px 8px rgba(15, 15, 20, 0.06);
+  --motion-nav-bg: linear-gradient(180deg, rgba(206, 0, 0, 0.86) 0%, rgba(160, 0, 0, 0.92) 100%);
+  --motion-nav-shadow: 0 18px 42px rgba(150, 0, 0, 0.32), 0 4px 14px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  --motion-on: 0;
+}
+
+body.dark-mode {
+  --motion-glass-bg: rgba(28, 28, 32, 0.72);
+  --motion-glass-border: rgba(255, 255, 255, 0.12);
+  --motion-glass-shadow: 0 22px 60px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --motion-nav-bg: linear-gradient(180deg, rgba(196, 0, 0, 0.82) 0%, rgba(128, 0, 0, 0.9) 100%);
+  --motion-nav-shadow: 0 20px 46px rgba(0, 0, 0, 0.5), 0 0 26px rgba(195, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   Lenis smooth-scroll required styles
+   -------------------------------------------------------------------------- */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* --------------------------------------------------------------------------
+   Ambient cinematic backdrop — soft brand glows + fine film grain
+   -------------------------------------------------------------------------- */
+body {
+  background-image:
+    radial-gradient(58vw 58vw at 88% -8%, rgba(195, 0, 0, 0.10), transparent 62%),
+    radial-gradient(48vw 48vw at -6% 38%, rgba(227, 160, 75, 0.10), transparent 66%),
+    radial-gradient(42vw 42vw at 60% 108%, rgba(195, 0, 0, 0.07), transparent 64%);
+  background-repeat: no-repeat;
+}
+body.vgaf-app {
+  background-image:
+    radial-gradient(58vw 58vw at 92% -10%, rgba(195, 0, 0, 0.08), transparent 62%),
+    radial-gradient(46vw 46vw at -8% 42%, rgba(227, 160, 75, 0.08), transparent 66%);
+  background-repeat: no-repeat;
+}
+/* Snow-white light body (CSS snow #FFFAFA) with a faint frost haze */
+body.light-mode,
+body.vgaf-app.light-mode {
+  background-color: #FFFAFA;
+  background-image:
+    radial-gradient(60vw 46vw at 84% -8%, rgba(255, 255, 255, 0.96), transparent 62%),
+    radial-gradient(46vw 42vw at 6% 30%, rgba(214, 234, 255, 0.34), transparent 64%),
+    radial-gradient(52vw 46vw at 72% 104%, rgba(226, 240, 255, 0.42), transparent 66%),
+    radial-gradient(40vw 36vw at 96% 62%, rgba(195, 0, 0, 0.04), transparent 70%);
+  background-repeat: no-repeat;
+}
+body.dark-mode,
+body.vgaf-app.dark-mode {
+  background-image:
+    radial-gradient(60vw 60vw at 88% -10%, rgba(255, 69, 58, 0.16), transparent 62%),
+    radial-gradient(46vw 46vw at -6% 44%, rgba(227, 160, 75, 0.08), transparent 66%),
+    radial-gradient(40vw 40vw at 62% 110%, rgba(195, 0, 0, 0.12), transparent 64%);
+}
+
+.motion-grain {
+  position: fixed;
+  inset: -40px;
+  z-index: 2147482000;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  mix-blend-mode: overlay;
+}
+body.dark-mode .motion-grain { opacity: 0.055; }
+
+/* --------------------------------------------------------------------------
+   Scroll progress rail
+   -------------------------------------------------------------------------- */
+.motion-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 2147482500;
+  pointer-events: none;
+  background: rgba(195, 0, 0, 0.06);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.motion-progress.is-active { opacity: 1; }
+.motion-progress__bar {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #FF453A 0%, #C30000 38%, #E3A04B 100%);
+  box-shadow: 0 0 14px rgba(195, 0, 0, 0.55);
+  will-change: transform;
+}
+[dir="rtl"] .motion-progress__bar { transform-origin: 100% 50%; }
+
+/* --------------------------------------------------------------------------
+   Page transition curtain (fallback + initial veil for cross-page flow)
+   -------------------------------------------------------------------------- */
+.motion-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  overflow: hidden;
+  visibility: hidden;
+}
+.motion-transition.is-visible { visibility: visible; }
+.motion-transition__panel {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 70% at 80% 10%, rgba(255, 69, 58, 0.28), transparent 60%),
+    radial-gradient(60% 60% at 12% 90%, rgba(227, 160, 75, 0.16), transparent 62%),
+    linear-gradient(140deg, #0A0405 0%, #1B0609 48%, #3A0509 100%);
+  transform: translate3d(0, 100%, 0);
+  will-change: transform;
+}
+.motion-transition__panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.045) 50%, transparent 100%);
+}
+.motion-transition__mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #FFFFFF;
+  font-family: Vazirmatn, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  opacity: 0;
+  transform: translateY(14px);
+  will-change: transform, opacity;
+}
+.motion-transition__mark img {
+  width: 74px;
+  height: auto;
+  filter: drop-shadow(0 10px 26px rgba(195, 0, 0, 0.55));
+}
+.motion-transition__mark span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* --------------------------------------------------------------------------
+   Glassmorphism — top controls (legacy index + shared app shell)
+   -------------------------------------------------------------------------- */
+.app-controls,
+.vgaf-controls {
+  transition: transform 0.5s var(--motion-ease), filter 0.4s ease;
+  will-change: transform;
+}
+body.motion-scrolled .app-controls,
+body.motion-scrolled .vgaf-controls { transform: scale(0.94); }
+
+.control-btn,
+.vgaf-control-btn {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(140deg, rgba(214, 12, 12, 0.86) 0%, rgba(158, 0, 0, 0.78) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  box-shadow: 0 10px 28px rgba(195, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+}
+.control-btn:hover,
+.vgaf-control-btn:hover {
+  background: linear-gradient(140deg, rgba(232, 24, 24, 0.92) 0%, rgba(176, 0, 0, 0.86) 100%);
+  box-shadow: 0 14px 34px rgba(195, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+.control-btn svg,
+.vgaf-control-btn .vgaf-icon { transition: transform 0.4s var(--motion-spring); }
+.control-btn:hover svg,
+.vgaf-control-btn:hover .vgaf-icon { transform: scale(1.1) rotate(-4deg); }
+
+.lang-menu,
+.vgaf-lang-menu {
+  background: var(--motion-glass-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--motion-glass-border);
+  box-shadow: var(--motion-glass-shadow);
+}
+body.dark-mode .vgaf-lang-menu {
+  background: var(--motion-glass-bg);
+  border-color: var(--motion-glass-border);
+  color: #F5F5F7;
+}
+body.dark-mode .vgaf-lang-option { color: #F5F5F7; }
+body.dark-mode .vgaf-lang-option:hover { background: rgba(255, 255, 255, 0.08); }
+body.dark-mode .vgaf-lang-option.active { background: rgba(195, 0, 0, 0.28); color: #FFB4B4; }
+body.dark-mode .lang-option:hover { background: rgba(255, 255, 255, 0.08); }
+
+@keyframes motionPopIn {
+  0% { opacity: 0; transform: translateY(-14px) scale(0.86); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.app-controls .control-btn,
+.vgaf-controls .vgaf-control-btn {
+  animation: motionPopIn 0.7s var(--motion-spring) backwards;
+}
+.app-controls .control-btn:nth-child(1),
+.vgaf-controls .vgaf-control-btn:nth-child(1) { animation-delay: 0.12s; }
+.app-controls .control-btn:nth-child(2),
+.vgaf-controls .vgaf-control-btn:nth-child(2) { animation-delay: 0.2s; }
+.app-controls .lang-control .control-btn { animation-delay: 0.12s; }
+.app-controls .lang-control .lang-menu { z-index: 5; }
+
+/* --------------------------------------------------------------------------
+   Glassmorphism — bottom navigation (legacy index + shared app shell)
+   -------------------------------------------------------------------------- */
+.bottom-nav-shell,
+.vgaf-bottom-nav-shell {
+  transition: transform 0.55s var(--motion-ease), opacity 0.4s ease;
+  will-change: transform;
+}
+body.motion-nav-compact .bottom-nav-shell,
+body.motion-nav-compact .vgaf-bottom-nav-shell {
+  transform: translate3d(0, 6px, 0) scale(0.985);
+}
+
+.bottom-nav,
+.vgaf-bottom-nav {
+  animation: motionNavRise 0.85s var(--motion-ease) 0.1s backwards;
+  filter: drop-shadow(0 16px 30px rgba(150, 0, 0, 0.26));
+}
+body.dark-mode .bottom-nav,
+body.dark-mode .vgaf-bottom-nav {
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.5));
+}
+@keyframes motionNavRise {
+  0% { opacity: 0; transform: translate3d(0, 110%, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.bottom-nav::before,
+.vgaf-bottom-nav::before {
+  background: var(--motion-nav-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: var(--motion-nav-shadow);
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.nav-item .nav-icon,
+.vgaf-nav-item .vgaf-nav-icon { transition: background 0.28s ease, transform 0.4s var(--motion-spring), box-shadow 0.28s ease; }
+.nav-item.active .nav-icon,
+.vgaf-nav-item.active .vgaf-nav-icon {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+.nav-home .home-orb,
+.vgaf-nav-home .vgaf-home-orb {
+  box-shadow: 0 8px 18px rgba(120, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.nav-home:hover .home-orb,
+.vgaf-nav-home:hover .vgaf-home-orb {
+  box-shadow: 0 12px 24px rgba(120, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+/* --------------------------------------------------------------------------
+   Hero — 3D constellation canvas, gradient sheen, glass details
+   -------------------------------------------------------------------------- */
+.hero { position: relative; isolation: isolate; }
+.motion-hero-canvas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -34px;
+  z-index: -1;
+  width: min(820px, 100%);
+  height: min(560px, 96vw);
+  margin: 0 auto;
+  pointer-events: none;
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(ellipse 58% 62% at 50% 46%, #000 26%, transparent 74%);
+  mask-image: radial-gradient(ellipse 58% 62% at 50% 46%, #000 26%, transparent 74%);
+  transition: opacity 1.2s ease;
+}
+body.motion-home .motion-hero-canvas { opacity: 0.92; }
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.motion-home .hero-title {
+    background: linear-gradient(100deg,
+        var(--label-primary) 0%,
+        var(--label-primary) 32%,
+        #C30000 46%,
+        var(--motion-gold) 54%,
+        var(--label-primary) 68%,
+        var(--label-primary) 100%);
+    background-size: 230% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: motionTitleSheen 11s ease-in-out infinite;
+    padding-bottom: 0.1em;
+  }
+  body.dark-mode.motion-home .hero-title {
+    background-image: linear-gradient(100deg,
+        #FFFFFF 0%,
+        #FFFFFF 32%,
+        #FF6A60 46%,
+        #F2B15C 54%,
+        #FFFFFF 68%,
+        #FFFFFF 100%);
+  }
+}
+@keyframes motionTitleSheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+body.motion-home .badge {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(195, 0, 0, 0.16);
+  box-shadow: 0 8px 22px rgba(195, 0, 0, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+body.dark-mode.motion-home .badge {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #FFE1E1;
+}
+
+/* Buttons: depth, sheen sweep, glass secondary */
+.btn-ios,
+.btn-primary,
+.news-more,
+.vgaf-btn,
+.vgaf-about-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-ios.primary,
+.vgaf-btn:not(.vgaf-btn-outline):not(.vgaf-btn-soft):not(.vgaf-btn-ghost-dark) {
+  background: linear-gradient(140deg, #DA0A0A 0%, #C30000 45%, #980000 100%);
+  box-shadow: 0 10px 26px rgba(195, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+.btn-ios.primary:hover,
+.vgaf-btn:not(.vgaf-btn-outline):not(.vgaf-btn-soft):not(.vgaf-btn-ghost-dark):hover {
+  background: linear-gradient(140deg, #EA1616 0%, #D40000 45%, #A60000 100%);
+  box-shadow: 0 16px 34px rgba(195, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+.btn-ios.secondary {
+  background: rgba(120, 120, 128, 0.10);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(120, 120, 128, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+body.dark-mode .btn-ios.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.btn-ios::after,
+.vgaf-btn::after,
+.news-more::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.28) 45%, transparent 62%);
+  transform: translateX(-140%);
+  transition: transform 0.75s var(--motion-ease);
+  pointer-events: none;
+}
+.btn-ios:hover::after,
+.vgaf-btn:hover::after,
+.news-more:hover::after { transform: translateX(140%); }
+[dir="rtl"] .btn-ios::after,
+[dir="rtl"] .vgaf-btn::after,
+[dir="rtl"] .news-more::after { transform: translateX(140%); }
+[dir="rtl"] .btn-ios:hover::after,
+[dir="rtl"] .vgaf-btn:hover::after,
+[dir="rtl"] .news-more:hover::after { transform: translateX(-140%); }
+
+/* Stats: premium red glass cards */
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(152deg, rgba(216, 10, 10, 0.94) 0%, rgba(163, 0, 0, 0.92) 58%, rgba(120, 0, 0, 0.94) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 14px 34px rgba(195, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+.stat-card::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto auto;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.24), transparent 68%);
+  pointer-events: none;
+}
+.stat-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.12) 48%, transparent 64%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--motion-ease);
+  pointer-events: none;
+}
+.stat-card:hover::after { transform: translateX(120%); }
+.stat-number { font-weight: 800; letter-spacing: -0.5px; }
+
+/* Section titles: accent brand rule (RTL-aware logical properties) */
+.section-title,
+.home-services-head .section-title {
+  position: relative;
+  padding-inline-start: 14px;
+}
+.section-title::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.16em;
+  inset-inline-start: 0;
+  width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FF453A, #C30000 55%, var(--motion-gold));
+  box-shadow: 0 0 14px rgba(195, 0, 0, 0.35);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 0.6s var(--motion-ease);
+}
+.section-title.is-revealed::before { transform: scaleY(1); }
+
+/* --------------------------------------------------------------------------
+   3D tilt, glare, magnetic micro-interactions
+   -------------------------------------------------------------------------- */
+.motion-tilt {
+  position: relative;
+  transition: transform 0.55s var(--motion-ease), box-shadow 0.35s ease, border-color 0.35s ease;
+  transform-style: preserve-3d;
+}
+.motion-tilt.is-tilting,
+.motion-anim .motion-tilt:hover {
+  transform: perspective(950px) rotateX(var(--motion-rx, 0deg)) rotateY(var(--motion-ry, 0deg))
+    translate3d(0, var(--motion-ty, -4px), 0) scale(var(--motion-scale, 1));
+}
+.motion-tilt.is-tilting {
+  transition: transform 0.06s linear, box-shadow 0.35s ease, border-color 0.35s ease;
+  will-change: transform;
+  z-index: 2;
+}
+.motion-tilt.open:hover,
+.motion-tilt.open.is-tilting { transform: none; }
+.motion-tilt.open .motion-glare { opacity: 0; }
+.motion-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--motion-mx, 50%) var(--motion-my, 50%),
+      rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 46%);
+  mix-blend-mode: soft-light;
+  transition: opacity 0.28s ease;
+}
+.motion-tilt.is-tilting .motion-glare { opacity: 1; }
+
+.motion-anim .motion-magnetic {
+  transform: translate3d(var(--motion-tx, 0px), var(--motion-ty, 0px), 0) scale(var(--motion-scale, 1));
+  transition: transform 0.45s var(--motion-spring), box-shadow 0.3s ease, background 0.25s ease;
+  will-change: transform;
+}
+.motion-anim .motion-magnetic.is-magnet-active { transition: transform 0.08s linear, box-shadow 0.3s ease, background 0.25s ease; }
+.motion-anim .motion-magnetic:active { --motion-scale: 0.96; }
+
+/* Card depth polish */
+.news-card,
+.home-service-card,
+.vgaf-card {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.news-card:hover,
+.vgaf-card:hover {
+  box-shadow: 0 22px 52px rgba(195, 0, 0, 0.32), 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Inner page header accent */
+.vgaf-page-title {
+  position: relative;
+  margin-bottom: 12px;
+}
+.vgaf-page-title::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FF453A, #C30000 55%, var(--motion-gold));
+  box-shadow: 0 0 14px rgba(195, 0, 0, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   Toasts — glass surface
+   -------------------------------------------------------------------------- */
+.vgaf-toast {
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion — hard stop for every decorative effect
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .motion-hero-canvas,
+  .motion-grain,
+  .motion-progress { display: none !important; }
+  body.motion-home .hero-title { animation: none; background: none; -webkit-text-fill-color: currentColor; color: var(--label-primary); }
+  .app-controls .control-btn,
+  .vgaf-controls .vgaf-control-btn,
+  .bottom-nav,
+  .vgaf-bottom-nav { animation: none !important; }
+  .motion-tilt,
+  .motion-magnetic,
+  .motion-anim .motion-tilt:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+  .stat-card::after,
+  .btn-ios::after,
+  .vgaf-btn::after,
+  .news-more::after { display: none !important; }
+  body.motion-scrolled .app-controls,
+  body.motion-scrolled .vgaf-controls,
+  body.motion-nav-compact .bottom-nav-shell,
+  body.motion-nav-compact .vgaf-bottom-nav-shell { transform: none !important; }
+}
+
+@media (max-width: 640px) {
+  .motion-hero-canvas { top: -18px; height: 430px; opacity: 0.78; }
+  body.motion-home .motion-hero-canvas { opacity: 0.78; }
+  .section-title { padding-inline-start: 12px; }
+  .section-title::before { width: 3px; }
+}

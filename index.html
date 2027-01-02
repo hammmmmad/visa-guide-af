@@ -28,7 +28,7 @@
     --ios-purple: #AF52DE;
 
     --bg-primary: #FFFFFF;
-    --bg-secondary: #FFFFFF;
+    --bg-secondary: #FFFAFA;
     --bg-tertiary: #FFFFFF;
 
     --label-primary: #000000;
@@ -1608,6 +1608,8 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
     <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="stylesheet" href="/pwa.css?v=1">
+    <link rel="stylesheet" href="/motion.css?v=20270102b">
+    <link rel="stylesheet" href="/experience.css?v=20270102c">
 </head>
 
 <body class="light-mode">
@@ -1714,6 +1716,11 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                     </span>
                 </div>
             </div>
+            <a href="#journey" class="xp-scroll-cue">
+                <span class="xp-scroll-cue__mouse" aria-hidden="true"></span>
+                <span data-key="scrollCue">سفر را آغاز کنید</span>
+                <i data-lucide="chevron-down"></i>
+            </a>
         </section>
 
         <div class="stats-grid">
@@ -1735,9 +1742,242 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             </div>
         </div>
 
+        <!-- ============================================================
+             CINEMATIC JOURNEY — scroll story: Kabul → new life
+             ============================================================ -->
+        <section class="xp-section xp-journey" id="journey" aria-labelledby="journeyHeading">
+            <div class="xp-head">
+                <span class="xp-eyebrow" data-key="journeyEyebrow">مسیر مهاجرت</span>
+                <h2 class="xp-title" id="journeyHeading" data-key="journeyTitle">از کابل تا یک زندگی نو، قدم به قدم</h2>
+                <p class="xp-subtitle" data-key="journeySubtitle">اسکرول کنید تا مسیر کامل ویزا را ببینید؛ در هر مرحله می‌دانید کجا هستید و قدم بعدی چیست.</p>
+            </div>
+            <div class="xp-journey__grid">
+                <div class="xp-journey__stage-col">
+                    <div class="xp-stage" id="xpStage" data-step="0" aria-hidden="true">
+                        <span class="xp-stage__orb"></span>
+                        <div class="xp-stage__top">
+                            <div class="xp-stage__counter">
+                                <span class="xp-stage__counter-label" data-key="stepWord">مرحله</span>
+                                <span class="xp-stage__num" id="xpStageNum">۰۱</span>
+                                <span class="xp-stage__total" data-key="stepTotal">/ ۰۶</span>
+                            </div>
+                            <div class="xp-stage__icons">
+                                <span class="xp-stage__icon is-active"><i data-lucide="map-pin"></i></span>
+                                <span class="xp-stage__icon"><i data-lucide="headphones"></i></span>
+                                <span class="xp-stage__icon"><i data-lucide="file-check-2"></i></span>
+                                <span class="xp-stage__icon"><i data-lucide="send"></i></span>
+                                <span class="xp-stage__icon"><i data-lucide="building-2"></i></span>
+                                <span class="xp-stage__icon"><i data-lucide="plane-takeoff"></i></span>
+                            </div>
+                        </div>
+                        <svg class="xp-route" viewBox="0 0 520 360" preserveAspectRatio="xMidYMid meet" focusable="false">
+                            <defs>
+                                <linearGradient id="xpRouteGrad" x1="0" y1="1" x2="1" y2="0">
+                                    <stop offset="0" stop-color="#E3A04B"></stop>
+                                    <stop offset="0.5" stop-color="#C30000"></stop>
+                                    <stop offset="1" stop-color="#FF5A50"></stop>
+                                </linearGradient>
+                            </defs>
+                            <path class="xp-route__base" d="M 66 296 C 96 268 100 214 128 210 C 158 206 178 262 212 258 C 246 254 250 180 280 168 C 310 156 332 216 362 208 C 394 200 408 112 452 84"></path>
+                            <path class="xp-route__fill" id="xpRouteFill" d="M 66 296 C 96 268 100 214 128 210 C 158 206 178 262 212 258 C 246 254 250 180 280 168 C 310 156 332 216 362 208 C 394 200 408 112 452 84"></path>
+                            <path id="xpRoutePath" d="M 66 296 C 96 268 100 214 128 210 C 158 206 178 262 212 258 C 246 254 250 180 280 168 C 310 156 332 216 362 208 C 394 200 408 112 452 84" fill="none" stroke="none"></path>
+                            <g class="xp-route__node is-current is-done" data-node="0">
+                                <circle class="xp-node-halo" cx="66" cy="296" r="14"></circle>
+                                <circle class="xp-node-dot" cx="66" cy="296" r="5"></circle>
+                            </g>
+                            <g class="xp-route__node" data-node="1">
+                                <circle class="xp-node-halo" cx="128" cy="210" r="14"></circle>
+                                <circle class="xp-node-dot" cx="128" cy="210" r="5"></circle>
+                            </g>
+                            <g class="xp-route__node" data-node="2">
+                                <circle class="xp-node-halo" cx="212" cy="258" r="14"></circle>
+                                <circle class="xp-node-dot" cx="212" cy="258" r="5"></circle>
+                            </g>
+                            <g class="xp-route__node" data-node="3">
+                                <circle class="xp-node-halo" cx="280" cy="168" r="14"></circle>
+                                <circle class="xp-node-dot" cx="280" cy="168" r="5"></circle>
+                            </g>
+                            <g class="xp-route__node" data-node="4">
+                                <circle class="xp-node-halo" cx="362" cy="208" r="14"></circle>
+                                <circle class="xp-node-dot" cx="362" cy="208" r="5"></circle>
+                            </g>
+                            <g class="xp-route__node" data-node="5">
+                                <circle class="xp-node-halo" cx="452" cy="84" r="14"></circle>
+                                <circle class="xp-node-dot" cx="452" cy="84" r="5"></circle>
+                            </g>
+                            <g class="xp-plane" id="xpPlane" transform="translate(66 296)">
+                                <circle r="15"></circle>
+                                <path d="M -12 0 L 10 -7 L 4.5 0 L 10 7 Z"></path>
+                            </g>
+                        </svg>
+                        <div class="xp-stage__bottom">
+                            <span class="xp-stage__caption" id="xpStageCaption">نقطهٔ آغاز</span>
+                            <div class="xp-stage__segs">
+                                <span class="xp-seg is-current"></span>
+                                <span class="xp-seg"></span>
+                                <span class="xp-seg"></span>
+                                <span class="xp-seg"></span>
+                                <span class="xp-seg"></span>
+                                <span class="xp-seg"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <ol class="xp-journey__steps">
+                    <li class="xp-step is-active" data-step="0" aria-current="step">
+                        <div class="xp-step__card">
+                            <div class="xp-step__top">
+                                <span class="xp-step__num" aria-hidden="true">۰۱</span>
+                                <span class="xp-step__icon"><i data-lucide="map-pin"></i></span>
+                            </div>
+                            <span class="xp-step__kicker" data-key="j1Kicker">نقطهٔ آغاز</span>
+                            <h3 class="xp-step__title" data-key="j1Title">از کابل، افغانستان</h3>
+                            <p class="xp-step__desc" data-key="j1Desc">همه‌چیز با یک تصمیم شروع می‌شود. شما مسیر را انتخاب می‌کنید و ما از همان روز اول کنار شما هستیم.</p>
+                            <div class="xp-step__tags">
+                                <span class="xp-tag" data-key="j1Tag1">ارزیابی رایگان شرایط</span>
+                                <span class="xp-tag" data-key="j1Tag2">انتخاب مسیر مناسب</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="xp-step" data-step="1">
+                        <div class="xp-step__card">
+                            <div class="xp-step__top">
+                                <span class="xp-step__num" aria-hidden="true">۰۲</span>
+                                <span class="xp-step__icon"><i data-lucide="headphones"></i></span>
+                            </div>
+                            <span class="xp-step__kicker" data-key="j2Kicker">گام اول</span>
+                            <h3 class="xp-step__title" data-key="j2Title">مشاوره و ارزیابی</h3>
+                            <p class="xp-step__desc" data-key="j2Desc">تیم مشاوران ما شرایط شما را بررسی می‌کنند و صادقانه می‌گویند کدام برنامهٔ ویزا برای شما واقع‌بینانه‌تر و مطمئن‌تر است.</p>
+                            <div class="xp-step__tags">
+                                <span class="xp-tag" data-key="j2Tag1">مشاورهٔ کاملاً رایگان</span>
+                                <span class="xp-tag" data-key="j2Tag2">پاسخ صادقانه، بدون وعدهٔ دروغین</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="xp-step" data-step="2">
+                        <div class="xp-step__card">
+                            <div class="xp-step__top">
+                                <span class="xp-step__num" aria-hidden="true">۰۳</span>
+                                <span class="xp-step__icon"><i data-lucide="file-check-2"></i></span>
+                            </div>
+                            <span class="xp-step__kicker" data-key="j3Kicker">گام دوم</span>
+                            <h3 class="xp-step__title" data-key="j3Title">آماده‌سازی مدارک</h3>
+                            <p class="xp-step__desc" data-key="j3Desc">چک‌لیست شخصی مدارک را دریافت می‌کنید: پاسپورت، عکس‌ها، ترجمه و هر سند لازم؛ ما همه را قدم‌به‌قدم بررسی می‌کنیم تا خطایی نماند.</p>
+                            <div class="xp-step__tags">
+                                <span class="xp-tag" data-key="j3Tag1">چک‌لیست شخصی</span>
+                                <span class="xp-tag" data-key="j3Tag2">بررسی دقیق هر سند</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="xp-step" data-step="3">
+                        <div class="xp-step__card">
+                            <div class="xp-step__top">
+                                <span class="xp-step__num" aria-hidden="true">۰۴</span>
+                                <span class="xp-step__icon"><i data-lucide="send"></i></span>
+                            </div>
+                            <span class="xp-step__kicker" data-key="j4Kicker">گام سوم</span>
+                            <h3 class="xp-step__title" data-key="j4Title">ثبت درخواست</h3>
+                            <p class="xp-step__desc" data-key="j4Desc">فرم‌ها را با دقت پر می‌کنیم، درخواست شما را ثبت می‌کنیم و شمارهٔ پیگیری را برایتان می‌فرستیم تا همیشه از وضعیت باخبر باشید.</p>
+                            <div class="xp-step__tags">
+                                <span class="xp-tag" data-key="j4Tag1">ثبت دقیق و بدون اشتباه</span>
+                                <span class="xp-tag" data-key="j4Tag2">شمارهٔ پیگیری اختصاصی</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="xp-step" data-step="4">
+                        <div class="xp-step__card">
+                            <div class="xp-step__top">
+                                <span class="xp-step__num" aria-hidden="true">۰۵</span>
+                                <span class="xp-step__icon"><i data-lucide="building-2"></i></span>
+                            </div>
+                            <span class="xp-step__kicker" data-key="j5Kicker">گام چهارم</span>
+                            <h3 class="xp-step__title" data-key="j5Title">سفارت و مصاحبه</h3>
+                            <p class="xp-step__desc" data-key="j5Desc">برای وقت سفارت، جمع‌آوری مدارک نهایی و آمادگی مصاحبه همراه شما هستیم؛ سوالات رایج و نکات کلیدی را از قبل تمرین می‌کنید.</p>
+                            <div class="xp-step__tags">
+                                <span class="xp-tag" data-key="j5Tag1">آمادگی کامل مصاحبه</span>
+                                <span class="xp-tag" data-key="j5Tag2">همراهی تا درِ سفارت</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="xp-step" data-step="5">
+                        <div class="xp-step__card">
+                            <div class="xp-step__top">
+                                <span class="xp-step__num" aria-hidden="true">۰۶</span>
+                                <span class="xp-step__icon"><i data-lucide="plane-takeoff"></i></span>
+                            </div>
+                            <span class="xp-step__kicker" data-key="j6Kicker">گام آخر</span>
+                            <h3 class="xp-step__title" data-key="j6Title">ویزا و پرواز به مقصد</h3>
+                            <p class="xp-step__desc" data-key="j6Desc">ویزای شما صادر می‌شود؛ برای بلیط، بیمه، اسکان اولیه و شروع زندگی در مقصد نیز راهنمای شما هستیم. سفر شما از اینجا آغاز می‌شود.</p>
+                            <div class="xp-step__tags">
+                                <span class="xp-tag" data-key="j6Tag1">صدور ویزا</span>
+                                <span class="xp-tag" data-key="j6Tag2">راهنمایی بعد از ورود</span>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             DESTINATIONS GLOBE — interactive 3D dotted earth + panel
+             ============================================================ -->
+        <section class="xp-section xp-globe" id="destinations" aria-labelledby="globeHeading">
+            <div class="xp-head">
+                <span class="xp-eyebrow" data-key="globeEyebrow">مقاصد ویزا</span>
+                <h2 class="xp-title" id="globeHeading" data-key="globeTitle">کرهٔ زمین را بچرخانید و مقصد خود را پیدا کنید</h2>
+                <p class="xp-subtitle" data-key="globeSubtitle">روی کشورها کلیک کنید یا انگشت خود را بکشید؛ شرایط، خدمات و مسیر هر مقصد را ببینید.</p>
+            </div>
+            <div class="xp-globe__grid">
+                <div class="xp-globe__stage" id="xpGlobeStage">
+                    <canvas class="xp-globe__canvas" id="xpGlobeCanvas" role="img" aria-label="کرهٔ سه‌بعدی مقاصد ویزا"></canvas>
+                    <div class="xp-globe__origin"><span data-key="globeOrigin">کابل، افغانستان</span></div>
+                    <button class="xp-globe__spin is-on" id="xpGlobeSpin" type="button" aria-pressed="true" aria-label="چرخش خودکار">
+                        <i data-lucide="rotate-cw"></i>
+                        <span data-key="globeSpin">چرخش خودکار</span>
+                    </button>
+                    <div class="xp-globe__hint">
+                        <i data-lucide="move-horizontal"></i>
+                        <span data-key="globeHint">برای چرخاندن بکشید</span>
+                    </div>
+                    <div class="xp-globe__tip" id="xpGlobeTip" aria-hidden="true"></div>
+                </div>
+                <aside class="xp-globe__panel" id="xpDestPanel" aria-live="polite"></aside>
+            </div>
+            <div class="xp-dest-strip" id="xpDestList" role="group" aria-label="انتخاب مقصد"></div>
+
+            <!-- Live list of current visa countries (Supabase public_items) -->
+            <div class="xp-countries" id="xpCountries" aria-labelledby="xpCountriesHeading">
+                <div class="xp-countries__head">
+                    <div>
+                        <span class="xp-countries__label" data-key="countriesEyebrow">کشورهای فعال</span>
+                        <h3 class="xp-countries__title" id="xpCountriesHeading" data-key="countriesTitle">کشورهای موجود برای ویزای بشردوستانه</h3>
+                        <p class="xp-countries__subtitle" data-key="countriesSubtitle">این فهرست به‌صورت زنده از سیستم مدیریت به‌روزرسانی می‌شود؛ روی هر کشور بزنید تا جزئیات برنامه را ببینید.</p>
+                    </div>
+                    <span class="xp-countries__count" id="xpCountriesCount" hidden></span>
+                </div>
+                <div class="xp-countries__grid" id="xpCountryList" aria-live="polite" aria-busy="false"></div>
+                <div class="xp-countries__state" id="xpCountriesError" role="alert" hidden>
+                    <span class="xp-countries__state-icon"><i data-lucide="wifi-off"></i></span>
+                    <h4 data-key="countriesErrorTitle">بارگذاری فهرست کشورها ناموفق شد</h4>
+                    <p data-key="countriesErrorText">لطفاً اتصال انترنت خود را بررسی کرده و دوباره تلاش کنید.</p>
+                    <button class="xp-countries__retry" id="xpCountriesRetry" type="button">
+                        <i data-lucide="refresh-cw"></i>
+                        <span data-key="countriesRetry">تلاش مجدد</span>
+                    </button>
+                </div>
+                <div class="xp-countries__state" id="xpCountriesEmpty" hidden>
+                    <span class="xp-countries__state-icon"><i data-lucide="globe-2"></i></span>
+                    <h4 data-key="countriesEmptyTitle">هنوز کشوری ثبت نشده است</h4>
+                    <p data-key="countriesEmptyText">به‌زودی کشورها و برنامه‌های ویزای بشردوستانه در این بخش نمایش داده می‌شود.</p>
+                </div>
+            </div>
+        </section>
+
         <section class="section home-services" id="homeServices" aria-labelledby="homeServicesHeading">
-            <div class="home-services-head">
+            <div class="home-services-head xp-head">
                 <div>
+                    <span class="xp-eyebrow" data-key="servicesEyebrow">خدمات ما</span>
                     <h2 class="section-title" id="homeServicesHeading" data-key="homeServicesTitle">خدمات اصلی</h2>
                     <p class="news-subtitle" data-key="homeServicesSubtitle">دسته مورد نیاز خود را انتخاب کنید</p>
                 </div>
@@ -1746,8 +1986,9 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
         </section>
 
         <section class="section news-section" id="news" aria-labelledby="newsHeading">
-            <div class="section-header news-section-head">
+            <div class="section-header news-section-head xp-head">
                 <div>
+                    <span class="xp-eyebrow" data-key="newsEyebrow">تازه‌ترین اخبار</span>
                     <h2 class="section-title" id="newsHeading" data-key="newsTitle">اخبار و به‌روزرسانی‌ها</h2>
                     <p class="news-subtitle" data-key="newsSubtitle">آخرین اطلاعات مهاجرت و ویزا</p>
                 </div>
@@ -1843,6 +2084,7 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 allCaughtUp: "همه اخبار نمایش داده شد",
                 hideDetails: "بستن جزئیات",
                 newsFilterLabel: "فیلتر دسته‌بندی اخبار",
+                servicesEyebrow: "خدمات ما", newsEyebrow: "تازه‌ترین اخبار",
                 homeServicesTitle: "خدمات اصلی", homeServicesSubtitle: "دسته‌بندی مورد نیاز خود را انتخاب کنید",
                 homeVisa: "ویزای بشردوستانه", homeVisaDesc: "کشورها، شرایط و فیس ثبت‌نام",
                 homeScholarships: "بورسیه‌های تحصیلی", homeScholarshipsDesc: "فرصت‌های تحصیلی برای هر سطح",
@@ -1850,7 +2092,49 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 homeSoftware: "توسعه نرم‌افزار", homeSoftwareDesc: "وب‌سایت، اپلیکیشن و سیستم‌های وب",
 
                 downloadApp: "دانلود اپلیکیشن",
-                readMore: "بیشتر بخوانید", breaking: "فوری"
+                readMore: "بیشتر بخوانید", breaking: "فوری",
+                scrollCue: "سفر را آغاز کنید", stepWord: "مرحله", stepTotal: "/ ۰۶",
+                journeyEyebrow: "مسیر مهاجرت",
+                journeyTitle: "از کابل تا یک زندگی نو، قدم به قدم",
+                journeySubtitle: "اسکرول کنید تا مسیر کامل ویزا را ببینید؛ در هر مرحله می‌دانید کجا هستید و قدم بعدی چیست.",
+                j1Kicker: "نقطهٔ آغاز", j1Title: "از کابل، افغانستان",
+                j1Desc: "همه‌چیز با یک تصمیم شروع می‌شود. شما مسیر را انتخاب می‌کنید و ما از همان روز اول کنار شما هستیم.",
+                j1Tag1: "ارزیابی رایگان شرایط", j1Tag2: "انتخاب مسیر مناسب",
+                j2Kicker: "گام اول", j2Title: "مشاوره و ارزیابی",
+                j2Desc: "تیم مشاوران ما شرایط شما را بررسی می‌کنند و صادقانه می‌گویند کدام برنامهٔ ویزا برای شما واقع‌بینانه‌تر و مطمئن‌تر است.",
+                j2Tag1: "مشاورهٔ کاملاً رایگان", j2Tag2: "پاسخ صادقانه، بدون وعدهٔ دروغین",
+                j3Kicker: "گام دوم", j3Title: "آماده‌سازی مدارک",
+                j3Desc: "چک‌لیست شخصی مدارک را دریافت می‌کنید: پاسپورت، عکس‌ها، ترجمه و هر سند لازم؛ ما همه را قدم‌به‌قدم بررسی می‌کنیم تا خطایی نماند.",
+                j3Tag1: "چک‌لیست شخصی", j3Tag2: "بررسی دقیق هر سند",
+                j4Kicker: "گام سوم", j4Title: "ثبت درخواست",
+                j4Desc: "فرم‌ها را با دقت پر می‌کنیم، درخواست شما را ثبت می‌کنیم و شمارهٔ پیگیری را برایتان می‌فرستیم تا همیشه از وضعیت باخبر باشید.",
+                j4Tag1: "ثبت دقیق و بدون اشتباه", j4Tag2: "شمارهٔ پیگیری اختصاصی",
+                j5Kicker: "گام چهارم", j5Title: "سفارت و مصاحبه",
+                j5Desc: "برای وقت سفارت، جمع‌آوری مدارک نهایی و آمادگی مصاحبه همراه شما هستیم؛ سوالات رایج و نکات کلیدی را از قبل تمرین می‌کنید.",
+                j5Tag1: "آمادگی کامل مصاحبه", j5Tag2: "همراهی تا درِ سفارت",
+                j6Kicker: "گام آخر", j6Title: "ویزا و پرواز به مقصد",
+                j6Desc: "ویزای شما صادر می‌شود؛ برای بلیط، بیمه، اسکان اولیه و شروع زندگی در مقصد نیز راهنمای شما هستیم. سفر شما از اینجا آغاز می‌شود.",
+                j6Tag1: "صدور ویزا", j6Tag2: "راهنمایی بعد از ورود",
+                globeEyebrow: "مقاصد ویزا",
+                globeTitle: "کرهٔ زمین را بچرخانید و مقصد خود را پیدا کنید",
+                globeSubtitle: "روی کشورها کلیک کنید یا انگشت خود را بکشید؛ شرایط، خدمات و مسیر هر مقصد را ببینید.",
+                globeOrigin: "کابل، افغانستان", globeHint: "برای چرخاندن بکشید", globeSpin: "چرخش خودکار",
+                globeListLabel: "انتخاب مقصد", globeActive: "برنامهٔ فعال",
+                globePerk1: "بررسی کامل شرایط و مدارک", globePerk2: "ثبت درخواست با پیگیری شفاف", globePerk3: "همراهی تا سفارت و بعد از ورود",
+                globeCta: "مشاهده برنامهٔ ویزا", globeCta2: "مشاورهٔ رایگان",
+                globeCanvasLabel: "کرهٔ سه‌بعدی مقاصد ویزا",
+                countriesEyebrow: "کشورهای فعال",
+                countriesTitle: "کشورهای موجود برای ویزای بشردوستانه",
+                countriesSubtitle: "این فهرست به‌صورت زنده از سیستم مدیریت به‌روزرسانی می‌شود؛ روی هر کشور بزنید تا جزئیات برنامه را ببینید.",
+                countriesWord: "کشور", countriesView: "مشاهدهٔ برنامه",
+                countriesListLabel: "کشورهای ویزای بشردوستانه",
+                countriesLoading: "در حال بارگذاری فهرست کشورها",
+                countriesUntitled: "برنامهٔ ویزا",
+                countriesErrorTitle: "بارگذاری فهرست کشورها ناموفق شد",
+                countriesErrorText: "لطفاً اتصال انترنت خود را بررسی کرده و دوباره تلاش کنید.",
+                countriesRetry: "تلاش مجدد",
+                countriesEmptyTitle: "هنوز کشوری ثبت نشده است",
+                countriesEmptyText: "به‌زودی کشورها و برنامه‌های ویزای بشردوستانه در این بخش نمایش داده می‌شود."
             },
             ps: {
                 home: "کور", services: "خدمات", ai: "AI", contact: "اړیکه", faq: "پوښتنې", news: "خبرونه",
@@ -1882,6 +2166,7 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 allCaughtUp: "ټول خبرونه وښودل شول",
                 hideDetails: "تفصیلات پټول",
                 newsFilterLabel: "د خبرونو کټګوري فلټر",
+                servicesEyebrow: "زموږ خدمتونه", newsEyebrow: "وروستي خبرونه",
                 homeServicesTitle: "اصلي خدمتونه", homeServicesSubtitle: "خپله اړینه کټګوري وټاکئ",
                 homeVisa: "بشردوستانه ویزه", homeVisaDesc: "هېوادونه، شرایط او د ثبت فیس",
                 homeScholarships: "د زده کړې بورسۍ", homeScholarshipsDesc: "د هرې کچې لپاره زده کړې فرصتونه",
@@ -1889,7 +2174,49 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 homeSoftware: "سافټویر جوړول", homeSoftwareDesc: "وېبسایټ، اپلیکیشن او وېب سیستمونه",
 
                 downloadApp: "اپلیکیشن ډاونلوډ",
-                readMore: "نور ولولئ", breaking: "بیړنی"
+                readMore: "نور ولولئ", breaking: "بیړنی",
+                scrollCue: "سفر پیل کړئ", stepWord: "پړاو", stepTotal: "/ ۰۶",
+                journeyEyebrow: "د مهاجرت لاره",
+                journeyTitle: "له کابل څخه تر نوي ژوند پورې، ګام په ګام",
+                journeySubtitle: "اسکرول وکړئ چې د ویزې بشپړه لاره وګورئ؛ په هر پړاو کې پوه شئ چې چېرې یاست او بل ګام څه دی.",
+                j1Kicker: "د پیل نقطه", j1Title: "له کابل، افغانستان",
+                j1Desc: "هر څه د یوې پرېکړې په کولو پیلېږي. تاسو لاره ټاکئ او موږ له لومړۍ ورځې ستاسو ترڅنګ یو.",
+                j1Tag1: "د شرایطو وړیا ارزونه", j1Tag2: "د مناسبي لارې ټاکنه",
+                j2Kicker: "لومړی ګام", j2Title: "مشوره او ارزونه",
+                j2Desc: "زموږ مشاورین ستاسو شرایط څېړي او په رښتیني ډول درته وايي چې کومه ویزه برنامه ستاسو لپاره خوندي او واقع‌بینانه ده.",
+                j2Tag1: "بشپړه وړیا مشوره", j2Tag2: "رښتیني ځواب، پرته له دروغو ژمنو",
+                j3Kicker: "دویم ګام", j3Title: "د اسنادو چمتو کول",
+                j3Desc: "تاسو د اسنادو شخصي چک‌لیست ترلاسه کوئ: پاسپورت، عکسونه، ژباړه او هر اړین سند؛ موږ یې ګام په ګام ګورو چې تېروتنه پاتې نه شي.",
+                j3Tag1: "شخصي چک‌لیست", j3Tag2: "د هر سند دقیقه څېړنه",
+                j4Kicker: "دریم ګام", j4Title: "د غوښتنلیک ثبت",
+                j4Desc: "فورمې په دقت ډکوو، غوښتنلیک مو ثبتوو او د تعقیب شمېره درته لېږو چې تل د حالت خبر یاست.",
+                j4Tag1: "دقیق او بې‌غلطه ثبت", j4Tag2: "ځانګړې تعقیبي شمېره",
+                j5Kicker: "څلورم ګام", j5Title: "سفارت او مرکه",
+                j5Desc: "د سفارت د وخت، د وروستیو اسنادو او د مرکې د چمتووالي لپاره ستاسو ترڅنګ یو؛ عامې پوښتنې او مهم ټکي له مخکې تمرینوئ.",
+                j5Tag1: "بشپړ چمتوالی مرکه", j5Tag2: "تر سفارت دروازې پورې ملتیا",
+                j6Kicker: "وروستی ګام", j6Title: "ویزه او مقصد ته الوتنه",
+                j6Desc: "ستاسو ویزه صادریږي؛ د ټکټ، بیمې، لومړني اوسېدو او په مقصد کې د ژوند د پیل لپاره هم ستاسو لارښود یو. ستاسو سفر له همدې ځایه پیلېږي.",
+                j6Tag1: "ویزې صدور", j6Tag2: "له رسېدو وروسته لارښونه",
+                globeEyebrow: "د ویزې مقصدونه",
+                globeTitle: "ځمکه وڅرخوئ او خپل مقصد پیدا کړئ",
+                globeSubtitle: "پر هېوادونو کلیک وکړئ یا ګوته وښویئ؛ د هر مقصد شرایط، خدمات او لاره وګورئ.",
+                globeOrigin: "کابل، افغانستان", globeHint: "د څرخولو لپاره وښویئ", globeSpin: "اتوماتیک څرخ",
+                globeListLabel: "مقصد وټاکئ", globeActive: "فعاله برنامه",
+                globePerk1: "د شرایطو او اسنادو بشپړه څېړنه", globePerk2: "د غوښتنلیک ثبت له روښانه تعقیب سره", globePerk3: "تر سفارت او له رسېدو وروسته ملتیا",
+                globeCta: "د ویزې برنامه وګورئ", globeCta2: "وړیا مشوره",
+                globeCanvasLabel: "د ویزې مقصدونو درې‌بعدی ځمکه",
+                countriesEyebrow: "فعال هېوادونه",
+                countriesTitle: "د بشردوستانه ویزې لپاره شته هېوادونه",
+                countriesSubtitle: "دا لېست په ژوندي ډول د مدیریت سیستم څخه تازه کېږي؛ پر هر هېواد کلیک وکړئ چې د برنامې تفصیلات وګورئ.",
+                countriesWord: "هېوادونه", countriesView: "برنامه وګورئ",
+                countriesListLabel: "د بشردوستانه ویزې هېوادونه",
+                countriesLoading: "د هېوادونو لېست بارېږي",
+                countriesUntitled: "د ویزې برنامه",
+                countriesErrorTitle: "د هېوادونو لېست بارول ناکام شول",
+                countriesErrorText: "مهرباني وکړئ خپل انټرنیټ اتصال وګورئ او بیا هڅه وکړئ.",
+                countriesRetry: "بیا هڅه",
+                countriesEmptyTitle: "تر اوسه کوم هېواد ثبت شوی نه دی",
+                countriesEmptyText: "ژر به د بشردوستانه ویزې هېوادونه او برنامې په دې برخه کې وښودل شي."
             },
             en: {
                 home: "Home", services: "Services", ai: "AI Assistant", contact: "Contact", faq: "FAQ", news: "News",
@@ -1921,6 +2248,7 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 allCaughtUp: "You're all caught up",
                 hideDetails: "Hide details",
                 newsFilterLabel: "Filter news by category",
+                servicesEyebrow: "What we do", newsEyebrow: "Latest updates",
                 homeServicesTitle: "Main Services", homeServicesSubtitle: "Choose the category you need",
                 homeVisa: "Humanitarian Visa", homeVisaDesc: "Countries, requirements and registration fees",
                 homeScholarships: "Scholarships", homeScholarshipsDesc: "Education opportunities for every level",
@@ -1928,7 +2256,49 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
                 homeSoftware: "Software Development", homeSoftwareDesc: "Websites, apps and web systems",
 
                 downloadApp: "Download App",
-                readMore: "Read More", breaking: "Breaking"
+                readMore: "Read More", breaking: "Breaking",
+                scrollCue: "Begin the journey", stepWord: "Step", stepTotal: "/ 06",
+                journeyEyebrow: "Your migration path",
+                journeyTitle: "From Kabul to a new life, step by step",
+                journeySubtitle: "Scroll to follow the full visa journey. At every step you know where you are and what comes next.",
+                j1Kicker: "The starting point", j1Title: "From Kabul, Afghanistan",
+                j1Desc: "Everything starts with one decision. You choose the path and we stand beside you from day one.",
+                j1Tag1: "Free eligibility check", j1Tag2: "Pick the right route",
+                j2Kicker: "First step", j2Title: "Consultation & assessment",
+                j2Desc: "Our advisors review your situation and tell you honestly which visa program is the most realistic and safest for you.",
+                j2Tag1: "Completely free consultation", j2Tag2: "Honest answers, no false promises",
+                j3Kicker: "Second step", j3Title: "Preparing documents",
+                j3Desc: "You receive a personal document checklist: passport, photos, translations and every required paper. We check each one so nothing is missed.",
+                j3Tag1: "Personal checklist", j3Tag2: "Every document double-checked",
+                j4Kicker: "Third step", j4Title: "Submitting the application",
+                j4Desc: "We complete the forms carefully, submit your application and send you a tracking number so you always know where things stand.",
+                j4Tag1: "Accurate, error-free filing", j4Tag2: "Dedicated tracking number",
+                j5Kicker: "Fourth step", j5Title: "Embassy & interview",
+                j5Desc: "We guide you through booking the embassy appointment, final paperwork and interview prep — practising common questions and key points ahead of time.",
+                j5Tag1: "Full interview preparation", j5Tag2: "Support up to the embassy door",
+                j6Kicker: "Final step", j6Title: "Visa & flight to destination",
+                j6Desc: "Your visa is issued. We also guide you on flights, insurance, first accommodation and settling in. Your new chapter starts here.",
+                j6Tag1: "Visa issued", j6Tag2: "Post-arrival guidance",
+                globeEyebrow: "Visa destinations",
+                globeTitle: "Spin the globe and find your destination",
+                globeSubtitle: "Click a country or drag with your finger to explore requirements, services and the route for each destination.",
+                globeOrigin: "Kabul, Afghanistan", globeHint: "Drag to rotate", globeSpin: "Auto-rotate",
+                globeListLabel: "Choose a destination", globeActive: "Active program",
+                globePerk1: "Full eligibility & document review", globePerk2: "Application filing with transparent tracking", globePerk3: "Support to the embassy and after arrival",
+                globeCta: "View visa program", globeCta2: "Free consultation",
+                globeCanvasLabel: "Interactive 3D globe of visa destinations",
+                countriesEyebrow: "Active countries",
+                countriesTitle: "Countries available for humanitarian visa",
+                countriesSubtitle: "This list updates live from the management system. Tap any country to see the program details.",
+                countriesWord: "countries", countriesView: "View program",
+                countriesListLabel: "Humanitarian visa countries",
+                countriesLoading: "Loading countries list",
+                countriesUntitled: "Visa program",
+                countriesErrorTitle: "Could not load the countries list",
+                countriesErrorText: "Please check your internet connection and try again.",
+                countriesRetry: "Try again",
+                countriesEmptyTitle: "No countries published yet",
+                countriesEmptyText: "Humanitarian visa countries and programs will appear here soon."
             }
         };
 
@@ -2451,6 +2821,7 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             updateThemeButtonLabel();
 
             try { localStorage.setItem('vgaf-lang', lang); } catch (e) {}
+            try { window.dispatchEvent(new CustomEvent('vgaf:langchange', { detail: { lang: lang } })); } catch (e) {}
         }
 
         /* ============================================
@@ -2475,6 +2846,7 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
             if (persist) {
                 try { localStorage.setItem('srs-theme', isDark ? 'dark' : 'light'); } catch (e) {}
             }
+            try { window.dispatchEvent(new CustomEvent('vgaf:themechange', { detail: { theme: isDark ? 'dark' : 'light' } })); } catch (e) {}
         }
 
         let savedTheme = 'light';
@@ -2585,6 +2957,12 @@ body.dark-mode .more-contact a svg { color: #FFFFFF; }
         })();
     </script>
     <script src="/pwa.js?v=1" defer></script>
+    <script src="/vendor/gsap.min.js" defer></script>
+    <script src="/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="/vendor/lenis.min.js" defer></script>
+    <script src="/motion.js?v=20270102b" defer></script>
+    <script src="/vendor/world-land.js?v=20270102b" defer></script>
+    <script src="/experience.js?v=20270102b" defer></script>
 </body>
 
 </html>

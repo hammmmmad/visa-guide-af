@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 800" width="500" height="800">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF1C4"/>
+      <stop offset="0.45" stop-color="#F6C768"/>
+      <stop offset="1" stop-color="#D89628"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#gold)" fill-rule="evenodd" d="M250 8 C253 70 260 150 286 260 L316 260 L318 276 L296 276 C300 340 312 392 326 432 L372 432 L376 454 L350 454 C374 520 420 630 456 752 L476 752 L476 780 L24 780 L24 752 L44 752 C80 630 126 520 150 454 L124 454 L128 432 L174 432 C188 392 200 340 204 276 L182 276 L184 260 L214 260 C240 150 247 70 250 8 Z M250 512 C214 512 196 548 182 598 C168 648 158 704 152 752 L348 752 C342 704 332 648 318 598 C304 548 286 512 250 512 Z"/>
+  <g fill="none" stroke="#7A4A00" stroke-width="3" opacity="0.35" stroke-linecap="round">
+    <path d="M214 260 L318 276 M286 260 L182 276"/>
+    <path d="M174 432 L372 454 M326 432 L128 454"/>
+    <path d="M196 320 L304 320 M180 370 L320 370"/>
+    <path d="M214 290 L286 432 M286 290 L214 432" opacity="0.5"/>
+    <path d="M150 500 L350 500 M126 570 L374 570 M98 650 L402 650" opacity="0.5"/>
+    <path d="M130 560 L60 752 M370 560 L440 752" opacity="0.4"/>
+    <path d="M84 752 L416 752" stroke-width="5"/>
+  </g>
+</svg>

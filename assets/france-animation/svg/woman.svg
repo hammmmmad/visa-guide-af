@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <linearGradient id="scarf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E01414"/>
+      <stop offset="0.48" stop-color="#C30000"/>
+      <stop offset="1" stop-color="#870000"/>
+    </linearGradient>
+    <linearGradient id="scarfLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF4747" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FF4747" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#F3C6A0"/>
+      <stop offset="0.55" stop-color="#E4AE85"/>
+      <stop offset="1" stop-color="#D1946B"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#122C61"/>
+      <stop offset="1" stop-color="#07152F"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFBF3"/>
+      <stop offset="1" stop-color="#F6E3C8"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE08A"/>
+      <stop offset="1" stop-color="#D99A2B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Coat / shoulders -->
+  <path d="M92 800 C100 704 158 646 242 614 L358 614 C442 646 500 704 508 800 Z" fill="url(#coat)"/>
+  <path d="M242 614 C270 650 330 650 358 614 L346 604 L254 604 Z" fill="#0A1E46"/>
+  <path d="M196 640 C220 700 226 748 224 800" fill="none" stroke="#24407A" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+  <path d="M404 640 C380 700 374 748 376 800" fill="none" stroke="#24407A" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Neck -->
+  <path d="M256 520 L256 650 C256 680 344 680 344 650 L344 520 Z" fill="#D1946B"/>
+  <path d="M256 560 C278 590 322 590 344 560 L344 612 C322 632 278 632 256 612 Z" fill="#BE7F58" opacity="0.55"/>
+
+  <!-- Outer red headscarf -->
+  <path d="M300 38 C180 38 112 132 108 262 C104 380 124 472 154 534 C92 590 42 678 22 790 C60 820 130 830 190 800 L410 800 C470 830 540 820 578 790 C558 678 508 590 446 534 C476 472 496 380 492 262 C488 132 420 38 300 38 Z" fill="url(#scarf)"/>
+  <!-- Soft light on scarf -->
+  <path d="M300 38 C180 38 112 132 108 262 C106 330 112 396 126 450 C150 330 172 176 300 108 C404 82 468 170 477 296 C490 244 492 208 492 262 C488 132 420 38 300 38 Z" fill="url(#scarfLight)"/>
+
+  <!-- Inner cream under-scarf -->
+  <path d="M300 108 C210 108 166 198 168 300 C170 402 184 482 230 538 C260 572 340 572 370 538 C416 482 430 402 432 300 C434 198 390 108 300 108 Z" fill="url(#cream)"/>
+  <path d="M300 108 C210 108 166 198 168 300" fill="none" stroke="#E7C99D" stroke-width="5" stroke-linecap="round"/>
+  <path d="M432 300 C430 402 416 482 370 538" fill="none" stroke="#E7C99D" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Face -->
+  <path d="M300 168 C248 168 216 212 216 274 C216 332 220 386 240 432 C258 474 280 496 300 496 C320 496 342 474 360 432 C380 386 384 332 384 274 C384 212 352 168 300 168 Z" fill="url(#skin)"/>
+  <!-- soft cheek shading -->
+  <ellipse cx="246" cy="402" rx="28" ry="24" fill="#E58C77" opacity="0.26"/>
+  <ellipse cx="354" cy="402" rx="28" ry="24" fill="#E58C77" opacity="0.26"/>
+  <!-- forehead light -->
+  <ellipse cx="300" cy="230" rx="54" ry="38" fill="#F8D6B7" opacity="0.35"/>
+
+  <!-- Eyebrows -->
+  <path d="M238 309 C254 296 274 296 290 305" fill="none" stroke="#3B2418" stroke-width="7" stroke-linecap="round"/>
+  <path d="M310 305 C326 296 346 296 362 309" fill="none" stroke="#3B2418" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Eyes -->
+  <g>
+    <path d="M238 334 C252 321 274 321 289 334 C274 345 253 345 238 334 Z" fill="#FFF9F2"/>
+    <circle cx="264" cy="334" r="9.5" fill="#4B2D1C"/>
+    <circle cx="264" cy="334" r="4.3" fill="#180D08"/>
+    <circle cx="267" cy="331" r="2.5" fill="#FFFFFF"/>
+    <path d="M234 334 C251 318 276 318 292 334" fill="none" stroke="#2A1710" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g>
+    <path d="M311 334 C326 321 348 321 362 334 C347 345 326 345 311 334 Z" fill="#FFF9F2"/>
+    <circle cx="336" cy="334" r="9.5" fill="#4B2D1C"/>
+    <circle cx="336" cy="334" r="4.3" fill="#180D08"/>
+    <circle cx="339" cy="331" r="2.5" fill="#FFFFFF"/>
+    <path d="M308 334 C324 318 349 318 366 334" fill="none" stroke="#2A1710" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Nose -->
+  <path d="M300 346 C299 370 292 390 296 399 C301 406 309 404 313 397" fill="none" stroke="#BE7F58" stroke-width="5" stroke-linecap="round"/>
+  <path d="M291 404 C296 408 304 408 309 404" fill="none" stroke="#B77651" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Lips -->
+  <path d="M276 440 C285 430 293 432 300 436 C307 432 315 430 324 440 C314 452 286 452 276 440 Z" fill="#B44B4D"/>
+  <path d="M283 443 C291 458 309 458 317 443 C309 449 291 449 283 443 Z" fill="#CD6664"/>
+
+  <!-- Scarf drape folds -->
+  <path d="M154 534 C210 588 244 682 232 800" fill="none" stroke="#750000" stroke-width="9" stroke-linecap="round" opacity="0.5"/>
+  <path d="M446 534 C390 588 356 682 368 800" fill="none" stroke="#750000" stroke-width="9" stroke-linecap="round" opacity="0.5"/>
+  <path d="M118 592 C160 626 188 710 184 790" fill="none" stroke="#FF5A5A" stroke-width="5" stroke-linecap="round" opacity="0.28"/>
+  <path d="M482 592 C440 626 412 710 416 790" fill="none" stroke="#FF5A5A" stroke-width="5" stroke-linecap="round" opacity="0.28"/>
+  <path d="M470 170 C500 230 506 330 492 430" fill="none" stroke="#FF6A6A" stroke-width="6" stroke-linecap="round" opacity="0.32"/>
+
+  <!-- Scarf pin -->
+  <circle cx="166" cy="562" r="15" fill="url(#gold)"/>
+  <circle cx="166" cy="562" r="6" fill="#FFF8E7"/>
+  <circle cx="166" cy="562" r="23" fill="none" stroke="#F4C45E" stroke-width="2" opacity="0.55"/>
+
+  <!-- Subtle embroidered diamonds on scarf hem -->
+  <g fill="none" stroke="#F2C25C" stroke-width="4" opacity="0.75" stroke-linejoin="round">
+    <path d="M300 748 l15 15 -15 15 -15 -15 Z"/>
+    <path d="M334 758 l10 10 -10 10 -10 -10 Z"/>
+    <path d="M266 758 l10 10 -10 10 -10 -10 Z"/>
+  </g>
+</svg>

@@ -26,7 +26,7 @@
       --ios-yellow: #FFCC00;
 
       --bg-primary: #FFFFFF;
-      --bg-secondary: #F2F2F7;
+      --bg-secondary: #FFFAFA;
       --bg-tertiary: #FFFFFF;
 
       --label-primary: #000000;
@@ -634,7 +634,7 @@
       body { padding-bottom: env(safe-area-inset-bottom); }
     }
   </style>
-    <link rel="stylesheet" href="/app.css?v=20270102c">
+    <link rel="stylesheet" href="/app.css?v=20270102d">
     <meta name="theme-color" content="#C30000">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -645,9 +645,11 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
     <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
     <link rel="stylesheet" href="/pwa.css?v=1">
+    <link rel="stylesheet" href="/motion.css?v=20270102b">
+    <link rel="stylesheet" href="/experience-pages.css?v=20270102a">
 </head>
 
-<body class="light-mode">
+<body class="light-mode xpp-legacy">
   <nav class="navbar">
     <div class="nav-inner">
       <a href="/" class="logo-wrap">
@@ -865,7 +867,11 @@
     }
 
     function applyLanguage(lang) {
+      if (!T[lang]) lang = 'fa';
       currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+      try { localStorage.setItem('vgaf-lang', lang); } catch (e) {}
       document.querySelectorAll('[data-key]').forEach(el => {
         const key = el.getAttribute('data-key');
         if (T[lang][key]) el.innerHTML = T[lang][key];
@@ -874,17 +880,18 @@
         ({ fa: "فارسی", en: "English", ps: "پښتو" })[lang];
       updateLangCheck(lang);
       renderServices();
+      window.dispatchEvent(new CustomEvent('vgaf:langchange', { detail: { lang: lang } }));
       setTimeout(updateNavPill, 30);
     }
 
     /* ========== Theme ========== */
     const themeBtn = document.getElementById('themeBtn');
     const savedTheme = localStorage.getItem('srs-theme') || 'light';
-    document.body.className = savedTheme + '-mode';
+    document.body.className = (savedTheme === 'dark' ? 'dark-mode' : 'light-mode') + ' xpp-legacy';
     themeBtn.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
     themeBtn.addEventListener('click', () => {
       const isDark = document.body.classList.contains('dark-mode');
-      document.body.className = isDark ? 'light-mode' : 'dark-mode';
+      document.body.className = (isDark ? 'light-mode' : 'dark-mode') + ' xpp-legacy';
       themeBtn.innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
       localStorage.setItem('srs-theme', isDark ? 'light' : 'dark');
     });
@@ -933,11 +940,23 @@
     window.addEventListener('resize', updateNavPill);
     window.addEventListener('orientationchange', () => setTimeout(updateNavPill, 100));
 
-    applyLanguage('fa');
+    (function () {
+      var savedLang = 'fa';
+      try {
+        var stored = localStorage.getItem('vgaf-lang');
+        if (stored && { fa: 1, en: 1, ps: 1 }[stored]) savedLang = stored;
+      } catch (e) {}
+      applyLanguage(savedLang);
+    })();
     setTimeout(updateNavPill, 50);
   </script>
     <script src="/app.js?v=20270102c" defer></script>
     <script src="/pwa.js?v=1" defer></script>
+    <script src="/vendor/gsap.min.js" defer></script>
+    <script src="/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="/vendor/lenis.min.js" defer></script>
+    <script src="/motion.js?v=20270102b" defer></script>
+    <script src="/experience-pages.js?v=20270102a" defer></script>
 </body>
 
 </html>

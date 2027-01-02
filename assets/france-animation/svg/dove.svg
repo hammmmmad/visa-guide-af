@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120">
+  <defs>
+    <linearGradient id="dove" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F4E8D8"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 70 C34 58 54 56 70 66 C64 48 74 28 96 14 C92 32 98 44 114 48 C106 56 102 62 104 72 C118 64 134 64 148 70 C134 78 122 88 110 100 C92 112 66 110 48 96 C34 86 24 78 18 70 Z" fill="url(#dove)"/>
+  <path d="M70 66 C78 78 92 84 110 80" fill="none" stroke="#D8C6B0" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+  <path d="M30 74 C44 80 58 88 72 98" fill="none" stroke="#D8C6B0" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="102" cy="48" r="3" fill="#26324A"/>
+  <path d="M114 50 L126 54 L114 57 Z" fill="#F2B544"/>
+</svg>
